@@ -9,7 +9,7 @@ from pipeline.common import EXTRACTED, HOUSEHOLD, SOURCES, write_csv
 
 FIELDS = (
     "report_id country sample_code source_page brand_raw manufacturer_raw colour lead_ppm_raw "
-    "city paint_type purchase_raw manufacture_raw label_claim extraction_method source_cells "
+    "city paint_type paint_type_raw lab purchase_raw manufacture_raw label_claim extraction_method source_cells "
     "context_page context_cells"
 ).split()
 
@@ -432,21 +432,28 @@ SRI_LANKA_2021_ROWS = [
 def sri_lanka_2021(document):
     del document
     type_map = {
-        "enamel": HOUSEHOLD,
+        "enamel": "enamel",
         "floor paint": "floor paint",
         "anti-corrosive": "anticorrosive",
         "lacquer": "lacquer",
-        "auto paint": "industrial",
+        "auto paint": "auto paint",
         "varnish": "varnish",
-        "hammer finish": "industrial",
-        "roofing paint (solvent base)": "industrial",
+        "hammer finish": "hammer finish",
+        "roofing paint (solvent base)": "roofing paint",
     }
+    p18_footnote = "** Although these are above 90 mg/kg, for anti-corrosive paints, Sri Lankan permissible level is 600 mg/kg"
     for page_num, code, maker, brand, ptype, colour, mfg, batch, claim, ppm in SRI_LANKA_2021_ROWS:
         cells = [maker, brand, ptype, colour, mfg, batch, claim, ppm]
+        lab = "SGS Galson Laboratories (USA)" if page_num == 17 else "SGS Lanka (Pvt) Ltd"
+        extra = {}
+        if code in {"SL21-32", "SL21-33"}:
+            extra["context_page"] = 18
+            extra["context_cells"] = json.dumps([p18_footnote], ensure_ascii=False)
         yield record(
             page_num, cells, code, colour, ppm, country="Sri Lanka", brand_raw=brand,
-            manufacturer_raw=maker, paint_type=type_map[ptype.lower()],
-            manufacture_raw=mfg, label_claim=claim, extraction_method="image",
+            manufacturer_raw=maker, paint_type=type_map[ptype.lower()], paint_type_raw=ptype,
+            lab=lab, manufacture_raw=mfg, label_claim=claim, extraction_method="image",
+            **extra,
         )
 
 

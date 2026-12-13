@@ -52,6 +52,16 @@ def apply_laws(samples, laws):
                 break
         sample["law_status"] = status
         sample["limit_in_force_ppm"] = limit
+        sample["report_stated_limit_ppm"] = ""
+        if (
+            not limit
+            and sample["report_id"] == "sri-lanka-2021"
+            and sample["paint_type"] == "anticorrosive"
+        ):
+            # Gazette No. 1725/30 (Annex 1, p. 15) does not list anti-corrosive paints;
+            # keep limit_in_force_ppm empty and record the report's p. 18 footnote separately.
+            sample["law_status"] = "limit stated by the report (p. 18)"
+            sample["report_stated_limit_ppm"] = "600"
         sample["above_limit"] = (
             exceeds(sample["lead_ppm"], sample["censor_limit_ppm"], int(limit)) if limit else "unknown"
         )
@@ -89,8 +99,9 @@ def timeline_data(samples, laws):
         if not law:
             continue
         reports = defaultdict(list)
+        allowed_types = {HOUSEHOLD, "enamel"} if country == "Sri Lanka" else {HOUSEHOLD}
         for sample in physical_samples(samples):
-            if sample["country"] == country and sample["paint_type"] == HOUSEHOLD:
+            if sample["country"] == country and sample["paint_type"] in allowed_types:
                 reports[sample["report_id"]].append(sample)
         studies = []
         for report_id, rows in sorted(reports.items(), key=lambda item: (sources[item[0]]["year"], item[0])):

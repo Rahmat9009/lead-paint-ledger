@@ -11,6 +11,7 @@ from shutil import copyfile
 
 from pipeline.common import DATA, ROOT, read_csv
 from pipeline.analyze import label_vs_lab
+from pipeline.normalize import exceeds
 
 DOCS = ROOT / "docs"
 WHO = "https://www.who.int/data/gho/data/themes/topics/indicator-groups/legally-binding-controls-on-lead-paint"
@@ -99,6 +100,10 @@ def sample_table(samples, outcome_heading="Lead at purchase", *, search=False, b
         if s["limit_in_force_ppm"]:
             status = {"true": "Above ", "false": "At or below ", "unknown": "Unknown relative to "}[s["above_limit"]]
             status += ppm(s["limit_in_force_ppm"])
+        elif s.get("report_stated_limit_ppm"):
+            rel = exceeds(s["lead_ppm"], s["censor_limit_ppm"], int(s["report_stated_limit_ppm"]))
+            prefix = {"true": "Above ", "false": "At or below ", "unknown": "Unknown relative to "}[rel]
+            status = f'{prefix}{ppm(s["report_stated_limit_ppm"])} · {s["law_status"]}'
         label = s["brand_raw"] or "Brand undisclosed"
         label = link(label, brand_path(s["brand_key"])) if brand_links and s["brand_key"] else esc(label)
         data = ""
@@ -250,7 +255,7 @@ def home(timelines, validation, sources, matches):
 <div class="section-heading"><h2 id="methods-title">Methods &amp; limits</h2></div>
 <div class="method-grid">
 <div><h3>Sampling</h3><p>NGOs bought paints by convenience, often selecting specific brands and bright colours. The shares describe the samples in each study. Companies may have reformulated since purchase.</p></div>
-<div><h3>Measurements</h3><p>Results below a detection or reporting limit stay censored. If the reporting limit lies above the comparison threshold, the result is unknown at that threshold. Exact equality is counted at the threshold.</p></div>
+<div><h3>Measurements</h3><p>Results below a detection or reporting limit stay censored. If the reporting limit lies above the comparison threshold, the result is unknown at that threshold. Exact equality is counted at the threshold. The 37 Sri Lanka 2021 rows were AI-transcribed from Annex 3 images and independently re-checked against the images with a second AI model (37/37 values matched).</p></div>
 <div><h3>Dates and identities</h3><p>We apply scope, effective dates and stock transitions to the purchase period. Matching uses normalized brand names, plus manufacturers where reported. Conflicting or undisclosed identities remain separate.</p></div>
 </div>
 <p class="notice">{NOTICE}</p>

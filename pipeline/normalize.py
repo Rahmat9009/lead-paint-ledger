@@ -10,8 +10,8 @@ from pipeline.common import DATA, EXTRACTED, read_csv, write_csv
 
 SAMPLE_FIELDS = (
     "sample_id report_id country study_year purchase_period purchase_start purchase_end city ngo lab "
-    "paint_type brand_raw brand_key manufacturer_raw manufacturer_key colour lead_ppm_raw lead_ppm censored "
-    "censor_limit_ppm label_claim label_source_url test_year manufacture_raw limit_in_force_ppm above_limit above_90 above_600 above_10000 "
+    "paint_type paint_type_raw brand_raw brand_key manufacturer_raw manufacturer_key colour lead_ppm_raw lead_ppm censored "
+    "censor_limit_ppm label_claim label_source_url test_year manufacture_raw manufacture_date limit_in_force_ppm report_stated_limit_ppm above_limit above_90 above_600 above_10000 "
     "source_page extraction_method source_url law_status match_status lab_duplicate duplicate_of"
 ).split()
 
@@ -25,11 +25,17 @@ def name_key(value):
     return " ".join(re.findall(r"[^\W_]+", value))
 
 
+MANUFACTURER_ALIASES = {
+    "causeway oaints lanka": "causeway paints lanka",
+}
+
+
 def manufacturer_key(value):
     name = clean(value).split(",", 1)[0]
     name = re.split(r"\b(?:plot|adm|estate)\b", name, flags=re.I)[0]
     key = name_key(name)
-    return re.sub(r"(?:\s+(?:pvt|private|co|company|ltd|limited|inc))+$", "", key)
+    key = re.sub(r"(?:\s+(?:pvt|private|co|company|ltd|limited|inc))+$", "", key)
+    return MANUFACTURER_ALIASES.get(key, key)
 
 
 def measurement(raw, default=""):
@@ -81,6 +87,50 @@ def manufacture_floor(raw):
         except ValueError:
             continue
     return None
+
+
+def parse_manufacture_date(report_id, source_page, raw):
+    """Parse manufacture date without inventing days for month-only dates or fixing invalid dates."""
+    value = clean(raw)
+    if not value or value.casefold() in {"na", "n/a", "not given", "not mentioned", "-"}:
+        return ""
+    if report_id == "sri-lanka-2021":
+        if str(source_page) == "17":
+            # Table 1 uses day.month.year (or M.YYYY for month-only)
+            if m := re.fullmatch(r"(\d{1,2})\.(\d{1,2})\.(\d{4})", value):
+                try:
+                    return date(int(m.group(3)), int(m.group(2)), int(m.group(1))).isoformat()
+                except ValueError:
+                    return ""
+            if m := re.fullmatch(r"(\d{1,2})\.(\d{4})\.?", value):
+                month, year = int(m.group(1)), int(m.group(2))
+                return f"{year:04d}-{month:02d}" if 1 <= month <= 12 else ""
+            return ""
+        # Table 2 (p. 18) uses month/day/year (or Mon-YY for month-only)
+        if m := re.fullmatch(r"(\d{1,2})/(\d{1,2})/(\d{4})", value):
+            try:
+                return date(int(m.group(3)), int(m.group(1)), int(m.group(2))).isoformat()
+            except ValueError:
+                return ""
+        try:
+            parsed = datetime.strptime(value, "%b-%y")
+            return f"{parsed.year:04d}-{parsed.month:02d}"
+        except ValueError:
+            return ""
+    for fmt in ("%Y/%m/%d", "%Y-%m-%d", "%d/%m/%Y", "%d-%m-%Y", "%d.%m.%Y"):
+        try:
+            return datetime.strptime(re.sub(r"\s+", "", value), fmt).date().isoformat()
+        except ValueError:
+            continue
+    for fmt in ("%Y %b", "%Y %B", "%b %Y", "%B %Y", "%b-%y", "%Y/%m", "%Y-%m"):
+        try:
+            parsed = datetime.strptime(value.replace(",", "").replace(".", ""), fmt)
+            return f"{parsed.year:04d}-{parsed.month:02d}"
+        except ValueError:
+            continue
+    if re.fullmatch(r"\d{4}", value):
+        return value
+    return ""
 
 
 def label_evidence(report, code, raw, sample_page, context_page):
@@ -162,14 +212,19 @@ def normalize():
                 "sample_id": row["report_id"] + ":" + sample_code,
                 "report_id": row["report_id"], "country": row["country"], "study_year": report["year"],
                 "purchase_period": period, "purchase_start": start, "purchase_end": end,
-                "city": clean(row["city"]), "ngo": study["ngo"], "lab": study["lab"],
-                "paint_type": row["paint_type"], "brand_raw": brand, "manufacturer_raw": maker,
+                "city": clean(row["city"]), "ngo": study["ngo"],
+                "lab": clean(row.get("lab", "")) or study["lab"],
+                "paint_type": row["paint_type"],
+                "paint_type_raw": clean(row.get("paint_type_raw", "")),
+                "brand_raw": brand, "manufacturer_raw": maker,
                 "manufacturer_key": mkey, "colour": clean(row["colour"]),
                 "lead_ppm_raw": clean(row["lead_ppm_raw"]), "lead_ppm": value, "censored": censored,
                 "censor_limit_ppm": bound, "label_claim": claim,
                 "label_source_url": report["url"] + "#page=" + claim_page if claim else "",
                 "test_year": test_year,
-                "manufacture_raw": clean(row["manufacture_raw"]), "limit_in_force_ppm": "",
+                "manufacture_raw": clean(row["manufacture_raw"]),
+                "manufacture_date": parse_manufacture_date(row["report_id"], row["source_page"], row["manufacture_raw"]),
+                "limit_in_force_ppm": "", "report_stated_limit_ppm": "",
                 "above_limit": "unknown", "above_90": exceeds(value, bound, 90),
                 "above_600": exceeds(value, bound, 600), "above_10000": exceeds(value, bound, 10000),
                 "source_page": row["source_page"], "extraction_method": row["extraction_method"],

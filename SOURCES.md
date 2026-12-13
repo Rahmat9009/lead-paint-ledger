@@ -22,7 +22,7 @@ Page numbers are physical PDF pages. The original PDFs are local in `sources/`. 
 | ipen-2021-lead-paint-esdo_v1_2aq-en_0.pdf | 34 | `2205836b0a6978699f2ffb38c78fca91c4d5fead4c2eaa1350038790866b1f82` | [PDF](https://ipen.org/wp-content/uploads/2026/03/ipen-2021-lead-paint-esdo_v1_2aq-en_0.pdf) |
 | bangladesh-2015leadpaint_0.pdf | 44 | `255f90fe0f260ef00e4a961f81f6c8f821d634e1e7ac5e42b331dff6a844bf4a` | [PDF](https://ipen.org/wp-content/uploads/2026/03/bangladesh-2015leadpaint_0.pdf) |
 | Bangladesh-National-Report-on-Lead-household-paints-2015.pdf | 38 | `781001b0b3b67051bb472047fa6ca34faeb26b8988c7f2a9bd9cb4a68969dd47` | [PDF (ESDO Word-layout edition)](https://esdo.org/wp-content/uploads/2023/02/Bangladesh-National-Report-on-Lead-household-paints-2015.pdf) |
-| 2021_lead_report_cej_oki_joint_study_0.pdf | 20 | `9859f8583531d11911b4f18d001c173ee3ed3c21c3a9e783b17805318b64e831` | [PDF](https://ipen.org/sites/default/files/documents/2021_lead_report_cej_oki_joint_study.pdf) |
+| 2021_lead_report_cej_oki_joint_study_0.pdf | 20 | `9859f8583531d11911b4f18d001c173ee3ed3c21c3a9e783b17805318b64e831` | [PDF](https://ipen.org/sites/default/files/documents/2021_lead_report_cej_oki_joint_study_0.pdf) |
 | lead_paint_report_0.pdf | 26 | `5a3251a6df1a9b29e4f6504deead6ddb00b16332ca143a6a7da6e856695d53b9` | [PDF](https://ipen.org/wp-content/uploads/2026/03/lead_paint_report_0.pdf) |
 | india-2007.pdf | 38 | `ee0f71e02a047a313d01c7fefe4320e11770d9b5668cfd2f182fef7b815a58f2` | [PDF](https://toxicslink.org/wp-content/uploads/2022/08/Lead_in_Paints_Brush_with_toxics.pdf) |
 | india-2013.pdf | 64 | `06d9144ee1eb708ffbbdcf4561b6d54573fa7e967bca26dedcf294cc25b49935` | [PDF](https://toxicslink.org/wp-content/uploads/2022/08/Lead-in-Paint2013.pdf) |

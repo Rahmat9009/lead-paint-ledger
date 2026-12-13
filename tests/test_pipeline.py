@@ -82,6 +82,43 @@ def test_lab_duplicates_stay_visible_but_excluded_from_totals_and_timelines():
     assert audited["india-2019"]["extracted_n"] == 17
 
 
+def test_sri_lanka_2021_labs_types_dates_alias_footnote_and_urls():
+    laws = read_csv(DATA / "laws.csv")
+    samples = {row["sample_id"]: row for row in apply_laws(normalize(), laws)}
+    sl = {k: v for k, v in samples.items() if v["report_id"] == "sri-lanka-2021"}
+    assert len(sl) == 37
+    assert all(
+        v["source_url"].startswith("https://ipen.org/sites/default/files/documents/2021_lead_report_cej_oki_joint_study_0.pdf#page=")
+        for v in sl.values()
+    )
+    assert sl["sri-lanka-2021:SL21-01"]["lab"] == "SGS Galson Laboratories (USA)"
+    assert sl["sri-lanka-2021:SL21-30"]["lab"] == "SGS Galson Laboratories (USA)"
+    assert sl["sri-lanka-2021:SL21-31"]["lab"] == "SGS Lanka (Pvt) Ltd"
+    assert sl["sri-lanka-2021:SL21-37"]["lab"] == "SGS Lanka (Pvt) Ltd"
+    assert (sl["sri-lanka-2021:SL21-01"]["paint_type"], sl["sri-lanka-2021:SL21-01"]["paint_type_raw"]) == ("enamel", "Enamel")
+    assert (sl["sri-lanka-2021:SL21-22"]["paint_type"], sl["sri-lanka-2021:SL21-22"]["paint_type_raw"]) == ("auto paint", "Auto paint")
+    assert (sl["sri-lanka-2021:SL21-31"]["paint_type"], sl["sri-lanka-2021:SL21-31"]["paint_type_raw"]) == ("hammer finish", "Hammer Finish")
+    assert (sl["sri-lanka-2021:SL21-37"]["paint_type"], sl["sri-lanka-2021:SL21-37"]["paint_type_raw"]) == ("roofing paint", "Roofing Paint (solvent base)")
+    # Binding limits only for Gazette-covered enamel and floor paint; anti-corrosive uses report-stated limit only
+    assert sl["sri-lanka-2021:SL21-01"]["limit_in_force_ppm"] == "600"
+    assert sl["sri-lanka-2021:SL21-06"]["limit_in_force_ppm"] == "600"
+    assert sl["sri-lanka-2021:SL21-08"]["limit_in_force_ppm"] == ""
+    assert sl["sri-lanka-2021:SL21-08"]["report_stated_limit_ppm"] == "600"
+    assert sl["sri-lanka-2021:SL21-08"]["law_status"] == "limit stated by the report (p. 18)"
+    assert sl["sri-lanka-2021:SL21-17"]["limit_in_force_ppm"] == ""
+    # Dates: table 1 d.m.y, table 2 m/d/y, invalid -> empty, month-only -> YYYY-MM
+    assert sl["sri-lanka-2021:SL21-01"]["manufacture_date"] == "2019-12-16"
+    assert sl["sri-lanka-2021:SL21-13"]["manufacture_date"] == "2014-08"
+    assert sl["sri-lanka-2021:SL21-18"]["manufacture_date"] == "2020-02"
+    assert sl["sri-lanka-2021:SL21-27"]["manufacture_date"] == ""
+    assert sl["sri-lanka-2021:SL21-31"]["manufacture_date"] == "2021-06-25"
+    assert sl["sri-lanka-2021:SL21-32"]["manufacture_date"] == "2018-10-01"
+    assert sl["sri-lanka-2021:SL21-36"]["manufacture_date"] == "2016-06"
+    # Manufacturer alias keeps raw text
+    assert sl["sri-lanka-2021:SL21-31"]["manufacturer_raw"] == "CAUSEWAY OAINTS LANKA (PVT)LTD"
+    assert sl["sri-lanka-2021:SL21-31"]["manufacturer_key"] == sl["sri-lanka-2021:SL21-02"]["manufacturer_key"] == "causeway paints lanka"
+
+
 def test_radar_ranks_latest_binding_exceedances_and_pre_law_brands():
     laws = read_csv(DATA / "laws.csv")
     samples = apply_laws(normalize(), laws)
