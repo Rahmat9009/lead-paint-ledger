@@ -9,9 +9,9 @@ import unicodedata
 from pipeline.common import DATA, EXTRACTED, read_csv, write_csv
 
 SAMPLE_FIELDS = (
-    "sample_id report_id country study_year purchase_period purchase_start purchase_end city ngo lab "
+    "sample_id report_id country study_year purchase_raw purchase_period purchase_start purchase_end city ngo lab "
     "paint_type paint_type_raw brand_raw brand_key manufacturer_raw manufacturer_key colour lead_ppm_raw lead_ppm censored "
-    "censor_limit_ppm label_claim label_source_url test_year manufacture_raw manufacture_date limit_in_force_ppm report_stated_limit_ppm above_limit above_90 above_600 above_10000 "
+    "censor_limit_ppm label_claim label_source_url test_year manufacture_raw manufacture_date date_note limit_in_force_ppm report_stated_limit_ppm above_limit above_90 above_600 above_10000 "
     "source_page extraction_method source_url law_status match_status lab_duplicate duplicate_of"
 ).split()
 
@@ -89,10 +89,23 @@ def manufacture_floor(raw):
     return None
 
 
+def is_bikram_sambat(report_id, raw):
+    value = clean(raw)
+    if not value:
+        return False
+    if re.search(r"\b20[78]\d\b", value):
+        return True
+    if report_id.startswith("nepal-") and re.fullmatch(r"7\d/\d{1,2}", value):
+        return True
+    return False
+
+
 def parse_manufacture_date(report_id, source_page, raw):
     """Parse manufacture date without inventing days for month-only dates or fixing invalid dates."""
     value = clean(raw)
     if not value or value.casefold() in {"na", "n/a", "not given", "not mentioned", "-"}:
+        return ""
+    if is_bikram_sambat(report_id, value):
         return ""
     if report_id == "sri-lanka-2021":
         if str(source_page) == "17":
@@ -210,9 +223,17 @@ def normalize():
             dup_match = re.search(r"repeat\s+of\s+([A-Z]+)\s*-\s*(\d+)", row.get("source_cells", ""), re.I)
             lab_duplicate = "true" if dup_match else "false"
             duplicate_of = f"{row['report_id']}:{dup_match.group(1).upper()}-{dup_match.group(2)}" if dup_match else ""
+            mfg_raw = clean(row["manufacture_raw"])
+            mfg_date = parse_manufacture_date(row["report_id"], row["source_page"], mfg_raw)
+            notes = []
+            if is_bikram_sambat(row["report_id"], mfg_raw):
+                notes.append("Bikram Sambat date, not converted")
+            if mfg_date and end and mfg_date > end[:len(mfg_date)]:
+                notes.append("chronology conflict in source")
             samples.append({
                 "sample_id": row["report_id"] + ":" + sample_code,
                 "report_id": row["report_id"], "country": row["country"], "study_year": report["year"],
+                "purchase_raw": clean(row["purchase_raw"]),
                 "purchase_period": period, "purchase_start": start, "purchase_end": end,
                 "city": clean(row["city"]), "ngo": study["ngo"],
                 "lab": clean(row.get("lab", "")) or study["lab"],
@@ -224,8 +245,9 @@ def normalize():
                 "censor_limit_ppm": bound, "label_claim": claim,
                 "label_source_url": report["url"] + "#page=" + claim_page if claim else "",
                 "test_year": test_year,
-                "manufacture_raw": clean(row["manufacture_raw"]),
-                "manufacture_date": parse_manufacture_date(row["report_id"], row["source_page"], row["manufacture_raw"]),
+                "manufacture_raw": mfg_raw,
+                "manufacture_date": mfg_date,
+                "date_note": "; ".join(notes),
                 "limit_in_force_ppm": "", "report_stated_limit_ppm": "",
                 "above_limit": "unknown", "above_90": exceeds(value, bound, 90),
                 "above_600": exceeds(value, bound, 600), "above_10000": exceeds(value, bound, 10000),

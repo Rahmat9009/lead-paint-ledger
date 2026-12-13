@@ -269,3 +269,22 @@ def test_brand_identity_only_merges_confirmed_name_and_manufacturer():
     # Confirmed same name + same manufacturer merges across reports
     nerolac_knp = [s for s in samples if s["brand_key"] == "nerolac | kansai nerolac paints"]
     assert {s["country"] for s in nerolac_knp} == {"India", "Nepal"}
+
+
+def test_bikram_sambat_and_chronology_conflicts_are_flagged_without_inventing_dates():
+    samples = {row["sample_id"]: row for row in normalize()}
+    npl7 = samples["nepal-2021:NPL7"]
+    assert npl7["manufacture_raw"] == "8/8/2077"
+    assert npl7["manufacture_date"] == ""
+    assert npl7["date_note"] == "Bikram Sambat date, not converted"
+    npl41 = samples["nepal-2021:NPL41"]
+    assert npl41["manufacture_raw"] == "76/7"
+    assert npl41["manufacture_date"] == ""
+    assert npl41["date_note"] == "Bikram Sambat date, not converted"
+    assert all(not (s["manufacture_date"] and s["manufacture_date"][:4] >= "2050") for s in samples.values())
+    ind579 = samples["india-2013:IND-579"]
+    assert ind579["purchase_raw"] == "1/11/2012"
+    assert ind579["manufacture_raw"] == "Dec-12"
+    assert ind579["date_note"] == "chronology conflict in source"
+    conflicts = [s for s in samples.values() if s["report_id"] == "india-2013" and s["date_note"] == "chronology conflict in source"]
+    assert len(conflicts) == 20

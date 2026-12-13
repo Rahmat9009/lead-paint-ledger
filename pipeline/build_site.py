@@ -140,12 +140,16 @@ def sample_table(samples, outcome_heading="Lead at purchase", *, search=False, b
         if s.get("lab_duplicate") == "true":
             ref = s.get("duplicate_of", "").partition(":")[2]
             dup_note = f'<span class="sub">lab duplicate{f" of {esc(ref)}" if ref else ""}</span>'
+        date_note_html = ""
+        if s.get("date_note"):
+            raw_mfg = f' (mfg: {esc(s["manufacture_raw"])})' if s.get("manufacture_raw") else ""
+            date_note_html = f'<span class="sub">{esc(s["date_note"])}{raw_mfg}</span>'
         body.append(f"""<tr{data}>
 <td><strong>{label}</strong>
 <span class="sub">{esc(s["manufacturer_raw"])}</span>
 {f'<span class="sub">{esc(s["match_status"])}</span>' if s["match_status"].startswith("possible match") else ""}</td>
 <td>One sample · {esc(s["colour"] or "colour unreported")}<span class="sub">{esc(s["paint_type"])}</span>{dup_note}</td>
-<td>{esc(place)}<span class="sub">{esc(s["purchase_period"])} · {esc(s["study_year"])} study</span></td>
+<td>{esc(place)}<span class="sub">{esc(s["purchase_period"])} · {esc(s["study_year"])} study</span>{date_note_html}</td>
 <td>{esc(s["ngo"])}<span class="sub">Lab: {esc(s["lab"] or "unreported")}</span></td>
 <td class="numeric">{esc(measured)}<span class="sub">{esc(status)}</span></td>
 <td>{link(s["label_claim"], s["label_source_url"]) if s["label_claim"] else "—"}</td>
