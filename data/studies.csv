@@ -1,0 +1,10 @@
+report_id,country,purchase_period,purchase_start,purchase_end,ngo,lab,methods_page,censor_default_ppm
+global-2009,Sri Lanka,2008–09 (before February 2009 receipt),2008-01-01,2009-02-28,Centre for Environmental Justice with Toxics Link and IPEN,Delhi Test House,11-14,1.25
+south-asia-2011,Bangladesh,October–December 2010,2010-10-01,2010-12-31,Environment and Social Development Organization with Toxics Link,Delhi Test House,15,
+south-asia-2011,India,October–December 2010,2010-10-01,2010-12-31,Toxics Link,Delhi Test House,15,
+south-asia-2011,Nepal,October–December 2010,2010-10-01,2010-12-31,Center for Public Health and Environmental Development with Toxics Link,Delhi Test House,15,
+india-2015,India,October 2014–February 2015,2014-10-01,2015-02-28,Toxics Link,ELPAT-participating laboratory in Europe,14-15,
+india-2018,India,Exact purchase dates unpublished,,2018-12-31,Toxics Link,"SPECTRO Analytical Labs, New Delhi",19-20,
+india-2020,India,November 2019–January 2020,2019-11-01,2020-01-31,Toxics Link,"SPECTRO Analytical Labs, New Delhi",11,
+nepal-2021,Nepal,July–August 2021,2021-07-01,2021-08-31,Center for Public Health and Environmental Development,Nepal Environmental and Scientific Services (NESS),21-23,0.01
+sri-lanka-2015,Sri Lanka,August 2014–February 2015,2014-08-01,2015-02-28,Centre for Environmental Justice,ELPAT-participating laboratory in Europe,16-17,

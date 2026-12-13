@@ -1,0 +1,233 @@
+report_id,country,sample_code,source_page,brand_raw,manufacturer_raw,colour,lead_ppm_raw,city,paint_type,purchase_raw,manufacture_raw,label_claim,extraction_method,source_cells,context_page,context_cells
+india-2020,India,TL-1,13,"Gem Gold
+Premium
+Enamel","Gem Paints Private
+Limited, #417/418,
+11 Cross, 4 Phase
+Peenya Industrial
+Area, Bengaluru,
+Karnataka 560058","Golden
+Yellow",10,Bangalore,solvent-based home use,,"Aug, 2019","Lead
+contents
+less than
+90 ppm",pdf-text,"[""TL-1"", ""Gem Gold\nPremium\nEnamel"", ""Gem Paints Private\nLimited, #417/418,\n11 Cross, 4 Phase\nPeenya Industrial\nArea, Bengaluru,\nKarnataka 560058"", ""Aug, 2019"", ""Bangalore"", ""Golden\nYellow"", ""Lead\ncontents\nless than\n90 ppm"", ""10""]",,
+india-2020,India,TL-2,13,"Gem Gold
+Premium
+Enamel","Gem Paints Private
+Limited, #417/418,
+11 Cross, 4 Phase
+Peenya Industrial
+Area, Bengaluru,
+Karnataka 560058",PO Red,36,Bangalore,solvent-based home use,,"Jan, 2019","Lead
+contents
+less than
+90 ppm",pdf-text,"[""TL-2"", ""Gem Gold\nPremium\nEnamel"", ""Gem Paints Private\nLimited, #417/418,\n11 Cross, 4 Phase\nPeenya Industrial\nArea, Bengaluru,\nKarnataka 560058"", ""Jan, 2019"", ""Bangalore"", ""PO Red"", ""Lead\ncontents\nless than\n90 ppm"", ""36""]",,
+india-2020,India,TL-3,13,"Colour
+plus","Creative Paints,
+407/4, Khatipurs,
+Sukhliyagram, Link
+Road, Indore (MP)","Gol.
+Yellow",128388,Bhopal,solvent-based home use,,"Not
+mentioned","Not
+mentioned",pdf-text,"[""TL-3"", ""Colour\nplus"", ""Creative Paints,\n407/4, Khatipurs,\nSukhliyagram, Link\nRoad, Indore (MP)"", ""Not\nmentioned"", ""Bhopal"", ""Gol.\nYellow"", ""Not\nmentioned"", ""128388""]",,
+india-2020,India,TL-4,13,"Capro
+prime","Capri paints 109,
+Sector- I, Indl Area,
+Govindpuri, Bhopal","Golden
+yellow",1358,Bhopal,solvent-based home use,,"July, 2019","Not
+mentioned",pdf-text,"[""TL-4"", ""Capro\nprime"", ""Capri paints 109,\nSector- I, Indl Area,\nGovindpuri, Bhopal"", ""July, 2019"", ""Bhopal"", ""Golden\nyellow"", ""Not\nmentioned"", ""1358""]",,
+india-2020,India,TL-5,13,Milan,"Pacific Paints
+Industries Plot No.
+1914, Phase iv, GIDC
+Estate, VitthalUdyog
+agar-388121. Anand,
+Gujarat","BR
+White",52,Bhopal,solvent-based home use,,Jan. 2017,"Not
+mentioned",pdf-text,"[""TL-5"", ""Milan"", ""Pacific Paints\nIndustries Plot No.\n1914, Phase iv, GIDC\nEstate, VitthalUdyog\nagar-388121. Anand,\nGujarat"", ""Jan. 2017"", ""Bhopal"", ""BR\nWhite"", ""Not\nmentioned"", ""52""]",,
+india-2020,India,TL- 6,13,"Colour
+plus","Creative paints,9/3,
+TulsyanBalaji
+Industrial Estate,
+Indore",Wild Lily,2112,Bhopal,solvent-based home use,,"Not
+mentioned","Not
+mentioned",pdf-text,"[""TL- 6"", ""Colour\nplus"", ""Creative paints,9/3,\nTulsyanBalaji\nIndustrial Estate,\nIndore"", ""Not\nmentioned"", ""Bhopal"", ""Wild Lily"", ""Not\nmentioned"", ""2112""]",,
+india-2020,India,TL- 7,13,Manglam,"Popular Paints
+& Chemicals,
+Amanaka, Raipur",P O Red,22395,Chattisgarh,solvent-based home use,,"Not
+mentioned","Not
+mentioned",pdf-text,"[""TL- 7"", ""Manglam"", ""Popular Paints\n& Chemicals,\nAmanaka, Raipur"", ""Not\nmentioned"", ""Chattisgarh"", ""P O Red"", ""Not\nmentioned"", ""22395""]",,
+india-2020,India,TL- 8,13,Ajooba,"Zar Metamorphose
+Combine Gram:
+Dunda- 492015",P O Red,28120,Chattisgarh,solvent-based home use,,Sep-19,"Not
+mentioned",pdf-text,"[""TL- 8"", ""Ajooba"", ""Zar Metamorphose\nCombine Gram:\nDunda- 492015"", ""Sep-19"", ""Chattisgarh"", ""P O Red"", ""Not\nmentioned"", ""28120""]",,
+india-2020,India,TL- 9,13,Ajooba,"Zar Metamorphose
+Combine Gram:
+Dunda- 492015",P O Red,25734,Chattisgarh,solvent-based home use,,Jun-18,"Not
+mentioned",pdf-text,"[""TL- 9"", ""Ajooba"", ""Zar Metamorphose\nCombine Gram:\nDunda- 492015"", ""Jun-18"", ""Chattisgarh"", ""P O Red"", ""Not\nmentioned"", ""25734""]",,
+india-2020,India,TL- 10,13,Nixon,"Universal Coating,
+8/3/1-A, Jawahar
+Nagar, Loni
+Road,Delhi-94",Black,4757,Jharkhand,solvent-based home use,,Dec-18,"Not
+mentioned",pdf-text,"[""TL- 10"", ""Nixon"", ""Universal Coating,\n8/3/1-A, Jawahar\nNagar, Loni\nRoad,Delhi-94"", ""Dec-18"", ""Jharkhand"", ""Black"", ""Not\nmentioned"", ""4757""]",,
+india-2020,India,TL- 11,14,"Golden
+Coin","Silver Bawa
+Coatings, Plot 1,Lane
+14, Samaypur,
+Delhi-42",Gold,292,Jharkhand,solvent-based home use,,Oct-18,"Not
+mentioned",pdf-text,"[""TL- 11"", ""Golden\nCoin"", ""Silver Bawa\nCoatings, Plot 1,Lane\n14, Samaypur,\nDelhi-42"", ""Oct-18"", ""Jharkhand"", ""Gold"", ""Not\nmentioned"", ""292""]",,
+india-2020,India,TL-12,14,Prestige,"Prestige color
+company Adm of.f
+514, Fifth floor,
+Anand Building,
+82/84, KaziSayed
+street, Maszid west,
+Mumbai- 400003","Bus
+Green",19368,Jharkhand,solvent-based home use,,Oct-16,"Not
+mentioned",pdf-text,"[""TL-12"", ""Prestige"", ""Prestige color\ncompany Adm of.f\n514, Fifth floor,\nAnand Building,\n82/84, KaziSayed\nstreet, Maszid west,\nMumbai- 400003"", ""Oct-16"", ""Jharkhand"", ""Bus\nGreen"", ""Not\nmentioned"", ""19368""]",,
+india-2020,India,TL-13,14,"New
+Reliance","Navjyoti Paints
+Industries,61/18,
+Block A
+AnandpurDham,
+Village Karala
+Delhi-110081",PO Red,18028,Rajasthan,solvent-based home use,,May-19,"Not
+mentioned",pdf-text,"[""TL-13"", ""New\nReliance"", ""Navjyoti Paints\nIndustries,61/18,\nBlock A\nAnandpurDham,\nVillage Karala\nDelhi-110081"", ""May-19"", ""Rajasthan"", ""PO Red"", ""Not\nmentioned"", ""18028""]",,
+india-2020,India,TL-14,14,Modi,"ModiImpex
+Panchawala Jaipur",G. Yellow,63852,Rajasthan,solvent-based home use,,Jun-19,"Not
+mentioned",pdf-text,"[""TL-14"", ""Modi"", ""ModiImpex\nPanchawala Jaipur"", ""Jun-19"", ""Rajasthan"", ""G. Yellow"", ""Not\nmentioned"", ""63852""]",,
+india-2020,India,TL-15,14,Galaxy,"Venus Paints, F-804,
+Road No, 13-N, VKI
+Area, Jaipur","Bus
+Green",21868,Rajasthan,solvent-based home use,,Oct. 2018,"Not
+mentioned",pdf-text,"[""TL-15"", ""Galaxy"", ""Venus Paints, F-804,\nRoad No, 13-N, VKI\nArea, Jaipur"", ""Oct. 2018"", ""Rajasthan"", ""Bus\nGreen"", ""Not\nmentioned"", ""21868""]",,
+india-2020,India,TL-16,14,Deelax,"Prem Paints Indus­
+tries","Bus
+Green",19624,Rajasthan,solvent-based home use,,Aug-18,"Not
+mentioned",pdf-text,"[""TL-16"", ""Deelax"", ""Prem Paints Indus­\ntries"", ""Aug-18"", ""Rajasthan"", ""Bus\nGreen"", ""Not\nmentioned"", ""19624""]",,
+india-2020,India,TL-17,14,Kamolite,"Kamdhenu Limited,
+E-538 and 539 A,
+RIICO industrial area,
+Chopanki-301707,
+Dist. Alwar","Golden
+Yellow",130,Rajasthan,solvent-based home use,,Jan-19,"Lead
+content
+does not
+exceed 90
+ppm",pdf-text,"[""TL-17"", ""Kamolite"", ""Kamdhenu Limited,\nE-538 and 539 A,\nRIICO industrial area,\nChopanki-301707,\nDist. Alwar"", ""Jan-19"", ""Rajasthan"", ""Golden\nYellow"", ""Lead\ncontent\ndoes not\nexceed 90\nppm"", ""130""]",,
+india-2020,India,TL-18,14,"Akash
+Paints","Shubh Paints and
+chemicals","Bus
+Green",27011,Rajasthan,solvent-based home use,,"Not
+mentioned","Not
+mentioned",pdf-text,"[""TL-18"", ""Akash\nPaints"", ""Shubh Paints and\nchemicals"", ""Not\nmentioned"", ""Rajasthan"", ""Bus\nGreen"", ""Not\nmentioned"", ""27011""]",,
+india-2020,India,TL-19,14,Parachute,"Venus Paints, F-804,
+Road No, 13-N, VKI
+Area, Jaipur",PO red,36829,Rajasthan,solvent-based home use,,Sep-19,"Not
+mentioned",pdf-text,"[""TL-19"", ""Parachute"", ""Venus Paints, F-804,\nRoad No, 13-N, VKI\nArea, Jaipur"", ""Sep-19"", ""Rajasthan"", ""PO red"", ""Not\nmentioned"", ""36829""]",,
+india-2020,India,TL-20,14,Tanu,"Royal Paint and
+Chemicals Jaipur","Bus
+Green",8787,Rajasthan,solvent-based home use,,Sep-17,"Not
+mentioned",pdf-text,"[""TL-20"", ""Tanu"", ""Royal Paint and\nChemicals Jaipur"", ""Sep-17"", ""Rajasthan"", ""Bus\nGreen"", ""Not\nmentioned"", ""8787""]",,
+india-2020,India,TL-21,14,Kristal,"Nandani Paints Pvt
+ltd","Golden
+Yellow",51619,Rajasthan,solvent-based home use,,"July, 2016","Not
+mentioned",pdf-text,"[""TL-21"", ""Kristal"", ""Nandani Paints Pvt\nltd"", ""July, 2016"", ""Rajasthan"", ""Golden\nYellow"", ""Not\nmentioned"", ""51619""]",,
+india-2020,India,TL-22,14,Kamolite,"Kamdhenu Limited,
+E-538 and 539 A,
+RIICO industrial area,
+Chopanki-301707,
+Dist. Alwar","Mint
+green",240,Rajasthan,solvent-based home use,,Jan-19,"Lead
+content
+does not
+exceed 90
+ppm",pdf-text,"[""TL-22"", ""Kamolite"", ""Kamdhenu Limited,\nE-538 and 539 A,\nRIICO industrial area,\nChopanki-301707,\nDist. Alwar"", ""Jan-19"", ""Rajasthan"", ""Mint\ngreen"", ""Lead\ncontent\ndoes not\nexceed 90\nppm"", ""240""]",,
+india-2020,India,TL-23,14,Syncoat,"EESDEE paints Ltd
+203, Navketan, CA
+Road, Chembur,
+Mumbai","Golden
+Yellow",110523,"Uttar
+Pradesh-
+Meerut",solvent-based home use,,"Not
+mentioned","Not
+mentioned",pdf-text,"[""TL-23"", ""Syncoat"", ""EESDEE paints Ltd\n203, Navketan, CA\nRoad, Chembur,\nMumbai"", ""Not\nmentioned"", ""Uttar\nPradesh-\nMeerut"", ""Golden\nYellow"", ""Not\nmentioned"", ""110523""]",,
+india-2020,India,TL-24,15,Sunlight,"United Paints
+and Chemicals
+Industries, Plot No.
+120/121, Industrial
+Estate, Sangli
+416416","Mint
+green",46650,Goa,solvent-based home use,,Jul-19,"Not
+mentioned",pdf-text,"[""TL-24"", ""Sunlight"", ""United Paints\nand Chemicals\nIndustries, Plot No.\n120/121, Industrial\nEstate, Sangli\n416416"", ""Jul-19"", ""Goa"", ""Mint\ngreen"", ""Not\nmentioned"", ""46650""]",,
+india-2020,India,TL-25,15,Port City,"Agsar Paints (P) Ltd,
+509, George Road,
+Tutricorn","Golden
+Yellow",270,Goa,solvent-based home use,,"Jan, 2019","Lead
+content
+does not
+exceed 90
+ppm",pdf-text,"[""TL-25"", ""Port City"", ""Agsar Paints (P) Ltd,\n509, George Road,\nTutricorn"", ""Jan, 2019"", ""Goa"", ""Golden\nYellow"", ""Lead\ncontent\ndoes not\nexceed 90\nppm"", ""270""]",,
+india-2020,India,Tl-26,15,"Alpha
+Synthetic
+Enamel","Sri Senthil paints,
+86, SidcoInustrial
+Estate, Vichoor,
+Manali, new town,
+Chennai","Auto
+Golden
+Yellow",161052,Tamil Nadu,solvent-based home use,,Jul-19,"Not
+mentioned",pdf-text,"[""Tl-26"", ""Alpha\nSynthetic\nEnamel"", ""Sri Senthil paints,\n86, SidcoInustrial\nEstate, Vichoor,\nManali, new town,\nChennai"", ""Jul-19"", ""Tamil Nadu"", ""Auto\nGolden\nYellow"", ""Not\nmentioned"", ""161052""]",,
+india-2020,India,TL-27,15,"Alpha
+Synthetic
+Enamel","Sri Senthil paints,
+86, SidcoInustrial
+Estate, Vichoor,
+Manali, new town,
+Chennai","Auto
+Red",94571,Tamil Nadu,solvent-based home use,,"Aug, 2018","Not
+mentioned",pdf-text,"[""TL-27"", ""Alpha\nSynthetic\nEnamel"", ""Sri Senthil paints,\n86, SidcoInustrial\nEstate, Vichoor,\nManali, new town,\nChennai"", ""Aug, 2018"", ""Tamil Nadu"", ""Auto\nRed"", ""Not\nmentioned"", ""94571""]",,
+india-2020,India,TL-28,15,"Venlac
+Super
+synthetic
+enamel","Pee veekay
+Industries SF
+159/5A-5B,
+Meikalnaickenpatty,
+Thalamalaipatty
+(PO), ThotiyamTuluk,
+Trichy District, Pin-
+621215","Golden
+Yellow",186062,Tamil Nadu,solvent-based home use,,Sep-18,"Not
+mentioned",pdf-text,"[""TL-28"", ""Venlac\nSuper\nsynthetic\nenamel"", ""Pee veekay\nIndustries SF\n159/5A-5B,\nMeikalnaickenpatty,\nThalamalaipatty\n(PO), ThotiyamTuluk,\nTrichy District, Pin-\n621215"", ""Sep-18"", ""Tamil Nadu"", ""Golden\nYellow"", ""Not\nmentioned"", ""186062""]",,
+india-2020,India,TL-29,15,"Venlac
+Super
+synthetic
+enamel","Pee veekayIndustries
+SF 159/5A-5B,
+Meikalnaickenpatty,
+Thalamalaipatty
+(PO), ThotiyamTuluk,
+Trichy District, Pin-
+621215",P.O. Red,3069,Tamil Nadu,solvent-based home use,,Jan-19,"Not
+mentioned",pdf-text,"[""TL-29"", ""Venlac\nSuper\nsynthetic\nenamel"", ""Pee veekayIndustries\nSF 159/5A-5B,\nMeikalnaickenpatty,\nThalamalaipatty\n(PO), ThotiyamTuluk,\nTrichy District, Pin-\n621215"", ""Jan-19"", ""Tamil Nadu"", ""P.O. Red"", ""Not\nmentioned"", ""3069""]",,
+india-2020,India,TL-30,15,Spark,"Kumar Paints (India)
+Pvt. Lts., S-10, B.S.
+Road, Industrial Area,
+Site No. 1, Ghaziabad
+(U.P.)",G. Yellow,118417,Delhi,solvent-based home use,,Nov-18,"Not
+mentioned",pdf-text,"[""TL-30"", ""Spark"", ""Kumar Paints (India)\nPvt. Lts., S-10, B.S.\nRoad, Industrial Area,\nSite No. 1, Ghaziabad\n(U.P.)"", ""Nov-18"", ""Delhi"", ""G. Yellow"", ""Not\nmentioned"", ""118417""]",,
+india-2020,India,TL-31,15,D.l.x.,"Shivam Industries,
+Khasra No. 87/23
+Village Barwala,
+Delhi-110039",P.O. Red,15219,Delhi,solvent-based home use,,"Feb, 2017","Not
+mentioned",pdf-text,"[""TL-31"", ""D.l.x."", ""Shivam Industries,\nKhasra No. 87/23\nVillage Barwala,\nDelhi-110039"", ""Feb, 2017"", ""Delhi"", ""P.O. Red"", ""Not\nmentioned"", ""15219""]",,
+india-2020,India,TL-32,15,"Usha
+super
+synthetic
+enamel","Usha Paints, C-20-1,
+Sardar Estate, Ajwa
+Road, Vadodara-19",P.O. Red,4306,"Delhi-
+Purchased
+from
+Amazon",solvent-based home use,,"Dec, 2019","Not
+mentioned",pdf-text,"[""TL-32"", ""Usha\nsuper\nsynthetic\nenamel"", ""Usha Paints, C-20-1,\nSardar Estate, Ajwa\nRoad, Vadodara-19"", ""Dec, 2019"", ""Delhi-\nPurchased\nfrom\nAmazon"", ""P.O. Red"", ""Not\nmentioned"", ""4306""]",,

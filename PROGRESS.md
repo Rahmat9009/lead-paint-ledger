@@ -1,12 +1,10 @@
-# Progress
+﻿# Progress
 
 | Phase | Status | Commit |
 | --- | --- | --- |
-| 0 | Git initialized in the workspace. Scaffold prepared as a fallback archive. Workspace writes, commit, and push are blocked. | None |
-| 1–6 | Pending the initial push. | None |
+| 0 | Scaffold pushed by the team. | 55fdc86 |
+| 1 | Verified three candidate PDFs, logged eight blocked ones, extracted seven reports, added laws and validation. | This phase commit |
 
-The Windows sandbox reports `helper_unknown_error: setup refresh had errors` when starting the shell. Workspace patch writes also fail. GitHub returned HTTP 403 for both content and blob writes, and the remote has no `main` branch.
+Next: apply laws by purchase window and verify a demo finding.
 
-Next: land the scaffold and push Phase 0, then verify source tables and law dates.
-
-Human action needed if the block persists: restore the Windows workspace runtime or provide a write-capable GitHub connection.
+Human action: provide the originals listed in TODO_DOWNLOADS.md to complete candidate and IPEN checks.

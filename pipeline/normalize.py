@@ -1,0 +1,148 @@
+"""Normalize measurements and conservative brand identities from the raw extracts."""
+
+from collections import defaultdict
+from datetime import date, datetime
+from decimal import Decimal
+import re
+import unicodedata
+
+from pipeline.common import DATA, EXTRACTED, read_csv, write_csv
+
+SAMPLE_FIELDS = (
+    "sample_id report_id country study_year purchase_period purchase_start purchase_end city ngo lab "
+    "paint_type brand_raw brand_key manufacturer_raw manufacturer_key colour lead_ppm_raw lead_ppm censored "
+    "censor_limit_ppm label_claim manufacture_raw limit_in_force_ppm above_limit above_90 above_600 above_10000 "
+    "source_page extraction_method source_url law_status match_status"
+).split()
+
+
+def clean(value):
+    return " ".join(value.replace("\u00ad", "").split())
+
+
+def name_key(value):
+    value = unicodedata.normalize("NFKC", clean(value)).casefold().replace("&", " and ")
+    return " ".join(re.findall(r"[^\W_]+", value))
+
+
+def manufacturer_key(value):
+    name = clean(value).split(",", 1)[0]
+    name = re.split(r"\b(?:plot|adm|estate)\b", name, flags=re.I)[0]
+    key = name_key(name)
+    return re.sub(r"\b(?:pvt|private|co|company|ltd|limited|inc)\b[\s.]*$", "", key).strip() \
+        if key else ""
+
+
+def measurement(raw, default=""):
+    token = re.sub(r"[\s,]", "", raw).upper()
+    if token in {"", "-", "NA", "N/A"}:
+        return "", "false", ""
+    if token in {"ND", "N.D.", "BDL", "N/D"}:
+        return "", "true", default
+    if token.startswith(("<", "≤")):
+        return "", "true", str(Decimal(token[1:]))
+    return str(Decimal(token)), "false", ""
+
+
+def exceeds(value, censor_limit, threshold):
+    if value != "":
+        return "true" if Decimal(value) > threshold else "false"
+    if censor_limit != "" and Decimal(censor_limit) <= threshold:
+        return "false"
+    return "unknown"
+
+
+def exact_purchase_date(raw):
+    for fmt in ("%d/%m/%Y", "%d-%m-%Y", "%Y-%m-%d"):
+        try:
+            return datetime.strptime(raw.strip(), fmt).date()
+        except ValueError:
+            continue
+    return None
+
+
+def manufacture_floor(raw):
+    """An identified manufacture month is an earliest possible purchase bound."""
+    value = clean(raw).replace(",", "").replace(".", "")
+    for fmt in ("%Y %b", "%Y %B", "%b %Y", "%B %Y", "%b-%y"):
+        try:
+            return datetime.strptime(value, fmt).date()
+        except ValueError:
+            continue
+    return None
+
+
+def normalize():
+    sources = {row["report_id"]: row for row in read_csv(DATA / "source_manifest.csv")}
+    studies = {(row["report_id"], row["country"]): row for row in read_csv(DATA / "studies.csv")}
+    samples = []
+    known = defaultdict(set)
+    for path in sorted(EXTRACTED.glob("*.csv")):
+        for row in read_csv(path):
+            report = sources[row["report_id"]]
+            study = studies[row["report_id"], row["country"]]
+            brand = clean(row["brand_raw"])
+            maker = clean(row["manufacturer_raw"])
+            label = name_key(brand)
+            mkey = manufacturer_key(maker)
+            if label and mkey:
+                known[label].add(mkey)
+            start, end = study["purchase_start"], study["purchase_end"]
+            purchase = exact_purchase_date(row["purchase_raw"])
+            period = study["purchase_period"]
+            if purchase:
+                start = end = period = purchase.isoformat()
+            elif row["report_id"] == "india-2018" and (floor := manufacture_floor(row["manufacture_raw"])):
+                start = floor.isoformat()
+            value, censored, bound = measurement(row["lead_ppm_raw"], study["censor_default_ppm"])
+            samples.append({
+                "sample_id": row["report_id"] + ":" + re.sub(r"\s+", "", row["sample_code"]).upper(),
+                "report_id": row["report_id"], "country": row["country"], "study_year": report["year"],
+                "purchase_period": period, "purchase_start": start, "purchase_end": end,
+                "city": clean(row["city"]), "ngo": study["ngo"], "lab": study["lab"],
+                "paint_type": row["paint_type"], "brand_raw": brand, "manufacturer_raw": maker,
+                "manufacturer_key": mkey, "colour": clean(row["colour"]),
+                "lead_ppm_raw": clean(row["lead_ppm_raw"]), "lead_ppm": value, "censored": censored,
+                "censor_limit_ppm": bound, "label_claim": clean(row["label_claim"]),
+                "manufacture_raw": clean(row["manufacture_raw"]), "limit_in_force_ppm": "",
+                "above_limit": "unknown", "above_90": exceeds(value, bound, 90),
+                "above_600": exceeds(value, bound, 600), "above_10000": exceeds(value, bound, 10000),
+                "source_page": row["source_page"], "extraction_method": row["extraction_method"],
+                "source_url": report["url"] + "#page=" + row["source_page"], "law_status": "",
+                "brand_key": label, "match_status": "",
+            })
+    for sample in samples:
+        label = sample["brand_key"]
+        if not label:
+            continue
+        possible = known[label]
+        maker = sample["manufacturer_key"]
+        if not maker and len(possible) > 1:
+            sample["brand_key"] = f"{label} | unverified | {sample['report_id']}"
+            sample["match_status"] = "possible match – needs review"
+        elif maker:
+            sample["brand_key"] = f"{label} | {maker}"
+            sample["match_status"] = "possible match – needs review" if len(possible) > 1 else "name and manufacturer"
+        elif len(possible) == 1:
+            sample["brand_key"] = f"{label} | {next(iter(possible))}"
+            sample["match_status"] = "name match; manufacturer not reported"
+        else:
+            sample["match_status"] = "name match; manufacturer not reported"
+    return samples
+
+
+def save_samples(samples):
+    write_csv(DATA / "samples.csv", SAMPLE_FIELDS, samples)
+    brands = {}
+    for sample in samples:
+        if sample["brand_key"]:
+            key = (sample["brand_key"], sample["brand_raw"], sample["manufacturer_raw"])
+            brands[key] = {field: sample[field] for field in (
+                "brand_key", "brand_raw", "manufacturer_raw", "manufacturer_key", "match_status"
+            )}
+    fields = ["brand_key", "brand_raw", "manufacturer_raw", "manufacturer_key", "match_status"]
+    write_csv(DATA / "brands.csv", fields, (brands[key] for key in sorted(brands)))
+
+
+if __name__ == "__main__":
+    save_samples(normalize())

@@ -1,0 +1,44 @@
+report_id,country,sample_code,source_page,brand_raw,manufacturer_raw,colour,lead_ppm_raw,city,paint_type,purchase_raw,manufacture_raw,label_claim,extraction_method,source_cells,context_page,context_cells
+india-2018,India,TL-01,23,Casio,,Signal Red,115603,Rajasthan,solvent-based home use,,2017 Sept,No,pdf-text,"[""1"", ""TL-01"", ""No"", ""Casio"", ""2017 Sept"", ""Rajasthan"", ""Signal Red"", ""115603""]",,
+india-2018,India,TL-03,23,Nandni Paints,,P O Red,32896,Rajasthan,solvent-based home use,,2017 Aug,No,pdf-text,"[""2"", ""TL-03"", ""No"", ""Nandni Paints"", ""2017 Aug"", ""Rajasthan"", ""P O Red"", ""32896""]",,
+india-2018,India,TL-05,23,Modi,,Black,1279,Rajasthan,solvent-based home use,,2017 Aug,No,pdf-text,"[""3"", ""TL-05"", ""No"", ""Modi"", ""2017 Aug"", ""Rajasthan"", ""Black"", ""1279""]",,
+india-2018,India,TL-06,23,Classic,,P O Red,31558,Rajasthan,solvent-based home use,,2017 Aug,No,pdf-text,"[""4"", ""TL-06"", ""No"", ""Classic"", ""2017 Aug"", ""Rajasthan"", ""P O Red"", ""31558""]",,
+india-2018,India,TL-08,23,Rexol,,J S Green,147364,Uttar Pradesh,solvent-based home use,,2016 Dec,No,pdf-text,"[""5"", ""TL-08"", ""No"", ""Rexol"", ""2016 Dec"", ""Uttar Pradesh"", ""J S Green"", ""147364""]",,
+india-2018,India,TL-09,23,Brightolac Paints,,Mint Green,131404,Uttar Pradesh,solvent-based home use,,2016 Oct,No,pdf-text,"[""6"", ""TL-09"", ""No"", ""Brightolac Paints"", ""2016 Oct"", ""Uttar Pradesh"", ""Mint Green"", ""131404""]",,
+india-2018,India,TL-10,23,Samsons,,Bus Green,66662,Uttar Pradesh,solvent-based home use,,2017 May,No,pdf-text,"[""7"", ""TL-10"", ""No"", ""Samsons"", ""2017 May"", ""Uttar Pradesh"", ""Bus Green"", ""66662""]",,
+india-2018,India,TL-16,23,Addison,,"Golden
+yellow",199345,Kerala,solvent-based home use,,2017 Sep,No,pdf-text,"[""8"", ""TL-16"", ""No"", ""Addison"", ""2017 Sep"", ""Kerala"", ""Golden\nyellow"", ""199345""]",,
+india-2018,India,TL-19,23,Addison,,"DES Signal
+Red",911,Kerala,solvent-based home use,,2017 Oct,No,pdf-text,"[""9"", ""TL-19"", ""No"", ""Addison"", ""2017 Oct"", ""Kerala"", ""DES Signal\nRed"", ""911""]",,
+india-2018,India,TL-22,23,Indigo,,Brown,15,Delhi,solvent-based home use,,2017 Aug,No,pdf-text,"[""10"", ""TL-22"", ""No"", ""Indigo"", ""2017 Aug"", ""Delhi"", ""Brown"", ""15""]",,
+india-2018,India,TL-26,23,"Home Light
+(Marshal Paints)",,Red,33337,Gujarat,solvent-based home use,,2017 April,No,pdf-text,"[""11"", ""TL-26"", ""No"", ""Home Light\n(Marshal Paints)"", ""2017 April"", ""Gujarat"", ""Red"", ""33337""]",,
+india-2018,India,TL-30,23,Wall Maax Crest,,Brown,4223,Kerala,solvent-based home use,,2017 Mar,No,pdf-text,"[""12"", ""TL-30"", ""No"", ""Wall Maax Crest"", ""2017 Mar"", ""Kerala"", ""Brown"", ""4223""]",,
+india-2018,India,TL-02,24,New Reliance,,Golden yellow,126615,Rajasthan,solvent-based home use,,2018 Jan,Not mentioned,pdf-text,"[""1"", ""TL-02"", ""Not mentioned"", ""New Reliance"", ""2018 Jan"", ""Rajasthan"", ""Golden yellow"", ""126615""]",,
+india-2018,India,TL-04,24,Glaxy,,Golden yellow,130797,Rajasthan,solvent-based home use,,2017 Dec,Not mentioned,pdf-text,"[""2"", ""TL-04"", ""Not mentioned"", ""Glaxy"", ""2017 Dec"", ""Rajasthan"", ""Golden yellow"", ""130797""]",,
+india-2018,India,TL-07,24,Johnson,,Golden Yellow,99050,Jharkhand,solvent-based home use,,2018 Apr,Not mentioned,pdf-text,"[""3"", ""TL-07"", ""Not mentioned"", ""Johnson"", ""2018 Apr"", ""Jharkhand"", ""Golden Yellow"", ""99050""]",,
+india-2018,India,TL-11,24,Spark,,P.O Red,42797,Delhi,solvent-based home use,,2018 Apr,Not mentioned,pdf-text,"[""4"", ""TL-11"", ""Not mentioned"", ""Spark"", ""2018 Apr"", ""Delhi"", ""P.O Red"", ""42797""]",,
+india-2018,India,TL-12,24,York,,Golden Yellow,85427,Delhi,solvent-based home use,,2018 Mar,Not mentioned,pdf-text,"[""5"", ""TL-12"", ""Not mentioned"", ""York"", ""2018 Mar"", ""Delhi"", ""Golden Yellow"", ""85427""]",,
+india-2018,India,TL-13,24,Prolite,,Golden Yellow,112351,Jharkhand,solvent-based home use,,2018 Jul,Not mentioned,pdf-text,"[""6"", ""TL-13"", ""Not mentioned"", ""Prolite"", ""2018 Jul"", ""Jharkhand"", ""Golden Yellow"", ""112351""]",,
+india-2018,India,TL-14,24,Laxmi,,Golden Yellow,143395,Maharashtra,solvent-based home use,,2018 Jul,Not mentioned,pdf-text,"[""7"", ""TL-14"", ""Not mentioned"", ""Laxmi"", ""2018 Jul"", ""Maharashtra"", ""Golden Yellow"", ""143395""]",,
+india-2018,India,TL-15,24,Colour Plus,,Golden yellow,117717,Maharashtra,solvent-based home use,,2018 Jun,Not mentioned,pdf-text,"[""8"", ""TL-15"", ""Not mentioned"", ""Colour Plus"", ""2018 Jun"", ""Maharashtra"", ""Golden yellow"", ""117717""]",,
+india-2018,India,TL-17,24,Flora,,Golden yellow,172921,"Andhra
+Pradesh",solvent-based home use,,2018 Jun,Not Mentioned,pdf-text,"[""9"", ""TL-17"", ""Not Mentioned"", ""Flora"", ""2018 Jun"", ""Andhra\nPradesh"", ""Golden yellow"", ""172921""]",,
+india-2018,India,TL-18,24,Super Deluxe,,Golden yellow,128211,"Andhra
+Pradesh",solvent-based home use,,2018 Aug,Not Mentioned,pdf-text,"[""10"", ""TL-18"", ""Not Mentioned"", ""Super Deluxe"", ""2018 Aug"", ""Andhra\nPradesh"", ""Golden yellow"", ""128211""]",,
+india-2018,India,TL-20,24,British Paint,,Bus Green,101,Delhi,solvent-based home use,,2018 Jul,Yes,pdf-text,"[""11"", ""TL-20"", ""Yes"", ""British Paint"", ""2018 Jul"", ""Delhi"", ""Bus Green"", ""101""]",,
+india-2018,India,TL-21,24,British Paint,,Oxford Blue,131,Delhi,solvent-based home use,,2018 Jan,Yes,pdf-text,"[""12"", ""TL-21"", ""Yes"", ""British Paint"", ""2018 Jan"", ""Delhi"", ""Oxford Blue"", ""131""]",,
+india-2018,India,TL-23,24,Sun Gold,,Smoke grey,2117,Delhi,solvent-based home use,,2018 Mar,Yes,pdf-text,"[""13"", ""TL-23"", ""Yes"", ""Sun Gold"", ""2018 Mar"", ""Delhi"", ""Smoke grey"", ""2117""]",,
+india-2018,India,TL-24,24,"Home Care
+(Glossy)",,White,28,Delhi,solvent-based home use,,2018 Sep,Yes,pdf-text,"[""14"", ""TL-24"", ""Yes"", ""Home Care\n(Glossy)"", ""2018 Sep"", ""Delhi"", ""White"", ""28""]",,
+india-2018,India,TL-25,24,"Home Care
+(Glossy)",,Red,41165,Delhi,solvent-based home use,,2018 June,Yes,pdf-text,"[""15"", ""TL-25"", ""Yes"", ""Home Care\n(Glossy)"", ""2018 June"", ""Delhi"", ""Red"", ""41165""]",,
+india-2018,India,TL-27,24,"Sunnrite
+(Rainbow
+Paints)",,Blue,8890,Gujarat,solvent-based home use,,2018 Jan,Not mentioned,pdf-text,"[""16"", ""TL-27"", ""Not mentioned"", ""Sunnrite\n(Rainbow\nPaints)"", ""2018 Jan"", ""Gujarat"", ""Blue"", ""8890""]",,
+india-2018,India,TL-28,24,"Varlac Premium
+Satin Enamel",,Olive,48,Kerala,solvent-based home use,,2018 Aug,Yes,pdf-text,"[""17"", ""TL-28"", ""Yes"", ""Varlac Premium\nSatin Enamel"", ""2018 Aug"", ""Kerala"", ""Olive"", ""48""]",,
+india-2018,India,TL-29,24,"Varlac Premium
+Satin Enamel",,Cherry Red,41,Kerala,solvent-based home use,,2018 Aug,Yes,pdf-text,"[""18"", ""TL-29"", ""Yes"", ""Varlac Premium\nSatin Enamel"", ""2018 Aug"", ""Kerala"", ""Cherry Red"", ""41""]",,
+india-2018,India,TL-31,24,Micolite,,PO Red,81224,Manipur,solvent-based home use,,2018 Jan,Not mentioned,pdf-text,"[""19"", ""TL-31"", ""Not mentioned"", ""Micolite"", ""2018 Jan"", ""Manipur"", ""PO Red"", ""81224""]",,
+india-2018,India,TL-32,24,Poinolac,,Black,5432,Manipur,solvent-based home use,,2018 Jan,Yes,pdf-text,"[""20"", ""TL-32"", ""Yes"", ""Poinolac"", ""2018 Jan"", ""Manipur"", ""Black"", ""5432""]",,

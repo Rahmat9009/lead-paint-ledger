@@ -1,0 +1,191 @@
+report_id,country,sample_code,source_page,brand_raw,manufacturer_raw,colour,lead_ppm_raw,city,paint_type,purchase_raw,manufacture_raw,label_claim,extraction_method,source_cells,context_page,context_cells
+south-asia-2011,Nepal,1,31,"Berger Jenson &
+Nicholson","Berger Jenson
+&Nicholson
+(Nepal) Pvt. Ltd.
+SIA Byansi Tole
+Bhaktapur, Nepal","Golden
+Yellow","2,12,700",Kathmandu,solvent-based home use,,07/2009,,pdf-text,"[""1"", ""Berger Jenson &\nNicholson"", ""Golden\nYellow"", ""Nepal"", ""2,12,700"", ""2363"", ""213""]",28,"[""15"", ""Berger Jenson &\nNicholson"", ""Golden\nYellow"", """", ""B 3307"", ""07/2009"", ""Kathmandu"", ""1000""]"
+south-asia-2011,Bangladesh,2,31,Berger Robbialac,"Barger Paints
+Bangladesh
+Limited
+Berger House
+House# 8, Road#
+2, Sector# 3
+Uttara Model
+Town
+Dhaka-1230,
+Bangladesh","Golden
+Yellow","1,21,900",Dhaka,solvent-based home use,,08/2010,,pdf-text,"[""2"", ""Berger Robbialac"", ""Golden\nYellow"", ""Bangladesh"", ""1,21,900"", ""1354"", ""122""]",29,"[""23"", ""Berger Robbialac"", ""Golden\nYellow"", """", ""B.O-68625/\nDEN"", ""08/2010"", ""Dhaka"", ""500""]"
+south-asia-2011,Nepal,3,31,Asian Paints,"Asian Paint Nepal
+Pvt Ltd., Hetauda
+Ind Dist, PO Box
+No. 37, Hetauda,
+Nepal",DP Orange,"64,400",Kathmandu,solvent-based home use,,10/2009,,pdf-text,"[""3"", ""Asian Paints"", ""DP Orange"", ""Nepal"", ""64,400"", ""716"", ""64""]",28,"[""10"", ""Asian Paints"", ""DP\nOrange"", ""Asian Paint Nepal\nPvt Ltd., Hetauda\nInd Dist, PO Box\nNo. 37, Hetauda,\nNepal"", ""15251"", ""10/2009"", ""Kathmandu"", ""500""]"
+south-asia-2011,Nepal,4,32,"Berger Jenson &
+Nicholson","Berger Jenson
+&Nicholson
+(Nepal) Pvt. Ltd.
+SIA Byansi Tole
+Bhaktapur, Nepal",Bus Green,"49,700",Kathmandu,solvent-based home use,,07/2010,,pdf-text,"[""4"", ""Berger Jenson &\nNicholson"", ""Bus Green"", ""Nepal"", ""49,700"", ""552"", ""50""]",28,"[""14"", ""Berger Jenson &\nNicholson"", ""Bus\nGreen"", """", ""B 3274"", ""07/2010"", ""Kathmandu"", ""1000""]"
+south-asia-2011,Bangladesh,5,32,"Asian Paints,
+Apcolite","Asian Paints
+(Bangladesh) Ltd.
+Plot No. 317-757,
+Bahadurpur,
+Gazipur District,
+Bangladesh.","Golden
+Yellow","43,600",Dhaka,solvent-based home use,,07/2010,,pdf-text,"[""5"", ""Asian Paints,\nApcolite"", ""Golden\nYellow"", ""Bangladesh"", ""43,600"", ""484"", ""44""]",29,"[""26"", ""Asian Paints,\nApcolite"", ""Golden\nYellow"", """", ""B/No-\nC101788"", ""07/2010"", ""Dhaka"", ""500""]"
+south-asia-2011,Bangladesh,6,32,Berger Robbialac,"Barger Paints
+Bangladesh
+Limited
+Berger House
+House# 8, Road#
+2, Sector# 3
+Uttara Model
+Town
+Dhaka-1230,
+Bangladesh",Tanger Ine,"36,700",Dhaka,solvent-based home use,,07/2010,,pdf-text,"[""6"", ""Berger Robbialac"", ""Tanger Ine"", ""Bangladesh"", ""36,700"", ""408"", ""37""]",29,"[""22"", ""Berger Robbialac"", ""Tanger\nIne"", ""Barger Paints\nBangladesh\nLimited\nBerger House\nHouse# 8, Road#\n2, Sector# 3\nUttara Model\nTown\nDhaka-1230,\nBangladesh"", ""BO/1968"", ""07/2010"", ""Dhaka"", ""500""]"
+south-asia-2011,India,7,32,Berger (Lewis),"Berger Paints
+India Ltd.,Berger
+House, 129
+Park Street,
+Kolkata-700017","Deep
+Orange","34,700",Delhi,solvent-based home use,,3/2009,,pdf-text,"[""7"", ""Berger (Lewis)"", ""Deep\nOrange"", ""India"", ""34,700"", ""386"", ""35""]",28,"[""1"", ""Berger (Lewis)"", ""Deep\nOrange"", ""Berger Paints\nIndia Ltd.,Berger\nHouse, 129\nPark Street,\nKolkata-700017"", ""A9900"", ""3/2009"", ""Delhi"", ""200""]"
+south-asia-2011,Bangladesh,8,32,Berger Robbialac,"Barger Paints
+Bangladesh
+Limited
+Berger House
+House# 8, Road#
+2, Sector# 3
+Uttara Model
+Town
+Dhaka-1230,
+Bangladesh",Geor Green,"31,000",Dhaka,solvent-based home use,,08/2010,,pdf-text,"[""8"", ""Berger Robbialac"", ""Geor Green"", ""Bangladesh"", ""31,000"", ""344"", ""31""]",29,"[""24"", ""Berger Robbialac"", ""Geor\nGreen"", """", ""HO/10415"", ""08/2010"", ""Dhaka"", ""500""]"
+south-asia-2011,Bangladesh,9,32,"Asian Paints,
+Apcolite","Asian Paints
+(Bangladesh) Ltd.
+Plot No. 317-757,
+Bahadurpur,
+Gazipur District,
+Bangladesh.",Geor Green,"18,600",Dhaka,solvent-based home use,,08/2010,,pdf-text,"[""9"", ""Asian Paints,\nApcolite"", ""Geor Green"", ""Bangladesh"", ""18,600"", ""207"", ""19""]",29,"[""27"", ""Asian Paints,\nApcolite"", ""Geor\nGreen"", """", ""B/No-\nC101670"", ""08/2010"", ""Dhaka"", ""500""]"
+south-asia-2011,India,10,32,Berger (Lewis),"Berger Paints
+India Ltd.,Berger
+House, 129
+Park Street,
+Kolkata-700017","Golden
+Yellow","17,200",Delhi,solvent-based home use,,3/2009,,pdf-text,"[""10"", ""Berger (Lewis)"", ""Golden\nYellow"", ""India"", ""17,200"", ""191"", ""17""]",28,"[""2"", ""Berger (Lewis)"", ""Golden\nYellow"", """", ""A9849"", ""3/2009"", ""Delhi"", ""200""]"
+south-asia-2011,Nepal,11,32,"Berger Jenson &
+Nicholson","Berger Jenson
+&Nicholson
+(Nepal) Pvt. Ltd.
+SIA Byansi Tole
+Bhaktapur, Nepal",Cherry,"13,200",Kathmandu,solvent-based home use,,02/2009,,pdf-text,"[""11"", ""Berger Jenson &\nNicholson"", ""Cherry"", ""Nepal"", ""13,200"", ""147"", ""13""]",28,"[""13"", ""Berger Jenson &\nNicholson"", ""Cherry"", ""Berger Jenson\n&Nicholson\n(Nepal) Pvt. Ltd.\nSIA Byansi Tole\nBhaktapur, Nepal"", ""1948"", ""02/2009"", ""Kathmandu"", ""1000""]"
+south-asia-2011,Bangladesh,12,32,"Asian Paints,
+Apcolite","Asian Paints
+(Bangladesh) Ltd.
+Plot No. 317-757,
+Bahadurpur,
+Gazipur District,
+Bangladesh.",Tanger Ine,"1,920",Dhaka,solvent-based home use,,07/2010,,pdf-text,"[""12"", ""Asian Paints,\nApcolite"", ""Tanger Ine"", ""Bangladesh"", ""1,920"", ""21"", ""2""]",29,"[""25"", ""Asian Paints,\nApcolite"", ""Tanger\nIne"", ""Asian Paints\n(Bangladesh) Ltd.\nPlot No. 317-757,\nBahadurpur,\nGazipur District,\nBangladesh."", ""B/No-\nK96313"", ""07/2010"", ""Dhaka"", ""1000""]"
+south-asia-2011,Nepal,13,32,"Kansai Nerolac
+Paints","Kansai Nerolac
+Paints Ltd.,
+Ganpatrao kadam
+Marg, Lower
+Parel, Mumbai
+400013","N. Bus
+Green",270,Kathmandu,solvent-based home use,,12/2009,,pdf-text,"[""13"", ""Kansai Nerolac\nPaints"", ""N. Bus\nGreen"", ""Nepal"", ""270"", ""3"", ""0.27""]",29,"[""17"", ""Kansai Nerolac\nPaints"", ""N. Bus\nGreen"", """", ""JC"", ""12/2009"", ""Kathmandu"", ""1000""]"
+south-asia-2011,Nepal,14,32,Asian Paints,"Asian Paint Nepal
+Pvt Ltd., Hetauda
+Ind Dist, PO Box
+No. 37, Hetauda,
+Nepal",Bus Green,190,Kathmandu,solvent-based home use,,"Date not
+mentioned on
+sticker",,pdf-text,"[""14"", ""Asian Paints"", ""Bus Green"", ""Nepal"", ""190"", ""2"", ""0.19""]",28,"[""11"", ""Asian Paints"", ""Bus\nGreen"", """", ""18489"", ""Date not\nmentioned on\nsticker"", ""Kathmandu"", ""500""]"
+south-asia-2011,Nepal,15,32,Asian Paints,"Asian Paint Nepal
+Pvt Ltd., Hetauda
+Ind Dist, PO Box
+No. 37, Hetauda,
+Nepal","Golden
+Yellow",190,Kathmandu,solvent-based home use,,04/2010,,pdf-text,"[""15"", ""Asian Paints"", ""Golden\nYellow"", ""Nepal"", ""190"", ""2"", ""0.19""]",28,"[""12"", ""Asian Paints"", ""Golden\nYellow"", """", ""16569"", ""04/2010"", ""Kathmandu"", ""200""]"
+south-asia-2011,Nepal,16,32,"Kansai Nerolac
+Paints","Kansai Nerolac
+Paints Ltd.,
+Ganpatrao kadam
+Marg, Lower
+Parel, Mumbai
+400013","Golden
+Yellow",100,Kathmandu,solvent-based home use,,12/2009,,pdf-text,"[""16"", ""Kansai Nerolac\nPaints"", ""Golden\nYellow"", ""Nepal"", ""100"", ""1"", ""0.1""]",29,"[""18"", ""Kansai Nerolac\nPaints"", ""Golden\nYellow"", """", ""JB"", ""12/2009"", ""Kathmandu"", ""1000""]"
+south-asia-2011,India,17,32,Asian Paints,"Asian Paints
+Limited, 6A,
+Shantinagar,
+Santacruz (East),
+Mumbai –
+400053","Golden
+Yellow",90,Delhi,solvent-based home use,,05/2010,,pdf-text,"[""17"", ""Asian Paints"", ""Golden\nYellow"", ""India"", ""90"", ""1"", ""0.09""]",28,"[""5"", ""Asian Paints #"", ""Golden\nYellow"", ""Asian Paints\nLimited, 6A,\nShantinagar,\nSantacruz (East),\nMumbai –\n400053"", ""K 497"", ""05/2010"", ""Delhi"", ""500""]"
+south-asia-2011,India,18,32,"Kansai Nerolac
+Paints","Kansai Nerolac
+Paints Ltd.,
+Ganpatrao kadam
+Marg, Lower
+Parel, Mumbai
+400013",Bus Green,80,Delhi,solvent-based home use,,08/2010,,pdf-text,"[""18"", ""Kansai Nerolac\nPaints"", ""Bus Green"", ""India"", ""80"", ""0.89"", ""0.08""]",28,"[""9"", ""Kansai Nerolac\nPaints"", ""Bus\nGreen"", """", ""JA"", ""08/2010"", ""Delhi"", ""500""]"
+south-asia-2011,India,19,32,Berger (Lewis),"Berger Paints
+India Ltd.,Berger
+House, 129
+Park Street,
+Kolkata-700017",Bus Green,70,Delhi,solvent-based home use,,2/2010,,pdf-text,"[""19"", ""Berger (Lewis)"", ""Bus Green"", ""India"", ""70"", ""0.78"", ""0.07""]",28,"[""4"", ""Berger (Lewis)"", ""Bus\nGreen"", """", ""710/5566"", ""2/2010"", ""Delhi"", ""200""]"
+south-asia-2011,India,20,32,"Kansai Nerolac
+Paints","Kansai Nerolac
+Paints Ltd.,
+Ganpatrao kadam
+Marg, Lower
+Parel, Mumbai
+400013",P O Red,70,Delhi,solvent-based home use,,03/2010,,pdf-text,"[""20"", ""Kansai Nerolac\nPaints"", ""P O Red"", ""India"", ""70"", ""0.78"", ""0.07""]",28,"[""8"", ""Kansai Nerolac\nPaints *"", ""P O Red"", """", ""JC"", ""03/2010"", ""Delhi"", ""500""]"
+south-asia-2011,Nepal,21,32,ICI Dulux,"ICI India Ltd.,
+Infinity Tower A,
+7th Floor, DLF
+Cyber City, Phase
+II, Gurgaon,
+Haryana, India",Green Base,70,Kathmandu,solvent-based home use,,03/2010,,pdf-text,"[""21"", ""ICI Dulux"", ""Green Base"", ""Nepal"", ""70"", ""0.78"", ""0.07""]",29,"[""20"", ""ICI Dulux"", ""Green\nBase"", """", ""205"", ""03/2010"", ""Kathmandu"", ""1000""]"
+south-asia-2011,Nepal,22,32,ICI Dulux,"ICI India Ltd.,
+Infinity Tower A,
+7th Floor, DLF
+Cyber City, Phase
+II, Gurgaon,
+Haryana, India","Deep
+Orange",66,Kathmandu,solvent-based home use,,12/2009,,pdf-text,"[""22"", ""ICI Dulux"", ""Deep\nOrange"", ""Nepal"", ""66"", ""0.73"", ""0.07""]",29,"[""19"", ""ICI Dulux"", ""Deep\nOrange"", ""ICI India Ltd.,\nInfinity Tower A,\n7th Floor, DLF\nCyber City, Phase\nII, Gurgaon,\nHaryana, India"", ""QO8950016"", ""12/2009"", ""Kathmandu"", ""1000""]"
+south-asia-2011,Nepal,23,32,"Kansai Nerolac
+Paints","Kansai Nerolac
+Paints Ltd.,
+Ganpatrao kadam
+Marg, Lower
+Parel, Mumbai
+400013",P O Red,65,Kathmandu,solvent-based home use,,05/2009,,pdf-text,"[""23"", ""Kansai Nerolac\nPaints"", ""P O Red"", ""Nepal"", ""65"", ""0.72"", ""0.07""]",29,"[""16"", ""Kansai Nerolac\nPaints"", ""P O Red"", ""Kansai Nerolac\nPaints Ltd.,\nGanpatrao kadam\nMarg, Lower\nParel, Mumbai\n400013"", ""JC"", ""05/2009"", ""Kathmandu"", ""1000""]"
+south-asia-2011,India,24,32,Berger (Lewis),"Berger Paints
+India Ltd.,Berger
+House, 129
+Park Street,
+Kolkata-700017",P O Red,62,Delhi,solvent-based home use,,6/2010,,pdf-text,"[""24"", ""Berger (Lewis)"", ""P O Red"", ""India"", ""62"", ""0.69"", ""0.06""]",28,"[""3"", ""Berger (Lewis)"", ""P O Red"", """", ""710/8339"", ""6/2010"", ""Delhi"", ""200""]"
+south-asia-2011,Nepal,25,33,ICI Dulux,"ICI India Ltd.,
+Infinity Tower A,
+7th Floor, DLF
+Cyber City, Phase
+II, Gurgaon,
+Haryana, India","Golden
+Yellow",60,Kathmandu,solvent-based home use,,08/2009,,pdf-text,"[""25"", ""ICI Dulux"", ""Golden\nYellow"", ""Nepal"", ""60"", ""0.67"", ""0.06""]",29,"[""21"", ""ICI Dulux"", ""Golden\nYellow"", """", ""QO8936043"", ""08/2009"", ""Kathmandu"", ""1000""]"
+south-asia-2011,India,26,33,"Kansai Nerolac
+Paints","Kansai Nerolac
+Paints Ltd.,
+Ganpatrao kadam
+Marg, Lower
+Parel, Mumbai
+400013","Golden
+Yellow",12.3,Delhi,solvent-based home use,,07/2009,,pdf-text,"[""26"", ""Kansai Nerolac\nPaints"", ""Golden\nYellow"", ""India"", ""12.3"", ""0.14"", ""0.01""]",28,"[""7"", ""Kansai Nerolac\nPaints"", ""Golden\nYellow"", ""Kansai Nerolac\nPaints Ltd.,\nGanpatrao kadam\nMarg, Lower\nParel, Mumbai\n400013"", ""JC"", ""07/2009"", ""Delhi"", ""500""]"
+south-asia-2011,India,27,33,Asian Paints,"Asian Paints
+Limited, 6A,
+Shantinagar,
+Santacruz (East),
+Mumbai –
+400053",P O Red,7.5,Delhi,solvent-based home use,,04/2010,,pdf-text,"[""27"", ""Asian Paints"", ""P O Red"", ""India"", ""7.5"", ""0.08"", ""0.01""]",28,"[""6"", ""Asian Paints #"", ""P O Red"", """", ""K 320"", ""04/2010"", ""Delhi"", ""500""]"

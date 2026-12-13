@@ -1,0 +1,161 @@
+report_id,country,sample_code,source_page,brand_raw,manufacturer_raw,colour,lead_ppm_raw,city,paint_type,purchase_raw,manufacture_raw,label_claim,extraction_method,source_cells,context_page,context_cells
+nepal-2021,Nepal,NPL 7,42,Sangri-La,"Reliance Paints Industries Pvt.
+Ltd, Jorpati, Kathmandu, Nepal",PO Red,15.98,"Dharan Road
+Biratnagar",solvent-based home use,,8/8/2077,Lead-free: yes,pdf-text,"[""Province Number 1"", ""NPL 7"", ""Dharan Road\nBiratnagar"", ""Reliance Paints Industries Pvt.\nLtd, Jorpati, Kathmandu, Nepal"", ""Sangri-La"", ""PO Red"", ""0.5"", ""Aug-20"", ""8/8/2077"", ""yes"", ""Yes"", ""15.98"", ""0.2""]",,
+nepal-2021,Nepal,NPL 8,42,Sangri-La,"Reliance Paints Industries Pvt.
+Ltd, Jorpati, Kathmandu, Nepal",Golden Yellow,37.18,"Dharan Road
+Biratnagar",solvent-based home use,,8/17/2077,Lead-free: Yes,pdf-text,"["""", ""NPL 8"", ""Dharan Road\nBiratnagar"", ""Reliance Paints Industries Pvt.\nLtd, Jorpati, Kathmandu, Nepal"", ""Sangri-La"", ""Golden Yellow"", ""0.5"", ""Aug-25"", ""8/17/2077"", ""Yes"", ""Yes"", ""37.18"", ""0.4""]",,
+nepal-2021,Nepal,NPL 9,42,Danfe,"Pashupati Paints Pvt. Ltd,
+Biratnagar",Golden Yellow,ND,"Dharan Road
+Brt2",solvent-based home use,,10/1/2020,,pdf-text,"["""", ""NPL 9"", ""Dharan Road\nBrt2"", ""Pashupati Paints Pvt. Ltd,\nBiratnagar"", ""Danfe"", ""Golden Yellow"", ""0.5"", ""J01420"", ""10/1/2020"", """", ""Yes"", ""ND"", """"]",,
+nepal-2021,Nepal,NPL 10,42,Danfe,"Pashupati Paints Pvt. Ltd,
+Biratnagar",PO Red,ND,"Dharan Road
+Brt2",solvent-based home use,,Sep-20,,pdf-text,"["""", ""NPL 10"", ""Dharan Road\nBrt2"", ""Pashupati Paints Pvt. Ltd,\nBiratnagar"", ""Danfe"", ""PO Red"", ""0.5"", ""I02120"", ""Sep-20"", """", ""yes"", ""ND"", """"]",,
+nepal-2021,Nepal,NPL 11,42,Goldlac,"KNP Japan Pvt. Ltd,
+Adarshanagar-13, Birgunj Nepal",Black,ND,Biratnagar,solvent-based home use,,7/3/2077,Lead-free: yes,pdf-text,"["""", ""NPL 11"", ""Biratnagar"", ""KNP Japan Pvt. Ltd,\nAdarshanagar-13, Birgunj Nepal"", ""Goldlac"", ""Black"", ""1"", ""3017286"", ""7/3/2077"", ""yes"", """", ""ND"", """"]",,
+nepal-2021,Nepal,NPL 12,42,Goldlac,"KNP Japan Pvt. Ltd,
+Adarshanagar-13, Birgunj Nepal",Phiroza,ND,Biratnagar,solvent-based home use,,7/23/2077,Lead-free: yes,pdf-text,"["""", ""NPL 12"", ""Biratnagar"", ""KNP Japan Pvt. Ltd,\nAdarshanagar-13, Birgunj Nepal"", ""Goldlac"", ""Phiroza"", ""0.5"", ""3027022"", ""7/23/2077"", ""yes"", """", ""ND"", """"]",,
+nepal-2021,Nepal,NPL 13,42,Dulux,"AkzoNobel India Ltd, Kolkata,
+India",Dark Brown,ND,Biratnagar,solvent-based home use,,Feb-21,Lead-free: yes,pdf-text,"["""", ""NPL 13"", ""Biratnagar"", ""AkzoNobel India Ltd, Kolkata,\nIndia"", ""Dulux"", ""Dark Brown"", ""0.5"", ""BX\nH0810131"", ""Feb-21"", ""yes"", """", ""ND"", """"]",,
+nepal-2021,Nepal,NPL 14,42,Dulux,"AkzoNobel India Ltd, Kolkata,
+India",Black,28.61,Biratnagar,solvent-based home use,,Oct-20,Lead-free: yes,pdf-text,"["""", ""NPL 14"", ""Biratnagar"", ""AkzoNobel India Ltd, Kolkata,\nIndia"", ""Dulux"", ""Black"", ""0.5"", ""BX\nH08044022"", ""Oct-20"", ""yes"", """", ""28.61"", ""0.3""]",,
+nepal-2021,Nepal,NPL 15,42,Danfe,"Pashupati Paints Pvt. Ltd,
+Biratnagar",Orange,221.1,Dhankuta,solvent-based home use,,Nov. 2018,,pdf-text,"["""", ""NPL 15"", ""Dhankuta"", ""Pashupati Paints Pvt. Ltd,\nBiratnagar"", ""Danfe"", ""Orange"", ""0.5"", ""K00718"", ""Nov. 2018"", """", ""Yes"", ""221.1"", ""2.5""]",,
+nepal-2021,Nepal,NPL 16,42,Umbrella,"Berger Jenson and Nicholson
+(Nepal) Pvt Ltd, Byansi tole,
+Bhaktapur",Gulf Red,ND,Dhankuta,solvent-based home use,,Aug-18,Lead-free: yes,pdf-text,"["""", ""NPL 16"", ""Dhankuta"", ""Berger Jenson and Nicholson\n(Nepal) Pvt Ltd, Byansi tole,\nBhaktapur"", ""Umbrella"", ""Gulf Red"", ""0.5"", ""H-0075"", ""Aug-18"", ""yes"", ""Yes"", ""ND"", """"]",,
+nepal-2021,Nepal,NPL 17,42,Baba,"Baba Paints Pvt. Ltd, Sonapur,
+Sunsari, Nepal",White,728.35,Dhankuta,solvent-based home use,,Sep-19,,pdf-text,"["""", ""NPL 17"", ""Dhankuta"", ""Baba Paints Pvt. Ltd, Sonapur,\nSunsari, Nepal"", ""Baba"", ""White"", ""0.5"", ""290576"", ""Sep-19"", """", ""yes"", ""728.35"", ""8.1""]",,
+nepal-2021,Nepal,NPL 18,42,Cheery,"American Paints Pvt. Ltd,
+Bharatpur-5, Chitwan, Nepal",Phirozi,402.66,Dhankuta,solvent-based home use,,Dec-20,,pdf-text,"["""", ""NPL 18"", ""Dhankuta"", ""American Paints Pvt. Ltd,\nBharatpur-5, Chitwan, Nepal"", ""Cheery"", ""Phirozi"", ""0.5"", ""AP2543"", ""Dec-20"", """", """", ""402.66"", ""4.5""]",,
+nepal-2021,Nepal,NPL 29,42,"SPN
+Marco","Suryodaya Paints Nepal Pvt Ltd,
+Chitwan, Nepal",Golden Yellow,ND,Biratnagar,solvent-based home use,,5/14/2077,,pdf-text,"["""", ""NPL 29"", ""Biratnagar"", ""Suryodaya Paints Nepal Pvt Ltd,\nChitwan, Nepal"", ""SPN\nMarco"", ""Golden Yellow"", ""0.5"", ""314"", ""5/14/2077"", """", """", ""ND"", """"]",,
+nepal-2021,Nepal,NPL 30,42,Marco,"Surya Paints Pvt Ltd, Chitwan,
+Nepal",Signal Red,ND,Biratnagar,solvent-based home use,,2/9/2076,,pdf-text,"["""", ""NPL 30"", ""Biratnagar"", ""Surya Paints Pvt Ltd, Chitwan,\nNepal"", ""Marco"", ""Signal Red"", ""0.5"", ""61"", ""2/9/2076"", """", """", ""ND"", """"]",,
+nepal-2021,Nepal,NPL 1,43,SMART,"Manjari Paints, Ithari-12, Sunsari",White,2335.33,"Bhardaha,
+Saptami",solvent-based home use,,7/2/2077,,pdf-text,"[""Province Number 2"", ""NPL 1"", ""Bhardaha,\nSaptami"", ""Manjari Paints, Ithari-12, Sunsari"", ""SMART"", ""White"", ""1"", ""238"", ""7/2/2077"", """", """", ""2335.33"", ""25.9""]",,
+nepal-2021,Nepal,NPL 2,43,SMART,"Manjari Paints, Ithari-12, Sunsari",Golden Yellow,22850.17,"Bhardaha,
+Saptari",solvent-based home use,,6/12/2077,,pdf-text,"["""", ""NPL 2"", ""Bhardaha,\nSaptari"", ""Manjari Paints, Ithari-12, Sunsari"", ""SMART"", ""Golden Yellow"", ""0.5"", ""143"", ""6/12/2077"", """", """", ""22850.17"", ""253.9""]",,
+nepal-2021,Nepal,NPL 3,43,SMART,"Manjiro Paints, Ithari-12, Sunsari",Deep Orange,15316.55,"Bhardaha,
+Saptami",solvent-based home use,,6/26/2077,,pdf-text,"["""", ""NPL 3"", ""Bhardaha,\nSaptami"", ""Manjiro Paints, Ithari-12, Sunsari"", ""SMART"", ""Deep Orange"", ""0.5"", ""216"", ""6/26/2077"", """", """", ""15316.55"", ""170.2""]",,
+nepal-2021,Nepal,NPL 4,43,Renew,"Tara Paints and chemical
+industry, Birgunj, Parsa, Nepal",Golden Yellow,11880.57,"Bhardaha,
+Saptami",solvent-based home use,,Aug-19,Lead-free: Yes,pdf-text,"["""", ""NPL 4"", ""Bhardaha,\nSaptami"", ""Tara Paints and chemical\nindustry, Birgunj, Parsa, Nepal"", ""Renew"", ""Golden Yellow"", ""0.5"", ""GGYEW\n01B5Y76"", ""Aug-19"", ""Yes"", """", ""11880.57"", ""132.0""]",,
+nepal-2021,Nepal,NPL 5,43,Renew,"Tara Paints and chemical
+industry, Birgunj, Parsa, Nepal",Sky Blue,689.85,"Bhardaha,
+Saptami",solvent-based home use,,Nov-20,,pdf-text,"["""", ""NPL 5"", ""Bhardaha,\nSaptami"", ""Tara Paints and chemical\nindustry, Birgunj, Parsa, Nepal"", ""Renew"", ""Sky Blue"", ""0.5"", ""GPW01P9Y77"", ""Nov-20"", """", """", ""689.85"", ""7.7""]",,
+nepal-2021,Nepal,NPL 6,43,Renew,"Tara Paints and chemical
+industry, Birgunj, Parsa, Nepal",Signal Red,15273.42,"Bhardaha,
+Saptami",solvent-based home use,,Bar code,Lead-free: yes,pdf-text,"["""", ""NPL 6"", ""Bhardaha,\nSaptami"", ""Tara Paints and chemical\nindustry, Birgunj, Parsa, Nepal"", ""Renew"", ""Signal Red"", ""0.5"", ""AP02M12Y75"", ""Bar code"", ""yes"", """", ""15273.42"", ""169.7""]",,
+nepal-2021,Nepal,NPL 19,43,Timex,"Jain Paints and Chemicals, Delhi,
+India",Phiroza,3826.56,Birgunj,solvent-based home use,,Jul-20,,pdf-text,"["""", ""NPL 19"", ""Birgunj"", ""Jain Paints and Chemicals, Delhi,\nIndia"", ""Timex"", ""Phiroza"", ""1"", ""3"", ""Jul-20"", """", """", ""3826.56"", ""42.5""]",,
+nepal-2021,Nepal,NPL 20,43,Dalmia,"Dalmia Paints and Chemicals
+industries, Birgunj, Nepal",PO Red,11972.74,Birgunj,solvent-based home use,,0ct 2020,,pdf-text,"["""", ""NPL 20"", ""Birgunj"", ""Dalmia Paints and Chemicals\nindustries, Birgunj, Nepal"", ""Dalmia"", ""PO Red"", ""1"", ""12323"", ""0ct 2020"", """", """", ""11972.74"", ""133.0""]",,
+nepal-2021,Nepal,NPL 21,43,Raunak,"Rico Paints and chemical
+Industries, Birgunj, Nepal",Oxford Blue,48.25,Birgunj,solvent-based home use,,Oct-20,,pdf-text,"["""", ""NPL 21"", ""Birgunj"", ""Rico Paints and chemical\nIndustries, Birgunj, Nepal"", ""Raunak"", ""Oxford Blue"", ""0.5"", ""761035"", ""Oct-20"", """", """", ""48.25"", ""0.5""]",,
+nepal-2021,Nepal,NPL 22,43,Sunlight,"Himal Home care, Biratnagar",Black,942.68,Simara,solvent-based home use,,6/16/2077,,pdf-text,"["""", ""NPL 22"", ""Simara"", ""Himal Home care, Biratnagar"", ""Sunlight"", ""Black"", ""0.5"", ""1107"", ""6/16/2077"", """", """", ""942.68"", ""10.5""]",,
+nepal-2021,Nepal,NPL 23,43,Tara gold,"Tara Paints & Chemical
+industries, Bara, Nepal",Leaf brown,15057.37,Simara,solvent-based home use,,Oct-20,,pdf-text,"["""", ""NPL 23"", ""Simara"", ""Tara Paints & Chemical\nindustries, Bara, Nepal"", ""Tara gold"", ""Leaf brown"", ""0.5"", ""PLB01P9Y77"", ""Oct-20"", """", """", ""15057.37"", ""167.3""]",,
+nepal-2021,Nepal,NPL 31,43,Apollo GP,"Apollo Paints Pvt Ltd, Chitwan,
+Nepal",PO Red,ND,Janakpur,solvent-based home use,,11/8/2076,Lead-free: yes,pdf-text,"["""", ""NPL 31"", ""Janakpur"", ""Apollo Paints Pvt Ltd, Chitwan,\nNepal"", ""Apollo GP"", ""PO Red"", ""0.5"", ""6434"", ""11/8/2076"", ""yes"", ""yes"", ""ND"", """"]",,
+nepal-2021,Nepal,NPL 32,43,Tractor,"Asian Paints Nepal Pvt Ltd,
+Hetauda, Nepal",PO Red,110.8,Janakpur,solvent-based home use,,2020/07,Lead-free: yes,pdf-text,"["""", ""NPL 32"", ""Janakpur"", ""Asian Paints Nepal Pvt Ltd,\nHetauda, Nepal"", ""Tractor"", ""PO Red"", ""0.5"", ""1P30072003"", ""2020/07"", ""yes"", """", ""110.8"", ""1.2""]",,
+nepal-2021,Nepal,NPL 33,43,Brolac,"Berger Jenson and Nicholson
+(Nepal) Pvt Ltd, Byansi tole,
+Bhaktapur",PO Red,469.57,Janakpur,solvent-based home use,,Nov-20,,pdf-text,"["""", ""NPL 33"", ""Janakpur"", ""Berger Jenson and Nicholson\n(Nepal) Pvt Ltd, Byansi tole,\nBhaktapur"", ""Brolac"", ""PO Red"", ""0.5"", ""905/4209"", ""Nov-20"", """", ""yes"", ""469.57"", ""5.2""]",,
+nepal-2021,Nepal,NPL 24,44,Fashion,"Fashion Paints Pvt Ltd. Hetauda,
+Makwanpur",PO Red,ND,Hetauda,solvent-based home use,,2076/09,Lead-free: yes,pdf-text,"[""Bagmati Province"", ""NPL 24"", ""Hetauda"", ""Fashion Paints Pvt Ltd. Hetauda,\nMakwanpur"", ""Fashion"", ""PO Red"", ""0.5"", ""1972"", ""2076/09"", ""yes"", """", ""ND"", """"]",,
+nepal-2021,Nepal,NPL 25,44,Fashion,"Fashion Paints Pvt Ltd. Hetauda,
+Makwanpur",Black,ND,Hetauda,solvent-based home use,,2076/20,Lead-free: yes,pdf-text,"["""", ""NPL 25"", ""Hetauda"", ""Fashion Paints Pvt Ltd. Hetauda,\nMakwanpur"", ""Fashion"", ""Black"", ""0.5"", ""1983"", ""2076/20"", ""yes"", """", ""ND"", """"]",,
+nepal-2021,Nepal,NPL 26,44,Fashion,"Fashion Paints Pvt Ltd. Hetauda,
+Makwanpur",Golden Yellow,75.96,Hetauda,solvent-based home use,,2076/09,Lead-free: yes,pdf-text,"["""", ""NPL 26"", ""Hetauda"", ""Fashion Paints Pvt Ltd. Hetauda,\nMakwanpur"", ""Fashion"", ""Golden Yellow"", ""0.5"", ""1964"", ""2076/09"", ""yes"", """", ""75.96"", ""0.8""]",,
+nepal-2021,Nepal,NPL 27,44,Fashion,"Fashion Paints Pvt Ltd. Hetauda,
+Makwanpur",Bus Green,42.77,Hetauda,solvent-based home use,,2076/06,Lead-free: yes,pdf-text,"["""", ""NPL 27"", ""Hetauda"", ""Fashion Paints Pvt Ltd. Hetauda,\nMakwanpur"", ""Fashion"", ""Bus Green"", ""0.5"", ""1719"", ""2076/06"", ""yes"", """", ""42.77"", ""0.5""]",,
+nepal-2021,Nepal,NPL 28,44,B-Eden,"Biraj Paints Pvt Ltd., Chitwan,
+Nepal",PO Red,4968.74,Hetauda,solvent-based home use,,Mar-21,,pdf-text,"["""", ""NPL 28"", ""Hetauda"", ""Biraj Paints Pvt Ltd., Chitwan,\nNepal"", ""B-Eden"", ""PO Red"", ""0.5"", ""131"", ""Mar-21"", """", """", ""4968.74"", ""55.2""]",,
+nepal-2021,Nepal,NPL 34,44,Yeti,"Yeti Paints Nepal Pvt Ltd,
+Hetauda, Nepal",Leaf Brown,392.5,Thimi,solvent-based home use,,2077/09,,pdf-text,"["""", ""NPL 34"", ""Thimi"", ""Yeti Paints Nepal Pvt Ltd,\nHetauda, Nepal"", ""Yeti"", ""Leaf Brown"", ""0.5"", ""52923"", ""2077/09"", """", """", ""392.5"", ""4.4""]",,
+nepal-2021,Nepal,NPL 35,44,Color lite,"Mahalaxmi paints, Bhaktapur",Blue,ND,Bhaktapur,solvent-based home use,,5/1/2019,,pdf-text,"["""", ""NPL 35"", ""Bhaktapur"", ""Mahalaxmi paints, Bhaktapur"", ""Color lite"", ""Blue"", ""0.5"", ""760224"", ""5/1/2019"", """", """", ""ND"", """"]",,
+nepal-2021,Nepal,NPL 36,44,Maya,"Indigo Paints Pvt Ltd,
+Tarkeshwor-9, Kathmandu,
+Nepal",Golden Yellow,44.63,"Patan, Lalitpur",solvent-based home use,,2077,Lead-free: Yes,pdf-text,"["""", ""NPL 36"", ""Patan, Lalitpur"", ""Indigo Paints Pvt Ltd,\nTarkeshwor-9, Kathmandu,\nNepal"", ""Maya"", ""Golden Yellow"", ""0.5"", ""yes, not clear"", ""2077"", ""Yes"", """", ""44.63"", ""0.5""]",,
+nepal-2021,Nepal,NPL 37,44,Starlite,"Nepal Paint industries Pvt Ltd,
+Bhaktapur, Nepal",Phiroza,394.28,"Lagankhel,
+Lalitpur",solvent-based home use,,Oct-20,,pdf-text,"["""", ""NPL 37"", ""Lagankhel,\nLalitpur"", ""Nepal Paint industries Pvt Ltd,\nBhaktapur, Nepal"", ""Starlite"", ""Phiroza"", ""0.5"", ""9208"", ""Oct-20"", """", """", ""394.28"", ""4.4""]",,
+nepal-2021,Nepal,NPL 38,44,Swallow,"Nepal Paint industries Pvt Ltd,
+Bhaktapur, Nepal",Signal red,ND,"Lagankhel,
+Lalitpur",solvent-based home use,,Sep-19,,pdf-text,"["""", ""NPL 38"", ""Lagankhel,\nLalitpur"", ""Nepal Paint industries Pvt Ltd,\nBhaktapur, Nepal"", ""Swallow"", ""Signal red"", ""0.5"", ""7341"", ""Sep-19"", """", """", ""ND"", """"]",,
+nepal-2021,Nepal,NPL 39,44,Rainbow,"Jenish Paints and chemicals,
+Kathmandu, Nepal",Black,97.87,"Babarmahal
+Kathmandu",solvent-based home use,,2078/02,,pdf-text,"["""", ""NPL 39"", ""Babarmahal\nKathmandu"", ""Jenish Paints and chemicals,\nKathmandu, Nepal"", ""Rainbow"", ""Black"", ""0.5"", ""210611-232"", ""2078/02"", """", """", ""97.87"", ""1.1""]",,
+nepal-2021,Nepal,NPL 40,44,Super,"ICI Dulux Paints, USA",Golden Yellow,ND,"Soltimode,
+Kathmandu",solvent-based home use,,2236733150,,pdf-text,"["""", ""NPL 40"", ""Soltimode,\nKathmandu"", ""ICI Dulux Paints, USA"", ""Super"", ""Golden Yellow"", ""1"", ""bar code"", ""2236733150"", """", """", ""ND"", """"]",,
+nepal-2021,Nepal,NPL 41,44,Compac,"Taveepaibul Co. Ltd, Thailand",PO Red,37.34,"Soltimode,
+Kathmandu",solvent-based home use,,76/7,,pdf-text,"["""", ""NPL 41"", ""Soltimode,\nKathmandu"", ""Taveepaibul Co. Ltd, Thailand"", ""Compac"", ""PO Red"", ""0.5"", ""529-634"", ""76/7"", """", """", ""37.34"", ""0.4""]",,
+nepal-2021,Nepal,NPL 42,44,Quitelite,"Jasmine Paints Pvt Ltd, Chitwan,
+Nepal",Golden Yellow,14086.00,"Bharatpur,
+Chitwan",solvent-based home use,,20-Nov-17,,pdf-text,"["""", ""NPL 42"", ""Bharatpur,\nChitwan"", ""Jasmine Paints Pvt Ltd, Chitwan,\nNepal"", ""Quitelite"", ""Golden Yellow"", ""0.5"", ""239"", ""20-Nov-17"", """", """", ""14086.00"", ""156.5""]",,
+nepal-2021,Nepal,NPL 43,44,Always,"Jasmine Paints Pvt Ltd, Chitwan,
+Nepal",PO Red,2223.96,"Bharatpur,
+Chitwan",solvent-based home use,,27-Apr-18,,pdf-text,"["""", ""NPL 43"", ""Bharatpur,\nChitwan"", ""Jasmine Paints Pvt Ltd, Chitwan,\nNepal"", ""Always"", ""PO Red"", ""0.5"", ""2594"", ""27-Apr-18"", """", ""yes"", ""2223.96"", ""24.7""]",,
+nepal-2021,Nepal,NPL 44,44,Euro,"Jagannath group of industries
+Pvt Ltd, Bharatpur-16, Chitwan",PO Red,ND,"Bharatpur,
+Chitwan",solvent-based home use,,3/18/2077,Lead-free: yes,pdf-text,"["""", ""NPL 44"", ""Bharatpur,\nChitwan"", ""Jagannath group of industries\nPvt Ltd, Bharatpur-16, Chitwan"", ""Euro"", ""PO Red"", ""0.5"", ""E226"", ""3/18/2077"", ""yes"", """", ""ND"", """"]",,
+nepal-2021,Nepal,NPL 45,44,"Syntec
+gleam","Surya Paints and chemical
+industries Pvt Ltd, Hetauda,
+Nepal",PO Red,18.57,"Imadol, Lalitpur",solvent-based home use,,,Lead-free: yes,pdf-text,"["""", ""NPL 45"", ""Imadol, Lalitpur"", ""Surya Paints and chemical\nindustries Pvt Ltd, Hetauda,\nNepal"", ""Syntec\ngleam"", ""PO Red"", ""1"", ""CODE\nSYGLMPORD\n21042311"", """", ""yes"", """", ""18.57"", ""0.2""]",,
+nepal-2021,Nepal,NPL 52,44,Ruby,"Tirupati Paints Pvt Ltd, Ratna
+Nagar-1 Chitwan",Chocolate,94.14,"Narayanghat,
+Chitwan",solvent-based home use,,8/21/2077,,pdf-text,"["""", ""NPL 52"", ""Narayanghat,\nChitwan"", ""Tirupati Paints Pvt Ltd, Ratna\nNagar-1 Chitwan"", ""Ruby"", ""Chocolate"", ""0.5"", ""430"", ""8/21/2077"", """", ""Yes"", ""94.14"", ""1.0""]",,
+nepal-2021,Nepal,NPL 46,45,Canvas,"Ashirbad Paints Private Limited,
+Nepalgunj Industrial Estate-13-
+Banke, Nepal",Black,84.15,"Nepalgunj,
+Banke",solvent-based home use,,2077/12,,pdf-text,"[""Lumbini Province"", ""NPL 46"", ""Nepalgunj,\nBanke"", ""Ashirbad Paints Private Limited,\nNepalgunj Industrial Estate-13-\nBanke, Nepal"", ""Canvas"", ""Black"", ""0.5"", ""4415"", ""2077/12"", """", """", ""84.15"", ""0.9""]",,
+nepal-2021,Nepal,NPL 47,45,Canvas,"Ashirbad Paints Private Limited,
+Nepalgunj Industrial Estate-13-
+Banke, Nepal",PO Red,563.65,"Nepalgunj,
+Banke",solvent-based home use,,2077/12,,pdf-text,"["""", ""NPL 47"", ""Nepalgunj,\nBanke"", ""Ashirbad Paints Private Limited,\nNepalgunj Industrial Estate-13-\nBanke, Nepal"", ""Canvas"", ""PO Red"", ""0.5"", ""4384"", ""2077/12"", """", """", ""563.65"", ""6.3""]",,
+nepal-2021,Nepal,NPL 51,45,Ruby,"Tirupati Paints Pvt Ltd, Ratna
+Nagar-1 Chitwan",Black,30.66,"Butwal,
+Rupandehi",solvent-based home use,,3/1/2078,,pdf-text,"["""", ""NPL 51"", ""Butwal,\nRupandehi"", ""Tirupati Paints Pvt Ltd, Ratna\nNagar-1 Chitwan"", ""Ruby"", ""Black"", ""0.5"", ""151"", ""3/1/2078"", """", ""Yes"", ""30.66"", ""0.3""]",,
+nepal-2021,Nepal,NPL 53,45,Jureli,"Everest Color Pvt. Ltd, Chitwan,
+Nepal",Chocolate,871.26,"Butwal,
+Rupandehi",solvent-based home use,,10/21/2020,Lead-free: Yes,pdf-text,"["""", ""NPL 53"", ""Butwal,\nRupandehi"", ""Everest Color Pvt. Ltd, Chitwan,\nNepal"", ""Jureli"", ""Chocolate"", ""0.5"", ""KA07705058"", ""10/21/2020"", ""Yes"", """", ""871.26"", ""9.7""]",,
+nepal-2021,Nepal,NPL 54,45,Apollo GP,"Apollo Paints Pvt Ltd, Chitwan,
+Nepal",Golden Yellow,649.8,"Bardaghat
+Nawalparasi",solvent-based home use,,9/22/2077,Lead-free: Yes,pdf-text,"["""", ""NPL 54"", ""Bardaghat\nNawalparasi"", ""Apollo Paints Pvt Ltd, Chitwan,\nNepal"", ""Apollo GP"", ""Golden Yellow"", ""0.5"", ""6702"", ""9/22/2077"", ""Yes"", ""Yes"", ""649.8"", ""7.2""]",,
+nepal-2021,Nepal,NPL 48,45,Sarvottam,"Sarvottam Paint Industries Pvt.
+Ltd, Attaria-04, Kailali, Nepal",Black,ND,"Birendranagar,
+Surkhet",solvent-based home use,,Jan-21,,pdf-text,"[""Karnali Province"", ""NPL 48"", ""Birendranagar,\nSurkhet"", ""Sarvottam Paint Industries Pvt.\nLtd, Attaria-04, Kailali, Nepal"", ""Sarvottam"", ""Black"", ""0.5"", ""SPI210111-\n064"", ""Jan-21"", """", """", ""ND"", """"]",,
+nepal-2021,Nepal,NPL 49,45,Sarvottam,"Sarvottam Paint Industries Pvt.
+Ltd, Attaria-04, Kailali, Nepal",Golden Yellow,2116.63,"Birendranagar,
+Surkhet",solvent-based home use,,Nov-19,,pdf-text,"["""", ""NPL 49"", ""Birendranagar,\nSurkhet"", ""Sarvottam Paint Industries Pvt.\nLtd, Attaria-04, Kailali, Nepal"", ""Sarvottam"", ""Golden Yellow"", ""0.5"", ""SPI 191123-\n014"", ""Nov-19"", """", """", ""2116.63"", ""23.5""]",,
+nepal-2021,Nepal,NPL 50,45,Tata,"Tata Paints & Chemicals
+Industries Pvt Ltd, Chitwan,
+Nepal",Buss Green,2018.04,"Birendranagar,
+Surkhet",solvent-based home use,,5/9/2077,"Lead-free: 7 yr.
+Expiry",pdf-text,"["""", ""NPL 50"", ""Birendranagar,\nSurkhet"", ""Tata Paints & Chemicals\nIndustries Pvt Ltd, Chitwan,\nNepal"", ""Tata"", ""Buss Green"", ""0.5"", ""319"", ""5/9/2077"", ""7 yr.\nExpiry"", """", ""2018.04"", ""22.4""]",,
+nepal-2021,Nepal,NPL 55,46,Apcolac,"Ashoka paint and chemical
+industries, Birgunj, Parsa, Nepal",Golden Yellow,5473.37,Dhangadhi,solvent-based home use,,Aug-20,,pdf-text,"[""Sudur Paschim Province"", ""NPL 55"", ""Dhangadhi"", ""Ashoka paint and chemical\nindustries, Birgunj, Parsa, Nepal"", ""Apcolac"", ""Golden Yellow"", ""0.5"", ""8602"", ""Aug-20"", """", """", ""5473.37"", ""60.8""]",,
+nepal-2021,Nepal,NPL 56,46,Umbrella,"Berger Jenson and Nicholson
+(Nepal) Pvt Ltd, Byansi tole,
+Bhaktapur",Buss green,15.83,Dhangadhi,solvent-based home use,,Nov-20,Lead-free: yes,pdf-text,"["""", ""NPL 56"", ""Dhangadhi"", ""Berger Jenson and Nicholson\n(Nepal) Pvt Ltd, Byansi tole,\nBhaktapur"", ""Umbrella"", ""Buss green"", ""0.5"", ""905/4055"", ""Nov-20"", ""yes"", ""yes"", ""15.83"", ""0.2""]",,
+nepal-2021,Nepal,NPL 57,46,Premium,"Asian Paints Nepal Pvt Ltd,
+Hetauda, Nepal",Buss Green,ND,Dhangadhi,solvent-based home use,,2021/03,,pdf-text,"["""", ""NPL 57"", ""Dhangadhi"", ""Asian Paints Nepal Pvt Ltd,\nHetauda, Nepal"", ""Premium"", ""Buss Green"", ""0.5"", ""1P07032103"", ""2021/03"", """", ""yes"", ""ND"", """"]",,
+nepal-2021,Nepal,NPL 58,46,Premium,"Asian Paints Nepal Pvt Ltd,
+Hetauda, Nepal",Phirozi,23.45,"Byas
+Municipality,
+Damauli",solvent-based home use,,2021/02,,pdf-text,"[""Gandaki Province"", ""NPL 58"", ""Byas\nMunicipality,\nDamauli"", ""Asian Paints Nepal Pvt Ltd,\nHetauda, Nepal"", ""Premium"", ""Phirozi"", ""0.5"", ""1P05022103"", ""2021/02"", """", ""Yes"", ""23.45"", ""0.3""]",,
+nepal-2021,Nepal,NPL 59,46,Brolac,"Berger Jenson and Nicholson
+(Nepal) Pvt Ltd, Byansi tole,
+Bhaktapur",Truck brown,56.47,"Byas
+Municipality,
+Damauli",solvent-based home use,,Dec-19,Lead-free: Yes,pdf-text,"["""", ""NPL 59"", ""Byas\nMunicipality,\nDamauli"", ""Berger Jenson and Nicholson\n(Nepal) Pvt Ltd, Byansi tole,\nBhaktapur"", ""Brolac"", ""Truck brown"", ""0.5"", ""910/3417"", ""Dec-19"", ""Yes"", ""Yes"", ""56.47"", ""0.6""]",,
+nepal-2021,Nepal,NPL 60,46,Mayur,"Aratee paints Udhyog Pvt.Ltd,
+Industrial Estate, Pokhara",Black,112.22,Pokhara,solvent-based home use,,9/7/2020,,pdf-text,"["""", ""NPL 60"", ""Pokhara"", ""Aratee paints Udhyog Pvt.Ltd,\nIndustrial Estate, Pokhara"", ""Mayur"", ""Black"", ""200ml"", ""108"", ""9/7/2020"", """", """", ""112.22"", ""1.2""]",,
+nepal-2021,Nepal,NPL 61,46,Mayur,"Aratee paints Udhyog Pvt.Ltd,
+Industrial Estate, Pokhara",Phiroza,ND,Pokhara,solvent-based home use,,6/21/2021,,pdf-text,"["""", ""NPL 61"", ""Pokhara"", ""Aratee paints Udhyog Pvt.Ltd,\nIndustrial Estate, Pokhara"", ""Mayur"", ""Phiroza"", ""200ml"", ""142"", ""6/21/2021"", """", """", ""ND"", """"]",,
+nepal-2021,Nepal,NPL 62,46,Mayur,"Aratee paints udhyog Pvt.Ltd,
+Industrial Estate, Pokhara",PO red,3899.76,Pokhara,solvent-based home use,,11/5/2020,,pdf-text,"["""", ""NPL 62"", ""Pokhara"", ""Aratee paints udhyog Pvt.Ltd,\nIndustrial Estate, Pokhara"", ""Mayur"", ""PO red"", ""200ml"", ""108"", ""11/5/2020"", """", """", ""3899.76"", ""43.3""]",,
