@@ -10,9 +10,15 @@
     return node;
   }
   const path = location.pathname.split("/").pop() || "index.html";
-  const active = path === "search.html" ? "index.html" : path;
+  const section = {
+    "search.html": "index.html", "comparisons.html": "database.html",
+    "label-vs-lab.html": "database.html", "retest-radar.html": "database.html",
+    "screening.html": "database.html"
+  };
+  const active = location.pathname.includes("/brands/") ? "database.html" : section[path] || path;
   for (const a of all(".mast nav a")) {
-    if (a.getAttribute("href") === active) a.setAttribute("aria-current","page");
+    if (a.getAttribute("href").split("/").pop() === active)
+      a.setAttribute("aria-current", active === path ? "page" : "location");
   }
 
   function controls(parent) {
@@ -47,6 +53,16 @@
       });
       output.textContent = count ? count + " results" : "No matching test found.";
     };
+    if (path === "label-vs-lab.html") {
+      input.value = new URLSearchParams(location.search).get("q") || "";
+      if (input.value) input.oninput();
+      input.addEventListener("input", () => {
+        const url = new URL(location.href);
+        if (input.value) url.searchParams.set("q", input.value);
+        else url.searchParams.delete("q");
+        history.replaceState(null, "", url);
+      });
+    }
   }
   if (/label-vs-lab|retest-radar|screening/.test(path)) {
     filterText($(".scroll-table"), all("tbody tr"), "Filter records");
@@ -136,6 +152,11 @@
     input.placeholder = example ? "Try " + example.brand.split(" (")[0] : "Enter a brand or country";
     hide();
     if (!browse) return;
+    const exampleText = document.getElementById("study-example");
+    if (exampleText) {
+      exampleText.hidden = Boolean(selected && selected !== "Philippines");
+      document.getElementById("study-guide").hidden = !exampleText.hidden;
+    }
     for (const region of regions) region.setAttribute("aria-pressed", region.dataset.country === selected);
     for (const a of links) a.toggleAttribute("data-active", a.textContent === selected);
     browse.href = "search.html" + (selected ? "?" + new URLSearchParams({country:selected}) : "");

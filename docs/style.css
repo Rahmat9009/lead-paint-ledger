@@ -5,7 +5,7 @@
   --ink:#232323;
   --quiet:#5e5e5e;
   --rule:#d4d3cf;
-  --oxide:#a53320;
+  --oxide:#ad321e;
   --wash:#efeee9;
   --gutter:clamp(20px,6vw,90px);
   font:16px/1.5 "Helvetica Neue",Helvetica,Arial,sans-serif;
@@ -39,10 +39,16 @@ button:disabled{color:var(--quiet);cursor:default}
 .mast-inner{border-bottom:1px solid currentColor;justify-content:space-between;padding:22px 0 20px}
 .wordmark{gap:13px;font-weight:600;letter-spacing:-.045em;font-size:clamp(21px,2vw,26px)}
 .mark{width:50px;height:50px;flex:none;letter-spacing:0}
+/* One palette for every copy of the inline periodic-table mark. */
+.mark>path:first-child{fill:var(--paper);stroke:var(--ink);stroke-width:3.5px;transform:translate(2px,2px) scale(.958)}
+.mark>path:nth-child(2),.mark text:first-child,.mark g path{fill:var(--oxide)}
+.mark text{fill:var(--ink)}
+.mark>path:last-child{fill:var(--paper)}
 .mast a{text-decoration:none;color:inherit}
 nav{gap:clamp(20px,3vw,45px)}
 nav a{padding:10px 0}
 nav a[aria-current],nav a:hover{color:var(--ink);text-decoration:underline var(--oxide);text-underline-offset:8px;text-decoration-thickness:2px}
+nav a[aria-current]{color:var(--oxide)}
 .links,.sources,.tools,.results-bar{flex-wrap:wrap;gap:12px 24px}
 .footer{padding:28px 0 48px;font-size:14px}
 .footer .links{border-top:1px solid var(--ink);padding-top:24px;justify-content:space-between}
@@ -53,6 +59,10 @@ nav a[aria-current],nav a:hover{color:var(--ink);text-decoration:underline var(-
 /* Country lookup */
 .hero{display:grid;grid-template-columns:46% minmax(0,1fr);align-items:center;gap:4%;padding:clamp(36px,4.2vw,62px) 0 clamp(32px,3.4vw,52px)}
 .intro p{font-size:clamp(17px,1.35vw,19px);margin:20px 0 28px;max-width:43ch}
+.intro .problem{max-width:51ch;text-wrap:pretty}
+.problem a{text-underline-offset:3px}
+.problem .health-source{text-decoration:underline dotted #838380}
+.problem .finding,.story-copy strong{color:var(--oxide);font-weight:600;white-space:nowrap}
 .lookup{display:grid;grid-template-columns:1fr 1.36fr auto;gap:14px;align-items:end}
 .hero .lookup{grid-template-columns:1fr auto;max-width:500px;gap:16px 10px}
 .hero .lookup>label{grid-column:1/-1}
@@ -181,7 +191,7 @@ td details p{margin-block:10px}
 .legend{display:flex;flex-wrap:wrap;gap:8px 16px;margin:22px 0;font-size:14px}
 .legend span:before{display:inline-block;width:14px;height:12px;content:"";margin-right:6px}
 .track{display:flex;height:12px;margin:14px 0}
-.track span,.legend span:before{background:#695b4d}
+.track span,.legend span:before{background:var(--quiet)}
 .track .below,.legend span:nth-child(3):before{background:#c1bfb8}
 .track .bound,.legend span:nth-child(4):before{background:#e4e2de}
 .track .unresolved,.legend span:nth-child(5):before{background:repeating-linear-gradient(120deg,#fff 0 3px,#999 3px 4px)}

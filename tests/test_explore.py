@@ -50,6 +50,27 @@ def test_examples_come_from_observed_samples():
     assert explore.candidates(rows, "Indonesia")[0]["brand_raw"] == "Ftalit"
 
 
+def test_home_finding_uses_dated_physical_samples():
+    rows = read_csv(DATA / "samples.csv")
+    intro = explore.problem(rows)
+    assert intro in Path("docs/index.html").read_text(encoding="utf8")
+    assert "five spray paint samples" in intro and "90&nbsp;ppm limit" in intro
+    assert "78,000&nbsp;ppm" in intro and "philippines-2023%3APH-36" in intro
+    example = next(row for row in rows if row["sample_id"] == "philippines-2023:PH-36")
+    assert explore.problem(rows + [dict(example, lab_duplicate="true")]) == intro
+    assert "study-example" not in explore.problem([dict(example, above_limit="unknown")])
+
+
+def test_every_page_uses_shared_identity():
+    mark = Path("pipeline/mark.svg").read_text(encoding="utf8").strip()
+    for page in Path("docs").rglob("*.html"):
+        source = page.read_text(encoding="utf8")
+        prefix = "../" if page.parent.name == "brands" else ""
+        assert mark in source, page
+        for asset in ("style.css", "ledger.js", "favicon.svg"):
+            assert f'"{prefix}{asset}"' in source, (page, asset)
+
+
 def test_swatch_uncertainty_and_consistency():
     for name in ("", "Unknown", "Red / Blue", "Yellow and black", "R17"):
         assert not explore.pigment(name)

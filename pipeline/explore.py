@@ -7,6 +7,8 @@ from pathlib import Path
 import re
 from urllib.parse import urlencode
 
+from pipeline.analyze import label_vs_lab
+
 
 def countries(samples):
     return sorted({s["country"] for s in samples})
@@ -184,6 +186,26 @@ def overview(samples, country):
 <a href="{route(country=country)}">See all {len(rows)} samples in {esc(country)}</a> · <a href="comparisons.html#{country.lower().replace(' ', '-')}">Study context</a></div>"""
 
 
+def problem(samples):
+    """Keep the opening comparison tied to the same rows as Label vs Lab."""
+    report = "philippines-2023"
+    rows = [s for s in label_vs_lab(samples) if s["report_id"] == report
+            and s["paint_type"] == "spray" and s["label_claim"] in {"Lead Free", "No Pb"}]
+    if not rows:
+        return "<p>Choose where you bought the paint, then search for a brand or browse the tests.</p>"
+    highest = max(rows, key=lambda row: Decimal(row["lead_ppm"]))
+    if len({s["limit_in_force_ppm"] for s in rows}) != 1 or not highest["limit_in_force_ppm"]:
+        raise ValueError("Check the common limit before displaying the opening comparison.")
+    count = "five" if len(rows) == 5 else str(len(rows))
+    noun = "samples" if len(rows) != 1 else "sample"
+    year = esc(highest["study_year"])
+    limit = esc(highest["limit_in_force_ppm"])
+    reading = f'{Decimal(highest["lead_ppm"]):,f}'
+    return f"""<p class="problem"><a class="health-source" href="https://www.who.int/news-room/fact-sheets/detail/lead-poisoning-and-health">Lead in paint</a> can harm a child’s developing brain.
+<span id="study-example">In a {year} study in the Philippines, <a href="label-vs-lab.html?q={report}">{count} spray paint {noun}</a> labelled as lead&#8209;free exceeded the {limit}&nbsp;ppm limit. One measured <a class="finding" href="{route(sample=highest['sample_id'])}" title="{reading} parts per million of lead">{reading}&nbsp;ppm</a>.</span>
+<span id="study-guide" hidden>Search for a brand or browse the tests in this country. Each result links to the study that reported it.</span></p>"""
+
+
 def home(samples):
     names = countries(samples)
     total = sum(s["lab_duplicate"] != "true" for s in samples)
@@ -195,7 +217,7 @@ def home(samples):
     return f"""<div class="wrap">
 <section class="hero" id="explore">
 <div class="intro"><h1>Was your paint tested for lead?</h1>
-<p>Choose where you bought the paint, then search for a brand or browse the tests.</p>
+{problem(samples)}
 <form action="search.html" role="search">{search_fields(samples)}</form>
 <a id="browse" href="search.html">Browse all tested paints</a></div>
 <figure class="atlas">{atlas}

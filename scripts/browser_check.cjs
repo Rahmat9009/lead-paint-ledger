@@ -53,6 +53,8 @@ async function tests(b) {
   const resultURL = () => p.waitForURL(url=>url.pathname.endsWith("/search.html"),{waitUntil:"load",timeout:45000});
   async function countryState(name) {
     assert.equal(await country.inputValue(),name);
+    assert.equal(await one("#study-example").isVisible(),name==="Philippines");
+    assert.equal(await one("#study-guide").isVisible(),name!=="Philippines");
     assert.equal(await one("[data-country][aria-pressed=true]").getAttribute("data-country"),name);
     await has("[data-overview]:not([hidden]) h2",name);
     const n = expected(name).filter(s=>s.lab_duplicate!=="true").length;
@@ -75,6 +77,21 @@ async function tests(b) {
   }
   await go("");
   await has("h1","Was your paint tested for lead?");
+  await has(".problem","developing brain");
+  assert.ok(await one("#study-example").isVisible());
+  const finding = await one("#study-example .finding").getAttribute("href");
+  await go(await one("#study-example a").first().getAttribute("href"));
+  assert.equal(await one(tableRow).count(),5);
+  assert.ok((await one(tableRow).allTextContents()).every(t=>t.includes("philippines-2023")));
+  await one(".tools input[type=search]").fill("");
+  assert.ok(await one(tableRow).count()>5);
+  assert.equal(new URL(p.url()).search,"");
+  await go(finding);
+  await has("#result-count","1 matching sample");
+  assert.equal(await one(visible).getAttribute("data-id"),"philippines-2023:PH-36");
+  await has(visible,"78,000 ppm");
+  await has("nav a[aria-current]","Explore");
+  await go("");
   assert.equal(await country.inputValue(),"");
   assert.deepEqual(await one("nav a").allTextContents(),["Explore","Database","Validation","Methods"]);
   assert.equal(countries.length,7);
@@ -228,6 +245,7 @@ async function tests(b) {
   await summary.click();
   await one(visible+' a[href^="brands/"]').first().click();
   await p.waitForURL("**/brands/*.html",{waitUntil:"load"});
+  await has("nav a[aria-current]","Database");
   await p.goBack();
   await has(visible,"118,417");
   assert.equal(await brand.inputValue(),"Spark");
@@ -359,6 +377,7 @@ async function tests(b) {
   await screenshot(p,"phone-result");
   for(const page of ["database","validation","methods","comparisons","label-vs-lab","screening","retest-radar"]){
     await go(page+".html");
+    await has("nav a[aria-current]",({validation:"Validation",methods:"Methods"})[page] || "Database");
     for(const width of [390,320,768]){
       await p.setViewportSize({width,height:844});
       await fits(p);
