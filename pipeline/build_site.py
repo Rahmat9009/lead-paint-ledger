@@ -2,8 +2,12 @@
 
 from datetime import date
 from decimal import Decimal
+from hashlib import sha256
 from html import escape
 import json
+import re
+from collections import defaultdict
+from shutil import copyfile
 
 from pipeline.common import DATA, ROOT, read_csv
 
@@ -38,7 +42,7 @@ def percent(count, n):
 def document(title, main, *, prefix="", script=""):
     nav = "".join(link(label, prefix + href) for label, href in (
         ("Timelines", "index.html#timelines"), ("Cross-country", "index.html#cross-country"),
-        ("Validation", "index.html#validation"),
+        ("Search", "search.html"), ("Validation", "index.html#validation"),
         ("Methods", "index.html#methods"),
     ))
     return f"""<!doctype html>
@@ -67,7 +71,12 @@ def document(title, main, *, prefix="", script=""):
 """
 
 
-def sample_table(samples, outcome_heading="Lead at purchase"):
+def brand_path(key):
+    name = re.sub(r"[^a-z0-9]+", "-", key.partition(" | ")[0].lower()).strip("-")[:42] or "brand"
+    return f"brands/{name}-{sha256(key.encode()).hexdigest()[:12]}.html"
+
+
+def sample_table(samples, outcome_heading="Lead at purchase", *, search=False, brand_links=True):
     body = []
     for s in samples:
         place = ", ".join(filter(None, (s["city"], s["country"])))
@@ -75,14 +84,24 @@ def sample_table(samples, outcome_heading="Lead at purchase"):
             s["lead_ppm_raw"] + (" ppm" if s["lead_ppm_raw"].startswith(("<", "≤")) else "")
             if s["lead_ppm_raw"] else "Unreported"
         )
+        if s["censored"] == "true" and not s["lead_ppm_raw"].startswith(("<", "≤")):
+            measured = "ND" + (f' (<{s["censor_limit_ppm"]} ppm)' if s["censor_limit_ppm"] else "")
         status = s["law_status"].capitalize()
         if s["law_status"] == "before":
             status = "No binding limit in force at purchase"
         if s["limit_in_force_ppm"]:
             status = {"true": "Above ", "false": "At or below ", "unknown": "Unknown relative to "}[s["above_limit"]]
             status += ppm(s["limit_in_force_ppm"])
-        body.append(f"""<tr>
-<td><strong>{esc(s["brand_raw"] or "Brand undisclosed")}</strong>
+        label = s["brand_raw"] or "Brand undisclosed"
+        label = link(label, brand_path(s["brand_key"])) if brand_links and s["brand_key"] else esc(label)
+        data = ""
+        if search:
+            data = " " + " ".join(f'data-{key}="{esc(s[field])}"' for key, field in (
+                ("brand", "brand_raw"), ("manufacturer", "manufacturer_raw"), ("country", "country"),
+                ("year", "study_year"),
+            ))
+        body.append(f"""<tr{data}>
+<td><strong>{label}</strong>
 <span class="sub">{esc(s["manufacturer_raw"])}</span>
 {f'<span class="sub">{esc(s["match_status"])}</span>' if s["match_status"] == "possible match – needs review" else ""}</td>
 <td>One sample · {esc(s["colour"] or "colour unreported")}<span class="sub">{esc(s["paint_type"])}</span></td>
@@ -229,8 +248,65 @@ def main():
     validation = read_csv(DATA / "validation.csv")
     sources = {row["report_id"]: row for row in read_csv(DATA / "source_manifest.csv")}
     matches = json.loads((DATA / "cross_country.json").read_text(encoding="utf-8"))
+    samples = read_csv(DATA / "samples.csv")
     DOCS.mkdir(exist_ok=True)
     (DOCS / "index.html").write_text(document("Lead Paint Ledger", home(timelines, validation, sources, matches)), encoding="utf-8")
+    build_search(samples)
+
+
+def options(values, first):
+    return f'<option value="">{esc(first)}</option>' + "".join(
+        f'<option value="{esc(value)}">{esc(value)}</option>' for value in values
+    )
+
+
+def build_search(samples):
+    groups = defaultdict(list)
+    for sample in samples:
+        if sample["brand_key"]:
+            groups[sample["brand_key"]].append(sample)
+    expected = set()
+    for key, rows in groups.items():
+        display = rows[0]["brand_raw"]
+        count = len(rows)
+        content = f"""<section class="wrap section">
+<p>{link("← Search all samples", "../search.html")}</p>
+<div class="section-heading"><h1 class="page-title">{esc(display)}</h1>
+<p>{count} dated sample{"s" if count != 1 else ""}. The table includes results above and at or below documented limits, where applicable.</p></div>
+<p class="notice">{NOTICE}</p>
+{sample_table(rows, brand_links=False)}
+<p class="sub">Companies may have reformulated since these samples were bought.</p>
+</section>"""
+        target = DOCS / brand_path(key)
+        target.parent.mkdir(exist_ok=True)
+        expected.add(target)
+        target.write_text(document(f"{display} | Lead Paint Ledger", content, prefix="../"), encoding="utf-8")
+    for obsolete in (DOCS / "brands").glob("*.html"):
+        if obsolete not in expected and re.fullmatch(r"[a-z0-9-]+-[a-f0-9]{12}\.html", obsolete.name):
+            obsolete.unlink()
+    countries = options(sorted({s["country"] for s in samples}), "All countries")
+    years = options(sorted({s["study_year"] for s in samples}, reverse=True), "All study years")
+    content = f"""<section class="wrap section">
+<div class="section-heading"><h1 class="page-title">Search paint samples</h1>
+<p>Browse dated samples from the original NGO lab reports.</p></div>
+<p class="notice">{NOTICE}</p>
+<form id="filters" class="filters" role="search">
+<label>Brand<input id="brand" name="brand" type="search"></label>
+<label>Manufacturer<input id="manufacturer" name="manufacturer" type="search"></label>
+<label>Country<select id="country" name="country">{countries}</select></label>
+<label>Study year<select id="year" name="year">{years}</select></label>
+<button type="reset">Clear filters</button>
+</form>
+<div class="results-bar"><p id="result-count" aria-live="polite">{len(samples)} samples</p>
+<div><a href="samples.csv" download>Download CSV</a> <a href="samples.json" download>Download JSON</a></div></div>
+{sample_table(samples, search=True)}
+<div class="pager" id="pager" hidden><button type="button" id="previous">Previous</button><button type="button" id="next">Next</button></div>
+<noscript><p>Enable JavaScript to filter the table. All rows and downloads are available above.</p></noscript>
+</section>"""
+    (DOCS / "search.html").write_text(document("Search samples | Lead Paint Ledger", content,
+        script='<script src="search.js" defer></script>'), encoding="utf-8")
+    copyfile(DATA / "samples.csv", DOCS / "samples.csv")
+    (DOCS / "samples.json").write_text(json.dumps(samples, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
 
 if __name__ == "__main__":

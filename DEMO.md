@@ -8,6 +8,8 @@ Nepal’s 90 ppm limit took effect on 20 June 2015. In July–August 2021, CEPHE
 
 **0:25–1:05 · Nepal timeline and the PDF.** “Start with Nepal. Eight of the twelve Kathmandu samples bought in 2010 had concentrations above what would later become the 90 ppm limit. The rule took effect on 20 June 2015. In the 2021 study, 30 of 62 solvent-based samples were above it. Open page 43 and find NPL 2. That was one golden yellow SMART sample, purchased in Bhardaha, with a result of 22,850.17 ppm.”
 
-**1:05–1:35 · Country comparison.** “Look at India and Sri Lanka. The timelines keep the study counts visible and link back to the sample evidence. India’s 2016 rules included a stock transition, so the legal comparison only includes samples where the purchase and manufacture information supports it. Sri Lanka’s 2015 report leaves the brands undisclosed at sample level.”
+**1:05–1:30 · Brand page.** “Search Nepal for Danfe and open the brand. Two samples were below the reporting limit and one orange sample measured 221.1 ppm. Every row has a date, a purchase location and a PDF page.”
 
-**1:35–2:05 · Validation and limits.** “We audit the counts and maximums against the reports. The South Asia report counted a sample at exactly 90 ppm as above 90. Our strict count leaves it at the threshold and keeps the original number visible. These were convenience samples from past studies, and companies may have reformulated.”
+**1:30–1:50 · Across countries.** “Kansai Nerolac Paints had samples above 90 ppm in separate reports from India and Nepal. Open either set of rows to see the paint, date and source. The cross-country view uses a shared 90 ppm benchmark.”
+
+**1:50–2:15 · Validation and limits.** “We audit the counts and maximums against the reports. The South Asia report counted a sample at exactly 90 ppm as above 90. Our count keeps it at the threshold and preserves the original number. These were convenience samples from past studies, and companies may have reformulated.”

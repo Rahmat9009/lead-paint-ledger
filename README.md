@@ -6,6 +6,8 @@ Nepal’s 90 ppm limit took effect on 20 June 2015. In July–August 2021, CEPHE
 
 Lead Paint Ledger records dated paint samples from NGO lab reports. Each sample points to the original PDF page and is compared with the legal limit in force at purchase where the evidence supports that comparison.
 
+[Open the live ledger](https://rahmat9009.github.io/lead-paint-ledger/) · [Search samples](https://rahmat9009.github.io/lead-paint-ledger/search.html) · [CSV](docs/samples.csv) · [JSON](docs/samples.json)
+
 ## After the headlines
 
 The Lead Paint Alliance sought laws in every country by 2020. By 31 December 2020, 79 countries (41%) had confirmed binding controls. WHO reported 48% of countries with legally binding controls as of 16 January 2024. [UNEP 2020 update](https://www.unep.org/resources/report/2020-update-global-status-legal-limits-lead-paint) · [WHO indicator](https://www.who.int/data/gho/data/themes/topics/indicator-groups/legally-binding-controls-on-lead-paint)
@@ -16,9 +18,9 @@ The Lead Paint Alliance sought laws in every country by 2020. By 31 December 202
 - **India.** In the 2015 report, 96 of 101 samples were above the later 90 ppm benchmark. In the 2020 report, 29 of 32 exceeded 90 ppm numerically. We could apply the binding limit to 22 of those samples during the stock transition. Of those 22, 20 exceeded it. [2015 report, pp. 26–28](https://toxicslink.org/wp-content/uploads/2022/08/Lead-in-Paint-Report-2015.pdf#page=26) · [2020 report, pp. 13–15](https://toxicslink.org/wp-content/uploads/2022/08/How%20safe%20is%20your%20paint.pdf#page=13) · [Gazette, pp. 2–3](https://eparlib.sansad.in/bitstream/123456789/992365/1/AU2604.pdf#page=2)
 - **Sri Lanka.** In the 2009 report, 13 of 19 enamel samples exceeded the later 600 ppm benchmark. In the 2015 report, 26 of 56 sampled paints exceeded the binding 600 ppm limit. One lab result could not be linked to its sample ID. The follow-up did not disclose brand names for the sample results. [2009 report, p. 14](https://toxicslink.org/wp-content/uploads/2022/08/Lead_in_PaintsReport_Global_Report_mail.pdf#page=14) · [2015 report, pp. 27–32](https://news.ejustice.lk/wp-content/uploads/2021/09/National-Report-Lead-in-New-Enamel-Household-Paints-in-Sri-Lanka-2015.pdf#page=27)
 
-## What already exists and how we differ
+- **Across countries.** Solvent-based household paint samples from Kansai Nerolac Paints measured above 90 ppm in India in the 2009 CSE report and in Nepal in the 2011 Toxics Link–CEPHED report. The comparison uses the same numerical benchmark in both places. [India, p. 27](https://cdn.cseindia.org/userfiles/lead_paints.pdf#page=27) · [Nepal, p. 32](https://toxicslink.org/wp-content/uploads/2022/08/Double_Standard_Lead_Paint_29_June_2011.pdf#page=32)
 
-Solvent-based household paint samples from Kansai Nerolac Paints measured above 90 ppm in India in the 2009 CSE report and in Nepal in the 2011 Toxics Link–CEPHED report. The comparison uses the same numerical benchmark in both places. [India, p. 27](https://cdn.cseindia.org/userfiles/lead_paints.pdf#page=27) · [Nepal, p. 32](https://toxicslink.org/wp-content/uploads/2022/08/Double_Standard_Lead_Paint_29_June_2011.pdf#page=32)
+## What already exists and how we differ
 
 - IPEN’s country-studies database and map summarize country studies. Our World in Data’s map tracks country-level binding controls. [IPEN study index](https://ipen-china.org/projects/eliminating-lead-paint/ipen-research) · [IPEN map](https://ipen-china.org/projects/eliminating-lead-paint/lead-levels-paint-around-world) · [Our World in Data](https://ourworldindata.org/lead-paint)
 - LEEP publishes individual paint results and often uses anonymous brand labels, including in Ghana and the DRC. [Ghana follow-up](https://leadelimination.org/update-on-lead-paint-in-ghana/) · [DRC sample appendix](https://leadelimination.org/wp-content/uploads/2026/03/Appendix-DRC-paint-study-results-analysis.pdf)
