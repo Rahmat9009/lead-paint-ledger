@@ -1,0 +1,108 @@
+"""Apply purchase-time limits and compile country study timelines."""
+
+from calendar import monthrange
+from collections import defaultdict
+from datetime import date
+import json
+
+from pipeline.common import DATA, HOUSEHOLD, read_csv
+from pipeline.normalize import exceeds, manufacture_floor, normalize, save_samples
+
+
+def date_bounds(value):
+    if len(value) == 7:
+        first = date.fromisoformat(value + "-01")
+        return first, first.replace(day=monthrange(first.year, first.month)[1])
+    point = date.fromisoformat(value)
+    return point, point
+
+
+def law_at_purchase(sample, law):
+    if not law or law["effective_date"] in {"", "UNVERIFIED"}:
+        return "unverified", ""
+    starts = sample["purchase_start"]
+    ends = sample["purchase_end"]
+    first, last = date_bounds(law["effective_date"])
+    if ends and date.fromisoformat(ends) < first:
+        return "before", ""
+    if not starts or date.fromisoformat(starts) < last:
+        return "purchase date uncertain", ""
+    if law["transition_end"] and starts < law["transition_end"]:
+        manufacturing = manufacture_floor(sample["manufacture_raw"])
+        if not manufacturing or manufacturing < last:
+            if manufacturing and ends and ends < law["transition_end"]:
+                return "transition stock", ""
+            return "transition eligibility uncertain", ""
+    return "in force", law["limit_ppm"]
+
+
+def apply_laws(samples, laws):
+    by_scope = {(law["country"], law["scope"]): law for law in laws}
+    for sample in samples:
+        law = by_scope.get((sample["country"], sample["paint_type"]))
+        status, limit = law_at_purchase(sample, law)
+        sample["law_status"] = status
+        sample["limit_in_force_ppm"] = limit
+        if limit:
+            sample["above_limit"] = exceeds(sample["lead_ppm"], sample["censor_limit_ppm"], int(limit))
+    return samples
+
+
+def timeline_data(samples, laws):
+    sources = {row["report_id"]: row for row in read_csv(DATA / "source_manifest.csv")}
+    selected = ("India", "Nepal", "Sri Lanka")
+    timelines = []
+    for law in laws:
+        country = law["country"]
+        if country not in selected or law["scope"] != HOUSEHOLD:
+            continue
+        reports = defaultdict(list)
+        for sample in samples:
+            if sample["country"] == country and sample["paint_type"] == HOUSEHOLD:
+                reports[sample["report_id"]].append(sample)
+        studies = []
+        for report_id, rows in sorted(reports.items(), key=lambda item: sources[item[0]]["year"]):
+            checks = [exceeds(s["lead_ppm"], s["censor_limit_ppm"], int(law["limit_ppm"])) for s in rows]
+            limited = [sample for sample in rows if sample["law_status"] == "in force"]
+            above = [sample for sample in limited if sample["above_limit"] == "true"]
+            brands = defaultdict(list)
+            for sample in above:
+                if sample["brand_key"]:
+                    brands[sample["brand_key"]].append(sample)
+            periods = {
+                "before" if sample["law_status"] == "before" else
+                "after" if sample["purchase_start"] and sample["purchase_start"] >= law["effective_date"] else
+                "undated"
+                for sample in rows
+            }
+            first_purchase = min((s["purchase_start"] for s in rows if s["purchase_start"]), default="")
+            last_purchase = max((s["purchase_end"] for s in rows if s["purchase_end"]), default="")
+            source = sources[report_id]
+            studies.append({
+                "report_id": report_id, "year": source["year"], "title": source["title"],
+                "first_purchase": first_purchase, "last_purchase": last_purchase,
+                "reported_purchase": rows[0]["purchase_period"], "url": rows[0]["source_url"],
+                "period": next(iter(periods)) if len(periods) == 1 else "partly dated",
+                "n": len(rows), "benchmark_above": checks.count("true"),
+                "benchmark_unknown": checks.count("unknown"), "legal_n": len(limited),
+                "legal_above": len(above),
+                "legal_unknown": sum(s["above_limit"] == "unknown" for s in limited),
+                "unnamed_above": sum(not s["brand_key"] for s in above),
+                "brands": [{"name": group[0]["brand_raw"], "key": key, "samples": group}
+                           for key, group in sorted(brands.items())],
+            })
+        timelines.append({"country": country, "law": law, "studies": studies})
+    return timelines
+
+
+def main():
+    laws = read_csv(DATA / "laws.csv")
+    samples = apply_laws(normalize(), laws)
+    save_samples(samples)
+    (DATA / "timelines.json").write_text(
+        json.dumps(timeline_data(samples, laws), ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
+    )
+
+
+if __name__ == "__main__":
+    main()

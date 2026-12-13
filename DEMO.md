@@ -1,0 +1,3 @@
+# Lead Paint Ledger demo
+
+Nepal’s 90 ppm limit took effect on 20 June 2015. In July–August 2021, CEPHED found 30 of 62 solvent-based paint samples above 90 ppm. One golden yellow SMART sample bought in Bhardaha, Saptari, Nepal, and tested by Nepal Environmental and Scientific Services (NESS), measured 22,850.17 ppm. See [sample NPL 2 on PDF page 43](https://cephed.org.np/wp-content/uploads/2021/10/Compliance-Monitoring-of-Lead-Paint-Standard-in-Nepal-Print-FIle-NEW-FILE.pdf#page=43) and the [study summary on PDF pages 10–11](https://cephed.org.np/wp-content/uploads/2021/10/Compliance-Monitoring-of-Lead-Paint-Standard-in-Nepal-Print-FIle-NEW-FILE.pdf#page=10).

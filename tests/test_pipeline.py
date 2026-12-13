@@ -1,6 +1,8 @@
 from collections import Counter
 from decimal import Decimal
 
+from pipeline.analyze import apply_laws
+from pipeline.common import DATA, read_csv
 from pipeline.normalize import exceeds, measurement, normalize
 from pipeline.validate import validate
 
@@ -30,3 +32,13 @@ def test_exactly_90_does_not_count_in_report_audit():
     assert audited["south-asia-2011"]["report_above_90"] == "17"
     assert audited["south-asia-2011"]["extracted_above_90"] == 16
     assert Decimal(audited["nepal-2021"]["extracted_max_ppm"]) == Decimal("22850.17")
+
+
+def test_purchase_time_comparisons_respect_effective_dates_and_stock_window():
+    samples = {row["sample_id"]: row for row in apply_laws(normalize(), read_csv(DATA / "laws.csv"))}
+    demo = samples["nepal-2021:NPL2"]
+    assert (demo["limit_in_force_ppm"], demo["above_limit"], demo["source_page"]) == ("90", "true", "43")
+    assert samples["global-2009:SRL08"]["law_status"] == "before"
+    assert samples["sri-lanka-2015:SRL-250"]["above_limit"] == "unknown"
+    assert samples["india-2020:TL-12"]["law_status"] == "transition eligibility uncertain"
+    assert samples["india-2020:TL-28"]["above_limit"] == "true"
