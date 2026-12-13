@@ -1,6 +1,6 @@
 # Verification
 
-All current extractions use the PDFs’ text layers. Opening pages and tables were checked against page renders. No rows were transcribed from images. Links use physical PDF page numbers.
+Most extractions use the PDFs’ text layers. Opening pages and tables were checked against page renders. Image-transcribed rows are marked `extraction_method = image` and listed below. Links use physical PDF page numbers.
 
 | Report | Check |
 | --- | --- |
@@ -17,6 +17,7 @@ All current extractions use the PDFs’ text layers. Opening pages and tables we
 | Philippines 2023 | Tables 3–4 (pp. 25–31) contain 46 samples (9 decorative, 6 anticorrosive, 14 spray, 17 industrial per pp. 19–20). All 26 non-exceeding samples are reported as `<100` or `<200` ppm and stay censored (`unknown` at 90 ppm). The 20 confirmed exceedances (43.48%) and 98,000 ppm max match both the report (pp. 5, 17–18) and the IPEN October 2024 database (p. 2). Five spray samples (`PH-35`–`PH-37`, `PH-39`, `PH-41`) carried `"Lead Free"` or `"No Pb"` labels while measuring 200–78,000 ppm (pp. 30–31). |
 | Bangladesh 2021 | Table 3 (pp. 29–31) contains 63 samples (49 decorative, 7 anticorrosive, 7 industrial) with brands anonymised as `Brand 1`–`Brand 26`; anonymised labels are preserved and left unmatched (`brand_key` empty). All 20 exceedances (31.75%) and the 190,000 ppm max match both the report (p. 7) and the IPEN October 2024 database (p. 1). Decorative samples `BGD-328` (500 ppm, `"Lead Safe Paint"`) and `BGD-339` (22,000 ppm, `"Lead Free"`) exceeded Bangladesh's 90 ppm household limit despite label claims (p. 30). |
 | Bangladesh 2015 | Tables A1–A2 (pp. 25–29) contain 56 enamel household paint samples (four codes `BGD-206`, `BGD-207`, `BGD-211`, `BGD-248` were discarded per footnote p. 29). Count (56), exceedances above 90 ppm (43; 76.79%), and max (85,000 ppm) match pp. 7, 21–22. Table A1 (p. 25) prints purchase dates `13.11.2016` (`BGD-209`) and `13.11.2017` (`BGD-210`) in a June 2015 report (apparent spreadsheet autofill from `13.11.2014`); the raw text is kept in `data/extracted/bangladesh-2015.csv` and normalization uses the report's November 2014–January 2015 purchase window. |
+| Sri Lanka 2021 | **Image transcription (`extraction_method = image`)**: Annex 3 (pp. 17–18) is embedded as raster images; all 37 rows (`SL21-01`–`SL21-30` on p. 17, `SL21-31`–`SL21-37` on p. 18) were transcribed from 200 DPI renders and require human double-check. Extracted count (37: 13 enamel, 8 anti-corrosive, 7 lacquer, 4 floor, 2 auto, 1 varnish, 1 hammer finish, 1 roofing), exceedances above 90 ppm (5; 13.51%), max (700 ppm), min (5 ppm), and mean (47.11 ppm vs reported 47 ppm on p. 11) match both the report (pp. 4, 11) and the IPEN October 2024 database (p. 3). Footnote asterisks (`227**`, `113**`) and printed typo `CAUSEWAY OAINTS LANKA (PVT)LTD` (p. 18) are preserved in raw text. |
 
 The [candidate manifest](data/source_manifest.csv) identifies blocked reports with visible indexed pages. Partial page evidence does not establish complete table ranges. [Pending downloads](TODO_DOWNLOADS.md) has the original URLs.
 

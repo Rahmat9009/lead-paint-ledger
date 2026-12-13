@@ -33,7 +33,7 @@ def manufacturer_key(value):
 
 
 def measurement(raw, default=""):
-    token = re.sub(r"[\s,]", "", raw).upper()
+    token = re.sub(r"[\s,]", "", raw).rstrip("*").upper()
     if token in {"", "-", "NA", "N/A"}:
         return "", "false", ""
     if token in {"ND", "N.D.", "BDL", "N/D"}:

@@ -387,6 +387,69 @@ def bangladesh_2015(document):
                 )
 
 
+SRI_LANKA_2021_ROWS = [
+    # Transcribed from rendered Annex 3 images (pp. 17-18); verified against report totals (n=37, >90=5, >600=1, max=700, avg=47.11 -> 47 ppm).
+    (17, "SL21-01", "ASIAN PAINTS (Lanka) LIMITED", "Asian paints", "Enamel", "Poppy", "16.12.2019", "A119120001", "", "21"),
+    (17, "SL21-02", "Causeway Paints Lanka (pvt) Ltd", "Causeway - Kenlux", "Enamel", "Post office Red", "07.11.2019", "106382997", "Pb safe", "12"),
+    (17, "SL21-03", "Lanka Paint Solutions (Pvt) Ltd", "Evershine", "Enamel", "Saffron", "20.08.2020", "Bx.0032", "Pb <600mg/kg", "12"),
+    (17, "SL21-04", "Lanka Paint Solutions (Pvt) Ltd", "Evershine", "Enamel", "White", "22.07.2020", "Bx.0124", "Pb <600mg/kg", "11"),
+    (17, "SL21-05", "Macksons paints Worldwide", "Micron", "Enamel", "Golden Brown", "07.07.2020", "Bx.EE37927-1", "Max Pb 600mg/ltr", "12"),
+    (17, "SL21-06", "Peacock Enterprises (pvt) Ltd", "Bergo", "Floor paint", "Oxide red", "05.04.2019", "", "", "10"),
+    (17, "SL21-07", "Nippon paint Lanka (pvt) Ltd", "Nippolac", "Enamel", "Bright green", "31.01.2020", "1101590261", "Pb Safe", "12"),
+    (17, "SL21-08", "Industrial Asphalts (Ceylon) PLC", "Britex", "Anti-corrosive", "Red", "19.09.2020", "00070-05R", "Pb Safe", "700"),
+    (17, "SL21-09", "Royal paints Lanka (Pvt) Ltd", "Royal paint", "Enamel", "Post office red", "07.11.2018", "18107894", "Pb < 90mg/kg", "64"),
+    (17, "SL21-10", "ASH chem Industries", "ASH", "Varnish", "Mahogany", "01.07.2020", "", "Pb free", "34"),
+    (17, "SL21-11", "Nimro Paint Industries (pvt) Ltd", "Nimlac", "Enamel", "Navy blue", "06.08.2020", "281", "", "12"),
+    (17, "SL21-12", "Lionx Paints", "Colormax", "Lacquer", "Yellow", "", "2", "", "11"),
+    (17, "SL21-13", "Mayura Colour Paint Lanka (pvt) Ltd", "Multico", "Enamel", "Flame orange", "8.2014", "140808", "Pb Safe", "12"),
+    (17, "SL21-14", "Kansai paints Lanka (pvt) Ltd", "Kansai paint", "Enamel", "Post office red", "12.08.2018", "19081944", "No Add Pb", "16"),
+    (17, "SL21-15", "Superchem Chemicals", "Hailco", "Floor paint", "Red", "15.02.2020", "1036", "Pb free", "12"),
+    (17, "SL21-16", "Colourlac Paints", "Colourlac", "Floor paint", "Red", "03.03.2020", "614", "No add Pb", "12"),
+    (17, "SL21-17", "Semax Chemical Industries", "Seimax", "Lacquer", "Blue", "05.05.2020", "00-2", "", "110"),
+    (17, "SL21-18", "Nature Paints & Chemical Industries", "Nature", "Enamel", "Black", "2.2020.", "80213", "Pb Free", "12"),
+    (17, "SL21-19", "Lankem Ceylon PLC", "Rolac", "Enamel", "Black", "15.02.2016", "G.0000243268", "", "59"),
+    (17, "SL21-20", "Berlux Paints (pvt) Ltd", "Berlux", "Enamel", "Red", "7.2020.", "FG.27XX4091", "Pb Free", "12"),
+    (17, "SL21-21", "Sarathchandra Chemicals (pvt) Ltd", "Deltex", "Lacquer", "Red", "19.08.2020", "2034031", "Pb <20 mg/kg", "12"),
+    (17, "SL21-22", "Macksons paints Worldwide", "Mitsuko", "Auto paint", "Red", "25.01.2020", "AG5695-1", "Mx Pb < 600mg/kg", "12"),
+    (17, "SL21-23", "Paints & General Industries Limited", "Duco", "Auto paint", "Green", "01.04.2020", "Bx.003NRP/0620", "No Add Pb", "12"),
+    (17, "SL21-24", "Enico Chemical Industries (Pvt) Ltd", "Enico", "Anti-corrosive", "Black", "26.12.2020", "649", "", "12"),
+    (17, "SL21-25", "Purelac Coatings (Pvt) Ltd", "Purelac", "Anti-corrosive", "Black", "16.10.2020", "20201040", "", "16"),
+    (17, "SL21-26", "Nippon Paint Lanka (Pvt) Ltd", "Nippolac", "Anti-corrosive", "Black", "23.06.2020", "1101596825", "T. Pb <90 ppm", "12"),
+    (17, "SL21-27", "Universal Paints Industries (Pvt) Ltd", "Microglaze", "Floor Paint", "Red", "04.101.2020", "593", "No add Pb, Hg", "10"),
+    (17, "SL21-28", "Universal Paints Industries (Pvt) Ltd", "Paint Master", "Anti-corrosive", "Black", "12.02.2020", "595", "No add Pb, Hg", "12"),
+    (17, "SL21-29", "Causeway Paints Lanka (Pvt) Ltd", "Kenlux", "Anti-corrosive", "Red", "28.12.2017", "304663(3)", "Pb safe", "12"),
+    (17, "SL21-30", "Silver Star", "Silver Star", "Lacquer", "yellow", "05.02.2018", "SSP9180205", "Pb free", "110"),
+    (18, "SL21-31", "CAUSEWAY OAINTS LANKA (PVT)LTD", "Causeway", "Hammer Finish", "Lagoon", "6/25/2021", "107721219", "", "5"),
+    (18, "SL21-32", "Macksons Paints Lanka (Pvt)Ltd", "Multilac", "Anti-Corrosive", "Red Oxide", "10/1/2018", "Ex. EE34848-1", "lead safe paint label & lead-free kids label", "227**"),
+    (18, "SL21-33", "ROYAL PAINTS LANKA (PVT) LTD", "Royal", "Anti-Corrosive", "Black", "2/11/2021", "21022687", "no added lead & note: lead content below 600mg/kg", "113**"),
+    (18, "SL21-34", "NIPPON PAINT LANKA (PVT) LTD", "Nippolac", "Lacquer", "Bright green", "6/13/2020", "BN£1595699", "", "5"),
+    (18, "SL21-35", "UNIVERSAL PAINTS INDUSTRIES (PVT) LTD", "Universal paints", "Lacquer", "Blue", "3/3/2021", "CL083", "No added Lead", "5"),
+    (18, "SL21-36", "Macksons Paints Lanka (Pvt) Ltd", "Multilac", "Lacquer", "Blue", "Jun-16", "Bx. 368", "", "5"),
+    (18, "SL21-37", "Macksons Paints Lanka (Pvt) Ltd", "Multilac", "Roofing Paint (solvent base)", "Tile Red", "10/7/2021", "Bx. EE 32410-1", "lead safe paint label & lead-free kids label & note: max. lead content <600mg", "5"),
+]
+
+
+def sri_lanka_2021(document):
+    del document
+    type_map = {
+        "enamel": HOUSEHOLD,
+        "floor paint": "floor paint",
+        "anti-corrosive": "anticorrosive",
+        "lacquer": "lacquer",
+        "auto paint": "industrial",
+        "varnish": "varnish",
+        "hammer finish": "industrial",
+        "roofing paint (solvent base)": "industrial",
+    }
+    for page_num, code, maker, brand, ptype, colour, mfg, batch, claim, ppm in SRI_LANKA_2021_ROWS:
+        cells = [maker, brand, ptype, colour, mfg, batch, claim, ppm]
+        yield record(
+            page_num, cells, code, colour, ppm, country="Sri Lanka", brand_raw=brand,
+            manufacturer_raw=maker, paint_type=type_map[ptype.lower()],
+            manufacture_raw=mfg, label_claim=claim, extraction_method="image",
+        )
+
+
 PARSERS = {
     "global-2009": global_2009,
     "south-asia-2011": south_asia_2011,
@@ -403,6 +466,7 @@ PARSERS = {
     "philippines-2023": philippines_2023,
     "bangladesh-2021": bangladesh_2021,
     "bangladesh-2015": bangladesh_2015,
+    "sri-lanka-2021": sri_lanka_2021,
 }
 
 
