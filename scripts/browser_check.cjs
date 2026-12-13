@@ -147,11 +147,20 @@ async function carousel(b) {
   assert.equal(await one("#study-position").textContent(),"2 / 7");
   assert.equal(await one("#country").inputValue(),"");
   assert.equal(await one("[data-story]:visible").getAttribute("data-report"),"philippines-2023");
-  await one("#study-play").tap();
+  assert.equal(await one("[data-carousel] .play").count(),0);
+  await one(".finding:not([inert]) summary").tap();
+  await one("#brand").focus();
+  await p.waitForTimeout(100);
+  assert.equal(await one(".finding details[open]").count(),1);
   await p.clock.fastForward(10000);
   assert.equal(await one("#study-position").textContent(),"2 / 7");
+  await one(".finding:not([inert]) summary").click();
+  await p.mouse.move(1,1);
+  await p.waitForTimeout(100);
+  await p.clock.fastForward(10000);
+  assert.equal(await one("#study-position").textContent(),"3 / 7");
   await one("#next-study").press("ArrowLeft");
-  assert.equal(await one("#study-position").textContent(),"1 / 7");
+  assert.equal(await one("#study-position").textContent(),"2 / 7");
   await position(1);
   await one(".slides").evaluate(e=>e.scrollIntoView({block:"center"}));
   await p.waitForTimeout(300);
@@ -162,17 +171,13 @@ async function carousel(b) {
   await one(".slides").hover();
   await p.clock.fastForward(10000);
   await position(2);
-  await one("#play").click();
-  assert.equal(await one("#play").innerText(),"Play");
   await p.mouse.move(1,1);
-  await p.clock.fastForward(10000);
-  await position(2);
-  await one("#play").tap();
-  assert.equal(await one("#play").innerText(),"Pause");
-  await p.mouse.move(2,2);
   await p.clock.fastForward(9200);
   await position(3);
-  await one("#next-story").focus();
+  await one(".slide:not([inert]) .follow a").focus();
+  await p.keyboard.press("Tab");
+  await p.keyboard.press("Tab");
+  assert.ok(await one("#next-story").evaluate(e=>document.activeElement===e));
   await p.clock.fastForward(10000);
   await position(3);
   await p.keyboard.press("Enter");
@@ -189,14 +194,15 @@ async function carousel(b) {
   }
   await position(4);
   await p.close();
-  console.log("Carousel visibility, 9-second autoplay, hover, pause, play, keyboard focus and touch swipe passed.");
+  console.log("Carousel visibility, 9-second autoplay, open notes, hover, resume, keyboard focus and touch swipe passed.");
 }
 
 async function newsLinks(p,go) {
   const one = selector=>p.locator(selector);
   assert.equal(news.length,4);
   await go("#headlines");
-  assert.equal(await one("#play").isVisible(),false);
+  assert.equal(await one("#headlines .carousel-controls button").count(),2);
+  assert.ok((await one("#headlines .guide").innerText()).includes(reports.size+" reports"));
   const height = await one(".slides").evaluate(e=>e.offsetHeight);
   const track = await one(".slides").boundingBox();
   const controls = await one(".news-controls").boundingBox();
@@ -204,8 +210,9 @@ async function newsLinks(p,go) {
   for (const [i,item] of news.entries()) {
     const slide = one(".slide:not([inert])");
     assert.equal(await slide.getAttribute("data-report"),item.report_id);
-    assert.equal(await slide.locator("h3 a").innerText(),item.title);
-    assert.deepEqual(await slide.locator(".clipping a").evaluateAll(links=>links.map(a=>a.href)),[item.url,item.url]);
+    assert.equal(await slide.locator("h3").innerText(),item.title);
+    assert.equal(await slide.locator(".clipping a").innerText(),"Read original");
+    assert.deepEqual(await slide.locator(".clipping a").evaluateAll(links=>links.map(a=>a.href)),[item.url]);
     assert.equal(await slide.locator(".follow a").getAttribute("href"),item.ledger);
     assert.equal(await one(".slide[inert][aria-hidden=true]").count(),3);
     assert.equal(await one(".slides").evaluate(e=>e.offsetHeight),height);
@@ -236,7 +243,7 @@ async function featuredStudies(p) {
   const search = p.locator(".hero .primary");
   const start = (await search.boundingBox()).y;
   assert.equal(await section.locator(".finding").count(),countries.length);
-  assert.equal(await section.locator(".play").isVisible(),false);
+  assert.equal(await section.locator(".carousel-controls button").count(),2);
   assert.ok(await p.locator(".stories + #countries + #headlines").count());
   for (let i=0; i<countries.length; ++i) {
     assert.equal(await section.locator(".position").innerText(),(i+1)+" / "+countries.length);
@@ -254,6 +261,10 @@ async function featuredStudies(p) {
     assert.equal((await search.boundingBox()).y,start);
     await active.locator("summary").click();
     assert.ok(await active.locator("details p").isVisible());
+    const links = await active.locator(".chart-links").boundingBox();
+    const arrows = await section.locator(".study-controls").boundingBox();
+    assert.ok(arrows.y >= links.y + links.height - 1);
+    assert.ok(Math.abs(arrows.x + arrows.width / 2 - links.x - links.width / 2) < 1);
     await section.locator(".next").click();
     assert.equal(await section.locator("details[open]").count(),0);
   }
@@ -791,7 +802,8 @@ async function tests(b) {
   assert.equal(await plain.locator(visible).count(),samples.length);
   assert.equal(await plain.locator(".mast nav a:visible").count(),4);
   await plain.goto(base);
-  assert.equal(await plain.locator(".clipping h3 a:visible").count(),4);
+  assert.equal(await plain.locator(".clipping h3:visible").count(),4);
+  assert.equal(await plain.locator(".clipping a:visible").count(),4);
   assert.equal(await plain.locator(".follow a:visible").count(),4);
   assert.equal(await plain.locator("#countries a:visible").count(),2);
   await plain.close();

@@ -1,5 +1,11 @@
 # Progress
 
+## Homepage controls and news follow-up
+
+After the copy update in `6e697ac`, we moved the study arrows and counter below the results links. Both carousels use arrows and a counter without a play button. Slides wait while a reader has a note open, hovers or uses keyboard focus. Each headline has a single link to the original article and a separate link to the relevant Ledger results. The introduction explains how we looked for later tests in the reports we collected.
+
+The changes are for local review with the last two commits. The [two missing source PDFs](TODO_DOWNLOADS.md) remain the only gaps in the file audit.
+
 ## Copy for first-time visitors
 
 Following the navigation and carousel update in `814e725`, we rewrote the guides, study notes, search results and research explanations. The map explains what each study covered. PH-36 gives visitors a sample to look up in Label Checks. Validation explains why four reports differ. The site keeps all page titles and headings, navigation, source destinations, readings and data downloads.

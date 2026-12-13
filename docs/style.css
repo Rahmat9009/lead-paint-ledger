@@ -63,15 +63,15 @@ nav a{padding:10px 0;white-space:nowrap}
 
 /* The chart and search are independent. Keep the carousel height stable. */
 .hero{display:grid;grid-template-columns:52% 1fr;gap:7%;align-items:center;padding:clamp(32px,3.6vw,54px) 0}
-#studies{position:relative;min-width:0}
+#studies{min-width:0}
 #studies:not(.interactive) .finding+.finding{display:none}
 .study-slides{display:grid}
-.study-controls{position:absolute;right:0;top:0;z-index:1}
+.study-controls{margin-top:6px}
 .finding{min-width:0;align-self:stretch;display:flex;flex-direction:column}
 .finding h2{margin:12px 0 16px;font-size:clamp(42px,4.3vw,62px);letter-spacing:-.055em;text-wrap:pretty}
 .finding h2 span,.story-copy strong{color:var(--oxide);white-space:nowrap}
 .finding .lead{font-size:clamp(16px,1.3vw,19px)}
-.finding .eyebrow{color:var(--oxide);font-weight:500;min-height:44px;margin-right:180px;flex-wrap:nowrap}
+.finding .eyebrow{color:var(--oxide);font-weight:500;flex-wrap:nowrap}
 .marks{display:grid;grid-template-columns:repeat(var(--count),minmax(0,1fr));gap:min(3px,calc(28% / var(--count)));height:44px;margin:23px 0 12px}
 .high{background:var(--oxide)}
 .low{background:#adada8}
@@ -371,12 +371,11 @@ td details p{margin-block:10px}
 
 /* Linked headlines, set as text. Grid overlap reserves space for the tallest slide. */
 #headlines{border-top:1px solid var(--ink);padding:36px 0}
-.carousel-controls{display:flex;align-items:center;justify-content:center}
+.carousel-controls{display:flex;align-items:center;justify-content:center;gap:6px}
 .carousel-controls button{border:0;padding:0;min-width:40px;font-size:24px;line-height:1}
 .carousel-controls button:hover:not(:disabled){background:transparent;color:var(--oxide)}
-.carousel-controls .play{font-size:14px;text-decoration:underline;text-underline-offset:4px;width:52px}
 .carousel-controls .position{font-size:14px;white-space:nowrap;text-align:center;min-width:38px}
-.news-controls{margin:12px auto 20px;gap:6px}
+.news-controls{margin:12px auto 20px}
 .retest-link{text-align:center;margin:0 auto}
 .slides{display:grid;margin-top:24px}
 .interactive [data-track]{overflow:hidden;touch-action:pan-y pinch-zoom}
@@ -385,8 +384,6 @@ td details p{margin-block:10px}
 [data-track]>[aria-hidden=true]{visibility:hidden;pointer-events:none}
 .clipping{background:#f1f0ea url("grain.svg");padding:clamp(20px,2.5vw,36px);align-self:stretch}
 .clipping h3{font:normal clamp(27px,2.5vw,37px)/1.09 Georgia,"Times New Roman",serif;letter-spacing:-.03em;margin:16px 0}
-.clipping h3 a{text-decoration:none}
-.clipping h3 a:hover{text-decoration:underline}
 .clipping p{color:#514e4a;font-size:14px}
 .clipping>a{display:inline-block;margin-top:12px;font-size:15px}
 .follow{padding:24px 16px 24px 0;font-size:18px}
@@ -407,23 +404,23 @@ td details p{margin-block:10px}
   .marks{height:35px}
   .atlas text{font-size:37px}
   .hero .primary{padding-inline:14px}
-  .finding .eyebrow{margin-right:160px;font-size:15px;gap:7px}
+  .finding .eyebrow{font-size:15px;gap:7px}
   .finding .eyebrow:before{width:18px}
-  .study-controls button{min-width:36px}
 }
 @media(max-width:730px){
   .wordmark span{display:none}
   .mast-inner{padding:10px 0;gap:10px}
   nav{gap:clamp(12px,3vw,24px)}
   .hero,.atlas,.slide,.feature{display:block}
-  .hero{padding:25px 0}
+  .hero{padding:20px 0 25px}
+  .study-controls{margin-top:0}
   .finding h2{font-size:clamp(34px,8.8vw,48px);margin:10px 0}
   .marks{margin:14px 0 10px;height:32px}
   .mark-key{justify-content:space-between;column-gap:4px}
   .mark-key span{gap:5px}
   .mark-key i{width:9px;height:10px}
   .chart-links{margin-top:10px}
-  .intro{margin-top:16px;padding-top:18px;border-top:1px solid var(--rule)}
+  .intro{margin-top:6px;padding-top:15px;border-top:1px solid var(--rule)}
   .intro h2{font-size:23px}
   .intro .guide{font-size:15px;margin:6px 0 12px}
   .hero .lookup{gap:10px 8px}
@@ -434,7 +431,7 @@ td details p{margin-block:10px}
   #overview .study-select{font-size:16px}
   .guide,.follow{font-size:16px}
   .slides{margin-top:18px}
-  .news-controls{gap:4px}
+  .carousel-controls{gap:4px}
   .follow{padding:20px 6px 26px}
   .follow a{margin-top:12px}
   .clipping h3{font-size:26px}
@@ -455,7 +452,7 @@ td details p{margin-block:10px}
   .mast-inner{gap:5px}
   nav{gap:clamp(5px,2vw,8px);font-size:13px}
   .mark{width:32px;height:32px}
-  .finding .eyebrow{font-size:14px;line-height:1.3;margin-right:160px}
+  .finding .eyebrow{font-size:14px;line-height:1.3}
   .chart-links,.mark-key{font-size:13px;column-gap:8px}
   .atlas text{font-size:45px}
   .mark-key{letter-spacing:-.015em}

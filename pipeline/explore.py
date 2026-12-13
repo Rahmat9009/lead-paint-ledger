@@ -273,8 +273,7 @@ def carousel_controls(kind, count):
     return f"""<div class="carousel-controls {kind}-controls" hidden>
 <button type="button" class="previous" id="prev-{noun}" aria-label="Previous {noun}">←</button>
 <span class="position" id="{prefix}position">1 / {count}</span>
-<button type="button" class="next" id="next-{noun}" aria-label="Next {noun}">→</button>
-<button type="button" class="play" id="{prefix}play">Pause</button></div>"""
+<button type="button" class="next" id="next-{noun}" aria-label="Next {noun}">→</button></div>"""
 
 
 def study_carousel(physical, references):
@@ -290,8 +289,8 @@ def study_carousel(physical, references):
         raise ValueError("Feature exactly one study for each country")
     return f"""<div id="studies" data-carousel role="region" aria-roledescription="carousel" aria-label="Featured paint studies">
 <h1 class="sr-only">Lead paint studies by country</h1>
-{carousel_controls("study", len(slides))}
-<div class="study-slides" data-track>{''.join(slides)}</div></div>"""
+<div class="study-slides" data-track>{''.join(slides)}</div>
+{carousel_controls("study", len(slides))}</div>"""
 
 
 def paint_types(rows):
@@ -388,7 +387,7 @@ def news(physical, references):
         row = {key: esc(value) for key, value in item.items()}
         slides.append(f"""<article class="slide" data-report="{row['report_id']}" aria-label="{i+1} of {len(items)}">
 <div class="clipping"><p>{row['country']} · {row['type']}</p>
-<h3><a href="{row['url']}">{row['title']}</a></h3>
+<h3>{row['title']}</h3>
 <p>{row['publisher']} · {row['date']}</p>
 <a href="{row['url']}">Read original</a></div>
 <div class="follow"><p class="eyebrow">Our count from the study</p>
@@ -396,7 +395,7 @@ def news(physical, references):
 <p>{row['summary']}</p><a href="{row['ledger']}">{row['question']}</a></div></article>""")
     return f"""<section id="headlines" data-carousel aria-roledescription="carousel" aria-labelledby="news-title">
 <h2 id="news-title">After the headlines</h2>
-<p class="guide">Pick a story to see how the headline compares with what we counted in the lab tables.</p>
+<p class="guide">When a paint tested above the legal limit, did anyone check it again? We searched {len(references)} reports and flagged the brands where we couldn’t find a later test. Pick a story to see what we found.</p>
 <div class="slides" data-track>{''.join(slides)}</div>
 {carousel_controls("news", len(items))}
 <p class="retest-link">{nav.RETEST.link()}</p></section>"""
