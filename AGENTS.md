@@ -151,3 +151,13 @@ DEMO.md: a 2–3 minute script. The hook (2020 goal missed) → open one country
 | 6 | Final pass by **18:30 Qatar time**: run tests, check every README claim against the data, check links, update PROGRESS.md, push. | clean `git status`, pushed |
 
 At the end of every phase, update `PROGRESS.md` with what was done, what's next, anything a human must do, and the last commit hash.
+
+---
+
+## 12. Post-Layer-1 features
+
+1. **Label vs Lab.** Extract paint-can claims printed in the source reports into `label_claim`, including “lead-free”, “no added lead” and label statements about lead content. List every sample with a lead-free or no-added-lead claim and a measured value above the limit in force at purchase. Show the claim, lab value, year and PDF page. Use “This label claimed X; one sample tested at Y ppm in YEAR.”
+2. **Re-test radar.** For each country and brand, compute its last public test year, whether a law took effect after that test and whether its last test had a sample above the applicable limit. Rank the most overdue re-tests with a last-test exceedance and a law in force since that test, oldest first. Use “No public NGO test found since YEAR” and scope the statement to the sources checked.
+3. **Optional stretch, only if all other work is done by 16:00 Qatar time.** Build “Scan a can” using Tesseract.js from `cdn.jsdelivr.net` to read a brand name from a photo in the browser and open the brand page. Show “This shows past tests of this brand, not a test of your can.”
+
+Commit and push after each feature.
