@@ -69,6 +69,9 @@ h1 { font-size: clamp(2.8rem, 5.6vw, 5.45rem); line-height: .99; }
 .track span { background: var(--teal); display: block; height: 100%; }
 details { margin-top: .55rem; }
 summary { font-size: .86rem; color: var(--teal); cursor: pointer; font-weight: 700; }
+.match { padding: .8rem 1rem; border: 1px solid var(--line); border-radius: .45rem; background: var(--white); }
+.match summary { font-size: 1rem; }
+.match .sub { margin-top: .45rem; }
 .scroll-table { overflow-x: auto; border: 1px solid var(--line); border-radius: .45rem; background: var(--white); margin: .8rem 0; }
 table { border-collapse: collapse; width: 100%; min-width: 40rem; font-size: .88rem; }
 th, td { text-align: left; vertical-align: top; padding: .62rem .75rem; border-bottom: 1px solid var(--line); }

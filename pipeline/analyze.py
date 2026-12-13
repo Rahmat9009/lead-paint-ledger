@@ -10,6 +10,8 @@ from pipeline.normalize import exceeds, manufacture_floor, normalize, save_sampl
 
 
 def date_bounds(value):
+    if len(value) == 4:
+        return date.fromisoformat(value + "-01-01"), date.fromisoformat(value + "-12-31")
     if len(value) == 7:
         first = date.fromisoformat(value + "-01")
         return first, first.replace(day=monthrange(first.year, first.month)[1])
@@ -95,12 +97,43 @@ def timeline_data(samples, laws):
     return timelines
 
 
+def cross_country_data(samples):
+    """Group verified measurements by paint type and compatible identity."""
+    hits = defaultdict(list)
+    for sample in samples:
+        if sample["above_90"] != "true":
+            continue
+        paint = sample["paint_type"]
+        brand = sample["brand_key"]
+        manufacturer = sample["manufacturer_key"]
+        if brand and " | unverified | " not in brand:
+            hits["Brand", brand, paint].append(sample)
+        if manufacturer:
+            hits["Manufacturer", manufacturer, paint].append(sample)
+    results = []
+    for (kind, key, paint), matches in hits.items():
+        countries = sorted({row["country"] for row in matches})
+        if len(countries) < 2:
+            continue
+        match_status = "Manufacturer identified in every sample"
+        if kind == "Brand" and any(not row["manufacturer_key"] for row in matches):
+            match_status = "Possible match – manufacturer undisclosed in some samples"
+        display = matches[0]["brand_raw"] if kind == "Brand" else key.title()
+        results.append({"name": display, "kind": kind, "paint_type": paint, "countries": countries,
+                        "match_status": match_status, "samples": matches})
+    return sorted(results, key=lambda row: (row["match_status"].startswith("Possible"),
+                                            -len(row["countries"]), row["name"].casefold()))
+
+
 def main():
     laws = read_csv(DATA / "laws.csv")
     samples = apply_laws(normalize(), laws)
     save_samples(samples)
     (DATA / "timelines.json").write_text(
         json.dumps(timeline_data(samples, laws), ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
+    )
+    (DATA / "cross_country.json").write_text(
+        json.dumps(cross_country_data(samples), ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
     )
 
 

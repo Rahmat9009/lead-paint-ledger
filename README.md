@@ -18,6 +18,8 @@ The Lead Paint Alliance sought laws in every country by 2020. By 31 December 202
 
 ## What already exists and how we differ
 
+Solvent-based household paint samples from Kansai Nerolac Paints measured above 90 ppm in India in the 2009 CSE report and in Nepal in the 2011 Toxics Link–CEPHED report. The comparison uses the same numerical benchmark in both places. [India, p. 27](https://cdn.cseindia.org/userfiles/lead_paints.pdf#page=27) · [Nepal, p. 32](https://toxicslink.org/wp-content/uploads/2022/08/Double_Standard_Lead_Paint_29_June_2011.pdf#page=32)
+
 - IPEN’s country-studies database and map summarize country studies. Our World in Data’s map tracks country-level binding controls. [IPEN study index](https://ipen-china.org/projects/eliminating-lead-paint/ipen-research) · [IPEN map](https://ipen-china.org/projects/eliminating-lead-paint/lead-levels-paint-around-world) · [Our World in Data](https://ourworldindata.org/lead-paint)
 - LEEP publishes individual paint results and often uses anonymous brand labels, including in Ghana and the DRC. [Ghana follow-up](https://leadelimination.org/update-on-lead-paint-in-ghana/) · [DRC sample appendix](https://leadelimination.org/wp-content/uploads/2026/03/Appendix-DRC-paint-study-results-analysis.pdf)
 - Detect Lead publishes an open, downloadable paint category with 599 measurements across house paint, art paint, automotive coatings and industrial paints. Its sources include Pure Earth market surveys and consumer product surveillance and recalls. Its paint table includes a brand field and original source links. Lead Paint Ledger focuses on repeat NGO paint studies with brand identities where disclosed, explicit purchase windows and the applicable historical legal limit. [Detect Lead paint database](https://detectlead.com/pages/lead-database-paint)
@@ -28,7 +30,7 @@ We extract rows directly from the original lab-test PDFs, keeping their raw meas
 
 ## Validation results
 
-The ledger extracted 343 samples across seven reports. The report audit records differences, including the exact-90 boundary in the 2011 dataset and rounding in the India 2020 summary. IPEN’s October 2024 database returned HTTP 403, so its comparison is UNVERIFIED. [Validation CSV](data/validation.csv) · [Verification notes](VERIFY.md)
+The ledger extracted 523 samples across 12 reports, including 10 with named sample-level tables. The report audit records differences, including the exact-90 boundary in the 2011 dataset and an unresolved result below a reporting limit in the Kenya study. IPEN’s October 2024 database returned HTTP 403, so its comparison is UNVERIFIED. [Validation CSV](data/validation.csv) · [Verification notes](VERIFY.md)
 
 ## Limits
 

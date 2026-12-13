@@ -11,5 +11,8 @@ All current extractions use the PDFs’ text layers. Opening pages and tables we
 | Nepal 2021 | PDF p. 23 gives a 0.01 ppm detection limit. Table 8 on pp. 42–46 uses ND for 18 observations. All retain the original text. |
 | Sri Lanka 2015 | PDF p. 27 gives a purchase record for SRL-250, while Table A.2 on pp. 30–31 gives only 55 results and omits that ID. The corresponding measured result remains unknown. Table A.3 (p. 32) uses brand codes without a sample-ID key. |
 | IPEN October 2024 | UNVERIFIED. The original link returned HTTP 403. The IPEN comparison columns remain empty until the primary file is available. |
+| Kenya 2017 | Table 2 (p. 21) reports 69% above 90 ppm. Table 4 (pp. 30–32) gives 34 confirmed results above 90 ppm and one `<200` result unresolved at 90 ppm. KEN-27 is printed as `97,00` on p. 31. Its raw entry stays intact and its normalized concentration is 97,000 ppm, the value identified by sample ID on p. 19. |
+| India 2025 | Tables 3–4 (pp. 28–34) contain five censored results with bounds above 90 ppm. The 46 confirmed exceedances match p. 21. IND-447's printed purchase date has surplus slashes, so the ledger uses the report’s purchase window. |
+| CSE India 2009 | Annexure II (p. 27) prints `0.00` for codes 004 and 008. Page 16 identifies both as non-detects. Both retain the printed value and have blank measurement and detection-bound fields. Metadata for codes 025 and 028 was read directly from the page 26 text where its PDF rulings merge the cells. |
 
-The [candidate manifest](data/source_manifest.csv) keeps blocked sources as UNVERIFIED. [Pending downloads](TODO_DOWNLOADS.md) has the original URLs.
+The [candidate manifest](data/source_manifest.csv) identifies blocked reports with visible indexed pages. Partial page evidence does not establish complete table ranges. [Pending downloads](TODO_DOWNLOADS.md) has the original URLs.

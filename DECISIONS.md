@@ -12,3 +12,6 @@
 - A regional report's rows retain the country printed in its results. For the 2009 global report, start with the complete Sri Lanka chapter, retaining the reported non-enamel types for the report audit.
 - Show before-law shares against the eventual numerical limit as a benchmark. Use the binding limit only for samples with sufficient purchase-time evidence. Keep uncertain results in the displayed denominator and identify them separately.
 - India's 2018 report supplies manufacture months for all samples and leaves individual purchase dates unpublished. Use manufacture month only as an earliest possible purchase bound. The 2020 purchase period overlaps the end of India's stock transition, so old or undated stock with uncertain eligibility stays out of the legal numerator and denominator.
+- Layer 2 compares the 90 ppm benchmark within each paint type. Galaxy in India and Kenya is flagged for review because the Kenya report leaves its manufacturer undisclosed.
+- Kenya's 2018 legal limit is recorded to year precision. The 2016 purchase cohort predates the rule under any date within 2018.
+- For 403 responses, verify available indexed PDF pages where possible. Keep the PDFs pending and exclude partial views from extraction.

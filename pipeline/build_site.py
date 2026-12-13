@@ -37,7 +37,8 @@ def percent(count, n):
 
 def document(title, main, *, prefix="", script=""):
     nav = "".join(link(label, prefix + href) for label, href in (
-        ("Timelines", "index.html#timelines"), ("Validation", "index.html#validation"),
+        ("Timelines", "index.html#timelines"), ("Cross-country", "index.html#cross-country"),
+        ("Validation", "index.html#validation"),
         ("Methods", "index.html#methods"),
     ))
     return f"""<!doctype html>
@@ -168,7 +169,22 @@ def validation_table(rows, sources):
     return table(("Report", "Ledger extraction", "Report summary", "Report check", "IPEN database"), body)
 
 
-def home(timelines, validation, sources):
+def cross_country_section(matches):
+    groups = []
+    for match in matches:
+        dates = ", ".join(sorted({row["study_year"] for row in match["samples"]}))
+        title = f'{match["name"]} · {match["kind"].lower()} · {", ".join(match["countries"])}'
+        groups.append(f"""<details class="match"><summary>{esc(title)}</summary>
+<p class="sub">{esc(match["paint_type"])} · {esc(dates)} studies · {esc(match["match_status"])}</p>
+{sample_table(match["samples"])}</details>""")
+    return f"""<section class="wrap section" id="cross-country" aria-labelledby="cross-title">
+<div class="section-heading"><h2 id="cross-title">Across countries</h2>
+<p>Brands and manufacturers with samples above 90 ppm in at least two countries, grouped by paint type. This is a shared numerical benchmark. Purchase-time limits appear with each sample.</p></div>
+{"".join(groups) or "<p>No matches in the published dataset.</p>"}
+</section>"""
+
+
+def home(timelines, validation, sources, matches):
     cards = "".join(country_card(entry) for entry in timelines)
     audit = validation_table(validation, sources)
     squares = '<span class="square high"></span>' * 30 + '<span class="square"></span>' * 32
@@ -190,6 +206,7 @@ def home(timelines, validation, sources):
 <div class="section-heading"><h2 id="timeline-title">Law vs reality</h2>
 <p>Share of solvent-based household paint samples above each country’s eventual limit. Each study shows its own sample count. Legal comparisons apply only where the limit was in force for the sample.</p></div>
 <div class="country-grid">{cards}</div></section>
+{cross_country_section(matches)}
 <section class="wrap section" id="validation" aria-labelledby="validation-title">
 <div class="section-heading"><h2 id="validation-title">Validation</h2>
 <p>Compare extracted sample counts, results strictly above 90 ppm, and maximums with the published reports. The October 2024 IPEN database PDF is pending verification.</p></div>
@@ -211,8 +228,9 @@ def main():
     timelines = json.loads((DATA / "timelines.json").read_text(encoding="utf-8"))
     validation = read_csv(DATA / "validation.csv")
     sources = {row["report_id"]: row for row in read_csv(DATA / "source_manifest.csv")}
+    matches = json.loads((DATA / "cross_country.json").read_text(encoding="utf-8"))
     DOCS.mkdir(exist_ok=True)
-    (DOCS / "index.html").write_text(document("Lead Paint Ledger", home(timelines, validation, sources)), encoding="utf-8")
+    (DOCS / "index.html").write_text(document("Lead Paint Ledger", home(timelines, validation, sources, matches)), encoding="utf-8")
 
 
 if __name__ == "__main__":
