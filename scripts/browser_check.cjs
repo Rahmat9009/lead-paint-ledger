@@ -34,6 +34,92 @@ async function screenshot(p,name,fullPage=false) {
   fs.mkdirSync(screenDir,{recursive:true});
   await p.screenshot({path:path.join(screenDir,name+".png"), fullPage});
 }
+// These assertions are independent of the generator, including prefixes on brand pages.
+const primary = [
+  ["Explore","index.html"], ["Search Paints","search.html"], ["Database","database.html"],
+  ["Validation","validation.html"], ["Methodology","methods.html"]
+];
+const research = [
+  ["Timelines","comparisons.html#timelines"], ["Brands Across Countries","comparisons.html#cross-country"],
+  ["Label Claims vs Results","label-vs-lab.html"], ["Retest Priorities","retest-radar.html"]
+];
+
+async function current(p, label) {
+  const active = p.locator(".mast nav a[aria-current]");
+  await p.waitForFunction(text => document.querySelector(".mast nav a[aria-current]")?.textContent === text, label);
+  assert.deepEqual(await active.allTextContents(), [label]);
+}
+
+async function headerFits(p) {
+  const {links,box,used} = await p.locator(".mast").evaluate(header=>{
+    const bounds = el => {
+      const {left,top,right,bottom,width,height} = el.getBoundingClientRect();
+      return {left,top,right,bottom,width,height};
+    };
+    return {box:bounds(header), used:innerWidth,
+      links:[...header.querySelectorAll("a")].map(a=>({...bounds(a),label:a.textContent.trim()}))};
+  });
+  assert.equal(links.length,10);
+  assert.ok(box.height <= (used >= 768 ? 125 : 206), "Tall header at "+used);
+  for(const [i,a] of links.entries()) {
+    assert.ok(a.height>=24 && a.width>0 && a.left>=box.left-1 && a.right<=box.right+1 &&
+      a.bottom<=box.bottom+1 && a.top>=box.top-1, a.label+" clipped at "+used);
+    for(const other of links.slice(i+1)) {
+      assert.ok(a.right<=other.left || a.left>=other.right || a.bottom<=other.top || a.top>=other.bottom,
+        a.label+" overlaps "+other.label+" at "+used);
+    }
+  }
+}
+
+async function navigation(p) {
+  for (const [section,expected] of [["Primary",primary],["Research",research]]) {
+    const items = p.getByRole("navigation",{name:section}).getByRole("link");
+    assert.deepEqual(await items.evaluateAll(links=>links.map(a=>[a.textContent,a.getAttribute("href")])),expected);
+  }
+  for (const [label,route] of [...primary,...research]) {
+    const link = p.locator(".mast").getByRole("link",{name:label,exact:true});
+    await link.click({timeout:45000});
+    await p.waitForURL(new URL(route,base).href,{waitUntil:"load", timeout:45000});
+    await current(p,label);
+    assert.equal(await p.title(),label+" | Lead Paint Ledger");
+    if (label !== "Explore") {
+      const heading = route.includes("#") ? "#"+route.split("#")[1]+" .section-heading > :first-child" : "h1";
+      assert.equal(await p.locator(heading).first().innerText(),label);
+    }
+    await headerFits(p);
+    if (label==="Database") {
+      for(const file of ["screening.html","samples.csv","samples.json"]) {
+        for(const area of ["main","footer"]) assert.ok(await p.locator(area+' a[href="'+file+'"]').count());
+      }
+    }
+  }
+  // Old bookmarks must keep the query. Section changes should use the same document.
+  const legacy = new URL("index.html?country=India#cross-country",base);
+  await p.goto(legacy.href,{waitUntil:"commit"});
+  await p.waitForURL("**/comparisons.html?country=India#cross-country",{waitUntil:"load"});
+  await current(p,"Brands Across Countries");
+  const stamp = await p.evaluate(()=>performance.timeOrigin);
+  await p.locator(".research-nav").getByText("Timelines",{exact:true}).click();
+  await current(p,"Timelines");
+  assert.equal(new URL(p.url()).search,"?country=India");
+  assert.equal(await p.evaluate(()=>performance.timeOrigin),stamp);
+  await p.goBack();
+  await current(p,"Brands Across Countries");
+  assert.equal(await p.title(),"Brands Across Countries | Lead Paint Ledger");
+  await p.goForward();
+  await current(p,"Timelines");
+  for (const [hash, file, label] of [
+    ["india","comparisons","Timelines"], ["validation","validation","Validation"], ["methods","methods","Methodology"]
+  ]) {
+    await p.goto(new URL("index.html?country=India#"+hash,base).href, {waitUntil:"commit"});
+    await p.waitForURL("**/"+file+".html?country=India#"+hash, {waitUntil:"load"});
+    await current(p,label);
+  }
+  await p.locator(".wordmark").click();
+  await current(p,"Explore");
+  console.log("All nine navigation links, heading and title text, legacy bookmarks, same-page hashes and browser history passed.");
+}
+
 async function tests(b) {
   const p = await b.newPage({viewport:{width:1440,height:900}, reducedMotion:"reduce", hasTouch:true});
   observe(p);
@@ -90,10 +176,11 @@ async function tests(b) {
   await has("#result-count","1 matching sample");
   assert.equal(await one(visible).getAttribute("data-id"),"philippines-2023:PH-36");
   await has(visible,"78,000 ppm");
-  await has("nav a[aria-current]","Explore");
+  await current(p,"Search Paints");
   await go("");
+  await navigation(p);
   assert.equal(await country.inputValue(),"");
-  assert.deepEqual(await one("nav a").allTextContents(),["Explore","Database","Validation","Methods"]);
+  await current(p,"Explore");
   assert.equal(countries.length,7);
   assert.deepEqual(await one("#countries a").allTextContents(),countries);
   assert.deepEqual((await one("#country option").allTextContents()).slice(1),countries);
@@ -103,7 +190,8 @@ async function tests(b) {
   for(const [width,height] of sizes){
     await p.setViewportSize({width,height});
     await fits(p);
-    assert.equal(await one("nav a:visible").count(),4);
+    assert.equal(await one("nav a:visible").count(),9);
+    await headerFits(p);
     const r = await one(".primary").boundingBox();
     assert.ok(r.y+r.height <= height);
     const labels = await one(".atlas text").evaluateAll(texts=>texts.map(t=>{
@@ -245,7 +333,12 @@ async function tests(b) {
   await summary.click();
   await one(visible+' a[href^="brands/"]').first().click();
   await p.waitForURL("**/brands/*.html",{waitUntil:"load"});
-  await has("nav a[aria-current]","Database");
+  await current(p,"Database");
+  assert.equal(await one(".mast nav a[aria-current]").getAttribute("aria-current"),"location");
+  for (const [name,target] of [...primary,...research]) {
+    const link = one(".mast nav").getByRole("link",{name,exact:true});
+    assert.equal(await link.getAttribute("href"),"../"+target);
+  }
   await p.goBack();
   await has(visible,"118,417");
   assert.equal(await brand.inputValue(),"Spark");
@@ -377,16 +470,19 @@ async function tests(b) {
   await screenshot(p,"phone-result");
   for(const page of ["database","validation","methods","comparisons","label-vs-lab","screening","retest-radar"]){
     await go(page+".html");
-    await has("nav a[aria-current]",({validation:"Validation",methods:"Methods"})[page] || "Database");
+    await current(p, ({validation:"Validation",methods:"Methodology",comparisons:"Timelines",
+      "label-vs-lab":"Label Claims vs Results","retest-radar":"Retest Priorities"})[page] || "Database");
     for(const width of [390,320,768]){
       await p.setViewportSize({width,height:844});
       await fits(p);
+      await headerFits(p);
     }
   }
   const plain = await b.newPage({javaScriptEnabled:false});
   observe(plain);
   await plain.goto(new URL("search.html",base).href);
   assert.equal(await plain.locator(visible).count(),samples.length);
+  assert.equal(await plain.locator(".mast nav a:visible").count(),9);
   await plain.close();
   assert.deepEqual(errors,[]);
   console.log("Evidence, forms, history, tables, downloads, no-script fallback and responsive navigation passed. No page errors.");

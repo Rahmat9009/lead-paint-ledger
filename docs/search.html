@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="Dated lead paint sample results traced to the original NGO lab reports.">
-<title>Paint tests | Lead Paint Ledger</title>
+<title>Search Paints | Lead Paint Ledger</title>
 <link rel="icon" href="favicon.svg">
 <link rel="stylesheet" href="style.css">
 <script defer src="ledger.js"></script>
@@ -12,7 +12,8 @@
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-<header class="mast"><div class="wrap mast-inner">
+<header class="mast wrap">
+<div class="mast-inner">
 <a class="wordmark" href="index.html"><svg class="mark" aria-hidden="true" viewBox="0 0 96 96">
       <path fill="#c43b23" d="M0 0H96V69L89 74 90 79 81 80 83 85 75 92 76 96H0Z"/>
       <path fill="#a4311e" d="M96 76V91L90 88 87 82ZM84 91 90 94 81 96Z"/>
@@ -24,11 +25,13 @@
       <path fill="#c43b23" d="M72.7 17H77.3L76.4 25H73.6ZM73 27H77V31H73Z"/>
     </svg>
 Lead Paint Ledger</a>
-<nav aria-label="Main"><a href="index.html">Explore</a><a href="database.html">Database</a><a href="validation.html">Validation</a><a href="methods.html">Methods</a></nav>
-</div></header>
+<nav aria-label="Primary" class="primary-nav"><a href="index.html">Explore</a><a href="search.html">Search Paints</a><a href="database.html">Database</a><a href="validation.html">Validation</a><a href="methods.html">Methodology</a></nav>
+</div>
+<nav aria-label="Research" class="research-nav"><a href="comparisons.html#timelines">Timelines</a><a href="comparisons.html#cross-country">Brands Across Countries</a><a href="label-vs-lab.html">Label Claims vs Results</a><a href="retest-radar.html">Retest Priorities</a></nav>
+</header>
 <main id="main">
 <section class="wrap section results">
-<h1 class="page-title">Paint test results</h1><p>Each result describes one sample. Companies may have reformulated since the test.</p>
+<h1 class="page-title">Search Paints</h1><p>Each result describes one sample. Companies may have reformulated since the test.</p>
 <form id="filters" role="search"><div class="lookup">
 <label for="country">Country of purchase<select name="country" id="country">
 <option value="">All countries</option><option>Bangladesh</option><option>India</option><option>Indonesia</option><option>Kenya</option><option>Nepal</option><option>Philippines</option><option>Sri Lanka</option></select></label>
@@ -49,7 +52,7 @@ Lead Paint Ledger</a>
 <button class="clear" type="reset">Clear filters</button></div></form>
 <p class="fine">This tool does not tell you whether paint in your home is safe. Old paint can only be checked by testing. ppm means parts per million. Shades are illustrative. Some PDF hosts require a browser check.</p>
 <div class="results-bar"><h2 id="result-count" tabindex="-1" aria-live="polite">1330 physical samples and 3 lab duplicates</h2>
-<a href="database.html">Full database</a></div>
+<a href="database.html">Database</a></div>
 <p id="latest" class="fine" hidden></p><p id="coverage" hidden></p>
 <div id="empty" hidden><p>These reports cover selected products and dates. A missing result tells us nothing about safety.</p>
 <p>Try a shorter brand name or another spelling. <a id="retry" href="search.html">Browse all tested paints</a></p></div>
@@ -24064,9 +24067,8 @@ Varnish</dd>
 </section>
 </main>
 <footer class="footer"><div class="wrap links">
-<a href="search.html">Search paints</a><a href="comparisons.html">Compare studies</a>
-<a href="label-vs-lab.html">Label vs Lab</a><a href="retest-radar.html">Re-test radar</a>
-<a href="screening.html">XRF screening</a><a href="samples.csv">Download CSV</a>
+<a href="search.html">Search Paints</a><a href="comparisons.html#timelines">Timelines</a><a href="comparisons.html#cross-country">Brands Across Countries</a><a href="label-vs-lab.html">Label Claims vs Results</a><a href="retest-radar.html">Retest Priorities</a><a href="screening.html">XRF screening</a>
+<a href="samples.csv">Download CSV</a><a href="samples.json">Download JSON</a>
 <a href="https://github.com/Rahmat9009/lead-paint-ledger">Source code and data</a></div></footer>
 </body>
 </html>

@@ -10,16 +10,26 @@
     return node;
   }
   const path = location.pathname.split("/").pop() || "index.html";
-  const section = {
-    "search.html": "index.html", "comparisons.html": "database.html",
-    "label-vs-lab.html": "database.html", "retest-radar.html": "database.html",
-    "screening.html": "database.html"
-  };
-  const active = location.pathname.includes("/brands/") ? "database.html" : section[path] || path;
-  for (const a of all(".mast nav a")) {
-    if (a.getAttribute("href").split("/").pop() === active)
-      a.setAttribute("aria-current", active === path ? "page" : "location");
+  const header = $(".mast");
+  const links = all("nav a", header);
+  // Resolve relative paths in the browser, including ../ links on brand pages.
+  const currentPath = location.pathname.endsWith("/") ? $(".wordmark", header).pathname : location.pathname;
+  const here = links.filter(a => a.pathname === currentPath);
+  const parent = header.dataset.parent && new URL(header.dataset.parent, location.href).pathname;
+  function markCurrent() {
+    for (const a of links) a.removeAttribute("aria-current");
+    const active = here.find(a => a.hash === location.hash) || here[0] || links.find(a => a.pathname === parent);
+    if (!active) return;
+    active.setAttribute("aria-current", active.hash || parent ? "location" : "page");
+    if (active.hash) {
+      // Country anchors belong to Timelines, the first section of the shared page.
+      document.title = active.textContent + " | Lead Paint Ledger";
+      for (const a of here) a.search = location.search;
+    }
   }
+  markCurrent();
+  window.addEventListener("hashchange", markCurrent);
+  window.addEventListener("pageshow", markCurrent);
 
   function controls(parent) {
     const bar = document.createElement("div");

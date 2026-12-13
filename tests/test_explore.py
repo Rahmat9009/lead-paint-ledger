@@ -2,7 +2,7 @@
 from html.parser import HTMLParser
 from pathlib import Path
 
-from pipeline import explore
+from pipeline import explore, navigation
 from pipeline.common import DATA, read_csv
 
 
@@ -67,6 +67,15 @@ def test_every_page_uses_shared_identity():
         source = page.read_text(encoding="utf8")
         prefix = "../" if page.parent.name == "brands" else ""
         assert mark in source, page
+        header = source.split("<header", 1)[1].split("</header>", 1)[0]
+        footer = source.split("<footer", 1)[1].split("</footer>", 1)[0]
+        for label, items in (("Primary", navigation.PRIMARY), ("Research", navigation.RESEARCH)):
+            group = header.split(f'<nav aria-label="{label}"', 1)[1].split("</nav>", 1)[0]
+            assert group.split(">", 1)[1] == "".join(item.link(prefix) for item in items), page
+        for item in (navigation.SEARCH, *navigation.RESEARCH, navigation.SCREENING):
+            assert item.link(prefix) in footer, page
+        for fmt in ("csv", "json"):
+            assert f'href="{prefix}samples.{fmt}"' in footer, page
         for asset in ("style.css", "ledger.js", "favicon.svg"):
             assert f'"{prefix}{asset}"' in source, (page, asset)
 

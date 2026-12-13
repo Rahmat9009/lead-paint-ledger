@@ -7,6 +7,7 @@ from pathlib import Path
 import re
 from urllib.parse import urlencode
 
+from pipeline import navigation as nav
 from pipeline.analyze import label_vs_lab
 
 
@@ -15,7 +16,7 @@ def countries(samples):
 
 
 def route(**query):
-    return "search.html?" + esc(urlencode(query))
+    return nav.SEARCH.href + "?" + esc(urlencode(query))
 
 
 # Interpret only recognisable colour families. The names in the reports are
@@ -183,11 +184,11 @@ def overview(samples, country):
             body += f" {unresolved} unresolved."
     return f"""<div data-overview="{esc(country)}" hidden>
 <h2>{esc(country)} · {year}</h2><p>{body}</p>
-<a href="{route(country=country)}">See all {len(rows)} samples in {esc(country)}</a> · <a href="comparisons.html#{country.lower().replace(' ', '-')}">Study context</a></div>"""
+<a href="{route(country=country)}">See all {len(rows)} samples in {esc(country)}</a> · <a href="{nav.TIMELINES.file}#{country.lower().replace(' ', '-')}">Study context</a></div>"""
 
 
 def problem(samples):
-    """Keep the opening comparison tied to the same rows as Label vs Lab."""
+    """Keep the opening comparison tied to the same rows as the label claims view."""
     report = "philippines-2023"
     rows = [s for s in label_vs_lab(samples) if s["report_id"] == report
             and s["paint_type"] == "spray" and s["label_claim"] in {"Lead Free", "No Pb"}]
@@ -202,7 +203,7 @@ def problem(samples):
     limit = esc(highest["limit_in_force_ppm"])
     reading = f'{Decimal(highest["lead_ppm"]):,f}'
     return f"""<p class="problem"><a class="health-source" href="https://www.who.int/news-room/fact-sheets/detail/lead-poisoning-and-health">Lead in paint</a> can harm a child’s developing brain.
-<span id="study-example">In a {year} study in the Philippines, <a href="label-vs-lab.html?q={report}">{count} spray paint {noun}</a> labelled as lead&#8209;free exceeded the {limit}&nbsp;ppm limit. One measured <a class="finding" href="{route(sample=highest['sample_id'])}" title="{reading} parts per million of lead">{reading}&nbsp;ppm</a>.</span>
+<span id="study-example">In a {year} study in the Philippines, <a href="{nav.CLAIMS.href}?q={report}">{count} spray paint {noun}</a> labelled as lead&#8209;free exceeded the {limit}&nbsp;ppm limit. One measured <a class="finding" href="{route(sample=highest['sample_id'])}" title="{reading} parts per million of lead">{reading}&nbsp;ppm</a>.</span>
 <span id="study-guide" hidden>Search for a brand or browse the tests in this country. Each result links to the study that reported it.</span></p>"""
 
 
@@ -218,8 +219,8 @@ def home(samples):
 <section class="hero" id="explore">
 <div class="intro"><h1>Was your paint tested for lead?</h1>
 {problem(samples)}
-<form action="search.html" role="search">{search_fields(samples)}</form>
-<a id="browse" href="search.html">Browse all tested paints</a></div>
+<form action="{nav.SEARCH.href}" role="search">{search_fields(samples)}</form>
+<a id="browse" href="{nav.SEARCH.href}">Browse all tested paints</a></div>
 <figure class="atlas">{atlas}
 <figcaption id="overview" aria-live="polite">
 <div data-overview="">Choose a shaded country. Unshaded countries have no records here.</div>
@@ -229,6 +230,6 @@ def home(samples):
 <section id="countries"><h2>Explore by country</h2>
 <p>{total:,} physical samples from {reports} reports. Each test describes a single sample. These studies cannot establish national rates or the safety of paint in your home.</p>
 <div class="links">{links}</div></section>
-<noscript>Use the country links or <a href="database.html">browse the database</a>. Without JavaScript all rows are shown.
-<a href="comparisons.html">Timelines</a> · <a href="comparisons.html#cross-country">Across countries</a></noscript>
+<noscript>Use the country links or browse the {nav.DATABASE.link()}. Without JavaScript all rows are shown.
+{nav.TIMELINES.link()} · {nav.CROSS_COUNTRY.link()}</noscript>
 </div>"""

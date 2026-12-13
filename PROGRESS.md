@@ -1,5 +1,9 @@
 # Progress
 
+## Research navigation
+
+The shared header exposes five primary links and four direct research links on every page. Both comparison sections keep their original anchors. Search Paints has its own active link, and brand pages and XRF screening remain under Database. The homepage and logo from `40435d9` are preserved.
+
 ## Homepage and shared design
 
 The homepage now explains why lead in paint matters and links a 2023 Philippine finding to the five label claims and the PH-36 lab result. All pages share the revised Pb mark, neutral palette and red navigation accents. This builds on `bea55b2`. The [two outstanding source files](TODO_DOWNLOADS.md) remain unchanged.

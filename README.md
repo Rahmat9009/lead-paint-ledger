@@ -13,7 +13,7 @@
 
 Lead Paint Ledger records dated paint samples from NGO lab reports. Each sample points to the original PDF page and is compared with the legal limit in force at purchase for its paint type where the evidence supports that comparison.
 
-[Open the live ledger](https://rahmat9009.github.io/lead-paint-ledger/) · [Search samples](https://rahmat9009.github.io/lead-paint-ledger/search.html) · [CSV](docs/samples.csv) · [JSON](docs/samples.json)
+[Open the live ledger](https://rahmat9009.github.io/lead-paint-ledger/) · [Search Paints](https://rahmat9009.github.io/lead-paint-ledger/search.html) · [CSV](docs/samples.csv) · [JSON](docs/samples.json)
 
 ## After the headlines
 
@@ -48,17 +48,17 @@ Several public resources already track lead in paint and overlap with parts of t
 
 [Explore](docs/index.html) opens with all countries. Select the map or list, use the country menu, or enter a country in the brand field. A dated example comes from a named physical sample above the applicable limit or a stated benchmark. Examples illustrate individual tests. Open **Test details** for the lab, purchase period, original wording, applicable rules and any report-linked history. Swatches illustrate reported shade names. Colours never encode risk.
 
-[Database](docs/database.html) keeps a brand-only filter, sample IDs, additional filters, all rows and downloads. [Study comparisons](docs/comparisons.html) separates coverage from the five dated legal timelines. [Validation](docs/validation.html) records differences with the original reports. [Methods](docs/methods.html) explains coverage and uncertainty. Without JavaScript the static result pages retain all rows and source links.
+[Database](docs/database.html) keeps a brand-only filter, sample IDs, additional filters, all rows and downloads. [Timelines](docs/comparisons.html#timelines) separates coverage from the five dated legal timelines. [Brands Across Countries](docs/comparisons.html#cross-country) shows multi-country records. [Validation](docs/validation.html) records differences with the original reports. [Methodology](docs/methods.html) explains coverage and uncertainty. Without JavaScript the static result pages retain all rows and source links.
 
 ## How it works
 
 We extract rows directly from the original lab-test PDFs, keeping their raw measurements and PDF page numbers. Brands are merged into one history only when both normalized brand name and normalized manufacturer are confirmed to match; unconfirmed same-name records stay on separate country/report-scoped pages linked by a visible “possible match — not confirmed” note, and anonymised brand labels (`Brand 1`, `Brand type A`) remain anonymised and unmatched. The comparison code uses paint type, purchase dates and documented phase-outs or stock transitions. Samples bought before a binding limit can be shown against the later numerical benchmark.
 
-**Label vs Lab** retains the original 17 qualitative examples above a binding limit and adds 11 Indonesian label observations and 19 numeric comparisons (6 exceed, 9 within, 4 inconclusive). Measurements cannot establish intent. [Evidence CSV](data/label_vs_lab.csv)
+**Label Claims vs Results** retains the original 17 qualitative examples above a binding limit and adds 11 Indonesian label observations and 19 numeric comparisons (6 exceed, 9 within, 4 inconclusive). Measurements cannot establish intent. [Evidence CSV](data/label_vs_lab.csv)
 
 **Product histories** link six Indian and ten Philippine products to previous results reported by the authors. An eleventh Philippine comparison has a conflicting code and is displayed separately. [History CSV](data/product_histories.csv)
 
-**Re-test radar** is a follow-up queue limited to this collection, tracking the latest report in this ledger for **520 country and recorded-name entries**. It lists **134 recorded names** whose latest report in this ledger had a sample above the binding limit in force at purchase, ordered oldest ledger report first, separately lists **203 recorded names** above 90 ppm before a law took effect with no later report in this ledger for that recorded name, and displays related recorded name variants (such as `Sinag Paint Aerosol` / `Sinag Spray Paint` / `Sinag`) together for review. [Re-test radar](https://rahmat9009.github.io/lead-paint-ledger/retest-radar.html) · [Radar data](data/retest_radar.json)
+**Retest Priorities** is a follow-up queue limited to this collection, tracking the latest report in this ledger for **520 country and recorded-name entries**. It lists **134 recorded names** whose latest report in this ledger had a sample above the binding limit in force at purchase, ordered oldest ledger report first, separately lists **203 recorded names** above 90 ppm before a law took effect with no later report in this ledger for that recorded name, and displays related recorded name variants (such as `Sinag Paint Aerosol` / `Sinag Spray Paint` / `Sinag`) together for review. [Retest Priorities](https://rahmat9009.github.io/lead-paint-ledger/retest-radar.html) · [Radar data](data/retest_radar.json)
 
 ## Validation results
 
