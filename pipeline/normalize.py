@@ -29,8 +29,7 @@ def manufacturer_key(value):
     name = clean(value).split(",", 1)[0]
     name = re.split(r"\b(?:plot|adm|estate)\b", name, flags=re.I)[0]
     key = name_key(name)
-    return re.sub(r"\b(?:pvt|private|co|company|ltd|limited|inc)\b[\s.]*$", "", key).strip() \
-        if key else ""
+    return re.sub(r"(?:\s+(?:pvt|private|co|company|ltd|limited|inc))+$", "", key)
 
 
 def measurement(raw, default=""):
@@ -83,7 +82,8 @@ def normalize():
             study = studies[row["report_id"], row["country"]]
             brand = clean(row["brand_raw"])
             maker = clean(row["manufacturer_raw"])
-            label = name_key(brand)
+            label = name_key(re.sub(r"\s+\((?:enamel decorative|enamel spray paint|spray paint)\)$",
+                                    "", brand, flags=re.I))
             mkey = manufacturer_key(maker)
             if label and mkey:
                 known[label].add(mkey)
@@ -92,11 +92,20 @@ def normalize():
             period = study["purchase_period"]
             if purchase:
                 start = end = period = purchase.isoformat()
+            elif row["purchase_raw"] == "May 2009":
+                start, end, period = "2009-05-01", "2009-05-31", "May 2009"
             elif row["report_id"] == "india-2018" and (floor := manufacture_floor(row["manufacture_raw"])):
                 start = floor.isoformat()
-            value, censored, bound = measurement(row["lead_ppm_raw"], study["censor_default_ppm"])
+            sample_code = re.sub(r"\s+", "", row["sample_code"]).upper()
+            raw_value = row["lead_ppm_raw"]
+            measured = raw_value
+            if row["report_id"] == "kenya-2017" and sample_code == "KEN-27" and raw_value == "97,00":
+                measured = "97,000"  # Page 19 identifies the same sample and gives the full value.
+            if row["report_id"] == "india-cse-2009" and sample_code in {"004", "008"} and raw_value == "0.00":
+                measured = "ND"  # Page 16 clarifies that these two readings are non-detects.
+            value, censored, bound = measurement(measured, study["censor_default_ppm"])
             samples.append({
-                "sample_id": row["report_id"] + ":" + re.sub(r"\s+", "", row["sample_code"]).upper(),
+                "sample_id": row["report_id"] + ":" + sample_code,
                 "report_id": row["report_id"], "country": row["country"], "study_year": report["year"],
                 "purchase_period": period, "purchase_start": start, "purchase_end": end,
                 "city": clean(row["city"]), "ngo": study["ngo"], "lab": study["lab"],

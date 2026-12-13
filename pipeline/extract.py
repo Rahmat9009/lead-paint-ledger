@@ -150,6 +150,89 @@ def nepal_2021(document):
                          label_claim=f"Lead-free: {claim}" if claim else "")
 
 
+def nepal_spray_2021(document):
+    for page, row in open_tables(document, (26,)):
+        code, city, maker, brand, colour, _, _, manufactured, _, claim, _, ppm = row
+        if re.fullmatch(r"NPL\s*\d+", code):
+            yield record(page, row, code, colour, ppm, country="Nepal", brand_raw=brand,
+                         manufacturer_raw=maker, city=city, manufacture_raw=manufactured,
+                         paint_type="spray", label_claim=f"Lead-related label: {claim}")
+
+
+def india_2025(document):
+    maker_by_brand = {re.sub(r"\s+", " ", row[2]): row[3]
+                      for _, row in tables(document, (21,), 6) if row[0].isdecimal()}
+    context = {row[0]: (page, row) for page, row in tables(document, range(28, 32), 9)
+               if row[0].startswith("IND-")}
+    for page, row in tables(document, range(31, 35), 7):
+        code, brand, colour, ppm, _, _, claim = row
+        if code.startswith("IND-"):
+            context_page, other = context.pop(code)
+            paint_type = "spray" if "spray" in brand.lower() else HOUSEHOLD
+            yield record(page, row, code, colour, ppm, country="India", brand_raw=brand,
+                         manufacturer_raw=maker_by_brand.get(re.sub(r"\s+", " ", brand), ""),
+                         manufacture_raw=other[5], purchase_raw=other[7], label_claim=claim,
+                         paint_type=paint_type, context_page=context_page,
+                         context_cells=json.dumps(other, ensure_ascii=False))
+    if context:
+        raise ValueError(f"Unmatched purchase records: {context.keys()}")
+
+
+def kenya_2017(document):
+    for number in (30, 31, 32):
+        page = document[number - 1]
+        words = page.get_text("words")
+        anchors = sorted(w[1] for w in words if w[0] < 80 and re.fullmatch(r"KEN-\d*", w[4]))
+        x = (36, 85, 148, 187, 237, 277, 334, 390)
+        for top, bottom in zip(anchors, anchors[1:] + [anchors[-1] + 30]):
+            row = []
+            for a, b in zip(x, x[1:]):
+                items = sorted((w for w in words if top - .5 <= w[1] < bottom - .5 and a <= w[0] < b),
+                               key=lambda w: (round(w[1]), w[0]))
+                row.append(" ".join(w[4] for w in items))
+            code, brand, colour, ppm, _, _, claim = row
+            if re.fullmatch(r"KEN-\s*\d+", code):
+                yield record(number, row, code, colour, ppm, country="Kenya", brand_raw=brand,
+                             city="Nairobi", label_claim=claim)
+
+
+def nepal_2010(document):
+    for page, row in tables(document, (19,), 9):
+        code, maker, brand, paint, ppm, colour, _, claim, _ = row
+        if re.fullmatch(r"NP\d+", code):
+            paint_type = {"Enamel": HOUSEHOLD, "Emulsion": "water-based"}.get(paint, paint)
+            yield record(page, row, code, colour, ppm, country="Nepal", brand_raw=brand,
+                         manufacturer_raw=maker, paint_type=paint_type, label_claim=claim)
+
+
+def india_cse_2009(document):
+    context = {}
+    for number, columns, indices in ((24, 13, (6, 9, 11)), (25, 10, (6, 8, 9)), (26, 14, (7, 10, 12))):
+        for page, row in tables(document, (number,), columns):
+            if re.fullmatch(r"\d{3}", row[1]):
+                fields = (6, 11, 13) if number == 26 and not row[0] else indices
+                context[row[1]] = (page, row, [row[i] for i in fields])
+    # Two rows cross missing PDF rulings on page 26. Read their metadata from the text layer.
+    for cells in (
+        ["25", "025", "Superlac", "Black", "200 mL", "Shalimar",
+         "Shalimar Paints Ltd, 13, Camac Street, Kolkata - 700017", "SL0037", "Apr- 2008", ""],
+        ["26", "028", "Apcolite", "Deep orange", "1 L", "Asian Paints",
+         "Asian Paints Ltd., 6A, Shantinagar, Santacruz (E) Mumbai - 400055", "A 155", "Apr-09", "Purchased on May 2009"],
+    ):
+        context[cells[1]] = (26, cells, [cells[6], cells[8], cells[9]])
+    for page, row in tables(document, (27,), 9):
+        _, code, brand, colour, _, ppm, *_ = row
+        if re.fullmatch(r"\d{3}", code):
+            other_page, other, (maker, manufacture, label) = context.pop(code)
+            later = "Purchased on" in label
+            yield record(page, row, code, colour, ppm, country="India", brand_raw=brand,
+                         manufacturer_raw=maker, city="Delhi", manufacture_raw=manufacture,
+                         purchase_raw="May 2009" if later else "", label_claim="" if later else label,
+                         context_page=other_page, context_cells=json.dumps(other, ensure_ascii=False))
+    if context:
+        raise ValueError(f"Unmatched purchase records: {context.keys()}")
+
+
 PARSERS = {
     "global-2009": global_2009,
     "south-asia-2011": south_asia_2011,
@@ -158,6 +241,11 @@ PARSERS = {
     "india-2020": india_2020,
     "nepal-2021": nepal_2021,
     "sri-lanka-2015": sri_lanka_2015,
+    "nepal-spray-2021": nepal_spray_2021,
+    "india-2025": india_2025,
+    "kenya-2017": kenya_2017,
+    "nepal-2010": nepal_2010,
+    "india-cse-2009": india_cse_2009,
 }
 
 
