@@ -40,6 +40,15 @@ So what was actually on the shelves?
 
 Take [Spark yellow in India](https://rahmat9009.github.io/lead-paint-ledger/search.html?country=India&brand=Spark&colour=yellow). Toxics Link compared a **118,417 ppm** result from 2020 with a **53,000 ppm** result from 2023. The second reading was less than half the first, and still nearly 590 times the 90 ppm limit. The authors grouped the shades “G. Yellow” and “yellow” together. We kept both names so you can see exactly what they compared.[^spark]
 
+## Explore the ledger
+
+- **[Find a paint](https://rahmat9009.github.io/lead-paint-ledger/search.html).** Try `Ftalit` for one brand or `Indonesia` for all 101 samples. Open **Test details** for the purchase period, lab and evidence. The colour swatches illustrate the reported shades.
+- **[Explore the map](https://rahmat9009.github.io/lead-paint-ledger/#countries).** Choose Nepal and switch between the two 2021 studies. Open either study to see which paints went into its count.
+- **[Check a label](https://rahmat9009.github.io/lead-paint-ledger/label-vs-lab.html?q=PH-36).** Start with `PH-36` to see the words on the can beside the reading. Open **Details** for the lab, law and any manufacturer information the report provides.
+- **[Follow a country over time](https://rahmat9009.github.io/lead-paint-ledger/comparisons.html#timelines)** or [look for brands in multiple countries](https://rahmat9009.github.io/lead-paint-ledger/comparisons.html#cross-country). Check which matches have a confirmed manufacturer.
+- **[See which brands could use another test](https://rahmat9009.github.io/lead-paint-ledger/retest-radar.html).** The oldest results come first. Jump to [product histories](https://rahmat9009.github.io/lead-paint-ledger/retest-radar.html#histories) for repeat tests.
+- **[Browse the database](https://rahmat9009.github.io/lead-paint-ledger/database.html)** or download the full [CSV](https://rahmat9009.github.io/lead-paint-ledger/samples.csv) or [JSON](https://rahmat9009.github.io/lead-paint-ledger/samples.json). You can still read every row and follow the sources with JavaScript turned off.
+
 ## What already exists and how we differ
 
 There’s a lot of good work on lead paint. Which resource you reach for depends on what you’re trying to find out.
@@ -48,11 +57,24 @@ There’s a lot of good work on lead paint. Which resource you reach for depends
 | --- | --- |
 | Which countries have lead paint laws? | [Our World in Data](https://ourworldindata.org/lead-paint) maps legal controls around the world. |
 | How many samples exceeded a given level in a country study? | [IPEN](https://ipen-china.org/projects/eliminating-lead-paint/ipen-research) summarises study sizes, lead levels and the shares above 90, 600 and 10,000 ppm. |
-| Have researchers gone back and tested paints again? | LEEP publishes [individual results in Peru](https://leadelimination.org/paint-study-in-peru/#appendix) and follow-up studies in [Ghana](https://leadelimination.org/news/update-on-lead-paint-in-ghana) and [Malawi](https://leadelimination.org/news/malawi-follow-up-study). Some use codes such as “Brand C”. |
+| Have researchers gone back and tested paints again? | The Lead Exposure Elimination Project (LEEP) publishes [individual results in Peru](https://leadelimination.org/paint-study-in-peru/#appendix) and follow-up results for [Ghana](https://leadelimination.org/news/2025-in-review-advancing-lead-elimination-at-scale) and [Malawi](https://leadelimination.org/news/malawi-follow-up-study). Some reports use codes such as “Brand C”. |
 | Where else have products been tested for lead? | [Detect Lead](https://detectlead.com/pages/lead-database-paint) lists 599 measurements for 500 paint products. [Pure Earth](https://www.nature.com/articles/s41598-024-59519-0) screened 5,007 consumer products across 25 countries. |
 | **Did this paint match its label and meet the law at the time?** | **[Lead Paint Ledger](https://rahmat9009.github.io/lead-paint-ledger/search.html)** brings the sample, label, purchase date, applicable rule and original page together. You can follow a product across reports when the evidence supports a match. |
 
 To find the Spark comparison, you could track down **page 24 of a 2025 report** about tests from **2023**. Or you could type [Spark](https://rahmat9009.github.io/lead-paint-ledger/search.html?brand=Spark) and open **Test details**.[^spark]
+
+## The case for testing again
+
+Say you have enough money to test ten cans of paint. **Which ten would you buy?**
+
+We’d start with the [134 entries on the Ledger’s retest list](https://rahmat9009.github.io/lead-paint-ledger/retest-radar.html#shortlist). For each brand and country on that list, the latest study we found had at least one sample above the legal limit. A local team could use the original report to look for a newer batch of the same paint in the same shade.
+
+Two examples from outside the Ledger show what can happen when researchers share the results with manufacturers and go back to the shops.
+
+- **Ghana.** In 2023, 6 of 59 samples exceeded 90 ppm. Two manufacturers made four of those paints. After seeing the results, both told LEEP they’d switched to lead-free formulas.[^ghana] In its 2025 review, LEEP reported that lead paint’s estimated market share in Ghana had fallen by **more than half**.[^leep-review]
+- **Malawi.** LEEP helped manufacturers find lead-free pigments. A red paint sample from “Brand C” measured **17,000 ppm in 2021**. When LEEP and the Malawi Bureau of Standards tested red paint from that brand again in 2023, the lab reported **below 60 ppm**.[^malawi]
+
+The benefit can reach well beyond those ten cans. Replacing a lead pigment can reduce the lead in every batch made with the new formula. A public record of repeat tests gives manufacturers a way to show progress and regulators a way to see which paints still need attention.
 
 ## What we found
 
@@ -72,15 +94,6 @@ Each fraction describes the paints tested in one study. The mix of brands and pa
 - **Indonesia.** We show all 101 solvent-based household paints, 77.23% of which exceeded 90 ppm. We use 90 ppm as a benchmark because we couldn’t verify a binding limit for these samples.[^indonesia]
 - **Across countries.** Reports identified Kansai Nerolac Paints as the manufacturer of household paints above 90 ppm in India in 2009 and Nepal in 2011. We also found the names Brolac, Galaxy, Glory and Ujala in more than one country. Without enough manufacturer evidence, we flag those as possible matches and keep their records separate.[^cross]
 - **Screening and lab tests.** In a separate Philippine study, a lab confirmed **85 of 100** imported spray paints screened in 2020–2022 were above 90 ppm. Only the 85 lab results enter the Ledger. We keep [175 Pure Earth XRF screening records](https://rahmat9009.github.io/lead-paint-ledger/screening.html) separate from all lab totals and comparisons.[^screening]
-
-## Explore the ledger
-
-- **[Find a paint](https://rahmat9009.github.io/lead-paint-ledger/search.html).** Try `Ftalit` for one brand or `Indonesia` for all 101 samples. Open **Test details** for the purchase period, lab and evidence. The colour swatches illustrate the reported shades.
-- **[Explore the map](https://rahmat9009.github.io/lead-paint-ledger/#countries).** Choose Nepal and switch between the two 2021 studies. Open either study to see which paints went into its count.
-- **[Check a label](https://rahmat9009.github.io/lead-paint-ledger/label-vs-lab.html?q=PH-36).** Start with `PH-36` to see the words on the can beside the reading. Open **Details** for the lab, law and any manufacturer information the report provides.
-- **[Follow a country over time](https://rahmat9009.github.io/lead-paint-ledger/comparisons.html#timelines)** or [look for brands in multiple countries](https://rahmat9009.github.io/lead-paint-ledger/comparisons.html#cross-country). Check which matches have a confirmed manufacturer.
-- **[See which brands could use another test](https://rahmat9009.github.io/lead-paint-ledger/retest-radar.html).** The oldest results come first. Jump to [product histories](https://rahmat9009.github.io/lead-paint-ledger/retest-radar.html#histories) for repeat tests.
-- **[Browse the database](https://rahmat9009.github.io/lead-paint-ledger/database.html)** or download the full [CSV](https://rahmat9009.github.io/lead-paint-ledger/samples.csv) or [JSON](https://rahmat9009.github.io/lead-paint-ledger/samples.json). You can still read every row and follow the sources with JavaScript turned off.
 
 ## How it works
 
@@ -164,6 +177,9 @@ The team built the ledger and its extracts during the Blind Spot Hackathon (12�
 [^philippines-news]: EcoWaste Coalition via Pressenza, [monitoring paints sold in the Philippines](https://www.pressenza.com/2023/10/despite-progress-made-study-finds-some-leaded-paints-still-sold-in-the-philippine-market/), 21 October 2023. [Five label comparisons](https://rahmat9009.github.io/lead-paint-ledger/label-vs-lab.html?q=philippines-2023).
 [^bangladesh-news]: *bdnews24.com*, [Bangladesh paint survey](https://bdnews24.com/bangladesh/ea7ba66bd167), 29 October 2025. ESDO, [Colors of Concern, pp. 56–60](https://esdo.org/wp-content/uploads/2026/10/Colors-of-Concern.pdf#page=56).
 [^spark]: Toxics Link, [product comparisons, Table 2, p. 24](https://toxicslink.org/wp-content/uploads/2025/06/Lead%20in%20Paint%20-%20May%202025%20%281%29.pdf#page=24). See [TL-30, p. 15](https://toxicslink.org/wp-content/uploads/2022/08/How%20safe%20is%20your%20paint.pdf#page=15) and [IND-434, p. 33](https://toxicslink.org/wp-content/uploads/2025/06/Lead%20in%20Paint%20-%20May%202025%20%281%29.pdf#page=33).
+[^ghana]: Lead Exposure Elimination Project, [Update on lead paint in Ghana](https://leadelimination.org/news/update-on-lead-paint-in-ghana), 1 July 2024. The team bought the samples in Accra and Kumasi in April 2023.
+[^leep-review]: LEEP, [2025 in Review](https://leadelimination.org/news/2025-in-review-advancing-lead-elimination-at-scale). The Ghana follow-up estimated how much of the market lead paint accounted for. The 2023 figure of 6 in 59 describes only the samples tested.
+[^malawi]: LEEP and the Malawi Bureau of Standards, [Malawi follow-up study results](https://leadelimination.org/news/malawi-follow-up-study), 14 December 2023. See the red “Brand C” samples in the appendix. The lab’s reporting limit was 60 ppm.
 [^india]: India · Toxics Link, [2019, p. 20](https://toxicslink.org/wp-content/uploads/2026/05/Lead_in_Paints%20in%20India%202019-6.pdf#page=20), [2020, pp. 13–15](https://toxicslink.org/wp-content/uploads/2022/08/How%20safe%20is%20your%20paint.pdf#page=13) and [2025, pp. 28–34](https://toxicslink.org/wp-content/uploads/2025/06/Lead%20in%20Paint%20-%20May%202025%20%281%29.pdf#page=28). [All 10 studies](https://rahmat9009.github.io/lead-paint-ledger/comparisons.html#india).
 [^nepal]: Nepal · [2010, p. 19](https://elibrary.nhrc.gov.np/bitstream/20.500.14356/709/1/680_Study%20of%20Lead%20in%20Paint%20in%20Nepal%202010.pdf#page=19), [2011, pp. 31–33](https://toxicslink.org/wp-content/uploads/2022/08/Double_Standard_Lead_Paint_29_June_2011.pdf#page=31) and CEPHED’s two 2021 reports on [household paint, pp. 10–11](https://cephed.org.np/wp-content/uploads/2021/10/Compliance-Monitoring-of-Lead-Paint-Standard-in-Nepal-Print-FIle-NEW-FILE.pdf#page=10) and [spray paint, p. 26](https://cephed.org.np/wp-content/uploads/2021/10/Study-of-Lead-in-Spray-Paints-Nepal-PRINT-File-NEW-file.pdf#page=26).
 [^sri-lanka]: Sri Lanka · [2009, p. 14](https://toxicslink.org/wp-content/uploads/2022/08/Lead_in_PaintsReport_Global_Report_mail.pdf#page=14), [2015, pp. 27–32](https://news.ejustice.lk/wp-content/uploads/2021/09/National-Report-Lead-in-New-Enamel-Household-Paints-in-Sri-Lanka-2015.pdf#page=27) and [2021, pp. 17–18](https://ipen.org/sites/default/files/documents/2021_lead_report_cej_oki_joint_study_0.pdf#page=17). The 2015 report withheld brand names. Its results table omits sample SRL-250, so that reading remains unknown.
