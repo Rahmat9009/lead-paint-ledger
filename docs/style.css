@@ -47,28 +47,45 @@ button:disabled{color:var(--quiet);cursor:default}
 .sub,.fine,small,.coverage,#coverage{display:block;color:var(--quiet);font-size:14px;font-weight:400;letter-spacing:0;line-height:1.45}
 .sub{margin-top:4px}
 
-/* One line of navigation and a single, fixed study example. */
+/* Primary destinations stay visible, other research pages open in place. */
 .mast-inner{border-bottom:1px solid var(--ink)}
-nav{gap:clamp(22px,3vw,46px)}
+nav{gap:clamp(18px,2.5vw,36px)}
 nav a{padding:10px 0;white-space:nowrap}
 .cross-link a[aria-current],footer a[aria-current],nav a[aria-current],nav a:hover,nav a:focus-visible{color:var(--oxide);text-decoration:underline;text-underline-offset:6px}
-.labels-link span+span{display:none}
+.compact{display:none}
+.more{position:relative}
+.more summary{display:grid;place-items:center;list-style:none;width:40px;height:44px}
+.more summary::-webkit-details-marker{display:none}
+.more[open] summary,.more summary:hover,.more:has([aria-current]) summary{color:var(--oxide)}
+.more-links{position:absolute;right:0;top:calc(100% + 6px);width:min(310px,100vw - 2 * var(--gutter));padding:4px 18px;background:var(--paper);border:1px solid var(--ink);z-index:12;font-size:16px}
+.more-links a{display:block;white-space:normal}
+.more-links a+a{border-top:1px solid var(--rule)}
+
+/* The chart and search are independent. Keep the carousel height stable. */
 .hero{display:grid;grid-template-columns:52% 1fr;gap:7%;align-items:center;padding:clamp(32px,3.6vw,54px) 0}
-.finding h1{margin:16px 0;font-size:clamp(42px,4.3vw,62px);text-wrap:pretty}
-.finding h1 span,.story-copy strong{color:var(--oxide);white-space:nowrap}
+#studies{min-width:0}
+#studies:not(.interactive) .finding+.finding{display:none}
+.study-slides{display:grid}
+.study-controls{margin-top:6px}
+.finding{min-width:0;align-self:stretch;display:flex;flex-direction:column}
+.finding h2{margin:12px 0 16px;font-size:clamp(42px,4.3vw,62px);letter-spacing:-.055em;text-wrap:pretty}
+.finding h2 span,.story-copy strong{color:var(--oxide);white-space:nowrap}
 .finding .lead{font-size:clamp(16px,1.3vw,19px)}
-.finding .eyebrow{color:var(--oxide);font-weight:500}
-.marks{display:grid;grid-template-columns:repeat(var(--count),1fr);gap:clamp(2px,.24vw,4px);height:44px;margin:23px 0 12px}
+.finding .eyebrow{color:var(--oxide);font-weight:500;flex-wrap:nowrap}
+.marks{display:grid;grid-template-columns:repeat(var(--count),minmax(0,1fr));gap:min(3px,calc(28% / var(--count)));height:44px;margin:23px 0 12px}
 .high{background:var(--oxide)}
+.low{background:#adada8}
 .hatch{background:repeating-linear-gradient(-45deg,#e8e7e1 0 3px,#9c9b96 3px 4.5px)}
 .mark-key,.chart-links{display:flex;flex-wrap:wrap;gap:8px 28px;font-size:15px}
 .mark-key span{display:flex;align-items:center;gap:8px}
 .mark-key i{width:12px;height:12px}
-.chart-links{margin-top:16px;justify-content:space-between;position:relative}
+.chart-links{margin-top:16px;justify-content:space-between;position:relative;padding-bottom:5px}
 .chart-links details{flex:1}
 .chart-links p{font-size:15px;margin-top:12px;color:var(--quiet);max-width:43ch}
 .chart-links a{align-self:flex-start}
-.intro h2{font-size:clamp(25px,2.35vw,34px);margin-bottom:24px}
+.guide{color:var(--quiet);font-size:17px;line-height:1.45;margin-top:10px;text-wrap:pretty}
+.intro h2{font-size:clamp(25px,2.35vw,34px)}
+.intro .guide{font-size:16px;margin-bottom:20px}
 .hero .lookup{grid-template-columns:minmax(0,1fr) auto;gap:16px 10px}
 .hero .lookup>label{grid-column:1/-1}
 #countries{padding:34px 0 42px;border-top:1px solid var(--ink)}
@@ -83,9 +100,8 @@ nav a{padding:10px 0;white-space:nowrap}
 .cohort a,.all-country{display:inline-block;margin-top:8px}
 .cohort a{color:var(--oxide)}
 .all-country{font-size:14px;color:var(--quiet)}
-.stories .eyebrow{font-size:17px}
-.stories .eyebrow span{font-size:15px}
-@media(max-width:470px){.stories .eyebrow span{flex-basis:100%;border:0;padding-left:30px}}
+.story-heading{display:flex;align-items:center;flex-wrap:wrap;gap:10px 20px}
+.story-heading span{font-size:15px;color:var(--quiet);border-left:1px solid var(--rule);padding-left:20px}
 
 .lookup{display:grid;grid-template-columns:1fr 1.36fr auto;gap:14px;align-items:end}
 label{display:block;font-size:15px;font-weight:500;min-width:0}
@@ -118,7 +134,7 @@ select{appearance:none;background:#fff url("data:image/svg+xml,%3Csvg xmlns='htt
 .eyebrow:before{content:"";width:34px;height:2px;background:var(--oxide)}
 .eyebrow span{color:var(--quiet);border-left:1px solid var(--rule);padding-left:12px;font-size:14px}
 .feature{display:grid;grid-template-columns:46% 1fr;gap:5%;align-items:center;margin:8px 0 26px}
-.story-copy h2{font-size:clamp(38px,4vw,57px);letter-spacing:-.055em;max-width:13ch}
+.story-copy h3{font-size:clamp(38px,4vw,57px);letter-spacing:-.055em;max-width:13ch}
 .story-copy p:not(.fine){margin:18px 0;font-size:18px;max-width:43ch}
 .sources{font-size:16px;gap:12px 20px}
 .fine{margin-top:14px}
@@ -305,7 +321,7 @@ td details p{margin-block:10px}
   .eyebrow{gap:8px;flex-wrap:wrap;font-size:15px}
   .eyebrow:before{width:22px}
   .eyebrow span{padding-left:8px}
-  .story-copy h2{max-width:none;font-size:clamp(36px,8vw,46px)}
+  .story-copy h3{max-width:none;font-size:clamp(36px,8vw,46px)}
   .story-copy p:not(.fine){font-size:17px}
   .specimen{margin:18px auto 10px;max-width:420px}
   .choices legend{font-size:18px}
@@ -355,24 +371,24 @@ td details p{margin-block:10px}
 
 /* Linked headlines, set as text. Grid overlap reserves space for the tallest slide. */
 #headlines{border-top:1px solid var(--ink);padding:36px 0}
-.news-top,.news-controls{display:flex;align-items:center;justify-content:space-between;gap:12px}
-.news-controls button{border:0;padding:6px 10px;min-width:44px;font-size:24px}
-.news-controls button:hover:not(:disabled){background:transparent;color:var(--oxide)}
-.news-controls #play{font-size:15px;text-decoration:underline;text-underline-offset:4px;width:70px}
-#position{font-size:14px;white-space:nowrap}
-.news-intro{font-size:18px;max-width:76ch;margin:14px 0 26px}
-.slides{display:grid;margin-bottom:24px}
-.interactive .slides{overflow:hidden;touch-action:pan-y pinch-zoom}
+.carousel-controls{display:flex;align-items:center;justify-content:center;gap:6px}
+.carousel-controls button{border:0;padding:0;min-width:40px;font-size:24px;line-height:1}
+.carousel-controls button:hover:not(:disabled){background:transparent;color:var(--oxide)}
+.carousel-controls .position{font-size:14px;white-space:nowrap;text-align:center;min-width:38px}
+.news-controls{margin:12px auto 20px}
+.retest-link{text-align:center;margin:0 auto}
+.slides{display:grid;margin-top:24px}
+.interactive [data-track]{overflow:hidden;touch-action:pan-y pinch-zoom}
 .slide{display:grid;grid-template-columns:1.15fr 1fr;align-items:center;gap:6%;border-block:1px solid var(--rule)}
-.interactive .slide{grid-area:1/1}
-.slide[aria-hidden=true]{visibility:hidden;pointer-events:none}
+.interactive [data-track]>*{grid-area:1/1}
+[data-track]>[aria-hidden=true]{visibility:hidden;pointer-events:none}
 .clipping{background:#f1f0ea url("grain.svg");padding:clamp(20px,2.5vw,36px);align-self:stretch}
 .clipping h3{font:normal clamp(27px,2.5vw,37px)/1.09 Georgia,"Times New Roman",serif;letter-spacing:-.03em;margin:16px 0}
-.clipping h3 a{text-decoration:none}
-.clipping h3 a:hover{text-decoration:underline}
 .clipping p{color:#514e4a;font-size:14px}
 .clipping>a{display:inline-block;margin-top:12px;font-size:15px}
 .follow{padding:24px 16px 24px 0;font-size:18px}
+.news-result{font-size:clamp(24px,2.2vw,32px);letter-spacing:-.035em;margin:10px 0}
+.news-result strong{font-weight:500;color:var(--oxide);white-space:nowrap}
 .follow a{display:block;color:var(--oxide);font-size:clamp(22px,2vw,30px);letter-spacing:-.03em;line-height:1.26;margin-top:18px}
 .coverage-note{border-top:1px solid var(--rule);padding:24px 0 0;font-size:15px;color:var(--quiet);max-width:none}
 
@@ -388,47 +404,60 @@ td details p{margin-block:10px}
   .marks{height:35px}
   .atlas text{font-size:37px}
   .hero .primary{padding-inline:14px}
-  .news-top{flex-wrap:wrap}
+  .finding .eyebrow{font-size:15px;gap:7px}
+  .finding .eyebrow:before{width:18px}
 }
 @media(max-width:730px){
   .wordmark span{display:none}
   .mast-inner{padding:10px 0;gap:10px}
   nav{gap:clamp(12px,3vw,24px)}
   .hero,.atlas,.slide,.feature{display:block}
-  .hero{padding:25px 0}
-  .hero h1{font-size:clamp(34px,8.8vw,48px);margin:10px 0}
-  .marks{margin:14px 0 10px;gap:2px;height:32px}
+  .hero{padding:20px 0 25px}
+  .study-controls{margin-top:0}
+  .finding h2{font-size:clamp(34px,8.8vw,48px);margin:10px 0}
+  .marks{margin:14px 0 10px;height:32px}
   .mark-key{justify-content:space-between;column-gap:4px}
   .mark-key span{gap:5px}
   .mark-key i{width:9px;height:10px}
   .chart-links{margin-top:10px}
-  .intro{margin-top:22px;padding-top:20px;border-top:1px solid var(--rule)}
-  .intro h2{font-size:23px;margin-bottom:12px}
+  .intro{margin-top:6px;padding-top:15px;border-top:1px solid var(--rule)}
+  .intro h2{font-size:23px}
+  .intro .guide{font-size:15px;margin:6px 0 12px}
   .hero .lookup{gap:10px 8px}
   #countries,#headlines{padding:24px 0}
   .atlas{margin-top:18px}
   #overview{padding:0;margin-top:18px;border:0}
   #overview [data-overview=""] p:first-child{font-size:19px;max-width:none}
   #overview .study-select{font-size:16px}
-  .news-intro,.follow{font-size:16px}
-  .news-intro{margin:12px 0 20px}
-  .news-controls{gap:4px}
-  .news-top{row-gap:4px}
+  .guide,.follow{font-size:16px}
+  .slides{margin-top:18px}
+  .carousel-controls{gap:4px}
   .follow{padding:20px 6px 26px}
   .follow a{margin-top:12px}
   .clipping h3{font-size:26px}
 }
-@media(max-width:510px){
-  nav{font-size:14px;gap:12px}
+@media(max-width:535px){
+  nav{font-size:14px;gap:clamp(8px,2.8vw,15px)}
+  .mast{width:calc(100% - 24px)}
   .mark{width:36px;height:36px}
-  .labels-link span:first-child{display:none}
-  .labels-link span+span{display:inline}
+  .more summary{width:32px}
+  nav>a span:first-child{display:none}
+  nav>a .compact{display:inline}
+  .story-heading{display:block}
+  .story-heading span{display:block;padding:0;border:0;margin-top:8px;color:var(--oxide)}
   .atlas text{font-size:40px}
 }
-@media(max-width:364px){
-  .labels-link{display:none}
-  nav{gap:clamp(12px,5vw,18px)}
+@media(max-width:379px){
+  .mast{width:calc(100% - 16px)}
+  .mast-inner{gap:5px}
+  nav{gap:clamp(5px,2vw,8px);font-size:13px}
+  .mark{width:32px;height:32px}
+  .finding .eyebrow{font-size:14px;line-height:1.3}
+  .chart-links,.mark-key{font-size:13px;column-gap:8px}
   .atlas text{font-size:45px}
   .mark-key{letter-spacing:-.015em}
   .intro h2{font-size:21px}
+}
+@media(max-width:414px){
+  .finding .eyebrow:before{display:none}
 }

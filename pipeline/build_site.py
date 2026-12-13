@@ -54,9 +54,10 @@ def document(title, main, *, prefix="", script="", parent=None):
     def links(destinations):
         return "".join(page.link(prefix) for page in destinations)
 
+    short = {nav.SEARCH: "Search", nav.CLAIMS: "Labels"}
     primary = "".join(
-        page.link(prefix) if page != nav.CLAIMS else
-        f'<a class="labels-link" href="{prefix}{page.href}"><span>{page.label}</span><span>Labels</span></a>'
+        f'<a href="{prefix}{page.href}" aria-label="{page.label}"><span>{page.label}</span>'
+        f'<span class="compact">{short[page]}</span></a>' if page in short else page.link(prefix)
         for page in nav.PRIMARY
     )
     section = f' data-parent="{esc(prefix + parent.file)}"' if parent else ""
@@ -77,7 +78,11 @@ def document(title, main, *, prefix="", script="", parent=None):
 <header class="mast wrap"{section}>
 <div class="mast-inner">
 <a class="wordmark" href="{prefix}{nav.EXPLORE.href}" aria-label="Lead Paint Ledger home">{MARK}<span>Lead Paint Ledger</span></a>
-<nav aria-label="Primary">{primary}</nav>
+<nav aria-label="Primary">{primary}
+<details class="more"><summary aria-label="More pages" title="More pages">
+<svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" fill="currentColor">
+<circle cx="4" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="20" cy="12" r="2"/></svg>
+</summary><div class="more-links">{links(nav.MORE)}</div></details></nav>
 </div>
 </header>
 <main id="main">
@@ -107,7 +112,7 @@ def dated(s):
     if s["verified_test_year"]:
         return f'Tested {s["verified_test_year"]} · Report {s["study_year"]}'
     if s["report_id"] == "india-cse-2009":
-        return f'Collection cohort {s["test_year"]} · Study {s["study_year"]} · Test year unconfirmed'
+        return f'Collected {s["test_year"]} · Study {s["study_year"]} · Test year unconfirmed'
     return f'Study {s["study_year"]} · Test year unconfirmed'
 
 
@@ -121,7 +126,7 @@ def history_line(r):
     prior = r["prior_year"] + " · " + r["prior_ppm"] + " ppm"
     current = r["year"] + " · " + r["ppm"] + " ppm"
     older = link(prior, r["prior_url"]) if r["prior_url"] else esc(prior)
-    caveat = " Unresolved at 90 ppm." if r["above_90"] == "unknown" else ""
+    caveat = " Inconclusive at 90 ppm." if r["above_90"] == "unknown" else ""
     return (f'{older} → {link(current, r["latest_url"])} · '
             f'{link("Table 2, p. " + r["table_page"], r["table_url"])}'
             f'<span class="sub">{esc(r["note"] + caveat)}</span>')
@@ -143,8 +148,8 @@ def extra_evidence(s, *, expanded=False):
         if s["batch_note"]:
             parts.append(esc(s["batch_note"]))
     if s["report_id"] == "bangladesh-2025":
-        parts.append("The ledger assigns a row number because the report gives no sample IDs. "
-                     "Purchase date and coverage of these categories are unconfirmed.")
+        parts.append("We numbered the rows because the report gives no sample IDs. "
+                     "We couldn’t verify the purchase date or whether the law covered this paint type.")
     if s["report_id"] == "philippines-2023":
         parts.append(link("Alternate report · PDF p. " + s["source_page"],
                           s["source_url"].replace("-2_0.pdf", "-2.pdf")))
@@ -165,6 +170,31 @@ def extra_evidence(s, *, expanded=False):
     return f'<details><summary>{title}</summary>' + "".join(f"<p>{v}</p>" for v in parts) + "</details>"
 
 
+def rule_status(s):
+    return {
+        "before": "No binding limit in force at purchase",
+        "in force": "The limit was in force",
+        "unverified": "We couldn’t verify a binding limit",
+        "purchase date uncertain": "We couldn’t confirm the purchase date",
+        "transition eligibility uncertain": "We couldn’t tell whether the rule for older stock applied",
+    }.get(s["law_status"], s["law_status"])
+
+
+def sample_note(s, key):
+    raw = s[key]
+    return {
+        "Label data unavailable": "No label details in the report",
+        "No lead claim recorded by study": "The study recorded no claim about lead",
+        "Label present, wording unreported": "The report mentions a label but gives no wording",
+        "possible match — not confirmed": "Same name, maker unconfirmed",
+        "Bikram Sambat date, not converted": "Date shown in the original Bikram Sambat calendar",
+        "chronology conflict in source": "The dates in the report don’t line up",
+        "Table 10 covers 101 solvent-based samples out of 120 paints tested.": "Table 10 lists the 101 solvent-based household paints out of 120 tested.",
+        "Only 85 lab confirmations above 90 ppm are listed from 100 XRF screenings.": "Researchers screened 100 paints. The report lists the 85 the lab confirmed above 90 ppm.",
+        "Only the 68 above 90 ppm were listed out of 161 tested. The other 93 are aggregate only.": "Of 161 tested, the report lists only the 68 above 90 ppm. The other 93 count towards the total.",
+    }.get(raw, raw)
+
+
 def comparison(s):
     if s["lead_ppm"]:
         measured = ppm(s["lead_ppm"])
@@ -183,18 +213,16 @@ def comparison(s):
             if ref_rel == "censored_below" and s["limit_in_force_ppm"]:
                 measured += f" (below {ref_limit})"
         else:
-            measured = f'{s["lead_ppm_raw"]} (ND, bound unreported)' if s["lead_ppm_raw"] else "ND (bound unreported)"
+            measured = f'{s["lead_ppm_raw"]} (not detected, cutoff unknown)' if s["lead_ppm_raw"] else "Not detected, cutoff unknown"
     else:
         measured = s["lead_ppm_raw"] or "Unreported"
-    status = s["law_status"].capitalize()
-    if s["law_status"] == "before":
-        status = "No binding limit in force at purchase"
+    status = rule_status(s)
     if s["limit_in_force_ppm"]:
         status = {
             "true": "Measured above ",
             "false": "Measured at or below ",
-            "censored_below": "Censored below ",
-            "unknown": "Unresolved relative to ",
+            "censored_below": "Lab reported below ",
+            "unknown": "Inconclusive at ",
         }[s["above_limit"]]
         status += ppm(s["limit_in_force_ppm"])
     elif s.get("report_stated_limit_ppm"):
@@ -202,15 +230,13 @@ def comparison(s):
         prefix = {
             "true": "Measured above ",
             "false": "Measured at or below ",
-            "censored_below": "Censored below ",
-            "unknown": "Unresolved relative to ",
+            "censored_below": "Lab reported below ",
+            "unknown": "Inconclusive at ",
         }[rel]
         status = f'{prefix}{ppm(s["report_stated_limit_ppm"])} · {s["law_status"]}'
     if not s["limit_in_force_ppm"]:
         relation = {"true": "Above", "false": "At or below", "censored_below": "Below",
-                    "unknown": "Unresolved at"}[s["above_90"]]
-        if s["law_status"] == "unverified":
-            status = "Binding limit unverified"
+                    "unknown": "Inconclusive at"}[s["above_90"]]
         status += f" · {relation} 90 ppm benchmark"
     return measured, status
 
@@ -238,20 +264,20 @@ def sample_table(samples, outcome_heading="Result and comparison", *, search=Fal
             dup_note = f'<span class="sub">lab duplicate{f" of {esc(ref)}" if ref else ""}</span>'
         date_note_html = ""
         if s.get("date_note"):
-            raw_mfg = f' (mfg: {esc(s["manufacture_raw"])})' if s.get("manufacture_raw") else ""
-            date_note_html = f'<span class="sub">{esc(s["date_note"])}{raw_mfg}</span>'
+            raw_mfg = f' · Made {esc(s["manufacture_raw"])}' if s.get("manufacture_raw") else ""
+            date_note_html = f'<span class="sub">{esc(sample_note(s, "date_note"))}{raw_mfg}</span>'
         type_note = ""
         if s.get("paint_type_raw") and s["paint_type_raw"].casefold() != s["paint_type"].casefold():
             type_note = f'<span class="sub">{esc(s["paint_type_raw"])}</span>'
-        claim = link(s["label_claim"] or s["label_raw"], s["label_source_url"]) if s["label_source_url"] else esc(s["label_status"])
+        claim = link(s["label_claim"] or s["label_raw"], s["label_source_url"]) if s["label_source_url"] else esc(sample_note(s, "label_status"))
         if s["claim_verdict"]:
             claim += f'<span class="sub">{esc(s["claim_verdict"])}</span>'
         if s["coverage"]:
-            type_note += f'<span class="sub">{esc(s["coverage"])}</span>'
+            type_note += f'<span class="sub">{esc(sample_note(s, "coverage"))}</span>'
         body.append(f"""<tr{data}>
 <td><strong>{label}</strong>
 <span class="sub">{esc(s["manufacturer_raw"])}</span>
-{f'<span class="sub">{esc(s["match_note"])}</span>' if s["match_note"] else ""}</td>
+{f'<span class="sub">{esc(sample_note(s, "match_note"))}</span>' if s["match_note"] else ""}</td>
 <td>{esc(s["sample_id"])} · {esc(s["colour"] or "colour unreported")}<span class="sub">{esc(s["paint_type"])}</span>{type_note}{dup_note}</td>
 <td>{esc(place)}<span class="sub">{dated(s)}<br>{esc("Purchase · " + s["purchase_period"] if s["purchase_start"] or s["purchase_end"] else s["purchase_period"])}</span>{date_note_html}</td>
 <td>{esc(s["ngo"])}<span class="sub">Lab: {esc(s["lab"] or "unreported")}</span></td>
@@ -283,29 +309,30 @@ def study_row(study, limit):
     note = {
         "before": "Before the law · no binding limit in force at purchase",
         "after": "After the law",
-        "partly dated": "Some purchase dates unresolved",
-        "undated": "Purchase dates unresolved",
+        "partly dated": "Some purchase dates are unclear",
+        "undated": "Purchase dates are unclear",
     }[study["period"]]
     dates = study["reported_purchase"]
-    if legal_n:
+    if legal_n == n:
+        legal = f'<p class="sub">The {limit} ppm limit applied to all {n} samples.</p>'
+    elif legal_n:
         legal = (
-            f'<p class="sub">Binding comparison ({legal_n} samples): <b>{study["legal_above"]}</b> measured above {limit} ppm'
+            f'<p class="sub">The law covered {legal_n} samples · <b>{study["legal_above"]}</b> above {limit} ppm'
             f' · {study["legal_measured_below"]} measured at or below'
-            f' · {study["legal_censored_below"]} censored below'
-            f' · {study["legal_unknown"]} unresolved'
+            f' · {study["legal_censored_below"]} reported below'
+            f' · {study["legal_unknown"]} inconclusive'
         )
-        if legal_n != n:
-            legal += f' · limit applicability unresolved for {n - legal_n} samples'
+        legal += f' · We couldn’t confirm whether the limit applied to the other {n - legal_n}.'
         legal += "</p>"
     else:
         legal = ""
     details = ""
     if study["brands"]:
-        summary = f'View named brands · {len(study["brands"])} named brand records with samples above {limit} ppm'
+        summary = f'View named brands with samples above {limit} ppm ({len(study["brands"])})'
         rows = [sample for brand in study["brands"] for sample in brand["samples"]]
         details = f'<details><summary>{summary}</summary>{sample_table(rows)}</details>'
     if study["unnamed_above"]:
-        details += f'<p class="sub">The report leaves brands undisclosed for {study["unnamed_above"]} sample results above the limit.</p>'
+        details += f'<p class="sub">The report gives no brand for {study["unnamed_above"]} of the samples above {limit} ppm.</p>'
     unresolved_bar = f'<span class="unresolved" style="width: {100 * unknown / n:.2f}%"></span>' if unknown else ""
     # Highlight only studies fully under a binding 90 ppm limit.
     binding = int(bool(legal_n) and legal_n == n and str(limit) == "90")
@@ -314,7 +341,7 @@ def study_row(study, limit):
 <p class="sub">{esc(dates)}</p></div><span class="phase">{esc(note)}</span>
 <p class="study-total"><strong>{count}/{n}</strong> <span>{percent(count, n)} measured above</span></p></div>
 <div class="track" aria-hidden="true"><span style="width: {100 * count / n:.2f}%"></span><span class="below" style="width:{100 * measured_below / n}%"></span><span class="bound" style="width:{100 * censored_below / n}%"></span>{unresolved_bar}</div>
-<p class="sub">At {limit} ppm: {count} measured above · {measured_below} measured at or below · {censored_below} censored below · {unknown} unresolved</p>
+<p class="sub">{count} above {limit} ppm · {measured_below} at or below · {censored_below} reported below · {unknown} inconclusive</p>
 {legal}{details}</li>"""
 
 
@@ -327,23 +354,22 @@ def study_context(country, samples, laws):
                   law["source_url"] + "#page=" + law["source_page"].split("-")[0]) for law in rules]
     standard = next((law for law in rules if law["scope"] == "solvent-based home use"), None)
     if not standard:
-        return '<p>No binding limit verified for this study. The 90 ppm comparison is a benchmark only.</p>'
+        return '<p>No binding limit verified for this study. We use 90 ppm as a point of comparison.</p>'
     before = [s for s in rows if s["law_status"] == "before"]
     after = [s for s in rows if s["limit_in_force_ppm"]]
 
     def breakdown(group, prior=False):
         if not group:
-            return "No eligible samples"
+            return "No samples to compare"
         outcomes = [exceeds(s["lead_ppm"], s["censor_limit_ppm"], int(standard["limit_ppm"]))
                     if prior else s["above_limit"] for s in group]
         return (f'{len(group)} samples · {outcomes.count("true")} above · {outcomes.count("false")} at or below'
-                f' · {outcomes.count("censored_below")} censored below · {outcomes.count("unknown")} unresolved')
+                f' · {outcomes.count("censored_below")} reported below · {outcomes.count("unknown")} inconclusive')
 
-    return f"""<details class="context"><summary>Purchase-time comparisons and rules by paint type</summary>
-<p>Before the law, compared with the later {standard["limit_ppm"]} ppm household benchmark<br>{breakdown(before, True)}</p>
-<p>After the law, compared with applicable binding limits across paint types<br>{breakdown(after)}</p>
-<p class="sub">These groups exclude duplicates, unverified comparisons and the partial Bangladesh 2025 list.
-They include unnamed samples. Unresolved readings stay in the denominator.</p>
+    return f"""<details class="context"><summary>Which rules applied when the paint was bought?</summary>
+<p>Before the law, we used the later household limit of {standard["limit_ppm"]} ppm for comparison.<br>{breakdown(before, True)}</p>
+<p>After the law, we used the limit for each paint type.<br>{breakdown(after)}</p>
+<p class="sub">We count each can once, even if the brand is missing or the reading is inconclusive. We leave out uncertain legal comparisons and the partial 2025 list from Bangladesh.</p>
 <p>{"<br>".join(links)}</p></details>"""
 
 
@@ -357,9 +383,9 @@ def comparison_countries(timelines, samples):
         if country in by_country:
             blocks.append(country_card(by_country[country], context, browse))
         else:
-            note = ("The 2021 study lists 101 solvent-based samples in Table 10. "
-                    "78 measured above 90 ppm. The wider study covers 120 samples across types."
-                    if country == "Indonesia" else "No eligible post-law study in the ledger.")
+            note = ("In 2021, 78 of the 101 solvent-based household paints in Table 10 tested above 90 ppm. "
+                    "Including other paint types, the study found 88 of 120 above 90 ppm."
+                    if country == "Indonesia" else "We don’t have a study here that lets us compare results after the law took effect.")
             blocks.append(f'<section class="country" id="{esc(country.lower())}"><h3>{esc(country)}</h3>'
                           f'<p>{note}</p>{context}<p>{browse}</p></section>')
     return "".join(blocks)
@@ -369,7 +395,13 @@ def country_card(entry, context, browse):
     law, country = entry["law"], entry["country"]
     limit = law["limit_ppm"]
     law_url = f'{law["source_url"]}#page={law["source_page"].split("-")[0]}'
-    note = f'<p class="sub">{esc(entry["note"])}</p>' if entry.get("note") else ""
+    context_notes = {
+        "Bangladesh": "The 90 ppm limit took effect in September 2018 for household decorative and emulsion paints. The 2021 study also tested seven industrial and seven anti-corrosion paints. We left those out of these bars.",
+        "Philippines": "The 90 ppm limit took effect in 2017 for decorative paint and in 2020 for industrial paint. The 2023 bar covers nine decorative paints. The same study also found 5 of 17 industrial, 1 of 6 anti-corrosion and 12 of 14 spray paints above 90 ppm.",
+        "Sri Lanka": "The limit is 600 ppm for enamel and floor paints and 90 ppm for emulsion and toy paints. In 2021, all 13 enamel and four floor paints tested below 90 ppm. The five samples above 90 were all lacquers or anti-corrosion paints.",
+    }
+    note_text = context_notes.get(country, entry.get("note"))
+    note = f'<p class="sub">{esc(note_text)}</p>' if note_text else ""
     cards = "".join(study_row(study, limit) for study in entry["studies"])
     return f"""<article class="country" id="{country.lower().replace(" ", "-")}">
 <h3>{esc(country)} <small>{limit} ppm</small></h3>
@@ -384,18 +416,29 @@ def country_card(entry, context, browse):
 def check_result(row, *, ipen=False):
     status = row["ipen_check" if ipen else "report_check"]
     summaries = {
-        "global-2009": "15 of 33 gives 45.45%, about 0.05 percentage points above the printed 45.4%. Still unresolved.",
-        "south-asia-2011": "One fewer sample (3.74 percentage points lower). Page 32 includes a reading of exactly 90 ppm. We count only readings above 90 ppm.",
-        "india-2020": "29 of 32 gives 90.625%, 0.625 percentage points above the 90% on page 12. Still unresolved.",
-        "kenya-2017": "One fewer confirmed sample (2.33 percentage points lower). One result below 200 ppm cannot resolve 90 ppm. Still unresolved.",
+        "global-2009": "We counted 15 of 33 (45.45%). The report says 45.4%, about 0.05 percentage points less. Still unresolved.",
+        "south-asia-2011": "Page 32 counts one sample at exactly 90 ppm. We counted only those above 90, so we get 16 of 27 instead of 17. That’s 3.74 percentage points lower.",
+        "india-2020": "We agree on 29 of 32. That works out to 90.625%, or 0.625 percentage points more than the 90% on page 12. Still unresolved.",
+        "kenya-2017": "The report counts 35 above 90 ppm. We could confirm 34, a gap of 2.33 percentage points. One reading says only “below 200 ppm”. It could fall on either side of 90. Still unresolved.",
     }
     database = {
-        "india-2020": "Above 10,000 ppm, 19 of 32 gives 59.38%, 13.38 percentage points above IPEN. Still unresolved. IPEN rounds the maximum down by 62 ppm.",
+        "india-2020": "We counted 19 of 32 above 10,000 ppm (59.38%). That’s 13.38 percentage points above IPEN’s figure. Still unresolved. IPEN’s rounded maximum is 62 ppm lower.",
         "kenya-2017": "The confirmed share above 90 ppm is 2.33 percentage points lower than IPEN’s. Still unresolved.",
     }
     note = (database if ipen else summaries).get(row["report_id"])
-    result = f'<span class="status">{esc(status)}</span>'
-    if note and not status.startswith(("matches", "not ")):
+    state = "ok" if status.startswith("matches") else "skipped" if status.startswith("not ") else "diff"
+    label = {
+        "matches available fields": "Matches on the figures reported",
+        "matches": "Matches",
+        "not in Oct 2024 DB": "No entry in October 2024",
+        "not independently compared (subset)": "No separate check for this subset",
+        "% above 90": "Percentage differs",
+        "above 90, % above 90": "Count and percentage differ",
+        "differs (% above 90)": "Percentage differs",
+        "differs (% above 10,000, max)": "Percentage and highest reading differ",
+    }.get(status, status)
+    result = f'<span class="status {state}">{esc(label)}</span>'
+    if note and state == "diff":
         result += f'<span class="sub">{esc(note)}</span>'
     return result
 
@@ -404,11 +447,19 @@ def validation_table(rows, sources):
     body = []
     for r in rows:
         source = sources[r["report_id"]]
+        scope = {
+            "All": "All samples",
+            "Only rows above 90 listed (93 aggregate only)": "Only the 68 above 90 ppm have individual results",
+            "85 SGS-confirmed >90 ppm samples (of 100 XRF-screened)": "85 lab results from 100 screenings",
+            "17 physical samples (3 lab duplicates kept visible and excluded from totals)": "17 samples, three tested twice",
+            "Solvent-based home use only (Table 10)": "Household paints in Table 10",
+        }.get(r["scope"], r["scope"])
         page = r["report_pages"].split("-")[0].split(" ")[0]
         report_link = link(source["title"], source["url"] + "#page=" + page)
-        reported_above = r["report_above_90"] or "unreported"
+        reported_above = (f'{r["report_above_90"]} of {r["report_n"]} above 90 ppm'
+                          if r["report_above_90"] else f'{r["report_n"]} samples · No count given above 90 ppm')
         if r["report_percent_above_90"]:
-            reported_above += " · " + r["report_percent_above_90"] + "%"
+            reported_above += f' ({r["report_percent_above_90"]}%)'
         ipen = ""
         if r["ipen_n"]:
             ipen = (
@@ -417,20 +468,19 @@ def validation_table(rows, sources):
                 f' · {ppm(r["ipen_max_ppm"])} max (p. {r["ipen_page"]})'
             )
         if r["report_id"] == "bangladesh-2025":
-            body.append(f"""<tr id="check-{r["report_id"]}"><td>{report_link}<span class="sub">Bangladesh 2025 · {esc(r["scope"])}</span></td>
+            body.append(f"""<tr id="check-{r["report_id"]}"><td>{report_link}<span class="sub">Bangladesh 2025 · {esc(scope)}</span></td>
 <td>{r["extracted_n"]} listed · {r["extracted_above_90"]} above 90 ppm
-<span class="sub">{ppm(r["extracted_max_ppm"])} max · Excluded from pooled rates and brand rankings.</span></td>
+<span class="sub">{ppm(r["extracted_max_ppm"])} max · We left this partial list out of combined percentages and brand rankings.</span></td>
 <td>{r["report_above_90"]} of {r["report_n"]} above 90 ppm ({r["report_percent_above_90"]}%) · {ppm(r["report_max_ppm"])} max</td>
 <td>{check_result(r)}</td><td>{check_result(r, ipen=True)}</td></tr>""")
             continue
         body.append(f"""<tr id="check-{r["report_id"]}">
-<td>{report_link}<span class="sub">{esc(source["year"])} · {esc(r["scope"])}</span></td>
+<td>{report_link}<span class="sub">{esc(source["year"])} · {esc(scope)}</span></td>
 <td class="metrics"><b>{esc(r["extracted_n"])} samples</b><br>{esc(r["extracted_above_90"])} above 90 ppm
 <dl><dt>&gt;90 ppm</dt><dd>{esc(r["extracted_percent_above_90"])}%</dd><dt>&gt;600 ppm</dt><dd>{esc(r["extracted_percent_above_600"])}%</dd><dt>&gt;10,000 ppm</dt><dd>{esc(r["extracted_percent_above_10000"])}%</dd><dt>Max</dt><dd>{ppm(r["extracted_max_ppm"])}</dd></dl>
-<details><summary>Measurement counts</summary>{esc(r["extracted_n"])} samples · {esc(r["extracted_above_90"])} measured above 90 ppm
-<span class="sub">{esc(r["extracted_percent_above_90"])}% >90 · {esc(r["extracted_percent_above_600"])}% >600 · {esc(r["extracted_percent_above_10000"])}% >10,000 · {ppm(r["extracted_max_ppm"])} max</span>
-<span class="sub">At 90 ppm: {esc(r["extracted_above_90"])} measured above · {esc(r["extracted_measured_below_90"])} measured at or below · {esc(r["extracted_censored_below_90"])} censored below · {esc(r["extracted_unknown_at_90"])} unresolved</span></details></td>
-<td>{esc(r["report_n"])} samples · {esc(reported_above)} above 90 ppm<span class="sub">{ppm(r["report_max_ppm"])} max</span></td>
+<details><summary>Measurement counts</summary>
+<span class="sub">{esc(r["extracted_above_90"])} above 90 ppm · {esc(r["extracted_measured_below_90"])} measured at or below · {esc(r["extracted_censored_below_90"])} reported below · {esc(r["extracted_unknown_at_90"])} inconclusive</span></details></td>
+<td>{esc(reported_above)}<span class="sub">{ppm(r["report_max_ppm"])} max</span></td>
 <td>{check_result(r)}</td><td>{check_result(r, ipen=True)}<span class="sub">{esc(ipen)}</span></td></tr>""")
     return table(("Report", "Ledger extraction", "Report summary", "Report check", "IPEN database"), body, stacked=True)
 
@@ -439,13 +489,15 @@ def cross_country_section(matches):
     groups = []
     for match in matches:
         dates = ", ".join(sorted({row["study_year"] for row in match["samples"]}))
+        identity = ("The reports name the maker for each sample." if match["kind"].lower() == "manufacturer"
+                    else "We couldn’t confirm the same maker across studies.")
         title = f'{match["name"]} · {match["kind"].lower()} · {", ".join(match["countries"])}'
         groups.append(f"""<details class="match"><summary>{esc(title)}</summary>
-<p class="sub">{esc(match["paint_type"])} · {esc(dates)} studies · {esc(match["match_status"])}</p>
+<p class="sub">{esc(match["paint_type"])} · {esc(dates)} · {identity}</p>
 {sample_table(match["samples"])}</details>""")
     return f"""<section class="wrap section" id="cross-country" aria-labelledby="cross-title">
 <div class="section-heading"><h2 id="cross-title">{nav.CROSS_COUNTRY.label}</h2>
-<p>Brands and manufacturers with samples above 90 ppm in at least two countries, grouped by paint type. This is a shared numerical benchmark. A repeated name alone cannot establish a shared manufacturer. Purchase-time limits appear with each sample.</p></div>
+<p>Where else did the same name turn up? Open a name to compare the same type of paint above 90 ppm in at least two countries. Two brands can share a name and have different makers. Check each row for the local limit.</p></div>
 {"".join(groups) or "<p>No matches in the published dataset.</p>"}
 </section>"""
 
@@ -461,22 +513,24 @@ def research_pages(timelines, validation, sources, matches, samples):
     cards = comparison_countries(timelines, samples)
     comparisons = f"""<section class="wrap section" id="timelines" aria-labelledby="timeline-title">
 <div class="section-heading"><h1 class="page-title" id="timeline-title">{nav.TIMELINES.label}</h1>
-<p class="cross-link">{nav.CROSS_COUNTRY.link()} groups brands or manufacturers with samples above 90 ppm in two or more countries. Check the evidence for each match.</p>
-<p>Share of solvent-based household paint samples above each country’s eventual limit. Each study shows its own sample count. These shares are not national averages. Legal comparisons apply only where the limit was in force for the sample.</p></div>
-<p>{link("Bangladesh 2025", nav.SEARCH.href + "?country=Bangladesh&year=2025")} lists only the 68 above 90 ppm of 161 tested. Those results are excluded from pooled rates and rankings. {link("Indonesia 2021", nav.SEARCH.href + "?country=Indonesia")} has 78 of 101 solvent-based samples above the 90 ppm benchmark. A binding limit was unverified for that comparison. Separately, the full study reported 88 of 120 across categories.</p>
-<div class="legend"><span>Measured above benchmark</span><span class="binding-key">Above binding 90 ppm limit</span><span>At or below</span><span>Censored below</span><span>Unresolved</span></div><div class="country-grid">{cards}</div></section>
+<p>Did fewer samples go over the limit once the law took effect? Compare the bars for one country. We use the same cutoff for earlier tests, even when it wasn’t law yet.</p>
+<p class="cross-link">Seen the same brand in two countries? Try {nav.CROSS_COUNTRY.link()}.</p></div>
+<p>Each bar covers one study’s solvent-based household paints. If the lab says “below 60 ppm”, we know it’s below 90. If it says “below 200 ppm”, we can’t tell.</p>
+<p class="sub">{link("Bangladesh 2025", nav.SEARCH.href + "?country=Bangladesh&year=2025")} lists only the 68 samples above 90 ppm out of 161, so we left it out of the bars. For {link("Indonesia 2021", nav.SEARCH.href + "?country=Indonesia")}, we use 90 ppm as a benchmark. We couldn’t verify a binding limit.</p>
+<div class="legend"><span>Measured above benchmark</span><span class="binding-key">Above binding 90 ppm limit</span><span>At or below</span><span>Reported below</span><span>Inconclusive</span></div><div class="country-grid">{cards}</div></section>
 {cross_country_section(matches)}"""
     write_page(nav.TIMELINES, comparisons)
     audit = validation_table(validation, sources)
+    matched = sum(r["report_check"].startswith("matches") for r in validation)
     checks = f"""
 <section class="wrap section" id="validation" aria-labelledby="validation-title">
 <div class="section-heading"><h1 class="page-title" id="validation-title">{nav.VALIDATION.label}</h1>
-<p>We compared our counts with the published reports. See where they match and where they differ.</p>
-<p>{nav.METHODOLOGY.link()} explains the checks. Browse individual tests in the {nav.DATABASE.link()}.</p>
-<p class="sub">We compare counts, shares strictly above each threshold and maximum readings where available. The final column checks IPEN’s October 2024 database separately. It lists one latest study per country.</p></div>
+<p>We counted the samples again. The figures we could check matched in {matched} of {len(validation)} reports. Choose “Differs” to see where the other {len(validation) - matched} disagree.</p>
+<p>To check one paint, open the {nav.DATABASE.link()}. For how we counted, see {nav.METHODOLOGY.link()}.</p>
+<p class="sub">We checked counts, percentages above each cutoff and the highest reading. The last column is a separate check against IPEN’s October 2024 database, which lists one study per country.</p></div>
 {audit}
 <p>{link("Validation CSV", "validation.csv")} · {link("Validation JSON", "validation.json")} · {nav.SCREENING.link()}</p>
-<p class="sub">{link("See the source pages and discrepancies", "https://github.com/Rahmat9009/lead-paint-ledger/blob/main/VERIFY.md")}</p>
+<p class="sub">{link("See where the figures differ and why", "https://github.com/Rahmat9009/lead-paint-ledger/blob/main/VERIFY.md")}</p>
 </section>
 """
     write_page(nav.VALIDATION, checks)
@@ -485,21 +539,24 @@ def research_pages(timelines, validation, sources, matches, samples):
 <h2>How we checked the data</h2>
 <div class="method-grid">
 <div><h3>Reading the tables</h3>
-<p>We used text tables for 21 reports. Two more required reading images. Codex helped extract data and check individual rows. The extra checks differed between the two image reports.</p>
-<p><strong>Sri Lanka 2021.</strong> A second AI model rechecked the readings against the Annex 3 images on pages 17–18. All 37 readings matched.</p>
-<p><strong>Indonesia 2021.</strong> The same AI assistant made a second pass over all 101 household entries. It checked the differently ordered roster in Annex 1 against fresh crops of Table 10. Neither process provides independent human review or independent AI verification of the full collection.</p></div>
+<p>Codex helped us read and check tables from 23 reports. We could copy the text in 21. In the other two, the tables were images.</p>
+<p><strong>Sri Lanka 2021.</strong> A second AI model checked all 37 readings against Annex 3, pages 17–18. All 37 matched.</p>
+<p><strong>Indonesia 2021.</strong> Codex made a second pass over all 101 household paints, matching names in Annex 1 to readings in Table 10. Those checks cover these two reports only. We can’t claim an independent review of the whole collection.</p></div>
 <div><h3>Recounting the samples</h3>
-<p>We retain duplicate lab rows but count each physical sample once. We compare counts above each threshold and the maximum reading with published figures where available. A result below 200 ppm can still exceed 90 ppm, so it remains inconclusive at 90.</p>
-<p>In South Asia’s 2011 report, {link("page 32", sources["south-asia-2011"]["url"] + "#page=32")} includes a reading of exactly 90 ppm among 17 above the threshold. Counting only results above 90 gives 16 of 27. {link("See the worked example in Validation", nav.VALIDATION.href + "#check-south-asia-2011")}.</p></div>
+<p>If a lab tested one can twice, we kept both readings and counted the can once.</p>
+<p>What about a reading of exactly 90 ppm? On {link("page 32", sources["south-asia-2011"]["url"] + "#page=32")}, the 2011 South Asia report counts 17 samples, including one at exactly 90 ppm. We counted 16 of 27 above 90. {link("Check the numbers in Validation", nav.VALIDATION.href + "#check-south-asia-2011")}.</p></div>
 <div><h3>Opening the evidence</h3>
-<p>Open the PDF page link beside a test in the {nav.DATABASE.link()}. The archive check covered 24 of 26 PDFs. Two original files were unavailable for checksum checks. An indexed copy of the Philippine 2023 table matched all 46 rows. A different publisher copy of Sri Lanka 2021 matched all 37 readings but had a different checksum. See the {link("verification notes and alternative sources", "https://github.com/Rahmat9009/lead-paint-ledger/blob/main/VERIFY.md")}.</p></div>
-<div><h3>From report to result</h3><p>We transcribe or extract each laboratory row with its page, retain the original reading, flag laboratory duplicates, and compare the totals against the published tables. We then check dates, scope and label wording. See {nav.VALIDATION.link()} for checks or download the data from {nav.DATABASE.link()}.</p>
-<p>ppm means parts per million of lead. Illustrative colours follow the reported shade names. Outlined blanks mean the colour is uncertain. Paint colour cannot establish safety. Some report hosts may require a browser check. The database gives page numbers for manual lookup.</p></div>
-<div><h3>Coverage</h3><p>Bangladesh’s 2025 report lists only 68 of 161 samples. The Philippines screening follow-up lists only the 85 confirmed above 90 ppm from 100 screened. Indonesia’s Table 10 gives 101 solvent-based results among 120 paints. See {nav.TIMELINES.link()} for the separate denominators. Counts of physical samples exclude laboratory duplicates and all {nav.SCREENING.link()} records.</p></div>
-<div><h3>Why dates matter</h3><p>At the end of 2020, 79 countries (41%) had confirmed binding controls according to {link("UNEP", UNEP)}. {link("WHO", WHO)} reported 48% as of 16 January 2024. The studies here span changes in national rules. Check purchase dates and laws in {nav.TIMELINES.link()}.</p></div>
-<div><h3>Sampling</h3><p>NGOs bought paints by convenience, often selecting specific brands and bright colours. The shares describe the samples in each study. Companies may have reformulated since purchase.</p></div>
-<div><h3>Measurements</h3><p>Results below a detection or reporting limit stay censored with their raw text and bound. A censored value counts as censored-below a limit only if its bound is at or below that limit (e.g. &lt;60 ppm vs 90 ppm). Otherwise it is unresolved at that threshold. Counts show measured-above, measured-at-or-below, censored-below, and unresolved separately. Exact equality is counted at the threshold.</p></div>
-<div><h3>Dates and identities</h3><p>We apply scope, effective dates and stock transitions to the purchase period. Matching uses normalized brand names, plus manufacturers where reported. Conflicting or undisclosed identities remain separate.</p></div>
+<p>Pick a test in the {nav.DATABASE.link()} and open its PDF link. If the report opens on the cover, go to the page listed beside the test.</p>
+<p>We verified 24 of 26 original PDFs against saved checksums. For the other two, we checked alternative copies. All 46 Philippine rows (2023) and 37 Sri Lankan readings (2021) matched. The Sri Lankan PDF had a different checksum. See our {link("verification notes", "https://github.com/Rahmat9009/lead-paint-ledger/blob/main/VERIFY.md")}.</p></div>
+<div><h3>From report to result</h3><p>We keep the lab’s original reading, check the date and paint type, then compare the result with the limit that applied. {nav.VALIDATION.link()} shows where our totals differ from the report.</p>
+<p>We drew each swatch from the shade name. A blank outline means the shade was unclear. Colour alone can’t tell you how much lead is in the paint.</p></div>
+<div><h3>Coverage</h3><p>Some reports list only part of what they tested. Bangladesh (2025) lists the 68 samples above 90 ppm out of 161. The Philippines follow-up lists 85 lab confirmations above 90 ppm from 100 screenings. Indonesia’s Table 10 covers 101 solvent-based household paints out of 120.</p>
+<p>See {nav.TIMELINES.link()} for study totals. We count {nav.SCREENING.link()} results separately.</p></div>
+<div><h3>Why dates matter</h3><p>India’s 2017 study came out the year its 90 ppm rule took effect. Researchers bought the paints before the rule applied. Check purchase dates in {nav.TIMELINES.link()}.</p>
+<p>By the end of 2020, 79 countries (41%) had confirmed binding controls, according to {link("UNEP", UNEP)}. {link("WHO", WHO)} reported 48% on 16 January 2024.</p></div>
+<div><h3>Sampling</h3><p>Researchers often picked particular brands or bright colours from shops they could reach. Each percentage describes the cans they bought. It can’t tell us how common lead was across the country or what’s on shelves today.</p></div>
+<div><h3>Measurements</h3><p>Labs report lead in parts per million (ppm). If a lab says “&lt;60 ppm”, we know the result was below 90. “&lt;200 ppm” could mean 20 or 150. That’s why we call it inconclusive at 90. Neither reading means zero.</p></div>
+<div><h3>Dates and identities</h3><p>Some laws gave shops extra time to sell older stock. We check those dates too. If two cans share a brand name, we look for the maker. We keep the records separate when we can’t confirm a match.</p></div>
 </div>
 <p class="notice">{NOTICE}</p>
 </section>"""
@@ -539,15 +596,15 @@ def build_screening():
     for r in records:
         rows.append(f"""<tr><td>{esc(r["area"])} · {esc(r["city"])}</td>
 <td>{esc(r["description"])}<span class="sub">{esc(r["item_id"])}</span></td>
-<td>{ppm(r["highest_xrf_ppm"])}<span class="sub">{r["measurements"]} reading(s) · individual values {r["individual_readings"]}</span></td>
+<td>{ppm(r["highest_xrf_ppm"])}<span class="sub">{r["measurements"]} reading{"s" if str(r["measurements"]) != "1" else ""} · {r["individual_readings"]}</span></td>
 <td>{link("Data row " + r["source_row"], r["source_url"])}</td></tr>""")
     content = f"""<section class="wrap section" id="screening">
 <p>{nav.SEARCH.link()}</p>
 <div class="section-heading"><h1 class="page-title">{nav.SCREENING.label}</h1>
-<p>{len(rows)} items in Pure Earth’s Paints category, September 2022–May 2023. Search the original descriptions, item IDs or locations. Product identities have not been inferred.</p></div>
-<p class="notice">Highest X-ray fluorescence (XRF) reading per item. A reported zero cannot establish absence of lead. These screening results are separate from lab samples, legal comparisons and product histories.</p>
+<p>Pure Earth screened {len(rows)} items in its Paints category from September 2022 to May 2023. Try a city or an item ID. Each row uses the description the team recorded.</p></div>
+<p class="notice">X-ray fluorescence (XRF) is a quick way to screen for lead. We show the highest reading for each item. A zero doesn’t rule out lead. We keep these readings separate from lab tests, legal checks and product histories.</p>
 <p>{link("Screening CSV", "screening.csv")} · {link("Screening JSON", "screening.json")}</p>
-<p class="sub">Filtered extract from {link("Rapid Market Screening dataset", records[0]["source_url"])} by Emily Nash, Aelita Sarysyan and Stephan Bose-O’Reilly, Pure Earth (2024), {link("CC BY 4.0", "https://creativecommons.org/licenses/by/4.0/")}. Open the workbook’s Data sheet at the cited row.</p>
+<p class="sub">Filtered extract from {link("Rapid Market Screening dataset", records[0]["source_url"])} by Emily Nash, Aelita Sarysyan and Stephan Bose-O’Reilly, Pure Earth (2024), {link("CC BY 4.0", "https://creativecommons.org/licenses/by/4.0/")}. Open the Data sheet and go to the row shown here.</p>
 {table(("Market", "Workbook description and item ID", "Highest XRF", "Source"), rows)}
 </section>"""
     write_page(nav.SCREENING, content, parent=nav.DATABASE)
@@ -576,11 +633,11 @@ def result_row(s):
     year = explore.time_label(s)
     kind = s["paint_type"]
     place = ", ".join(filter(None, (s["city"], s["country"])))
-    claim = link(s["label_claim"] or s["label_raw"], s["label_source_url"]) if s["label_source_url"] else esc(s["label_status"])
+    claim = link(s["label_claim"] or s["label_raw"], s["label_source_url"]) if s["label_source_url"] else esc(sample_note(s, "label_status"))
     duplicate = "lab duplicate of " + esc(s["duplicate_of"]) if s["lab_duplicate"] == "true" else ""
-    notes = " ".join(esc(s[k]) for k in ("match_note", "date_note") if s[k])
-    brand = link("All results for this recorded name", brand_path(s["brand_key"])) if s["brand_key"] else ""
-    coverage = f'<p class="coverage">{esc(s["country"])} {s["study_year"]} · {esc(s["coverage"])}</p>' if s["coverage"] else ""
+    notes = ". ".join(esc(sample_note(s, k)) for k in ("match_note", "date_note") if s[k])
+    brand = link("See all tests under this name", brand_path(s["brand_key"])) if s["brand_key"] else ""
+    coverage = f'<p class="coverage">{esc(s["country"])} {s["study_year"]} · {esc(sample_note(s, "coverage"))}</p>' if s["coverage"] else ""
     return f"""<article class="result"{attributes(s)}>
 <div class="summary"><div><h2>{esc(name)}</h2><span class="sub">{esc(kind)} {duplicate}</span></div>
 <div class="shade">{explore.swatch(s["colour"])}{esc(s["colour"] or "Colour unreported")}</div>
@@ -597,7 +654,7 @@ def result_row(s):
 <dt>Paint</dt><dd>{esc(s["paint_type_raw"] or kind)}</dd>
 <dt>Label</dt><dd>{claim} {esc(s["claim_verdict"])}</dd>
 <dt>Reading as printed</dt><dd>{esc(s["lead_ppm_raw"] or "Unreported")}</dd>
-<dt>Rule at purchase</dt><dd>{esc(s["law_status"])}</dd></dl>
+<dt>Rule at purchase</dt><dd>{esc(rule_status(s))}</dd></dl>
 <div>{extra_evidence(s, expanded=True)}<p>{notes}</p>{brand}</div></div>
 </details></article>"""
 
@@ -610,11 +667,11 @@ def results_page(samples, database):
     dup = len(samples) - count
     if database:
         heading = nav.DATABASE.label
-        intro = f"""Browse individual paint tests, check the original reports or download the data.</p>
-<p>{count:,} physical samples and {dup} lab duplicates. {nav.SEARCH.link()} · {nav.VALIDATION.link()} · {nav.METHODOLOGY.link()}</p>
-<p>{nav.CROSS_COUNTRY.link()} groups brands or manufacturers with samples above 90 ppm across countries. {nav.RETEST.link()}</p>
+        intro = f"""Want to check a reading? Pick a country or type a brand, then open the PDF page at the end of the row.</p>
+<p>We counted {count:,} samples. The labs tested {dup} of them twice. {nav.SEARCH.link()} · {nav.VALIDATION.link()} · {nav.METHODOLOGY.link()}</p>
+<p>{nav.CROSS_COUNTRY.link()} · {nav.RETEST.link()}</p>
 <div class="links resources">{nav.SCREENING.link()}
-{link("Laws CSV", "laws.csv")}{link("Laws JSON", "laws.json")}</div><p class="fine">Brand searches here match brand text only. Scroll within the table to see all evidence."""
+{link("Laws CSV", "laws.csv")}{link("Laws JSON", "laws.json")}</div><p class="fine">Looking for the maker? Use the Manufacturer field. Scroll sideways in the table to see the source."""
         lookup = f"""<div class="lookup">
 <label>Country of purchase<select name="country" id="country">{options(explore.countries(samples), "All countries")}</select></label>
 <label>Brand only<input type="search" name="brand" id="brand"></label>
@@ -622,7 +679,7 @@ def results_page(samples, database):
         body = sample_table(samples, search=True)
     else:
         heading = nav.SEARCH.label
-        intro = "Each result describes one sample. Companies may have reformulated since the test."
+        intro = "Try the brand on your can. Check the colour and year, then open “Test details” to see where researchers bought that sample."
         lookup = explore.search_fields(samples)
         body = "".join(result_row(s) for s in samples)
     downloads = '<div class="links downloads"><a href="samples.csv" download>Download CSV</a><a href="samples.json" download>Download JSON</a></div>'
@@ -639,11 +696,11 @@ def results_page(samples, database):
 <label>Sample ID<input id="sample" name="sample" type="search"></label>
 <label class="check"><input id="named" name="named" type="checkbox" value="1"> Named brands only</label></div></details>
 <button class="clear" type="reset">Clear filters</button></div></form>
-<p class="fine">{NOTICE} ppm means parts per million. Shades are illustrative. Some PDF hosts require a browser check.</p>
+<p class="fine">{NOTICE} Lead is measured in parts per million (ppm). The shades are approximate.</p>
 <div class="results-bar"><h2 id="result-count" tabindex="-1" aria-live="polite">{count} physical samples and {dup} lab duplicates</h2>
 {downloads if database else nav.DATABASE.link()}</div>
 <p id="latest" class="fine" hidden></p><p id="coverage" hidden></p>
-<div id="empty" hidden><p>These reports cover selected products and dates. A missing result tells us nothing about safety.</p>
+<div id="empty" hidden><p>These studies cover only some paints. A missing result can’t tell you whether your paint contains lead.</p>
 <p>Try a shorter brand name or another spelling. <a id="retry" href="{nav.SEARCH.href}">Browse all tested paints</a></p></div>
 <div id="records">{body}</div>
 <div class="pager" id="pager" hidden><button type="button" id="previous">Previous</button>
@@ -688,19 +745,19 @@ def build_search(samples):
                 omaker = orows[0]["manufacturer_raw"] or "manufacturer not reported"
                 sib_links.append(link(f"{orows[0]['brand_raw']} ({ocountry}, {oyears}, {omaker})", "../" + brand_path(other)))
             sibling_note = (
-                '<p class="notice"><strong>Possible match — not confirmed:</strong> '
-                "Other records with the same brand name are kept on separate country/report pages because manufacturer identity is not confirmed across studies: "
+                '<p class="notice"><strong>Same name, same maker?</strong> '
+                "We couldn’t confirm that, so we kept these results separate. "
                 + " · ".join(sib_links) + ".</p>"
             )
         content = f"""<section class="wrap section">
 <p>{nav.SEARCH.link("../")}</p>
 <div class="section-heading"><h1 class="page-title">{esc(display)}</h1>
 <p class="sub">{esc(scope_line)}</p>
-<p>{count} dated sample{"s" if count != 1 else ""}{dup_text}. The table includes measured-above, measured-at-or-below, censored-below, and unresolved results relative to documented limits, where applicable.</p></div>
+<p>We found {count} sample{"s" if count != 1 else ""} under this name{dup_text}. Check the colour, paint type and year against your can.</p></div>
 {sibling_note}
 <p class="notice">{NOTICE}</p>
 {sample_table(rows, brand_links=False)}
-<p class="sub">Companies may have reformulated since these samples were bought.</p>
+<p class="sub">The formula may have changed since the test. Open the PDF page to see the original reading.</p>
 </section>"""
         target = DOCS / brand_path(key)
         target.parent.mkdir(exist_ok=True)
@@ -727,34 +784,39 @@ CLAIM_LABELS = {
 def claim_row(s):
     name = link(s["brand_raw"], brand_path(s["brand_key"])) if s["brand_key"] else esc(display_brand(s))
     basis = s["claim_basis"]
+    basis_text = {
+        "report-coded answer": "The study recorded an answer without quoting the label",
+        "report description": "The report describes the label in its own words",
+        "quoted can wording": "Exact words on the can",
+    }.get(basis, basis.capitalize())
     wording = esc(s["label_claim"])
     if basis == "quoted can wording":
         wording = f"“{wording}”"
     else:
-        wording += f'<span class="sub">{esc(basis.capitalize())}</span>'
+        wording += f'<span class="sub">{esc(basis_text)}</span>'
     style, symbol, label = CLAIM_LABELS[s["claim_verdict"]]
     reason = ""
     if style == "unclear":
         reason = ("The reading could fall on either side of 90 ppm." if s["censored"] == "true"
-                  else "The units on the label cannot be compared directly with ppm by weight.")
+                  else "The label and the lab used different units, so we can’t compare the numbers directly.")
     legal = ""
     if s["limit_in_force_ppm"]:
         legal = {
             "true": '<span class="sub over">Above the legal limit at purchase</span>',
             "false": '<span class="sub">At or below the legal limit at purchase</span>',
-            "unknown": '<span class="sub">Legal comparison inconclusive</span>',
+            "unknown": '<span class="sub">We can’t tell whether it exceeded the legal limit</span>',
         }[s["above_limit"]]
-    limit = ppm(s["limit_in_force_ppm"]) if s["limit_in_force_ppm"] else esc(s["law_status"])
+    limit = ppm(s["limit_in_force_ppm"]) if s["limit_in_force_ppm"] else esc(rule_status(s))
     place = ", ".join(filter(None, (s["city"], s["country"])))
     purchase = " · ".join(dict.fromkeys(filter(None, (place, s["purchase_period"], s["purchase_raw"]))))
     evidence = f"""<details><summary>Details</summary><dl>
 <dt>Sample ID</dt><dd>{esc(s["sample_id"])}</dd>
 <dt>Purchase</dt><dd>{esc(purchase)}</dd>
-<dt>Dates</dt><dd>{dated(s)} · Manufacture as printed · {esc(s["manufacture_raw"] or "Unreported")}</dd>
+<dt>Dates</dt><dd>{dated(s)} · Date on the can · {esc(s["manufacture_raw"] or "Unreported")}</dd>
 <dt>Manufacturer</dt><dd>{esc(s["manufacturer_raw"] or "Undisclosed")}</dd>
 <dt>NGO</dt><dd>{esc(s["ngo"])}</dd>
 <dt>Laboratory</dt><dd>{esc(s["lab"])}</dd>
-<dt>Label evidence</dt><dd>{link(basis.capitalize(), s["label_source_url"])}</dd>
+<dt>Label evidence</dt><dd>{link(basis_text, s["label_source_url"])}</dd>
 <dt>Law at purchase</dt><dd>{limit} {law_link(s)}</dd></dl></details>"""
     return f"""<tr data-named="{s["brand_status"]}" data-id="{esc(s["sample_id"])}" data-verdict="{style}">
 <td><strong>{name}</strong><span class="sub">{esc(s["colour"])} · {esc(s["paint_type"])}</span></td>
@@ -771,8 +833,8 @@ def build_label_vs_lab(samples):
     rows = [claim_row(s) for s in matches]
     content = f"""<section class="wrap section" id="claims">
 <div class="section-heading"><h1 class="page-title">{nav.CLAIMS_TITLE}</h1>
-<p>Compare what the can said with what the lab measured in the same sample.</p>
-<p class="sub">{numeric} claims give a numeric limit. “No number on label” means the report recorded a claim without a numeric lead limit. Samples without a recorded claim are excluded. A reading alone cannot prove intentional addition. Legal limits are checked separately at purchase.</p></div>
+<p>The can says “Lead Free”. What did the lab find? Search for PH-36 to see one example.</p>
+<p class="sub">Only {numeric} of these {len(rows)} claims give a number. We check the label and the legal limit separately. A lab can measure lead, but it can’t tell us whether anyone added it on purpose.</p></div>
 <p>{link("Claims CSV", "label_vs_lab.csv")} · {link("Claims JSON", "label_vs_lab.json")}</p>
 {table(("Product", "Country and date", "Wording on can", "Lab result", "Comparison", "Source"), rows, stacked=True)}
 <p class="notice">{NOTICE}</p>
@@ -791,7 +853,7 @@ def shortlist_table(ranked, sources):
 <span class="sub">{esc(r["manufacturer"] or "Manufacturer undisclosed")}</span></td>
 <td>{esc(r["country"])}</td><td>{r["last_test_year"]}<span class="sub">{esc(r["year_basis"].capitalize())} year</span></td>
 <td><strong>{r["last_above_count"]} of {r["last_test_rows"]}</strong></td>
-<td>No newer test in this collection</td>
+<td>No newer test here</td>
 <td>{reports}<details><summary>Law</summary>{laws}</details></td></tr>""")
     return table(("Brand", "Country", "Latest year", "Above legal limit", "Reason to retest", "Evidence"), items, stacked=True)
 
@@ -803,12 +865,12 @@ def radar_table(rows, sources):
         where = esc(r["country"])
         identity = esc(r["manufacturer"].split(",", 1)[0]) if r["manufacturer"] else "Manufacturer undisclosed"
         date = r["last_test_year"]
-        latest = f'{r["year_basis"].capitalize()} year · latest in this ledger'
+        latest = f'{r["year_basis"].capitalize()} year'
         outcome = {
-            "yes": f'{r["last_above_count"]} sample(s) measured above the binding limit',
-            "no": "All applicable samples at or below / censored below the binding limit",
+            "yes": f'{r["last_above_count"]} above the legal limit',
+            "no": "All samples the law covered were at or below the limit",
             "no binding limit at purchase": "No binding limit in force at purchase",
-            "unknown": "Binding comparison unresolved",
+            "unknown": "We couldn’t tell whether the paint exceeded a legal limit",
         }[r["last_above_limit"]]
         evidence = " · ".join(link(f'{sources[report]["year"]} report p. {page}', url)
                               for report, page, url in r["test_sources"])
@@ -819,17 +881,17 @@ def radar_table(rows, sources):
                 law["source_url"] + "#page=" + law["source_page"].split("-")[0],
             ) for law in r["later_laws"])
         if r["above_later_limit"]:
-            later += '<span class="sub">At least one sample was above this later benchmark</span>'
+            later += '<span class="sub">At least one sample was above the limit that came later</span>'
         variants_html = ""
         if r.get("related_variants"):
             vlinks = " · ".join(
                 link(f'{v["brand"]} ({v["last_test_year"]})', brand_path(v["brand_key"]))
                 for v in r["related_variants"]
             )
-            variants_html = f'<span class="sub">Related recorded names to review together: {vlinks}</span>'
+            variants_html = f'<span class="sub">Similar names · {vlinks}</span>'
         result.append(f"""<tr><td><strong>{name}</strong><span class="sub">{where} · {identity}</span>{variants_html}</td>
 <td><strong>{date}</strong><span class="sub">{latest}</span></td>
-<td>{outcome}<span class="sub">{" · ".join(link(name, url) for name, url in r["law_sources"])}</span><span class="sub">{r["last_test_rows"]} sample(s) in that report year</span></td>
+<td>{outcome}<span class="sub">{" · ".join(link(name, url) for name, url in r["law_sources"])}</span><span class="sub">{r["last_test_rows"]} sample{"s" if int(r["last_test_rows"]) != 1 else ""} that year</span></td>
 <td>{later}</td><td>{evidence}</td></tr>""")
     return table(("Country / recorded name", "Latest ledger report", "Latest ledger result", "Law after that report", "Latest report sources"), result)
 
@@ -867,14 +929,14 @@ def variant_review_section(rows, sources):
     for country, names, comp in clusters:
         blocks.append(
             f'<details class="match"><summary>{esc(country)} · {esc(names)} ({len(comp)} recorded entries)</summary>'
-            f'<p class="sub">Related recorded names kept separate for review; identity is not assumed unless both brand name and manufacturer match.</p>'
+            f'<p class="sub">Compare the makers and test dates. We only combine records when the name and maker both match.</p>'
             f'{radar_table(comp, sources)}</details>'
         )
     if not blocks:
         return ""
     return (
         f'<div class="section-heading radar-heading"><h2>Related recorded name variants ({len(clusters)} groups for review)</h2>'
-        f'<p>Recorded names in the same country that share a core brand stem (for example Sinag Paint Aerosol / Sinag Spray Paint / Sinag) are grouped here for review without merging unconfirmed identities.</p></div>'
+        f'<p>Is “Sinag” the same paint as “Sinag Spray Paint”? The name alone can’t tell us. Open a group to compare the records side by side.</p></div>'
         + "".join(blocks)
     )
 
@@ -892,7 +954,7 @@ def history_tables():
                     f'<span class="sub">{key} · {esc(row["paint_type"])}</span></td><td>{readings}</td></tr>')
     cols = ("Product and colour", "Earlier study → 2023 test")
     return f"""<h2>Product histories ({len(verified)})</h2>
-<p>These comparisons come from the reports. A colour family can include different shades. Earlier readings without their own sample link are comparison evidence only. A reading below 200 ppm cannot resolve a 90 ppm comparison.</p>
+<p>Follow a paint from an earlier test to 2023. The report sometimes groups different shades of yellow together. If an older reading has no sample link, we only have the comparison in Table 2. A reading below 200 ppm could still be above 90.</p>
 <p>{link("History CSV", "product_histories.csv")} · {link("History JSON", "product_histories.json")}</p>
 {table(cols, verified)}
 <h3>Disputed record · excluded from product histories</h3>{table(cols, disputed)}"""
@@ -917,8 +979,8 @@ def build_retest_radar(rows, sources):
     variants_block = variant_review_section(rows, sources)
     content = f"""<section class="wrap section">
 <div class="section-heading"><h1 class="page-title">{nav.RETEST.label}</h1>
-<p>In the latest study we have for each brand in a country, at least one sample was above the legal limit at the time. We show the oldest results first. A new test could tell us whether the paint has changed.</p>
-<p class="sub">Other tests may exist outside this collection. We use the study year when a lab year is unconfirmed. The partial Bangladesh 2025 list is excluded from rankings. These candidates carry no official priority or assessment of current danger.</p></div>
+<p>For each brand here, at least one sample was above the legal limit the last time we saw it tested in that country. Has the formula changed since? We’d start with the oldest results.</p>
+<p class="sub">Newer tests may exist elsewhere. If we couldn’t confirm the test year, we used the study year. We left out Bangladesh’s partial 2025 list. This shortlist can’t tell us what’s on sale today.</p></div>
 <p class="links related"><a href="#histories">Product histories</a><a href="#pre-law">Before a law took effect</a>
 <a href="#variants">Name variants</a><a href="#all-brands">All recorded names</a></p>
 <section id="shortlist"><h2>Shortlist ({len(ranked)})</h2>
@@ -926,12 +988,12 @@ def build_retest_radar(rows, sources):
 <p class="notice">{NOTICE}</p>
 <section id="histories">{history_tables()}</section>
 <h2>Before a law took effect</h2>
-<details id="pre-law" class="match"><summary>{len(pre_law)} recorded names above 90 ppm before a law took effect, with no later report in this ledger</summary>
-<p class="sub">These recorded names had at least one sample above 90 ppm before a binding limit took effect for that paint type and have no later report in this ledger for this recorded name.</p>
+<details id="pre-law" class="match"><summary>View {len(pre_law)} names with samples above 90 ppm before the law</summary>
+<p class="sub">The limit came later, so these results don’t show a breach of the law. We haven’t found a more recent test under these names in this collection.</p>
 {older}</details>
 <div id="variants">{variants_block}</div>
 <div class="section-heading radar-heading" id="all-brands"><h2>All country and recorded-name entries ({len(rows)})</h2>
-<p>When multiple reports in this ledger give samples for the same latest report year, the results include those records together.</p></div>
+<p>Open a country to see the latest tests we have for each name. If two reports cover that same year, we include both.</p></div>
 <div id="all-names">{countries}</div>
 </section>"""
     write_page(nav.RETEST, content)

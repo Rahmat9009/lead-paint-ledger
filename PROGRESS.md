@@ -1,8 +1,20 @@
 # Progress
 
+## Homepage controls and news follow-up
+
+After the copy update in `6e697ac`, we moved the study arrows and counter below the results links. Both carousels use arrows and a counter without a play button. Slides wait while a reader has a note open, hovers or uses keyboard focus. Each headline has a single link to the original article and a separate link to the relevant Ledger results. The introduction explains how we looked for later tests in the reports we collected.
+
+The changes are for local review with the last two commits. The [two missing source PDFs](TODO_DOWNLOADS.md) remain the only gaps in the file audit.
+
+## Copy for first-time visitors
+
+Following the navigation and carousel update in `814e725`, we rewrote the guides, study notes, search results and research explanations. The map explains what each study covered. PH-36 gives visitors a sample to look up in Label Checks. Validation explains why four reports differ. The site keeps all page titles and headings, navigation, source destinations, readings and data downloads.
+
+All 25 tests and the browser checks passed. The available-file audit found no broken internal links and checked 24 original PDFs. The [two outstanding originals](TODO_DOWNLOADS.md) are still unavailable for checksum checks. The design and copy are ready for local review and a single release to main when requested.
+
 ## Study explorer and research pages
 
-The four-link header opens Timelines, Label Checks, Database and Validation. The homepage connects the Philippine 46-sample finding to search, individual studies on the map, a textured paint example and four dated headlines. Report filters distinguish Nepal’s two 2021 studies. Label verdicts and purchase-time comparisons are separate. The retest shortlist precedes product histories. Methodology links to a worked discrepancy in Validation. The [two outstanding source files](TODO_DOWNLOADS.md) remain unchanged.
+The header keeps Database, Search Paints, Validation and Label Checks visible. The three-dot menu opens Timelines, Methodology and the other research pages. Seven featured studies rotate independently of search and map selections. A paint sample comes before the map, followed by four headlines paired with the study counts. Report filters distinguish Nepal’s two 2021 studies. Label verdicts and purchase-time comparisons are separate. The [two outstanding source files](TODO_DOWNLOADS.md) remain unchanged.
 
 ## Search and evidence views
 

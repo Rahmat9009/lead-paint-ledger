@@ -36,8 +36,8 @@ async function screenshot(p,name,fullPage=false) {
 }
 // These assertions are independent of the generator, including prefixes on brand pages.
 const primary = [
-  ["Timelines","comparisons.html#timelines"], ["Label Checks","label-vs-lab.html"],
-  ["Database","database.html"], ["Validation","validation.html"]
+  ["Database","database.html"], ["Search Paints","search.html"],
+  ["Validation","validation.html"], ["Label Checks","label-vs-lab.html"]
 ];
 const cross = "Brands found in multiple countries";
 const retest = "Which brands should be tested again?";
@@ -47,7 +47,6 @@ async function current(p, label) {
   await p.waitForFunction(text => {
     const active = document.querySelector("[aria-current]");
     if (!active) return false;
-    if (active.matches(".labels-link")) return text === active.firstChild.textContent;
     return (active.getAttribute("aria-label") || active.textContent) === text;
   },label);
   assert.equal(await p.locator("[aria-current]").count(),1);
@@ -60,9 +59,9 @@ async function headerFits(p) {
       return {left,top,right,bottom,width,height};
     };
     return {box:bounds(header), used:innerWidth,
-      links:[...header.querySelectorAll("a")].filter(a=>a.offsetWidth).map(a=>({...bounds(a),label:a.textContent.trim()}))};
+      links:[...header.querySelectorAll("a.wordmark, nav>a, summary")].map(a=>({...bounds(a),label:a.textContent.trim()}))};
   });
-  assert.equal(links.length,used < 365 ? 4 : 5);
+  assert.equal(links.length,6);
   assert.ok(links.every(a=>Math.abs((a.top+a.bottom-box.top-box.bottom)/2)<2));
   assert.ok(box.height <= 80, "Tall header at "+used);
   for(const [i,a] of links.entries()) {
@@ -93,19 +92,28 @@ async function navigation(p) {
       }
       assert.equal(await p.locator("main").getByText(cross,{exact:true}).getAttribute("href"),"comparisons.html#cross-country");
     }
-    if (label==="Timelines") {
-      await p.locator(".cross-link a").click();
-      await current(p,cross);
-      assert.equal(await p.locator("#cross-title").innerText(),cross);
-    }
   }
+  const more = p.locator(".more summary");
+  await more.click();
+  assert.deepEqual(await p.locator(".more-links a").allInnerTexts(),["Timelines","Methodology",cross,retest,"XRF screening"]);
+  await p.keyboard.press("Escape");
+  assert.equal(await p.locator(".more-links").isVisible(),false);
+  assert.ok(await more.evaluate(e=>document.activeElement===e));
+  await p.keyboard.press("Enter");
+  await p.locator(".more-links a").first().click();
+  await current(p,"Timelines");
+  await p.locator(".cross-link a").click();
+  await current(p,cross);
+  assert.equal(await p.locator("#cross-title").innerText(),cross);
   // Old bookmarks must keep the query. Section changes should use the same document.
   const legacy = new URL("index.html?country=India#cross-country",base);
   await p.goto(legacy.href,{waitUntil:"commit"});
   await p.waitForURL("**/comparisons.html?country=India#cross-country",{waitUntil:"load"});
   await current(p,cross);
   const stamp = await p.evaluate(()=>performance.timeOrigin);
+  await more.click();
   await p.locator(".mast nav").getByText("Timelines",{exact:true}).click();
+  assert.equal(await p.locator(".more-links").isVisible(),false);
   await current(p,"Timelines");
   assert.equal(new URL(p.url()).search,"?country=India");
   assert.equal(await p.evaluate(()=>performance.timeOrigin),stamp);
@@ -133,7 +141,26 @@ async function carousel(b) {
   await p.goto(base);
   const one = selector=>p.locator(selector);
   const position = async n=>assert.equal(await one("#position").textContent(),n+" / 4");
+  await p.waitForTimeout(280);
+  assert.equal(await one("#study-position").textContent(),"1 / 7");
   await p.clock.fastForward(10000);
+  assert.equal(await one("#study-position").textContent(),"2 / 7");
+  assert.equal(await one("#country").inputValue(),"");
+  assert.equal(await one("[data-story]:visible").getAttribute("data-report"),"philippines-2023");
+  assert.equal(await one("[data-carousel] .play").count(),0);
+  await one(".finding:not([inert]) summary").tap();
+  await one("#brand").focus();
+  await p.waitForTimeout(100);
+  assert.equal(await one(".finding details[open]").count(),1);
+  await p.clock.fastForward(10000);
+  assert.equal(await one("#study-position").textContent(),"2 / 7");
+  await one(".finding:not([inert]) summary").click();
+  await p.mouse.move(1,1);
+  await p.waitForTimeout(100);
+  await p.clock.fastForward(10000);
+  assert.equal(await one("#study-position").textContent(),"3 / 7");
+  await one("#next-study").press("ArrowLeft");
+  assert.equal(await one("#study-position").textContent(),"2 / 7");
   await position(1);
   await one(".slides").evaluate(e=>e.scrollIntoView({block:"center"}));
   await p.waitForTimeout(300);
@@ -144,17 +171,13 @@ async function carousel(b) {
   await one(".slides").hover();
   await p.clock.fastForward(10000);
   await position(2);
-  await one("#play").click();
-  assert.equal(await one("#play").innerText(),"Play");
   await p.mouse.move(1,1);
-  await p.clock.fastForward(10000);
-  await position(2);
-  await one("#play").tap();
-  assert.equal(await one("#play").innerText(),"Pause");
-  await p.mouse.move(2,2);
   await p.clock.fastForward(9200);
   await position(3);
-  await one("#next-story").focus();
+  await one(".slide:not([inert]) .follow a").focus();
+  await p.keyboard.press("Tab");
+  await p.keyboard.press("Tab");
+  assert.ok(await one("#next-story").evaluate(e=>document.activeElement===e));
   await p.clock.fastForward(10000);
   await position(3);
   await p.keyboard.press("Enter");
@@ -171,20 +194,25 @@ async function carousel(b) {
   }
   await position(4);
   await p.close();
-  console.log("Carousel visibility, 9-second autoplay, hover, pause, play, keyboard focus and touch swipe passed.");
+  console.log("Carousel visibility, 9-second autoplay, open notes, hover, resume, keyboard focus and touch swipe passed.");
 }
 
 async function newsLinks(p,go) {
   const one = selector=>p.locator(selector);
   assert.equal(news.length,4);
   await go("#headlines");
-  assert.equal(await one("#play").isVisible(),false);
+  assert.equal(await one("#headlines .carousel-controls button").count(),2);
+  assert.ok((await one("#headlines .guide").innerText()).includes(reports.size+" reports"));
   const height = await one(".slides").evaluate(e=>e.offsetHeight);
+  const track = await one(".slides").boundingBox();
+  const controls = await one(".news-controls").boundingBox();
+  assert.ok(controls.y>=track.y+track.height && Math.abs(controls.x+controls.width/2-track.x-track.width/2)<1);
   for (const [i,item] of news.entries()) {
     const slide = one(".slide:not([inert])");
     assert.equal(await slide.getAttribute("data-report"),item.report_id);
-    assert.equal(await slide.locator("h3 a").innerText(),item.title);
-    assert.deepEqual(await slide.locator(".clipping a").evaluateAll(links=>links.map(a=>a.href)),[item.url,item.url]);
+    assert.equal(await slide.locator("h3").innerText(),item.title);
+    assert.equal(await slide.locator(".clipping a").innerText(),"Read original");
+    assert.deepEqual(await slide.locator(".clipping a").evaluateAll(links=>links.map(a=>a.href)),[item.url]);
     assert.equal(await slide.locator(".follow a").getAttribute("href"),item.ledger);
     assert.equal(await one(".slide[inert][aria-hidden=true]").count(),3);
     assert.equal(await one(".slides").evaluate(e=>e.offsetHeight),height);
@@ -208,6 +236,44 @@ async function newsLinks(p,go) {
   console.log("Four news sources, Ledger actions, accessible slide state and reduced motion passed.");
 }
 
+async function featuredStudies(p) {
+  const section = p.locator("#studies");
+  const seen = new Set();
+  const active = section.locator(".finding:not([inert])");
+  const search = p.locator(".hero .primary");
+  const start = (await search.boundingBox()).y;
+  assert.equal(await section.locator(".finding").count(),countries.length);
+  assert.equal(await section.locator(".carousel-controls button").count(),2);
+  assert.ok(await p.locator(".stories + #countries + #headlines").count());
+  for (let i=0; i<countries.length; ++i) {
+    assert.equal(await section.locator(".position").innerText(),(i+1)+" / "+countries.length);
+    assert.equal(await section.locator(".finding[inert][aria-hidden=true]").count(),countries.length-1);
+    const id = await active.getAttribute("data-report");
+    const rows = samples.filter(s=>s.report_id===id && s.lab_duplicate==="false");
+    const country = rows[0].country;
+    seen.add(country);
+    const link = new URL(await active.locator(".chart-links a").getAttribute("href"),base);
+    assert.equal(link.searchParams.get("country"),country);
+    assert.equal(link.searchParams.get("report"),id);
+    assert.equal(await active.locator(".marks i").count(),id==="bangladesh-2025" ? 161 : rows.length);
+    assert.equal(await active.locator(".marks .high").count(),rows.filter(s=>s.above_90==="true").length);
+    assert.equal(await active.locator(".marks .hatch").count(),rows.filter(s=>s.above_90==="unknown").length);
+    assert.equal((await search.boundingBox()).y,start);
+    await active.locator("summary").click();
+    assert.ok(await active.locator("details p").isVisible());
+    const links = await active.locator(".chart-links").boundingBox();
+    const arrows = await section.locator(".study-controls").boundingBox();
+    assert.ok(arrows.y >= links.y + links.height - 1);
+    assert.ok(Math.abs(arrows.x + arrows.width / 2 - links.x - links.width / 2) < 1);
+    await section.locator(".next").click();
+    assert.equal(await section.locator("details[open]").count(),0);
+  }
+  assert.deepEqual([...seen].sort(),countries);
+  assert.equal(await active.getAttribute("data-report"),"philippines-2023");
+  assert.equal(await p.locator("#country").inputValue(),"");
+  console.log("Seven independent featured studies, chart counts, report links and stable search layout passed.");
+}
+
 async function tests(b) {
   const p = await b.newPage({viewport:{width:1440,height:900}, reducedMotion:"reduce", hasTouch:true});
   observe(p);
@@ -227,7 +293,7 @@ async function tests(b) {
   const resultURL = () => p.waitForURL(url=>url.pathname.endsWith("/search.html"),{waitUntil:"load",timeout:45000});
   async function countryState(name) {
     assert.equal(await country.inputValue(),name);
-    await has(".finding","Philippines · 2023 study");
+    await has(".finding:not([inert])","Philippines · 2023");
     assert.equal(await one("[data-country][aria-pressed=true]").getAttribute("data-country"),name);
     const study = one(".cohort:visible");
     await has(".cohort:visible h3",name);
@@ -244,25 +310,26 @@ async function tests(b) {
     if(name==="Indonesia"){
       await has("#overview","Indonesia · 2021");
       await has("#overview","78 of 101 above 90 ppm");
-      await has("#overview","binding limit was unverified");
+      await has("#overview","couldn’t confirm a legal limit for these samples at the time");
       assert.doesNotMatch(await one("#overview").innerText(),/violation|88 of/);
     }
     if(name==="Bangladesh") await has("#overview","68 of 161");
   }
   await newsLinks(p,go);
   await go("");
-  await has("h1","20 of 46 paint samples exceeded the lead limit.");
+  await featuredStudies(p);
+  await has(".finding h2","20 of 46 paint samples exceeded the lead limit.");
   await has(".lead","At least 43%");
-  assert.equal(await one(".marks i").count(),46);
-  assert.equal(await one(".marks .high").count(),20);
-  assert.equal(await one(".marks .hatch").count(),26);
+  assert.equal(await one(".finding:not([inert]) .marks i").count(),46);
+  assert.equal(await one(".finding:not([inert]) .marks .high").count(),20);
+  assert.equal(await one(".finding:not([inert]) .marks .hatch").count(),26);
   await has(".mark-key","26 inconclusive");
-  await one(".finding summary").click();
+  await one(".finding:not([inert]) summary").click();
   await has(".finding details","below 100 or 200 ppm");
-  await has(".coverage-note","1,330 physical samples from 23 reports in 7 countries");
+  await has(".coverage-note","1,330 physical samples across 23 reports in 7 countries");
   const finding = await one(feature+" .sources a").first().getAttribute("href");
   const claim = await one(feature+" .sources a").last().getAttribute("href");
-  await one(".chart-links a").click();
+  await one(".finding:not([inert]) .chart-links a").click();
   await resultURL();
   await has("#result-count","46 matching samples");
   assert.ok((await one(visible).allTextContents()).every(t=>t.includes("philippines-2023")));
@@ -290,8 +357,13 @@ async function tests(b) {
   for(const [width,height] of sizes){
     await p.setViewportSize({width,height});
     await fits(p);
-    assert.equal(await one("nav a:visible").count(),width===320 ? 3 : 4);
+    assert.equal(await one("nav>a:visible").count(),4);
     await headerFits(p);
+    await one(".more summary").click();
+    const popup = await one(".more-links").boundingBox();
+    assert.ok(popup.x>=0 && popup.x+popup.width<=width+1);
+    await p.mouse.click(3,3);
+    assert.equal(await one(".more-links").isVisible(),false);
     const r = await one(".primary").boundingBox();
     assert.ok(r.y+r.height <= height);
     const labels = await one(".atlas text").evaluateAll(texts=>texts.map(t=>{
@@ -305,6 +377,15 @@ async function tests(b) {
     await screenshot(p,"explore-"+width,width<=768);
     if(width===1440) await screenshot(p,"desktop",true);
     if(width===390) await screenshot(p,"mobile",true);
+  }
+  // Switching between a single paint and a comparison changes the height
+  // of the section above the map. The map must stay under the user's finger.
+  await one("#countries").evaluate(node=>node.scrollIntoView());
+  const mapY = (await one(".atlas svg").boundingBox()).y;
+  for (const name of ["Sri Lanka","Nepal","Philippines"]) {
+    await region(name).locator("text").tap();
+    assert.ok(Math.abs((await one(".atlas svg").boundingBox()).y-mapY)<2);
+    await countryState(name);
   }
   await region("Indonesia").locator("text").tap();
   await countryState("Indonesia");
@@ -462,7 +543,7 @@ async function tests(b) {
   await has("#result-count","101 matching samples");
   assert.equal(await brand.inputValue(),"");
   await go("search.html?brand=Indonesia");
-  await has("#retry","Country match · Indonesia");
+  await has("#retry","Browse all tested paints in Indonesia");
   await one(".primary").click();
   await has("#result-count","101 matching samples");
   await emptySearch();
@@ -541,7 +622,7 @@ async function tests(b) {
     ["bangladesh-2021:BGD-328","Anonymized in source report (Brand 7)"],
     ["india-2019:TL-10","Brand undisclosed"],["indonesia-2021:IDA_212","< 70 ppm"],
     ["indonesia-2021:IDA_131","150,000 ppm"],["indonesia-2021:IDA_132","At or below 90 ppm benchmark"],
-    ["philippines-2023:PH-06","Unresolved relative to 90 ppm"],
+    ["philippines-2023:PH-06","Inconclusive at 90 ppm"],
     ["india-2020:TL-22","Exceeds stated limit"],["india-2019:TL-19","lab duplicate"]
   ]) {
     await one("#sample").fill(id);
@@ -707,7 +788,7 @@ async function tests(b) {
   for(const page of ["database","validation","methods","comparisons","label-vs-lab","screening","retest-radar"]){
     await go(page+".html");
     await current(p, ({validation:"Validation",methods:"Methodology",comparisons:"Timelines",
-      "label-vs-lab":"Label Checks","retest-radar":retest})[page] || "Database");
+      "label-vs-lab":"Label Checks","retest-radar":retest,screening:"XRF screening"})[page] || "Database");
     for(const [width] of sizes){
       await p.setViewportSize({width,height:844});
       await fits(p);
@@ -721,7 +802,8 @@ async function tests(b) {
   assert.equal(await plain.locator(visible).count(),samples.length);
   assert.equal(await plain.locator(".mast nav a:visible").count(),4);
   await plain.goto(base);
-  assert.equal(await plain.locator(".clipping h3 a:visible").count(),4);
+  assert.equal(await plain.locator(".clipping h3:visible").count(),4);
+  assert.equal(await plain.locator(".clipping a:visible").count(),4);
   assert.equal(await plain.locator(".follow a:visible").count(),4);
   assert.equal(await plain.locator("#countries a:visible").count(),2);
   await plain.close();

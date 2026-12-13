@@ -11,6 +11,20 @@
   }
   const path = location.pathname.split("/").pop() || "index.html";
   const header = $(".mast");
+  const more = $(".more", header);
+  document.addEventListener("click", event => {
+    if (!more.contains(event.target) || event.target.closest("a")) more.open = false;
+  });
+  document.addEventListener("focusin", event => {
+    if (!more.contains(event.target)) more.open = false;
+  });
+  document.addEventListener("keydown", event => {
+    if (event.key === "Escape" && more.open) {
+      more.open = false;
+      $("summary", more).focus();
+    }
+  });
+  window.addEventListener("pageshow", () => { more.open = false; });
   const links = all(".mast a, .cross-link a, footer a");
   const currentPath = location.pathname.endsWith("/") ? $(".wordmark", header).pathname : location.pathname;
   const here = links.filter(a => a.pathname === currentPath);
@@ -97,31 +111,24 @@
     const [name,...rest] = title.textContent.split(" · ");
     title.textContent = name;
     el("span",rest.join(" · "),title,"sub");
-    if (!rest[0].includes("manufacturer")) el("small","Identity unconfirmed", title);
+    if (!rest[0].includes("manufacturer")) el("small","Maker unconfirmed", title);
   });
-  if (matches.length) filterText(matches[0],matches,"Filter by name or country");
+  if (matches.length) filterText(matches[0],matches,"Search by name or country", "Try India");
 
   const audit = $("#validation .scroll-table");
   if (!audit) return;
   const rows = all("tbody tr",audit);
-  for (const pill of all(".status",audit)) {
-    const value = pill.textContent;
-    if (value.startsWith("matches")) pill.classList.add("ok");
-    else if (!value.startsWith("not ")) {
-      pill.classList.add("diff");
-      if (!value.startsWith("differs")) pill.textContent = "Differs · " + value;
-    }
-  }
   const filters = controls(audit);
-  const textFilter = el("input","",el("label","Filter reports",filters));
+  const textFilter = el("input","",el("label","Search reports by country or year",filters));
   textFilter.type = "search";
+  textFilter.placeholder = "Try Kenya or 2021";
   const searchable = rows.map(row => row.textContent.toLowerCase());
   let mode = 0;
   function filterReports() {
     const query = textFilter.value.trim().toLowerCase();
     rows.forEach((row,i) => {
       const [report,ipen] = all(".status",row);
-      const include = [true,report.matches(".ok"),report.matches(".diff"),!ipen.textContent.startsWith("not ")];
+      const include = [true,report.matches(".ok"),report.matches(".diff"),ipen.matches(".ok,.diff")];
       row.hidden = !include[mode] || !searchable[i].includes(query);
     });
     const count = rows.filter(r=>!r.hidden).length;
@@ -205,9 +212,18 @@
     if (url.hash !== "#countries") url.hash = "";
     if (url.href !== location.href) history.pushState(null, "", url);
   }
+  function updateFromMap(report) {
+    // Changing the sample above the map can add or remove a whole swatch panel.
+    // Keep the map in place even when the browser hasn't anchored the scroll.
+    const map = document.querySelector(".atlas svg");
+    const top = map.getBoundingClientRect().top;
+    selectCountry(report);
+    const shift = map.getBoundingClientRect().top - top;
+    if (Math.abs(shift) > 1) window.scrollBy({top:shift, behavior:"instant"});
+  }
   function fromMap(name) {
     country.value = name;
-    selectCountry();
+    updateFromMap();
   }
   for (const region of regions) {
     region.addEventListener("click", () => fromMap(region.dataset.country));
@@ -219,7 +235,7 @@
     });
   }
   for (const select of document.querySelectorAll(".study-select")) {
-    select.addEventListener("change", () => selectCountry(select.value));
+    select.addEventListener("change", () => updateFromMap(select.value));
   }
   for (const choice of document.querySelectorAll(".choices input")) choice.onchange = () => {
     const items = choice.closest("section").querySelectorAll(".feature");
