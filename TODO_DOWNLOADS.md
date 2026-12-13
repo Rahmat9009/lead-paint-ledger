@@ -1,5 +1,21 @@
 # Pending source downloads
 
+## Full archive check for this checkout
+
+The site can run with the committed extracts. Only the full archive audit needs these files. Use the original publisher links or a teammate’s matching copy. Save each file under the exact name shown in the cloned repository. Check against [SOURCES.md](SOURCES.md). An HTML challenge page is unusable.
+
+| Required filename and download | Destination | Affected verification |
+| --- | --- | --- |
+| [sri-lanka-2015.pdf](https://news.ejustice.lk/wp-content/uploads/2021/09/National-Report-Lead-in-New-Enamel-Household-Paints-in-Sri-Lanka-2015.pdf) | lead-paint-ledger/sources/ | 2015 purchase/result join and legal reference (CAPTCHA) |
+| [philippines_ecowaste_compliance_monitoring_paint_report_october_2023-2_0.pdf](https://ipen.org/sites/default/files/documents/philippines_ecowaste_compliance_monitoring_paint_report_october_2023-2_0.pdf) | lead-paint-ledger/sources/ | Philippine sample and follow-up archive (403) |
+| [database_of_ipen_country_studies_on_lead_in_paint_october_2024.pdf](https://ipen.org/wp-content/uploads/2024/10/database_of_ipen_country_studies_on_lead_in_paint_october_2024.pdf) | lead-paint-ledger/sources/ | IPEN cross-checks (403) |
+| [ipen-2021-lead-paint-esdo_v1_2aq-en_0.pdf](https://ipen.org/wp-content/uploads/2026/03/ipen-2021-lead-paint-esdo_v1_2aq-en_0.pdf) | lead-paint-ledger/sources/ | Bangladesh 2021 results and standards (403) |
+| [bangladesh-2015leadpaint_0.pdf](https://ipen.org/wp-content/uploads/2026/03/bangladesh-2015leadpaint_0.pdf) | lead-paint-ledger/sources/ | Bangladesh baseline, 44-page edition (403) |
+| [2021_lead_report_cej_oki_joint_study_0.pdf](https://ipen.org/sites/default/files/documents/2021_lead_report_cej_oki_joint_study_0.pdf) | lead-paint-ledger/sources/ | Sri Lanka 2021 images and gazette (403) |
+| [lead_paint_report_0.pdf](https://ipen.org/wp-content/uploads/2026/03/lead_paint_report_0.pdf) | lead-paint-ledger/sources/ | Philippine spray confirmations (403) |
+
+## Older optional expansion requests
+
 Direct downloads returned HTTP 403 on 13 December 2026. Several IPEN PDFs have now been downloaded manually into `sources/` (see `SOURCES.md`). The remaining blocked sources are listed below:
 
 - `asia-2014.pdf` - [Asia Regional Paint Report](https://ipen.org/sites/default/files/documents/Asia%20Regional%20Paint%20Report%20final.pdf)

@@ -1,6 +1,9 @@
 # Decisions
 
-- Work on `main` and publish to the supplied GitHub repository. Preserve all commits.
+- The current phase takes place on a local branch from 5b58136. Earlier instructions to publish automatically are superseded. No push, merge or deployment without explicit approval.
+- Preserve all 41 original sample fields. New same-name overlaps appear in match_note without changing older review statuses. Brand histories continue to require manufacturer evidence. Report-author comparisons are separate from name matching.
+- Bangladesh 2025 contributes individual evidence only. Its above-threshold list cannot establish a brand rate or a pooled share. Indonesia contributes only Table 10. Store XRF market screening in its own files and search.
+- Prior versions used a field called test_year for ordering, sometimes falling back to the study or collection year. Keep it for compatibility and use verified_test_year and year_basis for public wording. Numeric claim comparisons operate independently of legal eligibility.
 - The source manifest uses publication years. Use dates of purchase to apply legal limits, including any documented phase-in.
 - Leave brand-table eligibility and page ranges as UNVERIFIED until the original PDF is checked. Use physical PDF page numbers for links and record printed page labels where they differ.
 - Keep downloaded PDFs in the local `sources/` directory. Publish their source links, SHA-256 checksums, page counts, and the separately extracted data.

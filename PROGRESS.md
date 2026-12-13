@@ -1,5 +1,11 @@
 # Progress
 
+## Local phase from 5b58136
+
+Branch `phase1/verified-paint-results` stays local. The two additions are in c35d70d, historical comparisons in 4e7cf86, search and the explorer in dc374e4, separate screening in 5fdbd1b and release checks in 75e26cf. The rebuilt ledger has 1,330 physical samples, 23 reports and seven countries. Original fields and histories are preserved. Twenty tests passed. See [verification](VERIFY.md) and [seven files needed only for the full archive check](TODO_DOWNLOADS.md).
+
+## Previous releases
+
 | Phase | Status | Commit |
 | --- | --- | --- |
 | 0 | Scaffold pushed by the team. | 55fdc86 |
