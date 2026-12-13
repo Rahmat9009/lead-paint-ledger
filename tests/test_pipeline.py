@@ -202,7 +202,7 @@ const fs = require("fs");
 const vm = require("vm");
 const code = fs.readFileSync("docs/search.js", "utf8");
 const makeField = () => ({ value: "", options: [] });
-const fields = Object.fromEntries(["brand","manufacturer","country","year","colour","kind","sample"]
+const fields = Object.fromEntries(["brand","manufacturer","country","year","colour","kind","sample","report"]
     .map(k => [k, makeField()]));
 const listeners = {};
 const form = {
@@ -224,7 +224,7 @@ const named = { checked: false };
 const latest = { replaceChildren() {} };
 for (const row of rows) {
   row.querySelector = () => null;
-  Object.assign(row.dataset, {colour:"red", kind:"enamel", id:"sample"});
+  Object.assign(row.dataset, {colour:"red", kind:"enamel", id:"sample", report:"study"});
 }
 const pager = { hidden: true };
 const previous = { disabled: true, addEventListener() {} };
@@ -246,7 +246,7 @@ const ctx = {
 vm.runInNewContext(code, ctx);
 if (rows.filter((r) => !r.hidden).length !== 2) throw new Error("Initial rows not shown");
 fields.brand.value = "zzzz-no-match";
-for (const fn of listeners.input || []) fn();
+for (const fn of listeners.input || []) fn({target: fields.brand});
 if (rows.filter((r) => !r.hidden).length !== 0) throw new Error("Zero-match query did not hide rows");
 if (count.textContent !== "No matching test found.") throw new Error("Unexpected count: " + count.textContent);
 form.reset();

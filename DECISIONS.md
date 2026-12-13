@@ -1,6 +1,6 @@
 # Decisions
 
-- The current phase takes place on a local branch from 5b58136. Earlier instructions to publish automatically are superseded. No push, merge or deployment without explicit approval.
+- The approved revision builds on ba3b405. The shared header has four links. Below 365 px, Label Checks remains available from the featured Philippine sample and footer. A report ID in the query string distinguishes studies with the same country and year. The homepage counts each study separately and keeps news copy separate from lab data.
 - Preserve all 41 original sample fields. New same-name overlaps appear in match_note without changing older review statuses. Brand histories continue to require manufacturer evidence. Report-author comparisons are separate from name matching.
 - Bangladesh 2025 contributes individual evidence only. Its above-threshold list cannot establish a brand rate or a pooled share. Indonesia contributes only Table 10. Store XRF market screening in its own files and search.
 - Prior versions used a field called test_year for ordering, sometimes falling back to the study or collection year. Keep it for compatibility and use verified_test_year and year_basis for public wording. Numeric claim comparisons operate independently of legal eligibility.

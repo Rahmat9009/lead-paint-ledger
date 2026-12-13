@@ -1,5 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
-  <path fill="#fafaf8" stroke="#232323" stroke-width="1.6" d="M1 1H31V24L27 26 28 28 24 31H1Z"/>
-  <text x="2.5" y="25" fill="#232323" font-family="Arial,sans-serif" font-weight="bold" font-size="21" letter-spacing="-1">Pb</text>
-  <path fill="#ad321e" d="M25 2Q18 11 25 11Q32 11 25 2M31 26V31H27Z"/>
+  <rect x="1" y="1" width="30" height="30" fill="#fafaf8" stroke="#232323" stroke-width="2"/>
+  <g font-family="Arial,sans-serif" font-weight="bold">
+    <text x="3" y="12" font-size="11" fill="#ad321e">82</text>
+    <text x="3" y="28" font-size="21" fill="#232323" letter-spacing="-1.6">Pb</text>
+  </g>
 </svg>

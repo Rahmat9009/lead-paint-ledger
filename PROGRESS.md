@@ -1,16 +1,12 @@
 # Progress
 
-## Research navigation
+## Study explorer and research pages
 
-The shared header exposes five primary links and four direct research links on every page. Both comparison sections keep their original anchors. Search Paints has its own active link, and brand pages and XRF screening remain under Database. The homepage and logo from `40435d9` are preserved.
-
-## Homepage and shared design
-
-The homepage now explains why lead in paint matters and links a 2023 Philippine finding to the five label claims and the PH-36 lab result. All pages share the revised Pb mark, neutral palette and red navigation accents. This builds on `bea55b2`. The [two outstanding source files](TODO_DOWNLOADS.md) remain unchanged.
+The four-link header opens Timelines, Label Checks, Database and Validation. The homepage connects the Philippine 46-sample finding to search, individual studies on the map, a textured paint example and four dated headlines. Report filters distinguish Nepal’s two 2021 studies. Label verdicts and purchase-time comparisons are separate. The retest shortlist precedes product histories. Methodology links to a worked discrepancy in Validation. The [two outstanding source files](TODO_DOWNLOADS.md) remain unchanged.
 
 ## Search and evidence views
 
-The static site now uses the full laboratory country list for the map, list, country menu and search suggestions. Indonesia has a benchmark comparison and a direct route to all 101 samples. Search opens the original evidence in one expansion. Research tables, comparisons, validation checks and methods have separate pages. Run the [release checks](README.md#how-to-run) after changing the generator or evidence.
+The static site now uses the full laboratory country list for the map, country menu and search suggestions. Indonesia has a benchmark comparison and a direct route to all 101 samples. Search opens the original evidence in one expansion. Research tables, comparisons, validation checks and methods have separate pages. Run the [release checks](README.md#how-to-run) after changing the generator or evidence.
 
 ## Data integration from 5b58136
 

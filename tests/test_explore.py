@@ -2,6 +2,8 @@
 from html.parser import HTMLParser
 from pathlib import Path
 
+import pytest
+
 from pipeline import explore, navigation
 from pipeline.common import DATA, read_csv
 
@@ -54,11 +56,13 @@ def test_home_finding_uses_dated_physical_samples():
     rows = read_csv(DATA / "samples.csv")
     intro = explore.problem(rows)
     assert intro in Path("docs/index.html").read_text(encoding="utf8")
-    assert "five spray paint samples" in intro and "90&nbsp;ppm limit" in intro
-    assert "78,000&nbsp;ppm" in intro and "philippines-2023%3APH-36" in intro
+    assert "20 of 46" in intro and "43% measured above 90" in intro
+    assert "report=philippines-2023" in intro and "26 inconclusive" in intro
     example = next(row for row in rows if row["sample_id"] == "philippines-2023:PH-36")
     assert explore.problem(rows + [dict(example, lab_duplicate="true")]) == intro
-    assert "study-example" not in explore.problem([dict(example, above_limit="unknown")])
+    assert "21 of 47" in explore.problem(rows + [example])
+    with pytest.raises(ValueError):
+        explore.problem([dict(example, limit_in_force_ppm="")])
 
 
 def test_every_page_uses_shared_identity():
@@ -69,10 +73,12 @@ def test_every_page_uses_shared_identity():
         assert mark in source, page
         header = source.split("<header", 1)[1].split("</header>", 1)[0]
         footer = source.split("<footer", 1)[1].split("</footer>", 1)[0]
-        for label, items in (("Primary", navigation.PRIMARY), ("Research", navigation.RESEARCH)):
-            group = header.split(f'<nav aria-label="{label}"', 1)[1].split("</nav>", 1)[0]
-            assert group.split(">", 1)[1] == "".join(item.link(prefix) for item in items), page
-        for item in (navigation.SEARCH, *navigation.RESEARCH, navigation.SCREENING):
+        assert header.count("<nav ") == 1
+        assert 'aria-label="Lead Paint Ledger home"' in header
+        group = header.split('<nav aria-label="Primary">', 1)[1].split("</nav>", 1)[0]
+        group = group.replace('<span>Label Checks</span><span>Labels</span>', 'Label Checks')
+        assert group.replace(' class="labels-link"', '') == "".join(item.link(prefix) for item in navigation.PRIMARY), page
+        for item in navigation.FOOTER:
             assert item.link(prefix) in footer, page
         for fmt in ("csv", "json"):
             assert f'href="{prefix}samples.{fmt}"' in footer, page

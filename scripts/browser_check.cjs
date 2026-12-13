@@ -36,18 +36,21 @@ async function screenshot(p,name,fullPage=false) {
 }
 // These assertions are independent of the generator, including prefixes on brand pages.
 const primary = [
-  ["Explore","index.html"], ["Search Paints","search.html"], ["Database","database.html"],
-  ["Validation","validation.html"], ["Methodology","methods.html"]
+  ["Timelines","comparisons.html#timelines"], ["Label Checks","label-vs-lab.html"],
+  ["Database","database.html"], ["Validation","validation.html"]
 ];
-const research = [
-  ["Timelines","comparisons.html#timelines"], ["Brands Across Countries","comparisons.html#cross-country"],
-  ["Label Claims vs Results","label-vs-lab.html"], ["Retest Priorities","retest-radar.html"]
-];
+const cross = "Brands found in multiple countries";
+const retest = "Which brands should be tested again?";
+const news = JSON.parse(fs.readFileSync(path.join(docs,"../pipeline/headlines.json"),"utf8"));
 
 async function current(p, label) {
-  const active = p.locator(".mast nav a[aria-current]");
-  await p.waitForFunction(text => document.querySelector(".mast nav a[aria-current]")?.textContent === text, label);
-  assert.deepEqual(await active.allTextContents(), [label]);
+  await p.waitForFunction(text => {
+    const active = document.querySelector("[aria-current]");
+    if (!active) return false;
+    if (active.matches(".labels-link")) return text === active.firstChild.textContent;
+    return (active.getAttribute("aria-label") || active.textContent) === text;
+  },label);
+  assert.equal(await p.locator("[aria-current]").count(),1);
 }
 
 async function headerFits(p) {
@@ -57,10 +60,11 @@ async function headerFits(p) {
       return {left,top,right,bottom,width,height};
     };
     return {box:bounds(header), used:innerWidth,
-      links:[...header.querySelectorAll("a")].map(a=>({...bounds(a),label:a.textContent.trim()}))};
+      links:[...header.querySelectorAll("a")].filter(a=>a.offsetWidth).map(a=>({...bounds(a),label:a.textContent.trim()}))};
   });
-  assert.equal(links.length,10);
-  assert.ok(box.height <= (used >= 768 ? 125 : 206), "Tall header at "+used);
+  assert.equal(links.length,used < 365 ? 4 : 5);
+  assert.ok(links.every(a=>Math.abs((a.top+a.bottom-box.top-box.bottom)/2)<2));
+  assert.ok(box.height <= 80, "Tall header at "+used);
   for(const [i,a] of links.entries()) {
     assert.ok(a.height>=24 && a.width>0 && a.left>=box.left-1 && a.right<=box.right+1 &&
       a.bottom<=box.bottom+1 && a.top>=box.top-1, a.label+" clipped at "+used);
@@ -72,40 +76,42 @@ async function headerFits(p) {
 }
 
 async function navigation(p) {
-  for (const [section,expected] of [["Primary",primary],["Research",research]]) {
-    const items = p.getByRole("navigation",{name:section}).getByRole("link");
-    assert.deepEqual(await items.evaluateAll(links=>links.map(a=>[a.textContent,a.getAttribute("href")])),expected);
-  }
-  for (const [label,route] of [...primary,...research]) {
+  const items = p.getByRole("navigation").getByRole("link");
+  assert.deepEqual(await items.evaluateAll(links=>links.map(a=>[a.innerText,a.getAttribute("href")])),primary);
+  for (const [label,route] of primary) {
     const link = p.locator(".mast").getByRole("link",{name:label,exact:true});
     await link.click({timeout:45000});
     await p.waitForURL(new URL(route,base).href,{waitUntil:"load", timeout:45000});
     await current(p,label);
-    assert.equal(await p.title(),label+" | Lead Paint Ledger");
-    if (label !== "Explore") {
-      const heading = route.includes("#") ? "#"+route.split("#")[1]+" .section-heading > :first-child" : "h1";
-      assert.equal(await p.locator(heading).first().innerText(),label);
-    }
+    const title = label==="Label Checks" ? "Label Claims vs Results" : label;
+    assert.equal(await p.title(),title+" | Lead Paint Ledger");
+    assert.equal(await p.locator("h1").innerText(),title);
     await headerFits(p);
     if (label==="Database") {
-      for(const file of ["screening.html","samples.csv","samples.json"]) {
+      for(const file of ["screening.html","samples.csv","samples.json","methods.html","search.html","retest-radar.html"]) {
         for(const area of ["main","footer"]) assert.ok(await p.locator(area+' a[href="'+file+'"]').count());
       }
+      assert.equal(await p.locator("main").getByText(cross,{exact:true}).getAttribute("href"),"comparisons.html#cross-country");
+    }
+    if (label==="Timelines") {
+      await p.locator(".cross-link a").click();
+      await current(p,cross);
+      assert.equal(await p.locator("#cross-title").innerText(),cross);
     }
   }
   // Old bookmarks must keep the query. Section changes should use the same document.
   const legacy = new URL("index.html?country=India#cross-country",base);
   await p.goto(legacy.href,{waitUntil:"commit"});
   await p.waitForURL("**/comparisons.html?country=India#cross-country",{waitUntil:"load"});
-  await current(p,"Brands Across Countries");
+  await current(p,cross);
   const stamp = await p.evaluate(()=>performance.timeOrigin);
-  await p.locator(".research-nav").getByText("Timelines",{exact:true}).click();
+  await p.locator(".mast nav").getByText("Timelines",{exact:true}).click();
   await current(p,"Timelines");
   assert.equal(new URL(p.url()).search,"?country=India");
   assert.equal(await p.evaluate(()=>performance.timeOrigin),stamp);
   await p.goBack();
-  await current(p,"Brands Across Countries");
-  assert.equal(await p.title(),"Brands Across Countries | Lead Paint Ledger");
+  await current(p,cross);
+  assert.equal(await p.title(),cross+" | Lead Paint Ledger");
   await p.goForward();
   await current(p,"Timelines");
   for (const [hash, file, label] of [
@@ -116,8 +122,90 @@ async function navigation(p) {
     await current(p,label);
   }
   await p.locator(".wordmark").click();
-  await current(p,"Explore");
-  console.log("All nine navigation links, heading and title text, legacy bookmarks, same-page hashes and browser history passed.");
+  await current(p,"Lead Paint Ledger home");
+  console.log("One-line navigation, heading and title text, legacy bookmarks, same-page hashes and browser history passed.");
+}
+
+async function carousel(b) {
+  const p = await b.newPage({viewport:{width:390,height:844},hasTouch:true});
+  observe(p);
+  await p.clock.install();
+  await p.goto(base);
+  const one = selector=>p.locator(selector);
+  const position = async n=>assert.equal(await one("#position").textContent(),n+" / 4");
+  await p.clock.fastForward(10000);
+  await position(1);
+  await one(".slides").evaluate(e=>e.scrollIntoView({block:"center"}));
+  await p.waitForTimeout(300);
+  await p.clock.fastForward(8000);
+  await position(1);
+  await p.clock.fastForward(1000);
+  await position(2);
+  await one(".slides").hover();
+  await p.clock.fastForward(10000);
+  await position(2);
+  await one("#play").click();
+  assert.equal(await one("#play").innerText(),"Play");
+  await p.mouse.move(1,1);
+  await p.clock.fastForward(10000);
+  await position(2);
+  await one("#play").tap();
+  assert.equal(await one("#play").innerText(),"Pause");
+  await p.mouse.move(2,2);
+  await p.clock.fastForward(9200);
+  await position(3);
+  await one("#next-story").focus();
+  await p.clock.fastForward(10000);
+  await position(3);
+  await p.keyboard.press("Enter");
+  await position(4);
+  assert.ok(await one("#next-story").evaluate(e=>document.activeElement===e));
+  await p.clock.fastForward(15000);
+  await position(4);
+  await one("#prev-story").tap();
+  await position(3);
+  const cdp = await p.context().newCDPSession(p);
+  const {x,y,width} = await one(".slides").boundingBox();
+  for(const [type,offset] of [["touchStart",.83],["touchMove",.42],["touchEnd",0]]) {
+    await cdp.send("Input.dispatchTouchEvent",{type,touchPoints:offset ? [{x:x+width*offset,y:y+20}] : []});
+  }
+  await position(4);
+  await p.close();
+  console.log("Carousel visibility, 9-second autoplay, hover, pause, play, keyboard focus and touch swipe passed.");
+}
+
+async function newsLinks(p,go) {
+  const one = selector=>p.locator(selector);
+  assert.equal(news.length,4);
+  await go("#headlines");
+  assert.equal(await one("#play").isVisible(),false);
+  const height = await one(".slides").evaluate(e=>e.offsetHeight);
+  for (const [i,item] of news.entries()) {
+    const slide = one(".slide:not([inert])");
+    assert.equal(await slide.getAttribute("data-report"),item.report_id);
+    assert.equal(await slide.locator("h3 a").innerText(),item.title);
+    assert.deepEqual(await slide.locator(".clipping a").evaluateAll(links=>links.map(a=>a.href)),[item.url,item.url]);
+    assert.equal(await slide.locator(".follow a").getAttribute("href"),item.ledger);
+    assert.equal(await one(".slide[inert][aria-hidden=true]").count(),3);
+    assert.equal(await one(".slides").evaluate(e=>e.offsetHeight),height);
+    assert.equal(await one(".slides").evaluate(e=>e.getAnimations({subtree:true}).length),0);
+    await screenshot(p,"story-"+(i+1));
+    await one("#next-story").click();
+  }
+  assert.equal(await one("#position").innerText(),"1 / 4");
+  for (const [i,item] of news.entries()) {
+    if (i) await go("#headlines");
+    for (let step=0;step<i;step++) await one("#next-story").click();
+    await one(".slide:not([inert]) .follow a").click();
+    await p.waitForURL(new URL(item.ledger,base).href,{waitUntil:"load",timeout:45000});
+    if (i===0) assert.ok(await one("#india").isVisible());
+    if (i===2) {
+      assert.equal(await one(tableRow).count(),5);
+      assert.ok((await one(tableRow).allTextContents()).every(t=>t.includes("philippines-2023")));
+    }
+    if (i===1 || i===3) assert.match(await one("#result-count").innerText(),i===1 ? /^101 / : /^68 /);
+  }
+  console.log("Four news sources, Ledger actions, accessible slide state and reduced motion passed.");
 }
 
 async function tests(b) {
@@ -139,38 +227,50 @@ async function tests(b) {
   const resultURL = () => p.waitForURL(url=>url.pathname.endsWith("/search.html"),{waitUntil:"load",timeout:45000});
   async function countryState(name) {
     assert.equal(await country.inputValue(),name);
-    assert.equal(await one("#study-example").isVisible(),name==="Philippines");
-    assert.equal(await one("#study-guide").isVisible(),name!=="Philippines");
+    await has(".finding","Philippines · 2023 study");
     assert.equal(await one("[data-country][aria-pressed=true]").getAttribute("data-country"),name);
-    await has("[data-overview]:not([hidden]) h2",name);
-    const n = expected(name).filter(s=>s.lab_duplicate!=="true").length;
-    await has("[data-overview]:not([hidden]) a",String(n));
+    const study = one(".cohort:visible");
+    await has(".cohort:visible h3",name);
+    assert.equal(await study.getAttribute("data-report"),await one("[data-story]:visible").getAttribute("data-report"));
+    assert.equal(await one(".all-country:visible").getAttribute("href"),"search.html?"+new URLSearchParams({country:name}));
     assert.equal(await one("#browse").getAttribute("href"),"search.html?"+new URLSearchParams({country:name}));
     const s = byId.get(await one(feature).getAttribute("data-id"));
     assert.equal(s.country,name);
-    assert.ok(s.brand_status==="named" && s.lab_duplicate==="false" && s.lead_ppm);
+    assert.ok(s.lab_duplicate==="false" && s.lead_ppm);
     assert.equal(s.limit_in_force_ppm ? s.above_limit : s.above_90,"true");
-    assert.equal(await brand.getAttribute("placeholder"),"Try "+s.brand_raw.split(" (")[0]);
+    assert.match(await brand.getAttribute("placeholder"),/^Try /);
     await has(feature,s.colour);
-    assert.equal(await one(feature+" .sources a").last().getAttribute("href"),s.source_url);
+    assert.equal(await one(feature+" .sources a").nth(1).getAttribute("href"),s.source_url);
     if(name==="Indonesia"){
       await has("#overview","Indonesia · 2021");
-      await has("#overview","78 of 101 solvent-based paint samples above the 90 ppm benchmark");
+      await has("#overview","78 of 101 above 90 ppm");
       await has("#overview","binding limit was unverified");
-      assert.doesNotMatch(await one("#overview").innerText(),/violation|120|88 of/);
+      assert.doesNotMatch(await one("#overview").innerText(),/violation|88 of/);
     }
     if(name==="Bangladesh") await has("#overview","68 of 161");
   }
+  await newsLinks(p,go);
   await go("");
-  await has("h1","Was your paint tested for lead?");
-  await has(".problem","developing brain");
-  assert.ok(await one("#study-example").isVisible());
-  const finding = await one("#study-example .finding").getAttribute("href");
-  await go(await one("#study-example a").first().getAttribute("href"));
-  assert.equal(await one(tableRow).count(),5);
-  assert.ok((await one(tableRow).allTextContents()).every(t=>t.includes("philippines-2023")));
-  await one(".tools input[type=search]").fill("");
-  assert.ok(await one(tableRow).count()>5);
+  await has("h1","20 of 46 paint samples exceeded the lead limit.");
+  await has(".lead","At least 43%");
+  assert.equal(await one(".marks i").count(),46);
+  assert.equal(await one(".marks .high").count(),20);
+  assert.equal(await one(".marks .hatch").count(),26);
+  await has(".mark-key","26 inconclusive");
+  await one(".finding summary").click();
+  await has(".finding details","below 100 or 200 ppm");
+  await has(".coverage-note","1,330 physical samples from 23 reports in 7 countries");
+  const finding = await one(feature+" .sources a").first().getAttribute("href");
+  const claim = await one(feature+" .sources a").last().getAttribute("href");
+  await one(".chart-links a").click();
+  await resultURL();
+  await has("#result-count","46 matching samples");
+  assert.ok((await one(visible).allTextContents()).every(t=>t.includes("philippines-2023")));
+  await go(claim);
+  assert.equal(await one(tableRow).count(),1);
+  await has(tableRow,"78,000 ppm");
+  await one(".tools .clear").click();
+  assert.equal(await one(tableRow).count(),47);
   assert.equal(new URL(p.url()).search,"");
   await go(finding);
   await has("#result-count","1 matching sample");
@@ -180,9 +280,9 @@ async function tests(b) {
   await go("");
   await navigation(p);
   assert.equal(await country.inputValue(),"");
-  await current(p,"Explore");
+  await current(p,"Lead Paint Ledger home");
   assert.equal(countries.length,7);
-  assert.deepEqual(await one("#countries a").allTextContents(),countries);
+  assert.equal(await one(".atlas svg").count(),1);
   assert.deepEqual((await one("#country option").allTextContents()).slice(1),countries);
   assert.deepEqual(await one("svg [data-country] text").allTextContents(),countries);
   assert.ok(await region("Indonesia").locator("path").count() >= 10);
@@ -190,7 +290,7 @@ async function tests(b) {
   for(const [width,height] of sizes){
     await p.setViewportSize({width,height});
     await fits(p);
-    assert.equal(await one("nav a:visible").count(),9);
+    assert.equal(await one("nav a:visible").count(),width===320 ? 3 : 4);
     await headerFits(p);
     const r = await one(".primary").boundingBox();
     assert.ok(r.y+r.height <= height);
@@ -209,7 +309,23 @@ async function tests(b) {
   await region("Indonesia").locator("text").tap();
   await countryState("Indonesia");
   await brand.tap();
-  await has("#suggestions","Ftalit");
+  async function emptySearch() {
+    for (const value of ["   ",""]) {
+      await brand.fill(value);
+      await brand.click();
+      await brand.press("ArrowDown");
+      assert.equal(await one("#suggestions li").count(),0);
+      assert.equal(await brand.getAttribute("aria-expanded"),"false");
+    }
+    assert.equal(await brand.getAttribute("placeholder"),"Try Ftalit");
+    await brand.fill("Ftal");
+    await has("#suggestions","Ftalit");
+    assert.equal(await one("#suggestions li").count(),1);
+    await brand.press("Escape");
+    assert.equal(await one("#suggestions li").count(),0);
+    await brand.fill("Ftal");
+  }
+  await emptySearch();
   await one("#suggestions li").first().tap();
   assert.equal(await brand.inputValue(),"Ftalit");
   await region("Kenya").locator("text").tap();
@@ -221,9 +337,6 @@ async function tests(b) {
     await region(name).locator("text").click();
     await countryState(name);
     await country.selectOption("");
-    await one("#countries a").filter({hasText:name}).click();
-    await countryState(name);
-    await country.selectOption("");
     await country.selectOption(name);
     await countryState(name);
     await brand.fill("  "+name.toUpperCase()+"  ");
@@ -233,6 +346,55 @@ async function tests(b) {
     await countryState(name);
     await fits(p);
   }
+  const panels = await one(".cohort").evaluateAll(items=>items.map(item=>({
+    country:item.closest("[data-overview]").dataset.overview, report:item.dataset.report,
+    copy:item.textContent, url:item.querySelector("a").getAttribute("href")
+  })));
+  const groups = new Set(samples.map(s=>s.country+"/"+s.report_id));
+  assert.equal(panels.length,groups.size);
+  for(const panel of panels) {
+    const {country,report,copy,url} = panel;
+    assert.ok(groups.delete(country+"/"+report));
+    const rows = expected(country).filter(s=>s.lab_duplicate!=="true" && s.report_id===report);
+    const n = report==="bangladesh-2025" ? 161 : rows.length;
+    const high = rows.filter(s=>s.above_90==="true").length;
+    const unknown = rows.filter(s=>s.above_90==="unknown").length;
+    assert.ok(copy.includes(high+" of "+n+" above 90 ppm"),report);
+    assert.ok(copy.includes(Math.round(high*100/n)+"%"));
+    if (unknown) assert.ok(copy.includes(unknown+" inconclusive"));
+    assert.equal(url,"search.html?"+new URLSearchParams({country,report}));
+    assert.equal(await one('[data-story="'+country+'"][data-report="'+report+'"]').count(),1);
+  }
+  await country.selectOption("Bangladesh");
+  await has(".cohort:visible a","View 68 published sample records");
+  await country.selectOption("Nepal");
+  const picker = one(".study-select:visible");
+  await has(".cohort:visible","30 of 62");
+  await picker.focus();
+  await picker.selectOption("nepal-spray-2021");
+  await has(".cohort:visible","7 of 21");
+  await has(".cohort:visible","Spray");
+  assert.equal(await picker.evaluate(el=>el===document.activeElement),true);
+  await p.goBack();
+  await has(".cohort:visible","30 of 62");
+  await p.goForward();
+  await has(".cohort:visible","7 of 21");
+  await p.reload();
+  await countryState("Nepal");
+  await one(".cohort:visible a").click();
+  await resultURL();
+  await has("#result-count","21 matching samples");
+  assert.equal(await one("#report").inputValue(),"nepal-spray-2021");
+  await one("#report").selectOption("nepal-2021");
+  await has("#result-count","62 matching samples");
+  await one("#next").click();
+  await p.reload();
+  await has("#result-count","51–62");
+  assert.equal(await one("#report").inputValue(),"nepal-2021");
+  await country.selectOption("Indonesia");
+  await has("#result-count","101 matching samples");
+  await go("");
+  console.log("All country-study counts and links, Nepal study switching, Back, Forward and pagination passed.");
   await region("Kenya").press("Enter");
   await countryState("Kenya");
   await region("Indonesia").press("Space");
@@ -241,7 +403,7 @@ async function tests(b) {
   await region("Indonesia").locator("circle").click();
   await countryState("Indonesia");
   await screenshot(p,"indonesia",true);
-  await one("#browse").click();
+  await one(".primary").click();
   await resultURL();
   assert.equal(new URL(p.url()).search,"?country=Indonesia");
   await has("#result-count","101 matching samples");
@@ -267,7 +429,7 @@ async function tests(b) {
   await has("#result-count","51–100");
   await p.goBack();
   await has("#result-count","1–50");
-  console.log("Map, list, country menu, touch, suggestions and keyboard passed. 101 distinct Indonesia samples, 78 above 90.");
+  console.log("Map, country menu, touch, suggestions and keyboard passed. 101 distinct Indonesia samples, 78 above 90.");
   await go("?country=Philippines");
   await has(feature,"PH-36");
   await has(feature,"78,000 ppm");
@@ -275,7 +437,7 @@ async function tests(b) {
   await has(feature,"Lead Free");
   await has(feature,"Report PDF p. 30");
   const yellow = await one(feature+" .aerosol").evaluate(el=>getComputedStyle(el).getPropertyValue("--shade"));
-  await one("[data-story=Philippines] input:checked").press("ArrowRight");
+  await one("[data-story=Philippines]:visible input:checked").press("ArrowRight");
   await has(feature,"PH-35");
   await has(feature,"13,000 ppm");
   await has(feature,"7 Sep 2021");
@@ -283,7 +445,7 @@ async function tests(b) {
   assert.equal(await one(".paint canvas").count(),1);
   assert.notEqual(yellow,await one(feature+" .aerosol").evaluate(el=>getComputedStyle(el).getPropertyValue("--shade")));
   await screenshot(p,"green",true);
-  await one("[data-story=Philippines] input:checked").press("ArrowLeft");
+  await one("[data-story=Philippines]:visible input:checked").press("ArrowLeft");
   await one(feature+" .sources a").first().click();
   await resultURL();
   await has(visible,"philippines-2023:PH-36");
@@ -303,7 +465,7 @@ async function tests(b) {
   await has("#retry","Country match · Indonesia");
   await one(".primary").click();
   await has("#result-count","101 matching samples");
-  await brand.focus();
+  await emptySearch();
   await brand.press("ArrowDown");
   await brand.press("Enter");
   assert.equal(await brand.inputValue(),"Ftalit");
@@ -335,7 +497,7 @@ async function tests(b) {
   await p.waitForURL("**/brands/*.html",{waitUntil:"load"});
   await current(p,"Database");
   assert.equal(await one(".mast nav a[aria-current]").getAttribute("aria-current"),"location");
-  for (const [name,target] of [...primary,...research]) {
+  for (const [name,target] of primary) {
     const link = one(".mast nav").getByRole("link",{name,exact:true});
     assert.equal(await link.getAttribute("href"),"../"+target);
   }
@@ -403,7 +565,9 @@ async function tests(b) {
   await one(visible+' a[href^="brands/"]').first().click();
   await p.waitForURL("**/brands/*.html",{waitUntil:"load"});
   await has("main","Indonesia");
-  await go("search.html?country=Bangladesh&year=2025");
+  await go("search.html?country=Bangladesh&year=2025&ref=news#results");
+  assert.equal(new URL(p.url()).searchParams.get("ref"),"news");
+  assert.equal(new URL(p.url()).hash,"#results");
   await has("#result-count","68 matching samples");
   await has("#coverage","161 tested");
   for (const suffix of ["csv","json"]) {
@@ -431,9 +595,21 @@ async function tests(b) {
   await one(".clear").click();
   await one("#pager").waitFor();
   await screenshot(p,"database");
-  await go("validation.html");
+  await go("methods.html");
+  await has("#methods","How we checked the data");
+  await one('a[href$="#check-south-asia-2011"]').click();
+  await p.waitForURL("**/validation.html#check-south-asia-2011",{waitUntil:"load"});
+  await has("#check-south-asia-2011","exactly 90 ppm");
+  await go("validation.html?view=reports");
   await one("#validation .tools button").filter({hasText:"Differs"}).click();
-  assert.ok(await one("#validation tbody tr:visible").count() > 0);
+  assert.equal(await one("#validation tbody tr:visible").count(),4);
+  await has("#check-south-asia-2011","3.74 percentage points");
+  await has("#check-india-2020","13.38 percentage points");
+  await has("#check-kenya-2017","Still unresolved");
+  await one("#validation .tools button").filter({hasText:"Matches"}).click();
+  assert.equal(await one("#validation tbody tr:visible").count(),reports.size-4);
+  await one("#validation .tools button").filter({hasText:"In Oct 2024 IPEN DB"}).click();
+  assert.equal(await one("#validation tbody tr:visible").count(),5);
   await one("#validation .tools button").filter({hasText:"All Reports"}).click();
   assert.equal(await one("#validation tbody tr:visible").count(),reports.size);
   await one("#validation .tools input").fill("Indonesia");
@@ -448,10 +624,70 @@ async function tests(b) {
   assert.ok((await one("#timelines .context a").first().getAttribute("href")).includes("#page="));
   await has("#indonesia","No binding limit verified");
   await go("retest-radar.html");
+  const ranking = JSON.parse(fs.readFileSync(path.join(docs,"../data/retest_radar.json"),"utf8"))
+    .filter(row=>row.follow_up_candidate);
+  const shortlist = one("#shortlist tbody tr");
+  assert.equal(ranking.length,134);
+  assert.equal(await shortlist.count(),ranking.length);
+  const listed = await shortlist.evaluateAll(rows=>rows.map(node=>({
+    key:node.dataset.search,year:parseInt(node.cells[2].innerText),ratio:node.cells[3].innerText,
+    reports:[...node.cells[5].querySelectorAll(":scope > a")].map(a=>a.href)
+  })));
+  for (const [i,row] of listed.entries()) {
+    if (i) assert.ok(row.year>=listed[i-1].year);
+    assert.ok(!row.key.endsWith(" Bangladesh") || row.year!==2025);
+    const index = ranking.findIndex(r=>r.brand+" "+r.country===row.key && r.last_test_year===row.year &&
+      row.ratio===r.last_above_count+" of "+r.last_test_rows && r.test_sources.every(t=>row.reports.includes(t[2])));
+    assert.notEqual(index,-1,row.key);
+    ranking.splice(index,1);
+  }
+  const filter = one("#shortlist .tools input");
+  await filter.fill("India");
+  assert.ok((await one("#shortlist "+tableRow).allInnerTexts()).every(t=>t.includes("India")));
+  await filter.fill("zzzz-not-found");
+  await has("#shortlist output","No matches");
+  await one("#shortlist .clear").click();
+  assert.equal(await one("#shortlist "+tableRow).count(),134);
+  await screenshot(p,"retest");
   await has("main","PH-24");
-  await one(".tools input").fill("Spark");
-  await has(tableRow,"118,417");
+  await one("#histories .tools input").fill("Spark");
+  await has("#histories "+tableRow,"118,417");
   await go("label-vs-lab.html");
+  await has("h1","Label Claims vs Results");
+  assert.equal(await one(tableRow).count(),47);
+  for (const [status,n] of Object.entries({over:6,within:9,unclear:4,neutral:28})) {
+    assert.equal(await one('tr[data-verdict="'+status+'"]').count(),n);
+  }
+  const rendered = await one(tableRow).evaluateAll(rows=>rows.map(r=>({
+    id:r.dataset.id,label:r.cells[2].innerText,reading:r.cells[3].innerText,
+    legal:r.cells[4].innerText.includes("Above the legal limit at purchase"),
+    verdict:r.cells[4].querySelector("strong").innerText,
+    source:r.cells[5].querySelector("a").href
+  })));
+  for (const row of rendered) {
+    const s = byId.get(row.id);
+    assert.ok(row.label.includes(s.label_claim));
+    assert.equal(row.reading,s.lead_ppm_raw+" ppm");
+    assert.equal(row.source,s.source_url);
+    assert.equal(row.legal,!!s.limit_in_force_ppm && s.above_limit==="true");
+    assert.ok(row.verdict.includes({
+      "Exceeds stated limit":"Above label limit","Within stated limit":"Within label limit",
+      "Inconclusive":"Can’t tell from this result","":"No number on label"
+    }[s.claim_verdict]));
+  }
+  const query = one("#claims input[type=search]");
+  for (const term of ["Sun Gold","Philippines","PH-36","No added lead","IND-401"]) {
+    await query.fill(term);
+    assert.ok(await one(tableRow).count()>0,term);
+    assert.ok((await one(tableRow).allTextContents()).every(t=>t.toLowerCase().includes(term.toLowerCase())));
+  }
+  await has(tableRow,"Can’t tell from this result");
+  await query.fill("BGD-328");
+  await one("#claims input[type=checkbox]").check();
+  await has("#claims output","No matches");
+  await one("#claims .clear").click();
+  assert.equal(await one(tableRow).count(),47);
+  await screenshot(p,"claims");
   await one(".tools input[type=search]").fill("TL-22");
   await has(tableRow,"240 ppm");
   await go("screening.html");
@@ -471,18 +707,23 @@ async function tests(b) {
   for(const page of ["database","validation","methods","comparisons","label-vs-lab","screening","retest-radar"]){
     await go(page+".html");
     await current(p, ({validation:"Validation",methods:"Methodology",comparisons:"Timelines",
-      "label-vs-lab":"Label Claims vs Results","retest-radar":"Retest Priorities"})[page] || "Database");
-    for(const width of [390,320,768]){
+      "label-vs-lab":"Label Checks","retest-radar":retest})[page] || "Database");
+    for(const [width] of sizes){
       await p.setViewportSize({width,height:844});
       await fits(p);
       await headerFits(p);
+      if (width===390 || width===320) await screenshot(p,page+"-"+width);
     }
   }
   const plain = await b.newPage({javaScriptEnabled:false});
   observe(plain);
   await plain.goto(new URL("search.html",base).href);
   assert.equal(await plain.locator(visible).count(),samples.length);
-  assert.equal(await plain.locator(".mast nav a:visible").count(),9);
+  assert.equal(await plain.locator(".mast nav a:visible").count(),4);
+  await plain.goto(base);
+  assert.equal(await plain.locator(".clipping h3 a:visible").count(),4);
+  assert.equal(await plain.locator(".follow a:visible").count(),4);
+  assert.equal(await plain.locator("#countries a:visible").count(),2);
   await plain.close();
   assert.deepEqual(errors,[]);
   console.log("Evidence, forms, history, tables, downloads, no-script fallback and responsive navigation passed. No page errors.");
@@ -491,5 +732,5 @@ async function tests(b) {
 (async()=>{
   const channel = process.env.BROWSER_CHANNEL || (process.platform === "win32" ? "msedge" : undefined);
   const browser = await chromium.launch({channel,headless:true});
-  try { await tests(browser); } finally { await browser.close(); }
+  try { await carousel(browser); await tests(browser); } finally { await browser.close(); }
 })().catch(error=>{console.error(error);process.exitCode=1});

@@ -54,6 +54,11 @@ def document(title, main, *, prefix="", script="", parent=None):
     def links(destinations):
         return "".join(page.link(prefix) for page in destinations)
 
+    primary = "".join(
+        page.link(prefix) if page != nav.CLAIMS else
+        f'<a class="labels-link" href="{prefix}{page.href}"><span>{page.label}</span><span>Labels</span></a>'
+        for page in nav.PRIMARY
+    )
     section = f' data-parent="{esc(prefix + parent.file)}"' if parent else ""
     return f"""<!doctype html>
 <html lang="en">
@@ -71,16 +76,15 @@ def document(title, main, *, prefix="", script="", parent=None):
 <a class="skip" href="#main">Skip to content</a>
 <header class="mast wrap"{section}>
 <div class="mast-inner">
-<a class="wordmark" href="{prefix}{nav.EXPLORE.href}">{MARK}Lead Paint Ledger</a>
-<nav aria-label="Primary" class="primary-nav">{links(nav.PRIMARY)}</nav>
+<a class="wordmark" href="{prefix}{nav.EXPLORE.href}" aria-label="Lead Paint Ledger home">{MARK}<span>Lead Paint Ledger</span></a>
+<nav aria-label="Primary">{primary}</nav>
 </div>
-<nav aria-label="Research" class="research-nav">{links(nav.RESEARCH)}</nav>
 </header>
 <main id="main">
 {main}
 </main>
 <footer class="footer"><div class="wrap links">
-{links((nav.SEARCH, *nav.RESEARCH, nav.SCREENING))}
+{links(nav.FOOTER)}
 {link("Download CSV", prefix + "samples.csv")}{link("Download JSON", prefix + "samples.json")}
 {link("Source code and data", "https://github.com/Rahmat9009/lead-paint-ledger")}</div></footer>
 </body>
@@ -214,7 +218,7 @@ def comparison(s):
 def attributes(s):
     return " " + " ".join(f'data-{key}="{esc(s[field])}"' for key, field in (
         ("brand", "brand_raw"), ("manufacturer", "manufacturer_raw"), ("country", "country"),
-        ("year", "study_year"), ("duplicate", "lab_duplicate"), ("kind", "paint_type"),
+        ("year", "study_year"), ("report", "report_id"), ("duplicate", "lab_duplicate"), ("kind", "paint_type"),
         ("colour", "colour"), ("id", "sample_id"), ("named", "brand_status"),
         ("date", "test_year"), ("basis", "year_basis"),
     ))
@@ -257,9 +261,16 @@ def sample_table(samples, outcome_heading="Result and comparison", *, search=Fal
     return table(("Brand / manufacturer", "Paint sample", "Purchase / study", "Study team / lab", outcome_heading, "Label claim", "Source"), body)
 
 
-def table(headers, rows):
+def table(headers, rows, *, stacked=False):
     cols = "".join(f'<th scope="col">{esc(header)}</th>' for header in headers)
-    return f'<div class="scroll-table" tabindex="0" role="region" aria-label="{esc(headers[0])} table"><table><thead><tr>{cols}</tr></thead><tbody>{"".join(rows)}</tbody></table></div>'
+    if stacked:
+        # Repeat column headings as inline labels when rows stack on small screens.
+        def stack(row):
+            labels = iter(headers)
+            return re.sub(r"<td\b", lambda _: f'<td data-label="{esc(next(labels))}"', row)
+        rows = [stack(row) for row in rows]
+    classes = "scroll-table stacked" if stacked else "scroll-table"
+    return f'<div class="{classes}" tabindex="0" role="region" aria-label="{esc(headers[0])} table"><table><thead><tr>{cols}</tr></thead><tbody>{"".join(rows)}</tbody></table></div>'
 
 
 def study_row(study, limit):
@@ -369,6 +380,26 @@ def country_card(entry, context, browse):
 <ol class="studies">{cards}</ol></article>"""
 
 
+# Interpret the documented differences in VERIFY.md without changing the validation export.
+def check_result(row, *, ipen=False):
+    status = row["ipen_check" if ipen else "report_check"]
+    summaries = {
+        "global-2009": "15 of 33 gives 45.45%, about 0.05 percentage points above the printed 45.4%. Still unresolved.",
+        "south-asia-2011": "One fewer sample (3.74 percentage points lower). Page 32 includes a reading of exactly 90 ppm. We count only readings above 90 ppm.",
+        "india-2020": "29 of 32 gives 90.625%, 0.625 percentage points above the 90% on page 12. Still unresolved.",
+        "kenya-2017": "One fewer confirmed sample (2.33 percentage points lower). One result below 200 ppm cannot resolve 90 ppm. Still unresolved.",
+    }
+    database = {
+        "india-2020": "Above 10,000 ppm, 19 of 32 gives 59.38%, 13.38 percentage points above IPEN. Still unresolved. IPEN rounds the maximum down by 62 ppm.",
+        "kenya-2017": "The confirmed share above 90 ppm is 2.33 percentage points lower than IPEN’s. Still unresolved.",
+    }
+    note = (database if ipen else summaries).get(row["report_id"])
+    result = f'<span class="status">{esc(status)}</span>'
+    if note and not status.startswith(("matches", "not ")):
+        result += f'<span class="sub">{esc(note)}</span>'
+    return result
+
+
 def validation_table(rows, sources):
     body = []
     for r in rows:
@@ -386,13 +417,13 @@ def validation_table(rows, sources):
                 f' · {ppm(r["ipen_max_ppm"])} max (p. {r["ipen_page"]})'
             )
         if r["report_id"] == "bangladesh-2025":
-            body.append(f"""<tr><td>{report_link}<span class="sub">Bangladesh 2025 · {esc(r["scope"])}</span></td>
+            body.append(f"""<tr id="check-{r["report_id"]}"><td>{report_link}<span class="sub">Bangladesh 2025 · {esc(r["scope"])}</span></td>
 <td>{r["extracted_n"]} listed · {r["extracted_above_90"]} above 90 ppm
 <span class="sub">{ppm(r["extracted_max_ppm"])} max · Excluded from pooled rates and brand rankings.</span></td>
 <td>{r["report_above_90"]} of {r["report_n"]} above 90 ppm ({r["report_percent_above_90"]}%) · {ppm(r["report_max_ppm"])} max</td>
-<td><span class="status">{esc(r["report_check"])}</span></td><td><span class="status">{esc(r["ipen_check"])}</span></td></tr>""")
+<td>{check_result(r)}</td><td>{check_result(r, ipen=True)}</td></tr>""")
             continue
-        body.append(f"""<tr>
+        body.append(f"""<tr id="check-{r["report_id"]}">
 <td>{report_link}<span class="sub">{esc(source["year"])} · {esc(r["scope"])}</span></td>
 <td class="metrics"><b>{esc(r["extracted_n"])} samples</b><br>{esc(r["extracted_above_90"])} above 90 ppm
 <dl><dt>&gt;90 ppm</dt><dd>{esc(r["extracted_percent_above_90"])}%</dd><dt>&gt;600 ppm</dt><dd>{esc(r["extracted_percent_above_600"])}%</dd><dt>&gt;10,000 ppm</dt><dd>{esc(r["extracted_percent_above_10000"])}%</dd><dt>Max</dt><dd>{ppm(r["extracted_max_ppm"])}</dd></dl>
@@ -400,8 +431,8 @@ def validation_table(rows, sources):
 <span class="sub">{esc(r["extracted_percent_above_90"])}% >90 · {esc(r["extracted_percent_above_600"])}% >600 · {esc(r["extracted_percent_above_10000"])}% >10,000 · {ppm(r["extracted_max_ppm"])} max</span>
 <span class="sub">At 90 ppm: {esc(r["extracted_above_90"])} measured above · {esc(r["extracted_measured_below_90"])} measured at or below · {esc(r["extracted_censored_below_90"])} censored below · {esc(r["extracted_unknown_at_90"])} unresolved</span></details></td>
 <td>{esc(r["report_n"])} samples · {esc(reported_above)} above 90 ppm<span class="sub">{ppm(r["report_max_ppm"])} max</span></td>
-<td><span class="status">{esc(r["report_check"])}</span></td><td><span class="status">{esc(r["ipen_check"])}</span><span class="sub">{esc(ipen)}</span></td></tr>""")
-    return table(("Report", "Ledger extraction", "Report summary", "Report check", "IPEN database"), body)
+<td>{check_result(r)}</td><td>{check_result(r, ipen=True)}<span class="sub">{esc(ipen)}</span></td></tr>""")
+    return table(("Report", "Ledger extraction", "Report summary", "Report check", "IPEN database"), body, stacked=True)
 
 
 def cross_country_section(matches):
@@ -420,7 +451,9 @@ def cross_country_section(matches):
 
 
 def write_page(page, content, script="", parent=None):
-    markup = document(f"{page.label} | Lead Paint Ledger", content, script=script, parent=parent)
+    title = nav.CLAIMS_TITLE if page == nav.CLAIMS else page.label
+    title = "Lead Paint Ledger" if page == nav.EXPLORE else f"{title} | Lead Paint Ledger"
+    markup = document(title, content, script=script, parent=parent)
     (DOCS / page.file).write_text(markup, encoding="utf8")
 
 
@@ -428,6 +461,7 @@ def research_pages(timelines, validation, sources, matches, samples):
     cards = comparison_countries(timelines, samples)
     comparisons = f"""<section class="wrap section" id="timelines" aria-labelledby="timeline-title">
 <div class="section-heading"><h1 class="page-title" id="timeline-title">{nav.TIMELINES.label}</h1>
+<p class="cross-link">{nav.CROSS_COUNTRY.link()} groups brands or manufacturers with samples above 90 ppm in two or more countries. Check the evidence for each match.</p>
 <p>Share of solvent-based household paint samples above each country’s eventual limit. Each study shows its own sample count. These shares are not national averages. Legal comparisons apply only where the limit was in force for the sample.</p></div>
 <p>{link("Bangladesh 2025", nav.SEARCH.href + "?country=Bangladesh&year=2025")} lists only the 68 above 90 ppm of 161 tested. Those results are excluded from pooled rates and rankings. {link("Indonesia 2021", nav.SEARCH.href + "?country=Indonesia")} has 78 of 101 solvent-based samples above the 90 ppm benchmark. A binding limit was unverified for that comparison. Separately, the full study reported 88 of 120 across categories.</p>
 <div class="legend"><span>Measured above benchmark</span><span class="binding-key">Above binding 90 ppm limit</span><span>At or below</span><span>Censored below</span><span>Unresolved</span></div><div class="country-grid">{cards}</div></section>
@@ -437,7 +471,9 @@ def research_pages(timelines, validation, sources, matches, samples):
     checks = f"""
 <section class="wrap section" id="validation" aria-labelledby="validation-title">
 <div class="section-heading"><h1 class="page-title" id="validation-title">{nav.VALIDATION.label}</h1>
-<p>Compare extracted sample counts, shares strictly above 90 ppm, 600 ppm, and 10,000 ppm, and maximums with the published reports and IPEN’s October 2024 country-studies database (which lists one latest study per country).</p></div>
+<p>We compared our counts with the published reports. See where they match and where they differ.</p>
+<p>{nav.METHODOLOGY.link()} explains the checks. Browse individual tests in the {nav.DATABASE.link()}.</p>
+<p class="sub">We compare counts, shares strictly above each threshold and maximum readings where available. The final column checks IPEN’s October 2024 database separately. It lists one latest study per country.</p></div>
 {audit}
 <p>{link("Validation CSV", "validation.csv")} · {link("Validation JSON", "validation.json")} · {nav.SCREENING.link()}</p>
 <p class="sub">{link("See the source pages and discrepancies", "https://github.com/Rahmat9009/lead-paint-ledger/blob/main/VERIFY.md")}</p>
@@ -446,13 +482,23 @@ def research_pages(timelines, validation, sources, matches, samples):
     write_page(nav.VALIDATION, checks)
     methods = f"""<section class="wrap section" id="methods" aria-labelledby="methods-title">
 <div class="section-heading"><h1 class="page-title" id="methods-title">{nav.METHODOLOGY.label}</h1></div>
+<h2>How we checked the data</h2>
 <div class="method-grid">
+<div><h3>Reading the tables</h3>
+<p>We used text tables for 21 reports. Two more required reading images. Codex helped extract data and check individual rows. The extra checks differed between the two image reports.</p>
+<p><strong>Sri Lanka 2021.</strong> A second AI model rechecked the readings against the Annex 3 images on pages 17–18. All 37 readings matched.</p>
+<p><strong>Indonesia 2021.</strong> The same AI assistant made a second pass over all 101 household entries. It checked the differently ordered roster in Annex 1 against fresh crops of Table 10. Neither process provides independent human review or independent AI verification of the full collection.</p></div>
+<div><h3>Recounting the samples</h3>
+<p>We retain duplicate lab rows but count each physical sample once. We compare counts above each threshold and the maximum reading with published figures where available. A result below 200 ppm can still exceed 90 ppm, so it remains inconclusive at 90.</p>
+<p>In South Asia’s 2011 report, {link("page 32", sources["south-asia-2011"]["url"] + "#page=32")} includes a reading of exactly 90 ppm among 17 above the threshold. Counting only results above 90 gives 16 of 27. {link("See the worked example in Validation", nav.VALIDATION.href + "#check-south-asia-2011")}.</p></div>
+<div><h3>Opening the evidence</h3>
+<p>Open the PDF page link beside a test in the {nav.DATABASE.link()}. The archive check covered 24 of 26 PDFs. Two original files were unavailable for checksum checks. An indexed copy of the Philippine 2023 table matched all 46 rows. A different publisher copy of Sri Lanka 2021 matched all 37 readings but had a different checksum. See the {link("verification notes and alternative sources", "https://github.com/Rahmat9009/lead-paint-ledger/blob/main/VERIFY.md")}.</p></div>
 <div><h3>From report to result</h3><p>We transcribe or extract each laboratory row with its page, retain the original reading, flag laboratory duplicates, and compare the totals against the published tables. We then check dates, scope and label wording. See {nav.VALIDATION.link()} for checks or download the data from {nav.DATABASE.link()}.</p>
 <p>ppm means parts per million of lead. Illustrative colours follow the reported shade names. Outlined blanks mean the colour is uncertain. Paint colour cannot establish safety. Some report hosts may require a browser check. The database gives page numbers for manual lookup.</p></div>
 <div><h3>Coverage</h3><p>Bangladesh’s 2025 report lists only 68 of 161 samples. The Philippines screening follow-up lists only the 85 confirmed above 90 ppm from 100 screened. Indonesia’s Table 10 gives 101 solvent-based results among 120 paints. See {nav.TIMELINES.link()} for the separate denominators. Counts of physical samples exclude laboratory duplicates and all {nav.SCREENING.link()} records.</p></div>
 <div><h3>Why dates matter</h3><p>At the end of 2020, 79 countries (41%) had confirmed binding controls according to {link("UNEP", UNEP)}. {link("WHO", WHO)} reported 48% as of 16 January 2024. The studies here span changes in national rules. Check purchase dates and laws in {nav.TIMELINES.link()}.</p></div>
 <div><h3>Sampling</h3><p>NGOs bought paints by convenience, often selecting specific brands and bright colours. The shares describe the samples in each study. Companies may have reformulated since purchase.</p></div>
-<div><h3>Measurements</h3><p>Results below a detection or reporting limit stay censored with their raw text and bound. A censored value counts as censored-below a limit only if its bound is at or below that limit (e.g. &lt;60 ppm vs 90 ppm). Otherwise it is unresolved at that threshold. Counts show measured-above, measured-at-or-below, censored-below, and unresolved separately. Exact equality is counted at the threshold. Indonesia’s 101 Table 10 rows were AI-transcribed and checked against the page images. The 37 Sri Lanka 2021 rows were AI-transcribed from Annex 3 images and independently re-checked against the images with a second AI model (37/37 values matched).</p></div>
+<div><h3>Measurements</h3><p>Results below a detection or reporting limit stay censored with their raw text and bound. A censored value counts as censored-below a limit only if its bound is at or below that limit (e.g. &lt;60 ppm vs 90 ppm). Otherwise it is unresolved at that threshold. Counts show measured-above, measured-at-or-below, censored-below, and unresolved separately. Exact equality is counted at the threshold.</p></div>
 <div><h3>Dates and identities</h3><p>We apply scope, effective dates and stock transitions to the purchase period. Matching uses normalized brand names, plus manufacturers where reported. Conflicting or undisclosed identities remain separate.</p></div>
 </div>
 <p class="notice">{NOTICE}</p>
@@ -468,7 +514,7 @@ def main():
     matches = json.loads((DATA / "cross_country.json").read_text(encoding="utf-8"))
     samples = read_csv(DATA / "samples.csv")
     DOCS.mkdir(exist_ok=True)
-    write_page(nav.EXPLORE, explore.home(samples), '<script defer src="paint.js"></script>')
+    write_page(nav.EXPLORE, explore.home(samples, validation), '<script defer src="paint.js"></script><script defer src="headlines.js"></script>')
     research_pages(timelines, validation, sources, matches, samples)
     for name in ("label_vs_lab", "product_histories", "laws", "validation"):
         copyfile(DATA / (name + ".csv"), DOCS / (name + ".csv"))
@@ -495,7 +541,7 @@ def build_screening():
 <td>{esc(r["description"])}<span class="sub">{esc(r["item_id"])}</span></td>
 <td>{ppm(r["highest_xrf_ppm"])}<span class="sub">{r["measurements"]} reading(s) · individual values {r["individual_readings"]}</span></td>
 <td>{link("Data row " + r["source_row"], r["source_url"])}</td></tr>""")
-    content = f"""<section class="wrap section">
+    content = f"""<section class="wrap section" id="screening">
 <p>{nav.SEARCH.link()}</p>
 <div class="section-heading"><h1 class="page-title">{nav.SCREENING.label}</h1>
 <p>{len(rows)} items in Pure Earth’s Paints category, September 2022–May 2023. Search the original descriptions, item IDs or locations. Product identities have not been inferred.</p></div>
@@ -564,7 +610,9 @@ def results_page(samples, database):
     dup = len(samples) - count
     if database:
         heading = nav.DATABASE.label
-        intro = f"""{count:,} physical paint samples and {dup} lab duplicates. {nav.SEARCH.link()}</p>
+        intro = f"""Browse individual paint tests, check the original reports or download the data.</p>
+<p>{count:,} physical samples and {dup} lab duplicates. {nav.SEARCH.link()} · {nav.VALIDATION.link()} · {nav.METHODOLOGY.link()}</p>
+<p>{nav.CROSS_COUNTRY.link()} groups brands or manufacturers with samples above 90 ppm across countries. {nav.RETEST.link()}</p>
 <div class="links resources">{nav.SCREENING.link()}
 {link("Laws CSV", "laws.csv")}{link("Laws JSON", "laws.json")}</div><p class="fine">Brand searches here match brand text only. Scroll within the table to see all evidence."""
         lookup = f"""<div class="lookup">
@@ -587,6 +635,7 @@ def results_page(samples, database):
 <datalist id="shades">{shades}</datalist>
 <label>Manufacturer<input id="manufacturer" name="manufacturer" type="search"></label>
 <label>Study / report year<select id="year" name="year">{years}</select></label>
+<label>Study report<select id="report" name="report">{options(sorted({s["report_id"] for s in samples}), "All reports")}</select></label>
 <label>Sample ID<input id="sample" name="sample" type="search"></label>
 <label class="check"><input id="named" name="named" type="checkbox" value="1"> Named brands only</label></div></details>
 <button class="clear" type="reset">Clear filters</button></div></form>
@@ -667,33 +716,84 @@ def build_search(samples):
     export_json("samples", read_csv(DATA / "samples.csv"))
 
 
+CLAIM_LABELS = {
+    "Exceeds stated limit": ("over", "↑", "Above label limit"),
+    "Within stated limit": ("within", "✓", "Within label limit"),
+    "Inconclusive": ("unclear", "?", "Can’t tell from this result"),
+    "": ("neutral", "—", "No number on label"),
+}
+
+
+def claim_row(s):
+    name = link(s["brand_raw"], brand_path(s["brand_key"])) if s["brand_key"] else esc(display_brand(s))
+    basis = s["claim_basis"]
+    wording = esc(s["label_claim"])
+    if basis == "quoted can wording":
+        wording = f"“{wording}”"
+    else:
+        wording += f'<span class="sub">{esc(basis.capitalize())}</span>'
+    style, symbol, label = CLAIM_LABELS[s["claim_verdict"]]
+    reason = ""
+    if style == "unclear":
+        reason = ("The reading could fall on either side of 90 ppm." if s["censored"] == "true"
+                  else "The units on the label cannot be compared directly with ppm by weight.")
+    legal = ""
+    if s["limit_in_force_ppm"]:
+        legal = {
+            "true": '<span class="sub over">Above the legal limit at purchase</span>',
+            "false": '<span class="sub">At or below the legal limit at purchase</span>',
+            "unknown": '<span class="sub">Legal comparison inconclusive</span>',
+        }[s["above_limit"]]
+    limit = ppm(s["limit_in_force_ppm"]) if s["limit_in_force_ppm"] else esc(s["law_status"])
+    place = ", ".join(filter(None, (s["city"], s["country"])))
+    purchase = " · ".join(dict.fromkeys(filter(None, (place, s["purchase_period"], s["purchase_raw"]))))
+    evidence = f"""<details><summary>Details</summary><dl>
+<dt>Sample ID</dt><dd>{esc(s["sample_id"])}</dd>
+<dt>Purchase</dt><dd>{esc(purchase)}</dd>
+<dt>Dates</dt><dd>{dated(s)} · Manufacture as printed · {esc(s["manufacture_raw"] or "Unreported")}</dd>
+<dt>Manufacturer</dt><dd>{esc(s["manufacturer_raw"] or "Undisclosed")}</dd>
+<dt>NGO</dt><dd>{esc(s["ngo"])}</dd>
+<dt>Laboratory</dt><dd>{esc(s["lab"])}</dd>
+<dt>Label evidence</dt><dd>{link(basis.capitalize(), s["label_source_url"])}</dd>
+<dt>Law at purchase</dt><dd>{limit} {law_link(s)}</dd></dl></details>"""
+    return f"""<tr data-named="{s["brand_status"]}" data-id="{esc(s["sample_id"])}" data-verdict="{style}">
+<td><strong>{name}</strong><span class="sub">{esc(s["colour"])} · {esc(s["paint_type"])}</span></td>
+<td>{esc(s["country"])}<span class="sub">{dated(s)}</span></td>
+<td>{wording}</td><td><strong class="{style}">{esc(s["lead_ppm_raw"])} ppm</strong></td>
+<td><strong class="{style}"><span aria-hidden="true">{symbol}</span> {label}</strong>
+{f'<span class="sub">{reason}</span>' if reason else ""}{legal}</td>
+<td>{link("PDF p. " + s["source_page"], s["source_url"])}{evidence}</td></tr>"""
+
+
 def build_label_vs_lab(samples):
     matches = label_comparisons(samples)
     numeric = sum(bool(s["claim_verdict"]) for s in matches)
-    rows = []
-    for s in matches:
-        name = link(s["brand_raw"], brand_path(s["brand_key"])) if s["brand_key"] else esc(display_brand(s))
-        basis = s["claim_basis"]
-        if basis == "quoted can wording":
-            claim = link("“" + s["label_claim"] + "”", s["label_source_url"])
-        else:
-            claim = link(s["label_claim"], s["label_source_url"])
-        place = ", ".join(filter(None, (s["city"], s["country"])))
-        result = esc(s["lead_ppm_raw"]) + " ppm"
-        verdict = s["claim_verdict"] or "No numeric claim"
-        sentence = f'{claim} ({esc(basis)}) · {result} · <strong>{verdict}</strong><br>{dated(s)} · {s["sample_id"]}'
-        rows.append(f"""<tr data-named="{s["brand_status"]}"><td>{name}<span class="sub">{esc(s["manufacturer_raw"])}</span></td>
-<td>{sentence}<span class="sub">{esc(s["colour"])} · {esc(s["paint_type"])} · {esc(place)} · {esc(s["purchase_period"])}</span>
-<span class="sub">{esc(s["ngo"])} · Lab: {esc(s["lab"])}</span></td>
-<td>{ppm(s["limit_in_force_ppm"]) if s["limit_in_force_ppm"] else esc(s["law_status"])}<span class="sub">{law_link(s)}</span></td><td>{link("PDF p. " + s["source_page"], s["source_url"])}</td></tr>""")
-    content = f"""<section class="wrap section">
-<div class="section-heading"><h1 class="page-title">{nav.CLAIMS.label}</h1>
-<p>{numeric} numeric claims compared with lab results independently of purchase-time law. Qualitative examples include the existing binding-limit exceedances and Indonesia’s Table 10 claims. A reading alone cannot prove intentional addition. Unclear units or bounds are inconclusive.</p></div>
+    rows = [claim_row(s) for s in matches]
+    content = f"""<section class="wrap section" id="claims">
+<div class="section-heading"><h1 class="page-title">{nav.CLAIMS_TITLE}</h1>
+<p>Compare what the can said with what the lab measured in the same sample.</p>
+<p class="sub">{numeric} claims give a numeric limit. “No number on label” means the report recorded a claim without a numeric lead limit. Samples without a recorded claim are excluded. A reading alone cannot prove intentional addition. Legal limits are checked separately at purchase.</p></div>
 <p>{link("Claims CSV", "label_vs_lab.csv")} · {link("Claims JSON", "label_vs_lab.json")}</p>
-{table(("Brand / manufacturer", "Sample and label evidence", "Limit at purchase", "Lab source"), rows)}
+{table(("Product", "Country and date", "Wording on can", "Lab result", "Comparison", "Source"), rows, stacked=True)}
 <p class="notice">{NOTICE}</p>
 </section>"""
     write_page(nav.CLAIMS, content)
+
+
+def shortlist_table(ranked, sources):
+    items = []
+    for r in ranked:
+        reports = " · ".join(link(f'{sources[key]["year"]} p. {page}', url)
+                             for key, page, url in r["test_sources"])
+        laws = " · ".join(link(name, url) for name, url in r["law_sources"])
+        items.append(f"""<tr data-search="{esc(r['brand'])} {esc(r['country'])}">
+<td><strong>{link(r["brand"], brand_path(r["brand_key"]))}</strong>
+<span class="sub">{esc(r["manufacturer"] or "Manufacturer undisclosed")}</span></td>
+<td>{esc(r["country"])}</td><td>{r["last_test_year"]}<span class="sub">{esc(r["year_basis"].capitalize())} year</span></td>
+<td><strong>{r["last_above_count"]} of {r["last_test_rows"]}</strong></td>
+<td>No newer test in this collection</td>
+<td>{reports}<details><summary>Law</summary>{laws}</details></td></tr>""")
+    return table(("Brand", "Country", "Latest year", "Above legal limit", "Reason to retest", "Evidence"), items, stacked=True)
 
 
 def radar_table(rows, sources):
@@ -791,7 +891,7 @@ def history_tables():
         dest.append(f'<tr><td>{esc(row["country"])} · {esc(row["product"])} · {esc(row["colour"])}'
                     f'<span class="sub">{key} · {esc(row["paint_type"])}</span></td><td>{readings}</td></tr>')
     cols = ("Product and colour", "Earlier study → 2023 test")
-    return f"""<h2>Product follow-ups ({len(verified)})</h2>
+    return f"""<h2>Product histories ({len(verified)})</h2>
 <p>These comparisons come from the reports. A colour family can include different shades. Earlier readings without their own sample link are comparison evidence only. A reading below 200 ppm cannot resolve a 90 ppm comparison.</p>
 <p>{link("History CSV", "product_histories.csv")} · {link("History JSON", "product_histories.json")}</p>
 {table(cols, verified)}
@@ -812,24 +912,27 @@ def build_retest_radar(rows, sources):
         by_country[row["country"]].append(row)
     countries = "".join(f'<details class="match"><summary>{esc(country)} · {len(group)} recorded names</summary>'
                         f'{radar_table(group, sources)}</details>' for country, group in sorted(by_country.items()))
-    ranking = radar_table(ranked, sources) if ranked else "<p>No entries meet this criterion in the reports collected in this ledger.</p>"
+    ranking = shortlist_table(ranked, sources) if ranked else "<p>No entries meet this criterion in the reports collected in this ledger.</p>"
     older = radar_table(pre_law, sources) if pre_law else "<p>No entries in the reports collected in this ledger.</p>"
     variants_block = variant_review_section(rows, sources)
     content = f"""<section class="wrap section">
 <div class="section-heading"><h1 class="page-title">{nav.RETEST.label}</h1>
-<p>Follow-up queue limited to the reports collected in this ledger. The partial Bangladesh 2025 list is excluded from rankings. Each row reflects the latest report in this ledger for this recorded name (using the study year when a separate test year is unpublished), not an exhaustive check of all public testing worldwide.</p></div>
+<p>In the latest study we have for each brand in a country, at least one sample was above the legal limit at the time. We show the oldest results first. A new test could tell us whether the paint has changed.</p>
+<p class="sub">Other tests may exist outside this collection. We use the study year when a lab year is unconfirmed. The partial Bangladesh 2025 list is excluded from rankings. These candidates carry no official priority or assessment of current danger.</p></div>
+<p class="links related"><a href="#histories">Product histories</a><a href="#pre-law">Before a law took effect</a>
+<a href="#variants">Name variants</a><a href="#all-brands">All recorded names</a></p>
+<section id="shortlist"><h2>Shortlist ({len(ranked)})</h2>
+{ranking}</section>
 <p class="notice">{NOTICE}</p>
-{history_tables()}
-<h2>Follow-up queue: binding-limit exceedances ({len(ranked)} recorded names)</h2>
-<p>Recorded names whose latest report in this ledger had a sample measured above the binding limit in force at purchase, ordered oldest ledger report first.</p>
-{ranking}
-<details class="match"><summary>{len(pre_law)} recorded names above 90 ppm before a law took effect, with no later report in this ledger</summary>
+<section id="histories">{history_tables()}</section>
+<h2>Before a law took effect</h2>
+<details id="pre-law" class="match"><summary>{len(pre_law)} recorded names above 90 ppm before a law took effect, with no later report in this ledger</summary>
 <p class="sub">These recorded names had at least one sample above 90 ppm before a binding limit took effect for that paint type and have no later report in this ledger for this recorded name.</p>
 {older}</details>
-{variants_block}
-<div class="section-heading radar-heading"><h2>All country and recorded-name entries ({len(rows)})</h2>
+<div id="variants">{variants_block}</div>
+<div class="section-heading radar-heading" id="all-brands"><h2>All country and recorded-name entries ({len(rows)})</h2>
 <p>When multiple reports in this ledger give samples for the same latest report year, the results include those records together.</p></div>
-{countries}
+<div id="all-names">{countries}</div>
 </section>"""
     write_page(nav.RETEST, content)
 

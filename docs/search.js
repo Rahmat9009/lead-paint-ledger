@@ -8,8 +8,9 @@
   const next = get("next");
   const named = get("named");
   const latest = get("latest");
-  const fields = ["brand", "manufacturer", "country", "year", "kind", "colour", "sample"];
+  const fields = ["brand", "manufacturer", "country", "year", "kind", "colour", "sample", "report"];
   const field = key => form.elements.namedItem(key);
+  const exactFields = new Set(["country","year","kind","report"]);
   const pageSize = 50;
   const fold = text => text.trim().replace(/\s+/g, " ").normalize("NFKC").toLocaleLowerCase("en");
   const consumer = !!get("suggestions");
@@ -20,7 +21,7 @@
     if (note) row.dataset.coverage = note.textContent;
   }
   const index = rows.map(({dataset:d}) =>
-    [d.brand,d.manufacturer,d.country,d.year,d.kind,d.colour,d.id].map(fold));
+    [d.brand,d.manufacturer,d.country,d.year,d.kind,d.colour,d.id,d.report].map(fold));
   let page = 0;
 
   function restore() {
@@ -29,7 +30,7 @@
     field("country").value = countryMatch(params.get("country") || "") || "";
     named.checked = params.get("named") === "1";
     page = Math.max(0, Math.floor(Number(params.get("page")) || 1) - 1);
-    if (!consumer || named.checked || ["year","manufacturer","kind","colour"].some(key => params.get(key))) {
+    if (!consumer || named.checked || ["year","manufacturer","kind","colour","report"].some(key => params.get(key))) {
       get("research").open = true;
     }
     form.dispatchEvent(new Event("refresh"));
@@ -51,12 +52,12 @@
   function update(push = false) {
     const filters = fields.map(key => fold(field(key).value));
     const [brand,,country,,,,sample] = filters;
-    const more = ["kind","colour","manufacturer","year","sample"].filter(k => field(k).value).map(k => field(k).value);
+    const more = ["kind","colour","manufacturer","year","sample","report"].filter(k => field(k).value).map(k => field(k).value);
     if (named.checked) more.push("Named only");
     get("active").textContent = more.length ? " · " + more.join(", ") : "";
     const matches = rows.filter((row,i) =>
       (!named.checked || row.dataset.named === "named") &&
-      filters.every((q,j) => !q || (j >= 2 && j <= 4 ? index[i][j] === q : index[i][j].includes(q))));
+      filters.every((q,j) => !q || (exactFields.has(fields[j]) ? index[i][j] === q : index[i][j].includes(q))));
     const pages = Math.ceil(matches.length / pageSize);
     page = Math.min(page, Math.max(0, pages-1));
     const start = page * pageSize;
@@ -94,7 +95,8 @@
     const notes = new Set(matches.map(row => row.dataset.coverage).filter(Boolean));
     coverage.textContent = [...notes].join("\n");
     coverage.hidden = !notes.size;
-    const query = new URLSearchParams();
+    const query = new URLSearchParams(location.search);
+    for (const key of [...fields, "named", "page"]) query.delete(key);
     for (const key of fields) {
       const value = field(key).value.trim();
       if (value) query.set(key, value);
@@ -102,8 +104,8 @@
     if (named.checked) query.set("named","1");
     if (page) query.set("page",page+1);
     if (location.protocol !== "file:") {
-      const url = location.pathname + (query.size ? "?" + query : "");
-      if (url !== location.pathname + location.search) {
+      const url = location.pathname + (query.size ? "?" + query : "") + (location.hash || "");
+      if (url !== location.pathname + location.search + (location.hash || "")) {
         if (push) history.pushState(null, "", url);
         else history.replaceState(null, "", url);
       }
@@ -122,14 +124,23 @@
     count.focus({preventScroll:true});
     count.scrollIntoView({block:"start"});
   }
+  function reconcileReport() {
+    const report = field("report").value;
+    const country = field("country").value;
+    if (report && country && !rows.some(r => r.dataset.country === country && r.dataset.report === report)) {
+      field("report").value = "";
+    }
+  }
   form.addEventListener("submit", e => {
+    reconcileReport();
     e.preventDefault();
     page = 0;
     update(true);
     count.focus({preventScroll:true});
     count.scrollIntoView({block:"start"});
   });
-  form.addEventListener("input", () => {
+  form.addEventListener("input", e => {
+    if (e.target === field("country") || e.target === form) reconcileReport();
     page = 0;
     update();
   });

@@ -11,18 +11,17 @@
   }
   const path = location.pathname.split("/").pop() || "index.html";
   const header = $(".mast");
-  const links = all("nav a", header);
-  // Resolve relative paths in the browser, including ../ links on brand pages.
+  const links = all(".mast a, .cross-link a, footer a");
   const currentPath = location.pathname.endsWith("/") ? $(".wordmark", header).pathname : location.pathname;
   const here = links.filter(a => a.pathname === currentPath);
   const parent = header.dataset.parent && new URL(header.dataset.parent, location.href).pathname;
   function markCurrent() {
     for (const a of links) a.removeAttribute("aria-current");
-    const active = here.find(a => a.hash === location.hash) || here[0] || links.find(a => a.pathname === parent);
+    const active = here.find(a => a.hash === location.hash && !a.closest("footer")) ||
+      links.find(a => a.pathname === parent) || here[0];
     if (!active) return;
     active.setAttribute("aria-current", active.hash || parent ? "location" : "page");
     if (active.hash) {
-      // Country anchors belong to Timelines, the first section of the shared page.
       document.title = active.textContent + " | Lead Paint Ledger";
       for (const a of here) a.search = location.search;
     }
@@ -37,46 +36,61 @@
     parent.before(bar);
     return bar;
   }
-  function filterText(parent, items, label) {
+  function filterText(parent, items, label, example = "") {
     const bar = controls(parent);
     const input = el("input", "", el("label", label, bar));
     input.type = "search";
+    input.placeholder = example;
     let named;
     if (items.some(item => item.dataset.named)) {
       named = el("input", "", el("label", "Named brands only", bar, "check"));
       named.type = "checkbox";
       named.onchange = () => input.oninput();
     }
+    const clear = el("button", "Clear", bar, "clear");
     const output = el("output", "", bar);
-    const index = items.map(item => item.textContent.toLowerCase());
-    const groups = [...new Set(items.map(item => item.closest(".scroll-table")).filter(Boolean))];
+    const index = items.map(item => (item.dataset.search || item.textContent).toLowerCase());
+    const groups = [...new Set(items.map(item => item.closest("#all-names .match")).filter(Boolean))];
+    const claims = path === "label-vs-lab.html";
+    if (claims) input.value = new URLSearchParams(location.search).get("q") || "";
     input.oninput = () => {
+      const query = input.value.trim().toLowerCase();
       let count = 0;
       items.forEach((item,i) => {
-        item.hidden = !index[i].includes(input.value.trim().toLowerCase()) || (named?.checked && item.dataset.named !== "named");
+        item.hidden = !index[i].includes(query) || (named?.checked && item.dataset.named !== "named");
         if (!item.hidden) count++;
       });
-      groups.forEach(group => {
-        group.hidden = !group.querySelector("tbody tr:not([hidden])");
-        const details = group.closest("details.match");
-        if (details) details.hidden = group.hidden;
-      });
-      output.textContent = count ? count + " results" : "No matching test found.";
-    };
-    if (path === "label-vs-lab.html") {
-      input.value = new URLSearchParams(location.search).get("q") || "";
-      if (input.value) input.oninput();
-      input.addEventListener("input", () => {
+      for (const group of groups) group.hidden = !group.querySelector("tbody tr:not([hidden])");
+      if (parent.matches(".scroll-table")) parent.hidden = !count;
+      output.textContent = count ? count + (count === 1 ? " result" : " results")
+        : "No matches. Try a shorter search or clear the filters.";
+      if (claims && location.protocol !== "file:") {
         const url = new URL(location.href);
         if (input.value) url.searchParams.set("q", input.value);
         else url.searchParams.delete("q");
         history.replaceState(null, "", url);
-      });
-    }
+      }
+    };
+    clear.onclick = () => {
+      input.value = "";
+      if (named) named.checked = false;
+      input.oninput();
+      input.focus();
+    };
+    input.oninput();
   }
-  if (/label-vs-lab|retest-radar|screening/.test(path)) {
-    filterText($(".scroll-table"), all("tbody tr"), "Filter records");
+  for (const [selector, label, example] of [
+    ["#claims", "Search by brand, country, sample ID or label text", "Try Sun Gold, Philippines or PH-36"],
+    ["#shortlist", "Search by brand or country"],
+    ["#histories", "Search product histories by paint, colour or sample ID"],
+    ["#pre-law", "Search by brand or country"],
+    ["#screening", "Search by item description, item ID or location"]
+  ]) {
+    const table = $(selector + " .scroll-table");
+    if (table) filterText(table, all("tbody tr",table), label, example);
   }
+  const allNames = $("#all-names");
+  if (allNames) filterText(allNames, all("tbody tr",allNames), "Search by brand or country");
   const matches = all("#cross-country .match");
   matches.forEach(item => {
     const title = $("summary",item);
@@ -137,7 +151,7 @@
   const list = document.querySelector("#suggestions");
   const browse = document.querySelector("#browse");
   const regions = document.querySelectorAll(".atlas [data-country]");
-  const links = document.querySelectorAll("#countries a");
+  const panels = [...document.querySelectorAll("[data-overview]")];
   const countries = [...country.options].slice(1).map(o => o.value);
   const fold = value => value.trim().normalize("NFKC").toLowerCase().replace(/\s+/g," ");
   const exact = text => countries.find(c => fold(c) === fold(text));
@@ -154,38 +168,41 @@
     }
     country.value = exact(params.get("country") || "") || "";
     input.value = params.get("brand") || "";
-    refresh();
+    refresh(params.get('report'));
   }
-  function refresh() {
+  function refresh(report) {
     const selected = country.value;
     const example = brands.find(b => b.country === selected && b.example);
     input.placeholder = example ? "Try " + example.brand.split(" (")[0] : "Enter a brand or country";
     hide();
     if (!browse) return;
-    const exampleText = document.getElementById("study-example");
-    if (exampleText) {
-      exampleText.hidden = Boolean(selected && selected !== "Philippines");
-      document.getElementById("study-guide").hidden = !exampleText.hidden;
-    }
     for (const region of regions) region.setAttribute("aria-pressed", region.dataset.country === selected);
-    for (const a of links) a.toggleAttribute("data-active", a.textContent === selected);
     browse.href = "search.html" + (selected ? "?" + new URLSearchParams({country:selected}) : "");
     browse.textContent = "Browse all tested paints" + (selected ? " in " + selected : "");
-    for (const item of document.querySelectorAll("[data-overview]")) item.hidden = item.dataset.overview !== selected;
+    const panel = panels.find(el => el.dataset.overview === selected);
+    for (const el of panels) el.hidden = el !== panel;
+    const cohorts = [...panel.querySelectorAll(".cohort")];
+    const study = cohorts.find(el => el.dataset.report === report) || cohorts[0];
+    const selector = panel.querySelector("select");
+    if (selector) selector.value = study.dataset.report;
+    for (const el of cohorts) el.hidden = el !== study;
     for (const item of document.querySelectorAll("[data-story]")) {
-      item.hidden = item.dataset.story !== (selected || "Philippines");
+      item.hidden = study ? (item.dataset.story !== selected || item.dataset.report !== study.dataset.report)
+                          : item.dataset.report !== document.querySelector(".finding").dataset.report;
     }
     document.dispatchEvent(new Event("specimen"));
   }
-  function selectCountry() {
-    refresh();
+  function selectCountry(report) {
+    refresh(report);
     if (!browse || location.protocol === "file:") return;
     const url = new URL(location.href);
     for (const field of [country,input]) {
       if (field.value) url.searchParams.set(field.name, field.value);
       else url.searchParams.delete(field.name);
     }
-    url.hash = "";
+    if (report) url.searchParams.set("report",report);
+    else url.searchParams.delete("report");
+    if (url.hash !== "#countries") url.hash = "";
     if (url.href !== location.href) history.pushState(null, "", url);
   }
   function fromMap(name) {
@@ -201,13 +218,9 @@
       }
     });
   }
-  for (const a of links) a.addEventListener("click", e => {
-    if (e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
-    e.preventDefault();
-    fromMap(a.textContent);
-    country.focus({preventScroll:true});
-    document.querySelector("#explore").scrollIntoView();
-  });
+  for (const select of document.querySelectorAll(".study-select")) {
+    select.addEventListener("change", () => selectCountry(select.value));
+  }
   for (const choice of document.querySelectorAll(".choices input")) choice.onchange = () => {
     const items = choice.closest("section").querySelectorAll(".feature");
     items.forEach((item, i) => item.hidden = i !== Number(choice.value));
@@ -220,6 +233,8 @@
     index = -1;
     input.setAttribute("aria-expanded","false");
     input.removeAttribute("aria-activedescendant");
+    choices = [];
+    list.replaceChildren();
     list.hidden = true;
   }
   function choose(i) {
@@ -236,14 +251,16 @@
   function suggest() {
     hide();
     const q = fold(input.value);
+    if (!q) return;
     const scope = country.value;
-    const local = brands.filter(b => !scope || b.country === scope);
-    choices = q ? countries.filter(c => fold(c).includes(q)).map(country => ({country})) : [];
-    const matches = q ? local.filter(b => fold(b.brand).includes(q)).sort((a,b) =>
-      Number(fold(b.brand).startsWith(q)) - Number(fold(a.brand).startsWith(q))) :
-      local.filter(b => b.example && b.country === (scope || "Philippines"));
-    choices = choices.concat(matches).slice(0,5);
-    list.replaceChildren();
+    const unique = new Map();
+    for (const b of brands) {
+      const key = fold(b.brand);
+      if ((!scope || b.country === scope) && key.includes(q) && !unique.has(key)) unique.set(key,b);
+    }
+    const matches = [...unique.values()].sort((a,b) =>
+      Number(fold(b.brand).startsWith(q)) - Number(fold(a.brand).startsWith(q)));
+    choices = countries.filter(c => fold(c).includes(q)).map(country => ({country})).concat(matches).slice(0,5);
     choices.forEach((b,i) => {
       const item = document.createElement("li");
       item.id = "suggestion-" + i;
@@ -284,7 +301,7 @@
       choose(index);
     }
   });
-  country.addEventListener("change", selectCountry);
+  country.addEventListener("change", () => selectCountry());
   form.addEventListener("submit", () => {
     const match = exact(input.value);
     if (match) {
@@ -300,9 +317,9 @@
   if (browse) {
     restoreHome();
     window.addEventListener("popstate", restoreHome);
-    window.addEventListener("pageshow", e => { if (e.persisted) refresh(); });
+    window.addEventListener("pageshow", e => { if (e.persisted) restoreHome(); });
   } else {
-    form.addEventListener("refresh", refresh);
+    form.addEventListener("refresh", () => refresh());
     form.addEventListener("reset", () => setTimeout(refresh, 0));
   }
 })();
