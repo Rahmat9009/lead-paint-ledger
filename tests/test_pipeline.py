@@ -288,3 +288,14 @@ def test_bikram_sambat_and_chronology_conflicts_are_flagged_without_inventing_da
     assert ind579["date_note"] == "chronology conflict in source"
     conflicts = [s for s in samples.values() if s["report_id"] == "india-2013" and s["date_note"] == "chronology conflict in source"]
     assert len(conflicts) == 20
+
+
+def test_kenya_anticorrosive_annotations_and_bangladesh_gazette_source():
+    samples = {row["sample_id"]: row for row in normalize()}
+    assert samples["kenya-2017:KEN-32"]["paint_type"] == "anticorrosive"
+    assert samples["kenya-2017:KEN-40"]["paint_type"] == "anticorrosive"
+    assert "p. 20" in samples["kenya-2017:KEN-32"]["paint_type_raw"]
+    assert "p. 20" in samples["kenya-2017:KEN-37"]["paint_type_raw"]
+    assert "p. 20" in samples["kenya-2017:KEN-38"]["paint_type_raw"]
+    bd_laws = [row for row in read_csv(DATA / "laws.csv") if row["country"] == "Bangladesh"]
+    assert bd_laws and all("26670_89189.pdf" in row["source_url"] and row["source_page"] == "3" for row in bd_laws)

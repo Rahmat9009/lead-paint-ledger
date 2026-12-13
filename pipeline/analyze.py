@@ -79,7 +79,9 @@ def timeline_data(samples, laws):
     selected = ("Bangladesh", "India", "Nepal", "Philippines", "Sri Lanka")
     notes = {
         "Bangladesh": (
-            "BSTI SRO No. 221-Law/2018 (90 ppm) applies to household decorative and emulsion paints. "
+            "Bangladesh Gazette Extraordinary of 4 July 2018 (S.R.O. No. 220-Law/2018, p. 3; cited as SRO No. 221-Law/2018 in ESDO/IPEN 2021, p. 16) "
+            "made BDS 1423:2018, BDS 1827:2018, and BDS 1833:2018 (90 ppm total lead for household decorative and emulsion paints) "
+            "mandatory two months after Gazette publication (September 2018). "
             "The 2021 study also tested 7 industrial and 7 anticorrosive paints outside that household scope."
         ),
         "Philippines": (

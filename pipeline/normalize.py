@@ -230,6 +230,14 @@ def normalize():
                 notes.append("Bikram Sambat date, not converted")
             if mfg_date and end and mfg_date > end[:len(mfg_date)]:
                 notes.append("chronology conflict in source")
+            paint_type = row["paint_type"]
+            paint_type_raw = clean(row.get("paint_type_raw", ""))
+            if row["report_id"] == "kenya-2017":
+                if sample_code in {"KEN-32", "KEN-40"}:
+                    paint_type = "anticorrosive"
+                    paint_type_raw = "anti-corrosive (Kenya PDF p. 20)"
+                elif sample_code in {"KEN-37", "KEN-38"}:
+                    paint_type_raw = "one of KEN-37/KEN-38 is the Sadolin anti-corrosive paint (<60 ppm, Kenya PDF p. 20; table omits colour)"
             samples.append({
                 "sample_id": row["report_id"] + ":" + sample_code,
                 "report_id": row["report_id"], "country": row["country"], "study_year": report["year"],
@@ -237,8 +245,8 @@ def normalize():
                 "purchase_period": period, "purchase_start": start, "purchase_end": end,
                 "city": clean(row["city"]), "ngo": study["ngo"],
                 "lab": clean(row.get("lab", "")) or study["lab"],
-                "paint_type": row["paint_type"],
-                "paint_type_raw": clean(row.get("paint_type_raw", "")),
+                "paint_type": paint_type,
+                "paint_type_raw": paint_type_raw,
                 "brand_raw": brand, "manufacturer_raw": maker,
                 "manufacturer_key": mkey, "colour": clean(row["colour"]),
                 "lead_ppm_raw": clean(row["lead_ppm_raw"]), "lead_ppm": value, "censored": censored,

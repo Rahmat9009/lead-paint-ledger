@@ -144,11 +144,14 @@ def sample_table(samples, outcome_heading="Lead at purchase", *, search=False, b
         if s.get("date_note"):
             raw_mfg = f' (mfg: {esc(s["manufacture_raw"])})' if s.get("manufacture_raw") else ""
             date_note_html = f'<span class="sub">{esc(s["date_note"])}{raw_mfg}</span>'
+        type_note = ""
+        if s.get("paint_type_raw") and s["paint_type_raw"].casefold() != s["paint_type"].casefold():
+            type_note = f'<span class="sub">{esc(s["paint_type_raw"])}</span>'
         body.append(f"""<tr{data}>
 <td><strong>{label}</strong>
 <span class="sub">{esc(s["manufacturer_raw"])}</span>
 {f'<span class="sub">{esc(s["match_status"])}</span>' if s["match_status"].startswith("possible match") else ""}</td>
-<td>One sample · {esc(s["colour"] or "colour unreported")}<span class="sub">{esc(s["paint_type"])}</span>{dup_note}</td>
+<td>One sample · {esc(s["colour"] or "colour unreported")}<span class="sub">{esc(s["paint_type"])}</span>{type_note}{dup_note}</td>
 <td>{esc(place)}<span class="sub">{esc(s["purchase_period"])} · {esc(s["study_year"])} study</span>{date_note_html}</td>
 <td>{esc(s["ngo"])}<span class="sub">Lab: {esc(s["lab"] or "unreported")}</span></td>
 <td class="numeric">{esc(measured)}<span class="sub">{esc(status)}</span></td>
