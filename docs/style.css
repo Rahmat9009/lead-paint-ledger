@@ -95,6 +95,7 @@ button:disabled { opacity: .55; cursor: default; }
 .results-bar a + a { margin-left: .75rem; }
 .pager { text-align: right; }
 .pager button + button { margin-left: .4rem; }
+.radar-heading { margin-top: 1.8rem; }
 .footer { border-top: 1px solid var(--line); padding: 1.35rem 0; background: var(--white); }
 .footer .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; gap: .8rem; }
 

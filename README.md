@@ -32,6 +32,8 @@ We extract rows directly from the original lab-test PDFs, keeping their raw meas
 
 Label vs Lab lists eight samples whose reports document a lead-free or no-added-lead claim and a measurement above the binding limit at purchase. The claim and lab result link to their source pages. [Label vs Lab](https://rahmat9009.github.io/lead-paint-ledger/label-vs-lab.html) · [Evidence CSV](data/label_vs_lab.csv)
 
+Re-test radar shows the latest test year found for 196 country and brand records. None met both conditions for the overdue ranking. Forty-four had at least one result above a numerical limit introduced after their latest test. [Re-test radar](https://rahmat9009.github.io/lead-paint-ledger/retest-radar.html) · [Radar data](data/retest_radar.json)
+
 ## Validation results
 
 The ledger extracted 523 samples across 12 reports, including 10 with named sample-level tables. The report audit records differences, including the exact-90 boundary in the 2011 dataset and an unresolved result below a reporting limit in the Kenya study. IPEN’s October 2024 database returned HTTP 403, so its comparison is UNVERIFIED. [Validation CSV](data/validation.csv) · [Verification notes](VERIFY.md)

@@ -8,8 +8,9 @@
 | 3 | Built the static timelines, validation and methods site. Verified the desktop and mobile pages in Edge. | 6b049bd |
 | 4 | Added five reports and cross-country evidence. Total 523 samples from 12 reports across five countries. GitHub Pages built from main:/docs. | 3b0f7dc |
 | 5 | Published search, 191 brand pages, and complete CSV and JSON downloads. | 3e563e7 |
-| 12a | Added Label vs Lab and verified eight qualifying sample records. | This feature commit |
+| 12a | Added Label vs Lab and verified eight qualifying sample records. | b32737c |
+| 12b | Published Re-test radar for 196 country and brand records. | This feature commit |
 
-Next: Re-test radar and final verification.
+Next: final test, source and deployment verification.
 
 Human action: provide the originals listed in TODO_DOWNLOADS.md to complete candidate and IPEN checks.

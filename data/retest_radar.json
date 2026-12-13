@@ -1,0 +1,4626 @@
+[
+  {
+    "country": "India",
+    "brand_key": "apcolite | asian paints india",
+    "brand": "Apcolite",
+    "manufacturer": "Asian Paints (India) Ltd., 6A, Shantinagar, Santacruz (E) Mumbai - 400055",
+    "last_test_year": 2008,
+    "last_test_rows": 1,
+    "last_above_limit": "no binding limit at purchase",
+    "last_above_count": 0,
+    "law_after_test": "yes",
+    "strict_priority": false,
+    "above_later_limit": true,
+    "later_laws": [
+      {
+        "effective_date": "2017-11-02",
+        "limit_ppm": "90",
+        "scope": "solvent-based home use",
+        "source_url": "https://eparlib.sansad.in/bitstream/123456789/992365/1/AU2604.pdf",
+        "source_page": "2-3"
+      }
+    ],
+    "test_sources": [
+      [
+        "india-cse-2009",
+        "27",
+        "https://cdn.cseindia.org/userfiles/lead_paints.pdf#page=27"
+      ]
+    ]
+  },
+  {
+    "country": "India",
+    "brand_key": "dulux | ici india",
+    "brand": "Dulux",
+    "manufacturer": "ICI India Ltd, Geetanjali Apartment, Ist Floor, 86 Middleton Street, Kolkata -700071",
+    "last_test_year": 2008,
+    "last_test_rows": 5,
+    "last_above_limit": "no binding limit at purchase",
+    "last_above_count": 0,
+    "law_after_test": "yes",
+    "strict_priority": false,
+    "above_later_limit": false,
+    "later_laws": [
+      {
+        "effective_date": "2017-11-02",
+        "limit_ppm": "90",
+        "scope": "solvent-based home use",
+        "source_url": "https://eparlib.sansad.in/bitstream/123456789/992365/1/AU2604.pdf",
+        "source_page": "2-3"
+      }
+    ],
+    "test_sources": [
+      [
+        "india-cse-2009",
+        "27",
+        "https://cdn.cseindia.org/userfiles/lead_paints.pdf#page=27"
+      ]
+    ]
+  },
+  {
+    "country": "India",
+    "brand_key": "nerolac | goodlass nerolac paints",
+    "brand": "Nerolac",
+    "manufacturer": "Goodlass Nerolac Paints Ltd, Ganpatrao Kadam Marg, Lower Parel, Mumbai - 400013",
+    "last_test_year": 2008,
+    "last_test_rows": 3,
+    "last_above_limit": "no binding limit at purchase",
+    "last_above_count": 0,
+    "law_after_test": "yes",
+    "strict_priority": false,
+    "above_later_limit": true,
+    "later_laws": [
+      {
+        "effective_date": "2017-11-02",
+        "limit_ppm": "90",
+        "scope": "solvent-based home use",
+        "source_url": "https://eparlib.sansad.in/bitstream/123456789/992365/1/AU2604.pdf",
+        "source_page": "2-3"
+      }
+    ],
+    "test_sources": [
+      [
+        "india-cse-2009",
+        "27",
+        "https://cdn.cseindia.org/userfiles/lead_paints.pdf#page=27"
+      ]
+    ]
+  },
+  {
+    "country": "India",
+    "brand_key": "apcolite | asian paints",
+    "brand": "Apcolite",
+    "manufacturer": "Asian Paints Ltd., 6A, Shantinagar, Santacruz (E) Mumbai - 400055",
+    "last_test_year": 2009,
+    "last_test_rows": 2,
+    "last_above_limit": "no binding limit at purchase",
+    "last_above_count": 0,
+    "law_after_test": "yes",
+    "strict_priority": false,
+    "above_later_limit": false,
+    "later_laws": [
+      {
+        "effective_date": "2017-11-02",
+        "limit_ppm": "90",
+        "scope": "solvent-based home use",
+        "source_url": "https://eparlib.sansad.in/bitstream/123456789/992365/1/AU2604.pdf",
+        "source_page": "2-3"
+      }
+    ],
+    "test_sources": [
+      [
+        "india-cse-2009",
+        "27",
+        "https://cdn.cseindia.org/userfiles/lead_paints.pdf#page=27"
+      ]
+    ]
+  },
+  {
+    "country": "India",
+    "brand_key": "luxol | berger paints india",
+    "brand": "Luxol",
+    "manufacturer": "Berger Paints India Ltd, Berger House, 129, Park Street, Kolkata - 700017",
+    "last_test_year": 2009,
+    "last_test_rows": 2,
+    "last_above_limit": "no binding limit at purchase",
+    "last_above_count": 0,
+    "law_after_test": "yes",
+    "strict_priority": false,
+    "above_later_limit": true,
+    "later_laws": [
+      {
+        "effective_date": "2017-11-02",
+        "limit_ppm": "90",
+        "scope": "solvent-based home use",
+        "source_url": "https://eparlib.sansad.in/bitstream/123456789/992365/1/AU2604.pdf",
+        "source_page": "2-3"
+      }
+    ],
+    "test_sources": [
+      [
+        "india-cse-2009",
+        "27",
+        "https://cdn.cseindia.org/userfiles/lead_paints.pdf#page=27"
+      ]
+    ]
+  },
+  {
+    "country": "India",
+    "brand_key": "nerolac | kansai nerolac paints",
+    "brand": "Nerolac",
+    "manufacturer": "Kansai Nerolac Paints Ltd, Ganpatrao Kadam Marg, Lower Parel, Mumbai - 400013",
+    "last_test_year": 2009,
+    "last_test_rows": 2,
+    "last_above_limit": "no binding limit at purchase",
+    "last_above_count": 0,
+    "law_after_test": "yes",
+    "strict_priority": false,
+    "above_later_limit": true,
+    "later_laws": [
+      {
+        "effective_date": "2017-11-02",
+        "limit_ppm": "90",
+        "scope": "solvent-based home use",
+        "source_url": "https://eparlib.sansad.in/bitstream/123456789/992365/1/AU2604.pdf",
+        "source_page": "2-3"
+      }
+    ],
+    "test_sources": [
+      [
+        "india-cse-2009",
+        "27",
+        "https://cdn.cseindia.org/userfiles/lead_paints.pdf#page=27"
+      ]
+    ]
+  },
+  {
+    "country": "India",
+    "brand_key": "superlac | shalimar paints",
+    "brand": "Superlac",
+    "manufacturer": "Shalimar Paints Ltd, 13, Camac Street, Kolkata - 700017",
+    "last_test_year": 2009,
+    "last_test_rows": 2,
+    "last_above_limit": "no binding limit at purchase",
+    "last_above_count": 0,
+    "law_after_test": "yes",
+    "strict_priority": false,
+    "above_later_limit": true,
+    "later_laws": [
+      {
+        "effective_date": "2017-11-02",
+        "limit_ppm": "90",
+        "scope": "solvent-based home use",
+        "source_url": "https://eparlib.sansad.in/bitstream/123456789/992365/1/AU2604.pdf",
+        "source_page": "2-3"
+      }
+    ],
+    "test_sources": [
+      [
+        "india-cse-2009",
+        "27",
+        "https://cdn.cseindia.org/userfiles/lead_paints.pdf#page=27"
+      ]
+    ]
+  },
+  {
+    "country": "Sri Lanka",
+    "brand_key": "berlux",
+    "brand": "Berlux",
+    "manufacturer": "",
+    "last_test_year": 2009,
+    "last_test_rows": 2,
+    "last_above_limit": "no binding limit at purchase",
+    "last_above_count": 0,
+    "law_after_test": "yes",
+    "strict_priority": false,
+    "above_later_limit": true,
+    "later_laws": [
+      {
+        "effective_date": "2013-01-01",
+        "limit_ppm": "600",
+        "scope": "solvent-based home use",
+        "source_url": "https://news.ejustice.lk/wp-content/uploads/2021/09/National-Report-Lead-in-New-Enamel-Household-Paints-in-Sri-Lanka-2015.pdf",
+        "source_page": "9"
+      }
+    ],
+    "test_sources": [
+      [
+        "global-2009",
+        "14",
+        "https://toxicslink.org/wp-content/uploads/2022/08/Lead_in_PaintsReport_Global_Report_mail.pdf#page=14"
+      ]
+    ]
+  },
+  {
+    "country": "Sri Lanka",
+    "brand_key": "ici",
+    "brand": "ICI",
+    "manufacturer": "",
+    "last_test_year": 2009,
+    "last_test_rows": 9,
+    "last_above_limit": "unknown",
+    "last_above_count": 0,
+    "law_after_test": "yes",
+    "strict_priority": false,
+    "above_later_limit": false,
+    "later_laws": [
+      {
+        "effective_date": "2013-01-01",
+        "limit_ppm": "600",
+        "scope": "solvent-based home use",
+        "source_url": "https://news.ejustice.lk/wp-content/uploads/2021/09/National-Report-Lead-in-New-Enamel-Household-Paints-in-Sri-Lanka-2015.pdf",
+        "source_page": "9"
+      },
+      {
+        "effective_date": "2013-01-01",
+        "limit_ppm": "90",
+        "scope": "water-based",
+        "source_url": "https://news.ejustice.lk/wp-content/uploads/2021/09/National-Report-Lead-in-New-Enamel-Household-Paints-in-Sri-Lanka-2015.pdf",
+        "source_page": "9"
+      }
+    ],
+    "test_sources": [
+      [
+        "global-2009",
+        "14",
+        "https://toxicslink.org/wp-content/uploads/2022/08/Lead_in_PaintsReport_Global_Report_mail.pdf#page=14"
+      ]
+    ]
+  },
+  {
+    "country": "Sri Lanka",
+    "brand_key": "nippolac",
+    "brand": "Nippolac",
+    "manufacturer": "",
+    "last_test_year": 2009,
+    "last_test_rows": 11,
+    "last_above_limit": "unknown",
+    "last_above_count": 0,
+    "law_after_test": "yes",
+    "strict_priority": false,
+    "above_later_limit": true,
+    "later_laws": [
+      {
+        "effective_date": "2013-01-01",
+        "limit_ppm": "600",
+        "scope": "solvent-based home use",
+        "source_url": "https://news.ejustice.lk/wp-content/uploads/2021/09/National-Report-Lead-in-New-Enamel-Household-Paints-in-Sri-Lanka-2015.pdf",
+        "source_page": "9"
+      },
+      {
+        "effective_date": "2013-01-01",
+        "limit_ppm": "90",
+        "scope": "water-based",
+        "source_url": "https://news.ejustice.lk/wp-content/uploads/2021/09/National-Report-Lead-in-New-Enamel-Household-Paints-in-Sri-Lanka-2015.pdf",
+        "source_page": "9"
+      }
+    ],
+    "test_sources": [
+      [
+        "global-2009",
+        "14",
+        "https://toxicslink.org/wp-content/uploads/2022/08/Lead_in_PaintsReport_Global_Report_mail.pdf#page=14"
+      ]
+    ]
+  },
+  {
+    "country": "Sri Lanka",
+    "brand_key": "robbialac",
+    "brand": "Robbialac",
+    "manufacturer": "",
+    "last_test_year": 2009,
+    "last_test_rows": 11,
+    "last_above_limit": "unknown",
+    "last_above_count": 0,
+    "law_after_test": "yes",
+    "strict_priority": false,
+    "above_later_limit": true,
+    "later_laws": [
+      {
+        "effective_date": "2013-01-01",
+        "limit_ppm": "600",
+        "scope": "solvent-based home use",
+        "source_url": "https://news.ejustice.lk/wp-content/uploads/2021/09/National-Report-Lead-in-New-Enamel-Household-Paints-in-Sri-Lanka-2015.pdf",
+        "source_page": "9"
+      },
+      {
+        "effective_date": "2013-01-01",
+        "limit_ppm": "90",
+        "scope": "water-based",
+        "source_url": "https://news.ejustice.lk/wp-content/uploads/2021/09/National-Report-Lead-in-New-Enamel-Household-Paints-in-Sri-Lanka-2015.pdf",
+        "source_page": "9"
+      }
+    ],
+    "test_sources": [
+      [
+        "global-2009",
+        "14",
+        "https://toxicslink.org/wp-content/uploads/2022/08/Lead_in_PaintsReport_Global_Report_mail.pdf#page=14"
+      ]
+    ]
+  },
+  {
+    "country": "Nepal",
+    "brand_key": "always | jasmin paints p",
+    "brand": "Always",
+    "manufacturer": "Jasmin Paints (P) Ltd",
+    "last_test_year": 2010,
+    "last_test_rows": 1,
+    "last_above_limit": "no binding limit at purchase",
+    "last_above_count": 0,
+    "law_after_test": "yes",
+    "strict_priority": false,
+    "above_later_limit": true,
+    "later_laws": [
+      {
+        "effective_date": "2015-06-20",
+        "limit_ppm": "90",
+        "scope": "solvent-based home use",
+        "source_url": "https://cephed.org.np/wp-content/uploads/2021/10/Compliance-Monitoring-of-Lead-Paint-Standard-in-Nepal-Print-FIle-NEW-FILE.pdf",
+        "source_page": "10"
+      }
+    ],
+    "test_sources": [
+      [
+        "nepal-2010",
+        "19",
+        "https://elibrary.nhrc.gov.np/bitstream/20.500.14356/709/1/680_Study%20of%20Lead%20in%20Paint%20in%20Nepal%202010.pdf#page=19"
+      ]
+    ]
+  },
+  {
+    "country": "Nepal",
+    "brand_key": "asian paints | asian paints nepal p",
+    "brand": "Asian Paints",
+    "manufacturer": "Asian Paints Nepal P (LTD)",
+    "last_test_year": 2010,
+    "last_test_rows": 2,
+    "last_above_limit": "unknown",
+    "last_above_count": 0,
+    "law_after_test": "yes",
+    "strict_priority": false,
+    "above_later_limit": true,
+    "later_laws": [
+      {
+        "effective_date": "2015-06-20",
+        "limit_ppm": "90",
+        "scope": "solvent-based home use",
+        "source_url": "https://cephed.org.np/wp-content/uploads/2021/10/Compliance-Monitoring-of-Lead-Paint-Standard-in-Nepal-Print-FIle-NEW-FILE.pdf",
+        "source_page": "10"
+      }
+    ],
+    "test_sources": [
+      [
+        "nepal-2010",
+        "19",
+        "https://elibrary.nhrc.gov.np/bitstream/20.500.14356/709/1/680_Study%20of%20Lead%20in%20Paint%20in%20Nepal%202010.pdf#page=19"
+      ]
+    ]
+  },
+  {
+    "country": "Nepal",
+    "brand_key": "berger | berger jenson and nicholson",
+    "brand": "Berger",
+    "manufacturer": "Berger Jenson and Nicholson, Nepal (P) LTD",
+    "last_test_year": 2010,
+    "last_test_rows": 2,
+    "last_above_limit": "unknown",
+    "last_above_count": 0,
+    "law_after_test": "yes",
+    "strict_priority": false,
+    "above_later_limit": true,
+    "later_laws": [
+      {
+        "effective_date": "2015-06-20",
+        "limit_ppm": "90",
+        "scope": "solvent-based home use",
+        "source_url": "https://cephed.org.np/wp-content/uploads/2021/10/Compliance-Monitoring-of-Lead-Paint-Standard-in-Nepal-Print-FIle-NEW-FILE.pdf",
+        "source_page": "10"
+      }
+    ],
+    "test_sources": [
+      [
+        "nepal-2010",
+        "19",
+        "https://elibrary.nhrc.gov.np/bitstream/20.500.14356/709/1/680_Study%20of%20Lead%20in%20Paint%20in%20Nepal%202010.pdf#page=19"
+      ]
+    ]
+  },
+  {
+    "country": "Nepal",
+    "brand_key": "dulux | ici",
+    "brand": "Dulux",
+    "manufacturer": "ICI, DULUX, USA",
+    "last_test_year": 2010,
+    "last_test_rows": 1,
+    "last_above_limit": "unknown",
+    "last_above_count": 0,
+    "law_after_test": "unknown",
+    "strict_priority": false,
+    "above_later_limit": false,
+    "later_laws": [],
+    "test_sources": [
+      [
+        "nepal-2010",
+        "19",
+        "https://elibrary.nhrc.gov.np/bitstream/20.500.14356/709/1/680_Study%20of%20Lead%20in%20Paint%20in%20Nepal%202010.pdf#page=19"
+      ]
+    ]
+  },
+  {
+    "country": "Nepal",
+    "brand_key": "gauri | gaurishankar paints industries",
+    "brand": "Gauri",
+    "manufacturer": "Gaurishankar Paints Industries",
+    "last_test_year": 2010,
+    "last_test_rows": 1,
+    "last_above_limit": "no binding limit at purchase",
+    "last_above_count": 0,
+    "law_after_test": "yes",
+    "strict_priority": false,
+    "above_later_limit": true,
+    "later_laws": [
+      {
+        "effective_date": "2015-06-20",
+        "limit_ppm": "90",
+        "scope": "solvent-based home use",
+        "source_url": "https://cephed.org.np/wp-content/uploads/2021/10/Compliance-Monitoring-of-Lead-Paint-Standard-in-Nepal-Print-FIle-NEW-FILE.pdf",
+        "source_page": "10"
+      }
+    ],
+    "test_sources": [
+      [
+        "nepal-2010",
+        "19",
+        "https://elibrary.nhrc.gov.np/bitstream/20.500.14356/709/1/680_Study%20of%20Lead%20in%20Paint%20in%20Nepal%202010.pdf#page=19"
+      ]
+    ]
+  },
+  {
+    "country": "Nepal",
+    "brand_key": "nepal shalimar | nepal shalimar paints p",
+    "brand": "Nepal Shalimar",
+    "manufacturer": "Nepal Shalimar Paints (P) LTD",
+    "last_test_year": 2010,
+    "last_test_rows": 2,
+    "last_above_limit": "unknown",
+    "last_above_count": 0,
+    "law_after_test": "yes",
+    "strict_priority": false,
+    "above_later_limit": true,
+    "later_laws": [
+      {
+        "effective_date": "2015-06-20",
+        "limit_ppm": "90",
+        "scope": "solvent-based home use",
+        "source_url": "https://cephed.org.np/wp-content/uploads/2021/10/Compliance-Monitoring-of-Lead-Paint-Standard-in-Nepal-Print-FIle-NEW-FILE.pdf",
+        "source_page": "10"
+      }
+    ],
+    "test_sources": [
+      [
+        "nepal-2010",
+        "19",
+        "https://elibrary.nhrc.gov.np/bitstream/20.500.14356/709/1/680_Study%20of%20Lead%20in%20Paint%20in%20Nepal%202010.pdf#page=19"
+      ]
+    ]
+  },
+  {
+    "country": "Nepal",
+    "brand_key": "nepolite | pashupati paints",
+    "brand": "Nepolite",
+    "manufacturer": "Pashupati Paints",
+    "last_test_year": 2010,
+    "last_test_rows": 1,
+    "last_above_limit": "no binding limit at purchase",
+    "last_above_count": 0,
+    "law_after_test": "yes",
+    "strict_priority": false,
+    "above_later_limit": true,
+    "later_laws": [
+      {
+        "effective_date": "2015-06-20",
+        "limit_ppm": "90",
+        "scope": "solvent-based home use",
+        "source_url": "https://cephed.org.np/wp-content/uploads/2021/10/Compliance-Monitoring-of-Lead-Paint-Standard-in-Nepal-Print-FIle-NEW-FILE.pdf",
+        "source_page": "10"
+      }
+    ],
+    "test_sources": [
+      [
+        "nepal-2010",
+        "19",
+        "https://elibrary.nhrc.gov.np/bitstream/20.500.14356/709/1/680_Study%20of%20Lead%20in%20Paint%20in%20Nepal%202010.pdf#page=19"
+      ]
+    ]
+  },
+  {
+    "country": "Nepal",
+    "brand_key": "nerolac | kansai nerolac paints",
+    "brand": "Nerolac",
+    "manufacturer": "Kansai Nerolac Paints Limited, Mumbai",
+    "last_test_year": 2010,
+    "last_test_rows": 3,
+    "last_above_limit": "unknown",
+    "last_above_count": 0,
+    "law_after_test": "yes",
+    "strict_priority": false,
+    "above_later_limit": false,
+    "later_laws": [
+      {
+        "effective_date": "2015-06-20",
+        "limit_ppm": "90",
+        "scope": "solvent-based home use",
+        "source_url": "https://cephed.org.np/wp-content/uploads/2021/10/Compliance-Monitoring-of-Lead-Paint-Standard-in-Nepal-Print-FIle-NEW-FILE.pdf",
+        "source_page": "10"
+      }
+    ],
+    "test_sources": [
+      [
+        "nepal-2010",
+        "19",
+        "https://elibrary.nhrc.gov.np/bitstream/20.500.14356/709/1/680_Study%20of%20Lead%20in%20Paint%20in%20Nepal%202010.pdf#page=19"
+      ]
+    ]
+  },
+  {
+    "country": "Nepal",
+    "brand_key": "premier | premier",
+    "brand": "PREMIER",
+    "manufacturer": "Premier, USA",
+    "last_test_year": 2010,
+    "last_test_rows": 1,
+    "last_above_limit": "no binding limit at purchase",
+    "last_above_count": 0,
+    "law_after_test": "yes",
+    "strict_priority": false,
+    "above_later_limit": false,
+    "later_laws": [
+      {
+        "effective_date": "2015-06-20",
+        "limit_ppm": "90",
+        "scope": "solvent-based home use",
+        "source_url": "https://cephed.org.np/wp-content/uploads/2021/10/Compliance-Monitoring-of-Lead-Paint-Standard-in-Nepal-Print-FIle-NEW-FILE.pdf",
+        "source_page": "10"
+      }
+    ],
+    "test_sources": [
+      [
+        "nepal-2010",
+        "19",
+        "https://elibrary.nhrc.gov.np/bitstream/20.500.14356/709/1/680_Study%20of%20Lead%20in%20Paint%20in%20Nepal%202010.pdf#page=19"
+      ]
+    ]
+  },
+  {
+    "country": "Nepal",
+    "brand_key": "red belt | red belt paint",
+    "brand": "Red Belt",
+    "manufacturer": "Red Belt Paint Co. Ltd, USA",
+    "last_test_year": 2010,
+    "last_test_rows": 1,
+    "last_above_limit": "no binding limit at purchase",
+    "last_above_count": 0,
+    "law_after_test": "yes",
+    "strict_priority": false,
+    "above_later_limit": true,
+    "later_laws": [
+      {
+        "effective_date": "2015-06-20",
+        "limit_ppm": "90",
+        "scope": "solvent-based home use",
+        "source_url": "https://cephed.org.np/wp-content/uploads/2021/10/Compliance-Monitoring-of-Lead-Paint-Standard-in-Nepal-Print-FIle-NEW-FILE.pdf",
+        "source_page": "10"
+      }
+    ],
+    "test_sources": [
+      [
+        "nepal-2010",
+        "19",
+        "https://elibrary.nhrc.gov.np/bitstream/20.500.14356/709/1/680_Study%20of%20Lead%20in%20Paint%20in%20Nepal%202010.pdf#page=19"
+      ]
+    ]
+  },
+  {
+    "country": "Nepal",
+    "brand_key": "sangrila | reliance paints industries",
+    "brand": "Sangrila",
+    "manufacturer": "Reliance Paints Industries LTD",
+    "last_test_year": 2010,
+    "last_test_rows": 1,
+    "last_above_limit": "no binding limit at purchase",
+    "last_above_count": 0,
+    "law_after_test": "yes",
+    "strict_priority": false,
+    "above_later_limit": true,
+    "later_laws": [
+      {
+        "effective_date": "2015-06-20",
+        "limit_ppm": "90",
+        "scope": "solvent-based home use",
+        "source_url": "https://cephed.org.np/wp-content/uploads/2021/10/Compliance-Monitoring-of-Lead-Paint-Standard-in-Nepal-Print-FIle-NEW-FILE.pdf",
+        "source_page": "10"
+      }
+    ],
+    "test_sources": [
+      [
+        "nepal-2010",
+        "19",
+        "https://elibrary.nhrc.gov.np/bitstream/20.500.14356/709/1/680_Study%20of%20Lead%20in%20Paint%20in%20Nepal%202010.pdf#page=19"
+      ]
+    ]
+  },
+  {
+    "country": "Nepal",
+    "brand_key": "shalimar | shalimar paints",
+    "brand": "Shalimar",
+    "manufacturer": "Shalimar Paints Ltd, India",
+    "last_test_year": 2010,
+    "last_test_rows": 1,
+    "last_above_limit": "unknown",
+    "last_above_count": 0,
+    "law_after_test": "unknown",
+    "strict_priority": false,
+    "above_later_limit": false,
+    "later_laws": [],
+    "test_sources": [
+      [
+        "nepal-2010",
+        "19",
+        "https://elibrary.nhrc.gov.np/bitstream/20.500.14356/709/1/680_Study%20of%20Lead%20in%20Paint%20in%20Nepal%202010.pdf#page=19"
+      ]
+    ]
+  },
+  {
+    "country": "Nepal",
+    "brand_key": "shwallow | nepal paints industries p ltyd",
+    "brand": "Shwallow",
+    "manufacturer": "Nepal Paints Industries (P) lTYD",
+    "last_test_year": 2010,
+    "last_test_rows": 2,
+    "last_above_limit": "unknown",
+    "last_above_count": 0,
+    "law_after_test": "yes",
+    "strict_priority": false,
+    "above_later_limit": true,
+    "later_laws": [
+      {
+        "effective_date": "2015-06-20",
+        "limit_ppm": "90",
+        "scope": "solvent-based home use",
+        "source_url": "https://cephed.org.np/wp-content/uploads/2021/10/Compliance-Monitoring-of-Lead-Paint-Standard-in-Nepal-Print-FIle-NEW-FILE.pdf",
+        "source_page": "10"
+      }
+    ],
+    "test_sources": [
+      [
+        "nepal-2010",
+        "19",
+        "https://elibrary.nhrc.gov.np/bitstream/20.500.14356/709/1/680_Study%20of%20Lead%20in%20Paint%20in%20Nepal%202010.pdf#page=19"
+      ]
+    ]
+  },
+  {
+    "country": "Nepal",
+    "brand_key": "super lac | rukmini chemical industries",
+    "brand": "Super Lac",
+    "manufacturer": "Rukmini Chemical Industries",
+    "last_test_year": 2010,
+    "last_test_rows": 1,
+    "last_above_limit": "no binding limit at purchase",
+    "last_above_count": 0,
+    "law_after_test": "yes",
+    "strict_priority": false,
+    "above_later_limit": true,
+    "later_laws": [
+      {
+        "effective_date": "2015-06-20",
+        "limit_ppm": "90",
+        "scope": "solvent-based home use",
+        "source_url": "https://cephed.org.np/wp-content/uploads/2021/10/Compliance-Monitoring-of-Lead-Paint-Standard-in-Nepal-Print-FIle-NEW-FILE.pdf",
+        "source_page": "10"
+      }
+    ],
+    "test_sources": [
+      [
+        "nepal-2010",
+        "19",
+        "https://elibrary.nhrc.gov.np/bitstream/20.500.14356/709/1/680_Study%20of%20Lead%20in%20Paint%20in%20Nepal%202010.pdf#page=19"
+      ]
+    ]
+  },
+  {
+    "country": "Nepal",
+    "brand_key": "touch wood | asian paints nepal p",
+    "brand": "Touch Wood",
+    "manufacturer": "Asian Paints Nepal P (LTD)",
+    "last_test_year": 2010,
+    "last_test_rows": 1,
+    "last_above_limit": "unknown",
+    "last_above_count": 0,
+    "law_after_test": "unknown",
+    "strict_priority": false,
+    "above_later_limit": false,
+    "later_laws": [],
+    "test_sources": [
+      [
+        "nepal-2010",
+        "19",
+        "https://elibrary.nhrc.gov.np/bitstream/20.500.14356/709/1/680_Study%20of%20Lead%20in%20Paint%20in%20Nepal%202010.pdf#page=19"
+      ]
+    ]
+  },
+  {
+    "country": "Nepal",
+    "brand_key": "tractor asian | asian paints nepal p",
+    "brand": "Tractor Asian",
+    "manufacturer": "Asian Paints Nepal P (LTD)",
+    "last_test_year": 2010,
+    "last_test_rows": 1,
+    "last_above_limit": "unknown",
+    "last_above_count": 0,
+    "law_after_test": "unknown",
+    "strict_priority": false,
+    "above_later_limit": false,
+    "later_laws": [],
+    "test_sources": [
+      [
+        "nepal-2010",
+        "19",
+        "https://elibrary.nhrc.gov.np/bitstream/20.500.14356/709/1/680_Study%20of%20Lead%20in%20Paint%20in%20Nepal%202010.pdf#page=19"
+      ]
+    ]
+  },
+  {
+    "country": "Nepal",
+    "brand_key": "varnish | asian paints nepal p",
+    "brand": "Varnish",
+    "manufacturer": "Asian Paints Nepal P (LTD)",
+    "last_test_year": 2010,
+    "last_test_rows": 1,
+    "last_above_limit": "unknown",
+    "last_above_count": 0,
+    "law_after_test": "unknown",
+    "strict_priority": false,
+    "above_later_limit": false,
+    "later_laws": [],
+    "test_sources": [
+      [
+        "nepal-2010",
+        "19",
+        "https://elibrary.nhrc.gov.np/bitstream/20.500.14356/709/1/680_Study%20of%20Lead%20in%20Paint%20in%20Nepal%202010.pdf#page=19"
+      ]
+    ]
+  },
+  {
+    "country": "Nepal",
+    "brand_key": "yeti paints | yeti paints nepal",
+    "brand": "Yeti Paints",
+    "manufacturer": "Yeti Paints Nepal, (P) LTD",
+    "last_test_year": 2010,
+    "last_test_rows": 1,
+    "last_above_limit": "no binding limit at purchase",
+    "last_above_count": 0,
+    "law_after_test": "yes",
+    "strict_priority": false,
+    "above_later_limit": true,
+    "later_laws": [
+      {
+        "effective_date": "2015-06-20",
+        "limit_ppm": "90",
+        "scope": "solvent-based home use",
+        "source_url": "https://cephed.org.np/wp-content/uploads/2021/10/Compliance-Monitoring-of-Lead-Paint-Standard-in-Nepal-Print-FIle-NEW-FILE.pdf",
+        "source_page": "10"
+      }
+    ],
+    "test_sources": [
+      [
+        "nepal-2010",
+        "19",
+        "https://elibrary.nhrc.gov.np/bitstream/20.500.14356/709/1/680_Study%20of%20Lead%20in%20Paint%20in%20Nepal%202010.pdf#page=19"
+      ]
+    ]
+  },
+  {
+    "country": "Bangladesh",
+    "brand_key": "asian paints apcolite | asian paints bangladesh",
+    "brand": "Asian Paints, Apcolite",
+    "manufacturer": "Asian Paints (Bangladesh) Ltd. Plot No. 317-757, Bahadurpur, Gazipur District, Bangladesh.",
+    "last_test_year": 2011,
+    "last_test_rows": 3,
+    "last_above_limit": "no binding limit at purchase",
+    "last_above_count": 0,
+    "law_after_test": "yes",
+    "strict_priority": false,
+    "above_later_limit": true,
+    "later_laws": [
+      {
+        "effective_date": "2018-09",
+        "limit_ppm": "90",
+        "scope": "solvent-based home use",
+        "source_url": "https://ipen.org/sites/default/files/documents/ipen-global-lead-report-2020-v1_3a-en.pdf",
+        "source_page": "26"
+      }
+    ],
+    "test_sources": [
+      [
+        "south-asia-2011",
+        "32",
+        "https://toxicslink.org/wp-content/uploads/2022/08/Double_Standard_Lead_Paint_29_June_2011.pdf#page=32"
+      ]
+    ]
+  },
+  {
+    "country": "Bangladesh",
+    "brand_key": "berger robbialac | barger paints bangladesh limited berger house house 8",
+    "brand": "Berger Robbialac",
+    "manufacturer": "Barger Paints Bangladesh Limited Berger House House# 8, Road# 2, Sector# 3 Uttara Model Town Dhaka-1230, Bangladesh",
+    "last_test_year": 2011,
+    "last_test_rows": 3,
+    "last_above_limit": "no binding limit at purchase",
+    "last_above_count": 0,
+    "law_after_test": "yes",
+    "strict_priority": false,
+    "above_later_limit": true,
+    "later_laws": [
+      {
+        "effective_date": "2018-09",
+        "limit_ppm": "90",
+        "scope": "solvent-based home use",
+        "source_url": "https://ipen.org/sites/default/files/documents/ipen-global-lead-report-2020-v1_3a-en.pdf",
+        "source_page": "26"
+      }
+    ],
+    "test_sources": [
+      [
+        "south-asia-2011",
+        "31",
+        "https://toxicslink.org/wp-content/uploads/2022/08/Double_Standard_Lead_Paint_29_June_2011.pdf#page=31"
+      ],
+      [
+        "south-asia-2011",
+        "32",
+        "https://toxicslink.org/wp-content/uploads/2022/08/Double_Standard_Lead_Paint_29_June_2011.pdf#page=32"
+      ]
+    ]
+  },
+  {
+    "country": "India",
+    "brand_key": "asian paints | asian paints",
+    "brand": "Asian Paints",
+    "manufacturer": "Asian Paints Limited, 6A, Shantinagar, Santacruz (East), Mumbai – 400053",
+    "last_test_year": 2011,
+    "last_test_rows": 2,
+    "last_above_limit": "no binding limit at purchase",
+    "last_above_count": 0,
+    "law_after_test": "yes",
+    "strict_priority": false,
+    "above_later_limit": false,
+    "later_laws": [
+      {
+        "effective_date": "2017-11-02",
+        "limit_ppm": "90",
+        "scope": "solvent-based home use",
+        "source_url": "https://eparlib.sansad.in/bitstream/123456789/992365/1/AU2604.pdf",
+        "source_page": "2-3"
+      }
+    ],
+    "test_sources": [
+      [
+        "south-asia-2011",
+        "32",
+        "https://toxicslink.org/wp-content/uploads/2022/08/Double_Standard_Lead_Paint_29_June_2011.pdf#page=32"
+      ],
+      [
+        "south-asia-2011",
+        "33",
+        "https://toxicslink.org/wp-content/uploads/2022/08/Double_Standard_Lead_Paint_29_June_2011.pdf#page=33"
+      ]
+    ]
+  },
+  {
+    "country": "India",
+    "brand_key": "berger lewis | berger paints india",
+    "brand": "Berger (Lewis)",
+    "manufacturer": "Berger Paints India Ltd.,Berger House, 129 Park Street, Kolkata-700017",
+    "last_test_year": 2011,
+    "last_test_rows": 4,
+    "last_above_limit": "no binding limit at purchase",
+    "last_above_count": 0,
+    "law_after_test": "yes",
+    "strict_priority": false,
+    "above_later_limit": true,
+    "later_laws": [
+      {
+        "effective_date": "2017-11-02",
+        "limit_ppm": "90",
+        "scope": "solvent-based home use",
+        "source_url": "https://eparlib.sansad.in/bitstream/123456789/992365/1/AU2604.pdf",
+        "source_page": "2-3"
+      }
+    ],
+    "test_sources": [
+      [
+        "south-asia-2011",
+        "32",
+        "https://toxicslink.org/wp-content/uploads/2022/08/Double_Standard_Lead_Paint_29_June_2011.pdf#page=32"
+      ]
+    ]
+  },
+  {
+    "country": "India",
+    "brand_key": "kansai nerolac paints | kansai nerolac paints",
+    "brand": "Kansai Nerolac Paints",
+    "manufacturer": "Kansai Nerolac Paints Ltd., Ganpatrao kadam Marg, Lower Parel, Mumbai 400013",
+    "last_test_year": 2011,
+    "last_test_rows": 3,
+    "last_above_limit": "no binding limit at purchase",
+    "last_above_count": 0,
+    "law_after_test": "yes",
+    "strict_priority": false,
+    "above_later_limit": false,
+    "later_laws": [
+      {
+        "effective_date": "2017-11-02",
+        "limit_ppm": "90",
+        "scope": "solvent-based home use",
+        "source_url": "https://eparlib.sansad.in/bitstream/123456789/992365/1/AU2604.pdf",
+        "source_page": "2-3"
+      }
+    ],
+    "test_sources": [
+      [
+        "south-asia-2011",
+        "32",
+        "https://toxicslink.org/wp-content/uploads/2022/08/Double_Standard_Lead_Paint_29_June_2011.pdf#page=32"
+      ],
+      [
+        "south-asia-2011",
+        "33",
+        "https://toxicslink.org/wp-content/uploads/2022/08/Double_Standard_Lead_Paint_29_June_2011.pdf#page=33"
+      ]
+    ]
+  },
+  {
+    "country": "Nepal",
+    "brand_key": "asian paints | asian paint nepal",
+    "brand": "Asian Paints",
+    "manufacturer": "Asian Paint Nepal Pvt Ltd., Hetauda Ind Dist, PO Box No. 37, Hetauda, Nepal",
+    "last_test_year": 2011,
+    "last_test_rows": 3,
+    "last_above_limit": "no binding limit at purchase",
+    "last_above_count": 0,
+    "law_after_test": "yes",
+    "strict_priority": false,
+    "above_later_limit": true,
+    "later_laws": [
+      {
+        "effective_date": "2015-06-20",
+        "limit_ppm": "90",
+        "scope": "solvent-based home use",
+        "source_url": "https://cephed.org.np/wp-content/uploads/2021/10/Compliance-Monitoring-of-Lead-Paint-Standard-in-Nepal-Print-FIle-NEW-FILE.pdf",
+        "source_page": "10"
+      }
+    ],
+    "test_sources": [
+      [
+        "south-asia-2011",
+        "31",
+        "https://toxicslink.org/wp-content/uploads/2022/08/Double_Standard_Lead_Paint_29_June_2011.pdf#page=31"
+      ],
+      [
+        "south-asia-2011",
+        "32",
+        "https://toxicslink.org/wp-content/uploads/2022/08/Double_Standard_Lead_Paint_29_June_2011.pdf#page=32"
+      ]
+    ]
+  },
+  {
+    "country": "Nepal",
+    "brand_key": "berger jenson and nicholson | berger jenson and nicholson nepal pvt ltd sia byansi tole bhaktapur",
+    "brand": "Berger Jenson & Nicholson",
+    "manufacturer": "Berger Jenson &Nicholson (Nepal) Pvt. Ltd. SIA Byansi Tole Bhaktapur, Nepal",
+    "last_test_year": 2011,
+    "last_test_rows": 3,
+    "last_above_limit": "no binding limit at purchase",
+    "last_above_count": 0,
+    "law_after_test": "yes",
+    "strict_priority": false,
+    "above_later_limit": true,
+    "later_laws": [
+      {
+        "effective_date": "2015-06-20",
+        "limit_ppm": "90",
+        "scope": "solvent-based home use",
+        "source_url": "https://cephed.org.np/wp-content/uploads/2021/10/Compliance-Monitoring-of-Lead-Paint-Standard-in-Nepal-Print-FIle-NEW-FILE.pdf",
+        "source_page": "10"
+      }
+    ],
+    "test_sources": [
+      [
+        "south-asia-2011",
+        "31",
+        "https://toxicslink.org/wp-content/uploads/2022/08/Double_Standard_Lead_Paint_29_June_2011.pdf#page=31"
+      ],
+      [
+        "south-asia-2011",
+        "32",
+        "https://toxicslink.org/wp-content/uploads/2022/08/Double_Standard_Lead_Paint_29_June_2011.pdf#page=32"
+      ]
+    ]
+  },
+  {
+    "country": "Nepal",
+    "brand_key": "ici dulux | ici india",
+    "brand": "ICI Dulux",
+    "manufacturer": "ICI India Ltd., Infinity Tower A, 7th Floor, DLF Cyber City, Phase II, Gurgaon, Haryana, India",
+    "last_test_year": 2011,
+    "last_test_rows": 3,
+    "last_above_limit": "no binding limit at purchase",
+    "last_above_count": 0,
+    "law_after_test": "yes",
+    "strict_priority": false,
+    "above_later_limit": false,
+    "later_laws": [
+      {
+        "effective_date": "2015-06-20",
+        "limit_ppm": "90",
+        "scope": "solvent-based home use",
+        "source_url": "https://cephed.org.np/wp-content/uploads/2021/10/Compliance-Monitoring-of-Lead-Paint-Standard-in-Nepal-Print-FIle-NEW-FILE.pdf",
+        "source_page": "10"
+      }
+    ],
+    "test_sources": [
+      [
+        "south-asia-2011",
+        "32",
+        "https://toxicslink.org/wp-content/uploads/2022/08/Double_Standard_Lead_Paint_29_June_2011.pdf#page=32"
+      ],
+      [
+        "south-asia-2011",
+        "33",
+        "https://toxicslink.org/wp-content/uploads/2022/08/Double_Standard_Lead_Paint_29_June_2011.pdf#page=33"
+      ]
+    ]
+  },
+  {
+    "country": "Nepal",
+    "brand_key": "kansai nerolac paints | kansai nerolac paints",
+    "brand": "Kansai Nerolac Paints",
+    "manufacturer": "Kansai Nerolac Paints Ltd., Ganpatrao kadam Marg, Lower Parel, Mumbai 400013",
+    "last_test_year": 2011,
+    "last_test_rows": 3,
+    "last_above_limit": "no binding limit at purchase",
+    "last_above_count": 0,
+    "law_after_test": "yes",
+    "strict_priority": false,
+    "above_later_limit": true,
+    "later_laws": [
+      {
+        "effective_date": "2015-06-20",
+        "limit_ppm": "90",
+        "scope": "solvent-based home use",
+        "source_url": "https://cephed.org.np/wp-content/uploads/2021/10/Compliance-Monitoring-of-Lead-Paint-Standard-in-Nepal-Print-FIle-NEW-FILE.pdf",
+        "source_page": "10"
+      }
+    ],
+    "test_sources": [
+      [
+        "south-asia-2011",
+        "32",
+        "https://toxicslink.org/wp-content/uploads/2022/08/Double_Standard_Lead_Paint_29_June_2011.pdf#page=32"
+      ]
+    ]
+  },
+  {
+    "country": "Kenya",
+    "brand_key": "apex",
+    "brand": "Apex",
+    "manufacturer": "",
+    "last_test_year": 2017,
+    "last_test_rows": 2,
+    "last_above_limit": "no binding limit at purchase",
+    "last_above_count": 0,
+    "law_after_test": "yes",
+    "strict_priority": false,
+    "above_later_limit": true,
+    "later_laws": [
+      {
+        "effective_date": "2018",
+        "limit_ppm": "90",
+        "scope": "solvent-based home use",
+        "source_url": "https://parliament.go.ke/sites/default/files/2020-11/Hansard%20-%20Wednesday%2C%204th%20November%2C%202020.pdf",
+        "source_page": "13"
+      }
+    ],
+    "test_sources": [
+      [
+        "kenya-2017",
+        "31",
+        "https://cejadkenya.org/sites/default/files/2025-09/cejad-lead-paint-kenya-v1_4-en.pdf#page=31"
+      ]
+    ]
+  },
+  {
+    "country": "Kenya",
+    "brand_key": "basco value",
+    "brand": "Basco Value",
+    "manufacturer": "",
+    "last_test_year": 2017,
+    "last_test_rows": 1,
+    "last_above_limit": "no binding limit at purchase",
+    "last_above_count": 0,
+    "law_after_test": "yes",
+    "strict_priority": false,
+    "above_later_limit": true,
+    "later_laws": [
+      {
+        "effective_date": "2018",
+        "limit_ppm": "90",
+        "scope": "solvent-based home use",
+        "source_url": "https://parliament.go.ke/sites/default/files/2020-11/Hansard%20-%20Wednesday%2C%204th%20November%2C%202020.pdf",
+        "source_page": "13"
+      }
+    ],
+    "test_sources": [
+      [
+        "kenya-2017",
+        "30",
+        "https://cejadkenya.org/sites/default/files/2025-09/cejad-lead-paint-kenya-v1_4-en.pdf#page=30"
+      ]
+    ]
+  },
+  {
+    "country": "Kenya",
+    "brand_key": "berger | berger jenson and nicholson",
+    "brand": "Berger",
+    "manufacturer": "",
+    "last_test_year": 2017,
+    "last_test_rows": 1,
+    "last_above_limit": "no binding limit at purchase",
+    "last_above_count": 0,
+    "law_after_test": "yes",
+    "strict_priority": false,
+    "above_later_limit": false,
+    "later_laws": [
+      {
+        "effective_date": "2018",
+        "limit_ppm": "90",
+        "scope": "solvent-based home use",
+        "source_url": "https://parliament.go.ke/sites/default/files/2020-11/Hansard%20-%20Wednesday%2C%204th%20November%2C%202020.pdf",
+        "source_page": "13"
+      }
+    ],
+    "test_sources": [
+      [
+        "kenya-2017",
+        "30",
+        "https://cejadkenya.org/sites/default/files/2025-09/cejad-lead-paint-kenya-v1_4-en.pdf#page=30"
+      ]
+    ]
+  },
+  {
+    "country": "Kenya",
+    "brand_key": "comet",
+    "brand": "Comet",
+    "manufacturer": "",
+    "last_test_year": 2017,
+    "last_test_rows": 3,
+    "last_above_limit": "no binding limit at purchase",
+    "last_above_count": 0,
+    "law_after_test": "yes",
+    "strict_priority": false,
+    "above_later_limit": true,
+    "later_laws": [
+      {
+        "effective_date": "2018",
+        "limit_ppm": "90",
+        "scope": "solvent-based home use",
+        "source_url": "https://parliament.go.ke/sites/default/files/2020-11/Hansard%20-%20Wednesday%2C%204th%20November%2C%202020.pdf",
+        "source_page": "13"
+      }
+    ],
+    "test_sources": [
+      [
+        "kenya-2017",
+        "32",
+        "https://cejadkenya.org/sites/default/files/2025-09/cejad-lead-paint-kenya-v1_4-en.pdf#page=32"
+      ]
+    ]
+  },
+  {
+    "country": "Kenya",
+    "brand_key": "crown",
+    "brand": "Crown",
+    "manufacturer": "",
+    "last_test_year": 2017,
+    "last_test_rows": 3,
+    "last_above_limit": "no binding limit at purchase",
+    "last_above_count": 0,
+    "law_after_test": "yes",
+    "strict_priority": false,
+    "above_later_limit": true,
+    "later_laws": [
+      {
+        "effective_date": "2018",
+        "limit_ppm": "90",
+        "scope": "solvent-based home use",
+        "source_url": "https://parliament.go.ke/sites/default/files/2020-11/Hansard%20-%20Wednesday%2C%204th%20November%2C%202020.pdf",
+        "source_page": "13"
+      }
+    ],
+    "test_sources": [
+      [
+        "kenya-2017",
+        "30",
+        "https://cejadkenya.org/sites/default/files/2025-09/cejad-lead-paint-kenya-v1_4-en.pdf#page=30"
+      ]
+    ]
+  },
+  {
+    "country": "Kenya",
+    "brand_key": "dulux | unverified | kenya-2017",
+    "brand": "Dulux",
+    "manufacturer": "",
+    "last_test_year": 2017,
+    "last_test_rows": 1,
+    "last_above_limit": "no binding limit at purchase",
+    "last_above_count": 0,
+    "law_after_test": "yes",
+    "strict_priority": false,
+    "above_later_limit": false,
+    "later_laws": [
+      {
+        "effective_date": "2018",
+        "limit_ppm": "90",
+        "scope": "solvent-based home use",
+        "source_url": "https://parliament.go.ke/sites/default/files/2020-11/Hansard%20-%20Wednesday%2C%204th%20November%2C%202020.pdf",
+        "source_page": "13"
+      }
+    ],
+    "test_sources": [
+      [
+        "kenya-2017",
+        "31",
+        "https://cejadkenya.org/sites/default/files/2025-09/cejad-lead-paint-kenya-v1_4-en.pdf#page=31"
+      ]
+    ]
+  },
+  {
+    "country": "Kenya",
+    "brand_key": "dura coat",
+    "brand": "Dura Coat",
+    "manufacturer": "",
+    "last_test_year": 2017,
+    "last_test_rows": 3,
+    "last_above_limit": "no binding limit at purchase",
+    "last_above_count": 0,
+    "law_after_test": "yes",
+    "strict_priority": false,
+    "above_later_limit": true,
+    "later_laws": [
+      {
+        "effective_date": "2018",
+        "limit_ppm": "90",
+        "scope": "solvent-based home use",
+        "source_url": "https://parliament.go.ke/sites/default/files/2020-11/Hansard%20-%20Wednesday%2C%204th%20November%2C%202020.pdf",
+        "source_page": "13"
+      }
+    ],
+    "test_sources": [
+      [
+        "kenya-2017",
+        "30",
+        "https://cejadkenya.org/sites/default/files/2025-09/cejad-lead-paint-kenya-v1_4-en.pdf#page=30"
+      ]
+    ]
+  },
+  {
+    "country": "Kenya",
+    "brand_key": "duron paints",
+    "brand": "Duron Paints",
+    "manufacturer": "",
+    "last_test_year": 2017,
+    "last_test_rows": 3,
+    "last_above_limit": "no binding limit at purchase",
+    "last_above_count": 0,
+    "law_after_test": "yes",
+    "strict_priority": false,
+    "above_later_limit": true,
+    "later_laws": [
+      {
+        "effective_date": "2018",
+        "limit_ppm": "90",
+        "scope": "solvent-based home use",
+        "source_url": "https://parliament.go.ke/sites/default/files/2020-11/Hansard%20-%20Wednesday%2C%204th%20November%2C%202020.pdf",
+        "source_page": "13"
+      }
+    ],
+    "test_sources": [
+      [
+        "kenya-2017",
+        "31",
+        "https://cejadkenya.org/sites/default/files/2025-09/cejad-lead-paint-kenya-v1_4-en.pdf#page=31"
+      ]
+    ]
+  },
+  {
+    "country": "Kenya",
+    "brand_key": "elmco paints",
+    "brand": "Elmco Paints",
+    "manufacturer": "",
+    "last_test_year": 2017,
+    "last_test_rows": 3,
+    "last_above_limit": "no binding limit at purchase",
+    "last_above_count": 0,
+    "law_after_test": "yes",
+    "strict_priority": false,
+    "above_later_limit": true,
+    "later_laws": [
+      {
+        "effective_date": "2018",
+        "limit_ppm": "90",
+        "scope": "solvent-based home use",
+        "source_url": "https://parliament.go.ke/sites/default/files/2020-11/Hansard%20-%20Wednesday%2C%204th%20November%2C%202020.pdf",
+        "source_page": "13"
+      }
+    ],
+    "test_sources": [
+      [
+        "kenya-2017",
+        "31",
+        "https://cejadkenya.org/sites/default/files/2025-09/cejad-lead-paint-kenya-v1_4-en.pdf#page=31"
+      ]
+    ]
+  },
+  {
+    "country": "Kenya",
+    "brand_key": "fastchem paints",
+    "brand": "Fastchem Paints",
+    "manufacturer": "",
+    "last_test_year": 2017,
+    "last_test_rows": 3,
+    "last_above_limit": "no binding limit at purchase",
+    "last_above_count": 0,
+    "law_after_test": "yes",
+    "strict_priority": false,
+    "above_later_limit": true,
+    "later_laws": [
+      {
+        "effective_date": "2018",
+        "limit_ppm": "90",
+        "scope": "solvent-based home use",
+        "source_url": "https://parliament.go.ke/sites/default/files/2020-11/Hansard%20-%20Wednesday%2C%204th%20November%2C%202020.pdf",
+        "source_page": "13"
+      }
+    ],
+    "test_sources": [
+      [
+        "kenya-2017",
+        "30",
+        "https://cejadkenya.org/sites/default/files/2025-09/cejad-lead-paint-kenya-v1_4-en.pdf#page=30"
+      ]
+    ]
+  },
+  {
+    "country": "Kenya",
+    "brand_key": "galaxy | venus paints",
+    "brand": "Galaxy",
+    "manufacturer": "",
+    "last_test_year": 2017,
+    "last_test_rows": 3,
+    "last_above_limit": "no binding limit at purchase",
+    "last_above_count": 0,
+    "law_after_test": "yes",
+    "strict_priority": false,
+    "above_later_limit": true,
+    "later_laws": [
+      {
+        "effective_date": "2018",
+        "limit_ppm": "90",
+        "scope": "solvent-based home use",
+        "source_url": "https://parliament.go.ke/sites/default/files/2020-11/Hansard%20-%20Wednesday%2C%204th%20November%2C%202020.pdf",
+        "source_page": "13"
+      }
+    ],
+    "test_sources": [
+      [
+        "kenya-2017",
+        "31",
+        "https://cejadkenya.org/sites/default/files/2025-09/cejad-lead-paint-kenya-v1_4-en.pdf#page=31"
+      ]
+    ]
+  },
+  {
+    "country": "Kenya",
+    "brand_key": "glory",
+    "brand": "Glory",
+    "manufacturer": "",
+    "last_test_year": 2017,
+    "last_test_rows": 2,
+    "last_above_limit": "no binding limit at purchase",
+    "last_above_count": 0,
+    "law_after_test": "yes",
+    "strict_priority": false,
+    "above_later_limit": true,
+    "later_laws": [
+      {
+        "effective_date": "2018",
+        "limit_ppm": "90",
+        "scope": "solvent-based home use",
+        "source_url": "https://parliament.go.ke/sites/default/files/2020-11/Hansard%20-%20Wednesday%2C%204th%20November%2C%202020.pdf",
+        "source_page": "13"
+      }
+    ],
+    "test_sources": [
+      [
+        "kenya-2017",
+        "32",
+        "https://cejadkenya.org/sites/default/files/2025-09/cejad-lead-paint-kenya-v1_4-en.pdf#page=32"
+      ]
+    ]
+  },
+  {
+    "country": "Kenya",
+    "brand_key": "grand paints",
+    "brand": "Grand Paints",
+    "manufacturer": "",
+    "last_test_year": 2017,
+    "last_test_rows": 2,
+    "last_above_limit": "no binding limit at purchase",
+    "last_above_count": 0,
+    "law_after_test": "yes",
+    "strict_priority": false,
+    "above_later_limit": true,
+    "later_laws": [
+      {
+        "effective_date": "2018",
+        "limit_ppm": "90",
+        "scope": "solvent-based home use",
+        "source_url": "https://parliament.go.ke/sites/default/files/2020-11/Hansard%20-%20Wednesday%2C%204th%20November%2C%202020.pdf",
+        "source_page": "13"
+      }
+    ],
+    "test_sources": [
+      [
+        "kenya-2017",
+        "30",
+        "https://cejadkenya.org/sites/default/files/2025-09/cejad-lead-paint-kenya-v1_4-en.pdf#page=30"
+      ]
+    ]
+  },
+  {
+    "country": "Kenya",
+    "brand_key": "molar paints",
+    "brand": "Molar Paints",
+    "manufacturer": "",
+    "last_test_year": 2017,
+    "last_test_rows": 3,
+    "last_above_limit": "no binding limit at purchase",
+    "last_above_count": 0,
+    "law_after_test": "yes",
+    "strict_priority": false,
+    "above_later_limit": true,
+    "later_laws": [
+      {
+        "effective_date": "2018",
+        "limit_ppm": "90",
+        "scope": "solvent-based home use",
+        "source_url": "https://parliament.go.ke/sites/default/files/2020-11/Hansard%20-%20Wednesday%2C%204th%20November%2C%202020.pdf",
+        "source_page": "13"
+      }
+    ],
+    "test_sources": [
+      [
+        "kenya-2017",
+        "31",
+        "https://cejadkenya.org/sites/default/files/2025-09/cejad-lead-paint-kenya-v1_4-en.pdf#page=31"
+      ]
+    ]
+  },
+  {
+    "country": "Kenya",
+    "brand_key": "reliance extra",
+    "brand": "Reliance Extra",
+    "manufacturer": "",
+    "last_test_year": 2017,
+    "last_test_rows": 3,
+    "last_above_limit": "no binding limit at purchase",
+    "last_above_count": 0,
+    "law_after_test": "yes",
+    "strict_priority": false,
+    "above_later_limit": true,
+    "later_laws": [
+      {
+        "effective_date": "2018",
+        "limit_ppm": "90",
+        "scope": "solvent-based home use",
+        "source_url": "https://parliament.go.ke/sites/default/files/2020-11/Hansard%20-%20Wednesday%2C%204th%20November%2C%202020.pdf",
+        "source_page": "13"
+      }
+    ],
+    "test_sources": [
+      [
+        "kenya-2017",
+        "31",
+        "https://cejadkenya.org/sites/default/files/2025-09/cejad-lead-paint-kenya-v1_4-en.pdf#page=31"
+      ]
+    ]
+  },
+  {
+    "country": "Kenya",
+    "brand_key": "sadolin",
+    "brand": "Sadolin",
+    "manufacturer": "",
+    "last_test_year": 2017,
+    "last_test_rows": 3,
+    "last_above_limit": "no binding limit at purchase",
+    "last_above_count": 0,
+    "law_after_test": "yes",
+    "strict_priority": false,
+    "above_later_limit": true,
+    "later_laws": [
+      {
+        "effective_date": "2018",
+        "limit_ppm": "90",
+        "scope": "solvent-based home use",
+        "source_url": "https://parliament.go.ke/sites/default/files/2020-11/Hansard%20-%20Wednesday%2C%204th%20November%2C%202020.pdf",
+        "source_page": "13"
+      }
+    ],
+    "test_sources": [
+      [
+        "kenya-2017",
+        "31",
+        "https://cejadkenya.org/sites/default/files/2025-09/cejad-lead-paint-kenya-v1_4-en.pdf#page=31"
+      ]
+    ]
+  },
+  {
+    "country": "Kenya",
+    "brand_key": "shamco",
+    "brand": "Shamco",
+    "manufacturer": "",
+    "last_test_year": 2017,
+    "last_test_rows": 3,
+    "last_above_limit": "no binding limit at purchase",
+    "last_above_count": 0,
+    "law_after_test": "yes",
+    "strict_priority": false,
+    "above_later_limit": true,
+    "later_laws": [
+      {
+        "effective_date": "2018",
+        "limit_ppm": "90",
+        "scope": "solvent-based home use",
+        "source_url": "https://parliament.go.ke/sites/default/files/2020-11/Hansard%20-%20Wednesday%2C%204th%20November%2C%202020.pdf",
+        "source_page": "13"
+      }
+    ],
+    "test_sources": [
+      [
+        "kenya-2017",
+        "30",
+        "https://cejadkenya.org/sites/default/files/2025-09/cejad-lead-paint-kenya-v1_4-en.pdf#page=30"
+      ]
+    ]
+  },
+  {
+    "country": "Kenya",
+    "brand_key": "silvar shine",
+    "brand": "Silvar Shine",
+    "manufacturer": "",
+    "last_test_year": 2017,
+    "last_test_rows": 1,
+    "last_above_limit": "no binding limit at purchase",
+    "last_above_count": 0,
+    "law_after_test": "yes",
+    "strict_priority": false,
+    "above_later_limit": true,
+    "later_laws": [
+      {
+        "effective_date": "2018",
+        "limit_ppm": "90",
+        "scope": "solvent-based home use",
+        "source_url": "https://parliament.go.ke/sites/default/files/2020-11/Hansard%20-%20Wednesday%2C%204th%20November%2C%202020.pdf",
+        "source_page": "13"
+      }
+    ],
+    "test_sources": [
+      [
+        "kenya-2017",
+        "31",
+        "https://cejadkenya.org/sites/default/files/2025-09/cejad-lead-paint-kenya-v1_4-en.pdf#page=31"
+      ]
+    ]
+  },
+  {
+    "country": "Kenya",
+    "brand_key": "solai paints",
+    "brand": "Solai Paints",
+    "manufacturer": "",
+    "last_test_year": 2017,
+    "last_test_rows": 3,
+    "last_above_limit": "no binding limit at purchase",
+    "last_above_count": 0,
+    "law_after_test": "yes",
+    "strict_priority": false,
+    "above_later_limit": true,
+    "later_laws": [
+      {
+        "effective_date": "2018",
+        "limit_ppm": "90",
+        "scope": "solvent-based home use",
+        "source_url": "https://parliament.go.ke/sites/default/files/2020-11/Hansard%20-%20Wednesday%2C%204th%20November%2C%202020.pdf",
+        "source_page": "13"
+      }
+    ],
+    "test_sources": [
+      [
+        "kenya-2017",
+        "30",
+        "https://cejadkenya.org/sites/default/files/2025-09/cejad-lead-paint-kenya-v1_4-en.pdf#page=30"
+      ]
+    ]
+  },
+  {
+    "country": "Kenya",
+    "brand_key": "united",
+    "brand": "United",
+    "manufacturer": "",
+    "last_test_year": 2017,
+    "last_test_rows": 2,
+    "last_above_limit": "no binding limit at purchase",
+    "last_above_count": 0,
+    "law_after_test": "yes",
+    "strict_priority": false,
+    "above_later_limit": true,
+    "later_laws": [
+      {
+        "effective_date": "2018",
+        "limit_ppm": "90",
+        "scope": "solvent-based home use",
+        "source_url": "https://parliament.go.ke/sites/default/files/2020-11/Hansard%20-%20Wednesday%2C%204th%20November%2C%202020.pdf",
+        "source_page": "13"
+      }
+    ],
+    "test_sources": [
+      [
+        "kenya-2017",
+        "32",
+        "https://cejadkenya.org/sites/default/files/2025-09/cejad-lead-paint-kenya-v1_4-en.pdf#page=32"
+      ]
+    ]
+  },
+  {
+    "country": "Kenya",
+    "brand_key": "vision paints",
+    "brand": "Vision Paints",
+    "manufacturer": "",
+    "last_test_year": 2017,
+    "last_test_rows": 3,
+    "last_above_limit": "no binding limit at purchase",
+    "last_above_count": 0,
+    "law_after_test": "yes",
+    "strict_priority": false,
+    "above_later_limit": true,
+    "later_laws": [
+      {
+        "effective_date": "2018",
+        "limit_ppm": "90",
+        "scope": "solvent-based home use",
+        "source_url": "https://parliament.go.ke/sites/default/files/2020-11/Hansard%20-%20Wednesday%2C%204th%20November%2C%202020.pdf",
+        "source_page": "13"
+      }
+    ],
+    "test_sources": [
+      [
+        "kenya-2017",
+        "30",
+        "https://cejadkenya.org/sites/default/files/2025-09/cejad-lead-paint-kenya-v1_4-en.pdf#page=30"
+      ]
+    ]
+  },
+  {
+    "country": "India",
+    "brand_key": "addison",
+    "brand": "Addison",
+    "manufacturer": "",
+    "last_test_year": 2018,
+    "last_test_rows": 2,
+    "last_above_limit": "unknown",
+    "last_above_count": 0,
+    "law_after_test": "no",
+    "strict_priority": false,
+    "above_later_limit": false,
+    "later_laws": [],
+    "test_sources": [
+      [
+        "india-2018",
+        "23",
+        "https://toxicslink.org/wp-content/uploads/2022/08/Lead%20in%20Paints%202018.pdf#page=23"
+      ]
+    ]
+  },
+  {
+    "country": "India",
+    "brand_key": "brightolac paints",
+    "brand": "Brightolac Paints",
+    "manufacturer": "",
+    "last_test_year": 2018,
+    "last_test_rows": 1,
+    "last_above_limit": "unknown",
+    "last_above_count": 0,
+    "law_after_test": "no",
+    "strict_priority": false,
+    "above_later_limit": false,
+    "later_laws": [],
+    "test_sources": [
+      [
+        "india-2018",
+        "23",
+        "https://toxicslink.org/wp-content/uploads/2022/08/Lead%20in%20Paints%202018.pdf#page=23"
+      ]
+    ]
+  },
+  {
+    "country": "India",
+    "brand_key": "british paint",
+    "brand": "British Paint",
+    "manufacturer": "",
+    "last_test_year": 2018,
+    "last_test_rows": 2,
+    "last_above_limit": "yes",
+    "last_above_count": 2,
+    "law_after_test": "no",
+    "strict_priority": false,
+    "above_later_limit": false,
+    "later_laws": [],
+    "test_sources": [
+      [
+        "india-2018",
+        "24",
+        "https://toxicslink.org/wp-content/uploads/2022/08/Lead%20in%20Paints%202018.pdf#page=24"
+      ]
+    ]
+  },
+  {
+    "country": "India",
+    "brand_key": "casio",
+    "brand": "Casio",
+    "manufacturer": "",
+    "last_test_year": 2018,
+    "last_test_rows": 1,
+    "last_above_limit": "unknown",
+    "last_above_count": 0,
+    "law_after_test": "no",
+    "strict_priority": false,
+    "above_later_limit": false,
+    "later_laws": [],
+    "test_sources": [
+      [
+        "india-2018",
+        "23",
+        "https://toxicslink.org/wp-content/uploads/2022/08/Lead%20in%20Paints%202018.pdf#page=23"
+      ]
+    ]
+  },
+  {
+    "country": "India",
+    "brand_key": "flora",
+    "brand": "Flora",
+    "manufacturer": "",
+    "last_test_year": 2018,
+    "last_test_rows": 1,
+    "last_above_limit": "yes",
+    "last_above_count": 1,
+    "law_after_test": "no",
+    "strict_priority": false,
+    "above_later_limit": false,
+    "later_laws": [],
+    "test_sources": [
+      [
+        "india-2018",
+        "24",
+        "https://toxicslink.org/wp-content/uploads/2022/08/Lead%20in%20Paints%202018.pdf#page=24"
+      ]
+    ]
+  },
+  {
+    "country": "India",
+    "brand_key": "glaxy",
+    "brand": "Glaxy",
+    "manufacturer": "",
+    "last_test_year": 2018,
+    "last_test_rows": 1,
+    "last_above_limit": "yes",
+    "last_above_count": 1,
+    "law_after_test": "no",
+    "strict_priority": false,
+    "above_later_limit": false,
+    "later_laws": [],
+    "test_sources": [
+      [
+        "india-2018",
+        "24",
+        "https://toxicslink.org/wp-content/uploads/2022/08/Lead%20in%20Paints%202018.pdf#page=24"
+      ]
+    ]
+  },
+  {
+    "country": "India",
+    "brand_key": "home care glossy",
+    "brand": "Home Care (Glossy)",
+    "manufacturer": "",
+    "last_test_year": 2018,
+    "last_test_rows": 2,
+    "last_above_limit": "yes",
+    "last_above_count": 1,
+    "law_after_test": "no",
+    "strict_priority": false,
+    "above_later_limit": false,
+    "later_laws": [],
+    "test_sources": [
+      [
+        "india-2018",
+        "24",
+        "https://toxicslink.org/wp-content/uploads/2022/08/Lead%20in%20Paints%202018.pdf#page=24"
+      ]
+    ]
+  },
+  {
+    "country": "India",
+    "brand_key": "home light marshal paints",
+    "brand": "Home Light (Marshal Paints)",
+    "manufacturer": "",
+    "last_test_year": 2018,
+    "last_test_rows": 1,
+    "last_above_limit": "unknown",
+    "last_above_count": 0,
+    "law_after_test": "no",
+    "strict_priority": false,
+    "above_later_limit": false,
+    "later_laws": [],
+    "test_sources": [
+      [
+        "india-2018",
+        "23",
+        "https://toxicslink.org/wp-content/uploads/2022/08/Lead%20in%20Paints%202018.pdf#page=23"
+      ]
+    ]
+  },
+  {
+    "country": "India",
+    "brand_key": "indigo",
+    "brand": "Indigo",
+    "manufacturer": "",
+    "last_test_year": 2018,
+    "last_test_rows": 1,
+    "last_above_limit": "unknown",
+    "last_above_count": 0,
+    "law_after_test": "no",
+    "strict_priority": false,
+    "above_later_limit": false,
+    "later_laws": [],
+    "test_sources": [
+      [
+        "india-2018",
+        "23",
+        "https://toxicslink.org/wp-content/uploads/2022/08/Lead%20in%20Paints%202018.pdf#page=23"
+      ]
+    ]
+  },
+  {
+    "country": "India",
+    "brand_key": "laxmi",
+    "brand": "Laxmi",
+    "manufacturer": "",
+    "last_test_year": 2018,
+    "last_test_rows": 1,
+    "last_above_limit": "yes",
+    "last_above_count": 1,
+    "law_after_test": "no",
+    "strict_priority": false,
+    "above_later_limit": false,
+    "later_laws": [],
+    "test_sources": [
+      [
+        "india-2018",
+        "24",
+        "https://toxicslink.org/wp-content/uploads/2022/08/Lead%20in%20Paints%202018.pdf#page=24"
+      ]
+    ]
+  },
+  {
+    "country": "India",
+    "brand_key": "micolite",
+    "brand": "Micolite",
+    "manufacturer": "",
+    "last_test_year": 2018,
+    "last_test_rows": 1,
+    "last_above_limit": "yes",
+    "last_above_count": 1,
+    "law_after_test": "no",
+    "strict_priority": false,
+    "above_later_limit": false,
+    "later_laws": [],
+    "test_sources": [
+      [
+        "india-2018",
+        "24",
+        "https://toxicslink.org/wp-content/uploads/2022/08/Lead%20in%20Paints%202018.pdf#page=24"
+      ]
+    ]
+  },
+  {
+    "country": "India",
+    "brand_key": "nandni paints",
+    "brand": "Nandni Paints",
+    "manufacturer": "",
+    "last_test_year": 2018,
+    "last_test_rows": 1,
+    "last_above_limit": "unknown",
+    "last_above_count": 0,
+    "law_after_test": "no",
+    "strict_priority": false,
+    "above_later_limit": false,
+    "later_laws": [],
+    "test_sources": [
+      [
+        "india-2018",
+        "23",
+        "https://toxicslink.org/wp-content/uploads/2022/08/Lead%20in%20Paints%202018.pdf#page=23"
+      ]
+    ]
+  },
+  {
+    "country": "India",
+    "brand_key": "poinolac",
+    "brand": "Poinolac",
+    "manufacturer": "",
+    "last_test_year": 2018,
+    "last_test_rows": 1,
+    "last_above_limit": "yes",
+    "last_above_count": 1,
+    "law_after_test": "no",
+    "strict_priority": false,
+    "above_later_limit": false,
+    "later_laws": [],
+    "test_sources": [
+      [
+        "india-2018",
+        "24",
+        "https://toxicslink.org/wp-content/uploads/2022/08/Lead%20in%20Paints%202018.pdf#page=24"
+      ]
+    ]
+  },
+  {
+    "country": "India",
+    "brand_key": "prolite",
+    "brand": "Prolite",
+    "manufacturer": "",
+    "last_test_year": 2018,
+    "last_test_rows": 1,
+    "last_above_limit": "yes",
+    "last_above_count": 1,
+    "law_after_test": "no",
+    "strict_priority": false,
+    "above_later_limit": false,
+    "later_laws": [],
+    "test_sources": [
+      [
+        "india-2018",
+        "24",
+        "https://toxicslink.org/wp-content/uploads/2022/08/Lead%20in%20Paints%202018.pdf#page=24"
+      ]
+    ]
+  },
+  {
+    "country": "India",
+    "brand_key": "rexol",
+    "brand": "Rexol",
+    "manufacturer": "",
+    "last_test_year": 2018,
+    "last_test_rows": 1,
+    "last_above_limit": "unknown",
+    "last_above_count": 0,
+    "law_after_test": "no",
+    "strict_priority": false,
+    "above_later_limit": false,
+    "later_laws": [],
+    "test_sources": [
+      [
+        "india-2018",
+        "23",
+        "https://toxicslink.org/wp-content/uploads/2022/08/Lead%20in%20Paints%202018.pdf#page=23"
+      ]
+    ]
+  },
+  {
+    "country": "India",
+    "brand_key": "samsons",
+    "brand": "Samsons",
+    "manufacturer": "",
+    "last_test_year": 2018,
+    "last_test_rows": 1,
+    "last_above_limit": "unknown",
+    "last_above_count": 0,
+    "law_after_test": "no",
+    "strict_priority": false,
+    "above_later_limit": false,
+    "later_laws": [],
+    "test_sources": [
+      [
+        "india-2018",
+        "23",
+        "https://toxicslink.org/wp-content/uploads/2022/08/Lead%20in%20Paints%202018.pdf#page=23"
+      ]
+    ]
+  },
+  {
+    "country": "India",
+    "brand_key": "spark | unverified | india-2018",
+    "brand": "Spark",
+    "manufacturer": "",
+    "last_test_year": 2018,
+    "last_test_rows": 1,
+    "last_above_limit": "yes",
+    "last_above_count": 1,
+    "law_after_test": "no",
+    "strict_priority": false,
+    "above_later_limit": false,
+    "later_laws": [],
+    "test_sources": [
+      [
+        "india-2018",
+        "24",
+        "https://toxicslink.org/wp-content/uploads/2022/08/Lead%20in%20Paints%202018.pdf#page=24"
+      ]
+    ]
+  },
+  {
+    "country": "India",
+    "brand_key": "sunnrite rainbow paints",
+    "brand": "Sunnrite (Rainbow Paints)",
+    "manufacturer": "",
+    "last_test_year": 2018,
+    "last_test_rows": 1,
+    "last_above_limit": "yes",
+    "last_above_count": 1,
+    "law_after_test": "no",
+    "strict_priority": false,
+    "above_later_limit": false,
+    "later_laws": [],
+    "test_sources": [
+      [
+        "india-2018",
+        "24",
+        "https://toxicslink.org/wp-content/uploads/2022/08/Lead%20in%20Paints%202018.pdf#page=24"
+      ]
+    ]
+  },
+  {
+    "country": "India",
+    "brand_key": "super deluxe",
+    "brand": "Super Deluxe",
+    "manufacturer": "",
+    "last_test_year": 2018,
+    "last_test_rows": 1,
+    "last_above_limit": "yes",
+    "last_above_count": 1,
+    "law_after_test": "no",
+    "strict_priority": false,
+    "above_later_limit": false,
+    "later_laws": [],
+    "test_sources": [
+      [
+        "india-2018",
+        "24",
+        "https://toxicslink.org/wp-content/uploads/2022/08/Lead%20in%20Paints%202018.pdf#page=24"
+      ]
+    ]
+  },
+  {
+    "country": "India",
+    "brand_key": "varlac premium satin enamel",
+    "brand": "Varlac Premium Satin Enamel",
+    "manufacturer": "",
+    "last_test_year": 2018,
+    "last_test_rows": 2,
+    "last_above_limit": "no",
+    "last_above_count": 0,
+    "law_after_test": "no",
+    "strict_priority": false,
+    "above_later_limit": false,
+    "later_laws": [],
+    "test_sources": [
+      [
+        "india-2018",
+        "24",
+        "https://toxicslink.org/wp-content/uploads/2022/08/Lead%20in%20Paints%202018.pdf#page=24"
+      ]
+    ]
+  },
+  {
+    "country": "India",
+    "brand_key": "wall maax crest",
+    "brand": "Wall Maax Crest",
+    "manufacturer": "",
+    "last_test_year": 2018,
+    "last_test_rows": 1,
+    "last_above_limit": "unknown",
+    "last_above_count": 0,
+    "law_after_test": "no",
+    "strict_priority": false,
+    "above_later_limit": false,
+    "later_laws": [],
+    "test_sources": [
+      [
+        "india-2018",
+        "23",
+        "https://toxicslink.org/wp-content/uploads/2022/08/Lead%20in%20Paints%202018.pdf#page=23"
+      ]
+    ]
+  },
+  {
+    "country": "India",
+    "brand_key": "ajooba | zar metamorphose combine gram dunda 492015",
+    "brand": "Ajooba",
+    "manufacturer": "Zar Metamorphose Combine Gram: Dunda- 492015",
+    "last_test_year": 2020,
+    "last_test_rows": 2,
+    "last_above_limit": "yes",
+    "last_above_count": 2,
+    "law_after_test": "no",
+    "strict_priority": false,
+    "above_later_limit": false,
+    "later_laws": [],
+    "test_sources": [
+      [
+        "india-2020",
+        "13",
+        "https://toxicslink.org/wp-content/uploads/2022/08/How%20safe%20is%20your%20paint.pdf#page=13"
+      ]
+    ]
+  },
+  {
+    "country": "India",
+    "brand_key": "akash paints | shubh paints and chemicals",
+    "brand": "Akash Paints",
+    "manufacturer": "Shubh Paints and chemicals",
+    "last_test_year": 2020,
+    "last_test_rows": 1,
+    "last_above_limit": "unknown",
+    "last_above_count": 0,
+    "law_after_test": "no",
+    "strict_priority": false,
+    "above_later_limit": false,
+    "later_laws": [],
+    "test_sources": [
+      [
+        "india-2020",
+        "14",
+        "https://toxicslink.org/wp-content/uploads/2022/08/How%20safe%20is%20your%20paint.pdf#page=14"
+      ]
+    ]
+  },
+  {
+    "country": "India",
+    "brand_key": "alpha synthetic enamel | sri senthil paints",
+    "brand": "Alpha Synthetic Enamel",
+    "manufacturer": "Sri Senthil paints, 86, SidcoInustrial Estate, Vichoor, Manali, new town, Chennai",
+    "last_test_year": 2020,
+    "last_test_rows": 2,
+    "last_above_limit": "yes",
+    "last_above_count": 2,
+    "law_after_test": "no",
+    "strict_priority": false,
+    "above_later_limit": false,
+    "later_laws": [],
+    "test_sources": [
+      [
+        "india-2020",
+        "15",
+        "https://toxicslink.org/wp-content/uploads/2022/08/How%20safe%20is%20your%20paint.pdf#page=15"
+      ]
+    ]
+  },
+  {
+    "country": "India",
+    "brand_key": "capro prime | capri paints 109",
+    "brand": "Capro prime",
+    "manufacturer": "Capri paints 109, Sector- I, Indl Area, Govindpuri, Bhopal",
+    "last_test_year": 2020,
+    "last_test_rows": 1,
+    "last_above_limit": "yes",
+    "last_above_count": 1,
+    "law_after_test": "no",
+    "strict_priority": false,
+    "above_later_limit": false,
+    "later_laws": [],
+    "test_sources": [
+      [
+        "india-2020",
+        "13",
+        "https://toxicslink.org/wp-content/uploads/2022/08/How%20safe%20is%20your%20paint.pdf#page=13"
+      ]
+    ]
+  },
+  {
+    "country": "India",
+    "brand_key": "colour plus | creative paints",
+    "brand": "Colour plus",
+    "manufacturer": "Creative Paints, 407/4, Khatipurs, Sukhliyagram, Link Road, Indore (MP)",
+    "last_test_year": 2020,
+    "last_test_rows": 2,
+    "last_above_limit": "unknown",
+    "last_above_count": 0,
+    "law_after_test": "no",
+    "strict_priority": false,
+    "above_later_limit": false,
+    "later_laws": [],
+    "test_sources": [
+      [
+        "india-2020",
+        "13",
+        "https://toxicslink.org/wp-content/uploads/2022/08/How%20safe%20is%20your%20paint.pdf#page=13"
+      ]
+    ]
+  },
+  {
+    "country": "India",
+    "brand_key": "d l x | shivam industries",
+    "brand": "D.l.x.",
+    "manufacturer": "Shivam Industries, Khasra No. 87/23 Village Barwala, Delhi-110039",
+    "last_test_year": 2020,
+    "last_test_rows": 1,
+    "last_above_limit": "unknown",
+    "last_above_count": 0,
+    "law_after_test": "no",
+    "strict_priority": false,
+    "above_later_limit": false,
+    "later_laws": [],
+    "test_sources": [
+      [
+        "india-2020",
+        "15",
+        "https://toxicslink.org/wp-content/uploads/2022/08/How%20safe%20is%20your%20paint.pdf#page=15"
+      ]
+    ]
+  },
+  {
+    "country": "India",
+    "brand_key": "deelax | prem paints indus tries",
+    "brand": "Deelax",
+    "manufacturer": "Prem Paints Indus tries",
+    "last_test_year": 2020,
+    "last_test_rows": 1,
+    "last_above_limit": "yes",
+    "last_above_count": 1,
+    "law_after_test": "no",
+    "strict_priority": false,
+    "above_later_limit": false,
+    "later_laws": [],
+    "test_sources": [
+      [
+        "india-2020",
+        "14",
+        "https://toxicslink.org/wp-content/uploads/2022/08/How%20safe%20is%20your%20paint.pdf#page=14"
+      ]
+    ]
+  },
+  {
+    "country": "India",
+    "brand_key": "galaxy | venus paints",
+    "brand": "Galaxy",
+    "manufacturer": "Venus Paints, F-804, Road No, 13-N, VKI Area, Jaipur",
+    "last_test_year": 2020,
+    "last_test_rows": 1,
+    "last_above_limit": "yes",
+    "last_above_count": 1,
+    "law_after_test": "no",
+    "strict_priority": false,
+    "above_later_limit": false,
+    "later_laws": [],
+    "test_sources": [
+      [
+        "india-2020",
+        "14",
+        "https://toxicslink.org/wp-content/uploads/2022/08/How%20safe%20is%20your%20paint.pdf#page=14"
+      ]
+    ]
+  },
+  {
+    "country": "India",
+    "brand_key": "gem gold premium enamel | gem paints",
+    "brand": "Gem Gold Premium Enamel",
+    "manufacturer": "Gem Paints Private Limited, #417/418, 11 Cross, 4 Phase Peenya Industrial Area, Bengaluru, Karnataka 560058",
+    "last_test_year": 2020,
+    "last_test_rows": 2,
+    "last_above_limit": "no",
+    "last_above_count": 0,
+    "law_after_test": "no",
+    "strict_priority": false,
+    "above_later_limit": false,
+    "later_laws": [],
+    "test_sources": [
+      [
+        "india-2020",
+        "13",
+        "https://toxicslink.org/wp-content/uploads/2022/08/How%20safe%20is%20your%20paint.pdf#page=13"
+      ]
+    ]
+  },
+  {
+    "country": "India",
+    "brand_key": "golden coin | silver bawa coatings",
+    "brand": "Golden Coin",
+    "manufacturer": "Silver Bawa Coatings, Plot 1,Lane 14, Samaypur, Delhi-42",
+    "last_test_year": 2020,
+    "last_test_rows": 1,
+    "last_above_limit": "yes",
+    "last_above_count": 1,
+    "law_after_test": "no",
+    "strict_priority": false,
+    "above_later_limit": false,
+    "later_laws": [],
+    "test_sources": [
+      [
+        "india-2020",
+        "14",
+        "https://toxicslink.org/wp-content/uploads/2022/08/How%20safe%20is%20your%20paint.pdf#page=14"
+      ]
+    ]
+  },
+  {
+    "country": "India",
+    "brand_key": "kamolite | kamdhenu",
+    "brand": "Kamolite",
+    "manufacturer": "Kamdhenu Limited, E-538 and 539 A, RIICO industrial area, Chopanki-301707, Dist. Alwar",
+    "last_test_year": 2020,
+    "last_test_rows": 2,
+    "last_above_limit": "yes",
+    "last_above_count": 2,
+    "law_after_test": "no",
+    "strict_priority": false,
+    "above_later_limit": false,
+    "later_laws": [],
+    "test_sources": [
+      [
+        "india-2020",
+        "14",
+        "https://toxicslink.org/wp-content/uploads/2022/08/How%20safe%20is%20your%20paint.pdf#page=14"
+      ]
+    ]
+  },
+  {
+    "country": "India",
+    "brand_key": "kristal | nandani paints",
+    "brand": "Kristal",
+    "manufacturer": "Nandani Paints Pvt ltd",
+    "last_test_year": 2020,
+    "last_test_rows": 1,
+    "last_above_limit": "unknown",
+    "last_above_count": 0,
+    "law_after_test": "no",
+    "strict_priority": false,
+    "above_later_limit": false,
+    "later_laws": [],
+    "test_sources": [
+      [
+        "india-2020",
+        "14",
+        "https://toxicslink.org/wp-content/uploads/2022/08/How%20safe%20is%20your%20paint.pdf#page=14"
+      ]
+    ]
+  },
+  {
+    "country": "India",
+    "brand_key": "manglam | popular paints and chemicals",
+    "brand": "Manglam",
+    "manufacturer": "Popular Paints & Chemicals, Amanaka, Raipur",
+    "last_test_year": 2020,
+    "last_test_rows": 1,
+    "last_above_limit": "unknown",
+    "last_above_count": 0,
+    "law_after_test": "no",
+    "strict_priority": false,
+    "above_later_limit": false,
+    "later_laws": [],
+    "test_sources": [
+      [
+        "india-2020",
+        "13",
+        "https://toxicslink.org/wp-content/uploads/2022/08/How%20safe%20is%20your%20paint.pdf#page=13"
+      ]
+    ]
+  },
+  {
+    "country": "India",
+    "brand_key": "milan | pacific paints industries",
+    "brand": "Milan",
+    "manufacturer": "Pacific Paints Industries Plot No. 1914, Phase iv, GIDC Estate, VitthalUdyog agar-388121. Anand, Gujarat",
+    "last_test_year": 2020,
+    "last_test_rows": 1,
+    "last_above_limit": "unknown",
+    "last_above_count": 0,
+    "law_after_test": "no",
+    "strict_priority": false,
+    "above_later_limit": false,
+    "later_laws": [],
+    "test_sources": [
+      [
+        "india-2020",
+        "13",
+        "https://toxicslink.org/wp-content/uploads/2022/08/How%20safe%20is%20your%20paint.pdf#page=13"
+      ]
+    ]
+  },
+  {
+    "country": "India",
+    "brand_key": "modi | modiimpex panchawala jaipur",
+    "brand": "Modi",
+    "manufacturer": "ModiImpex Panchawala Jaipur",
+    "last_test_year": 2020,
+    "last_test_rows": 1,
+    "last_above_limit": "yes",
+    "last_above_count": 1,
+    "law_after_test": "no",
+    "strict_priority": false,
+    "above_later_limit": false,
+    "later_laws": [],
+    "test_sources": [
+      [
+        "india-2020",
+        "14",
+        "https://toxicslink.org/wp-content/uploads/2022/08/How%20safe%20is%20your%20paint.pdf#page=14"
+      ]
+    ]
+  },
+  {
+    "country": "India",
+    "brand_key": "new reliance | navjyoti paints industries",
+    "brand": "New Reliance",
+    "manufacturer": "Navjyoti Paints Industries,61/18, Block A AnandpurDham, Village Karala Delhi-110081",
+    "last_test_year": 2020,
+    "last_test_rows": 1,
+    "last_above_limit": "yes",
+    "last_above_count": 1,
+    "law_after_test": "no",
+    "strict_priority": false,
+    "above_later_limit": false,
+    "later_laws": [],
+    "test_sources": [
+      [
+        "india-2020",
+        "14",
+        "https://toxicslink.org/wp-content/uploads/2022/08/How%20safe%20is%20your%20paint.pdf#page=14"
+      ]
+    ]
+  },
+  {
+    "country": "India",
+    "brand_key": "nixon | universal coating",
+    "brand": "Nixon",
+    "manufacturer": "Universal Coating, 8/3/1-A, Jawahar Nagar, Loni Road,Delhi-94",
+    "last_test_year": 2020,
+    "last_test_rows": 1,
+    "last_above_limit": "yes",
+    "last_above_count": 1,
+    "law_after_test": "no",
+    "strict_priority": false,
+    "above_later_limit": false,
+    "later_laws": [],
+    "test_sources": [
+      [
+        "india-2020",
+        "13",
+        "https://toxicslink.org/wp-content/uploads/2022/08/How%20safe%20is%20your%20paint.pdf#page=13"
+      ]
+    ]
+  },
+  {
+    "country": "India",
+    "brand_key": "port city | agsar paints p",
+    "brand": "Port City",
+    "manufacturer": "Agsar Paints (P) Ltd, 509, George Road, Tutricorn",
+    "last_test_year": 2020,
+    "last_test_rows": 1,
+    "last_above_limit": "yes",
+    "last_above_count": 1,
+    "law_after_test": "no",
+    "strict_priority": false,
+    "above_later_limit": false,
+    "later_laws": [],
+    "test_sources": [
+      [
+        "india-2020",
+        "15",
+        "https://toxicslink.org/wp-content/uploads/2022/08/How%20safe%20is%20your%20paint.pdf#page=15"
+      ]
+    ]
+  },
+  {
+    "country": "India",
+    "brand_key": "prestige | prestige color",
+    "brand": "Prestige",
+    "manufacturer": "Prestige color company Adm of.f 514, Fifth floor, Anand Building, 82/84, KaziSayed street, Maszid west, Mumbai- 400003",
+    "last_test_year": 2020,
+    "last_test_rows": 1,
+    "last_above_limit": "unknown",
+    "last_above_count": 0,
+    "law_after_test": "no",
+    "strict_priority": false,
+    "above_later_limit": false,
+    "later_laws": [],
+    "test_sources": [
+      [
+        "india-2020",
+        "14",
+        "https://toxicslink.org/wp-content/uploads/2022/08/How%20safe%20is%20your%20paint.pdf#page=14"
+      ]
+    ]
+  },
+  {
+    "country": "India",
+    "brand_key": "spark | kumar paints india pvt lts",
+    "brand": "Spark",
+    "manufacturer": "Kumar Paints (India) Pvt. Lts., S-10, B.S. Road, Industrial Area, Site No. 1, Ghaziabad (U.P.)",
+    "last_test_year": 2020,
+    "last_test_rows": 1,
+    "last_above_limit": "yes",
+    "last_above_count": 1,
+    "law_after_test": "no",
+    "strict_priority": false,
+    "above_later_limit": false,
+    "later_laws": [],
+    "test_sources": [
+      [
+        "india-2020",
+        "15",
+        "https://toxicslink.org/wp-content/uploads/2022/08/How%20safe%20is%20your%20paint.pdf#page=15"
+      ]
+    ]
+  },
+  {
+    "country": "India",
+    "brand_key": "sunlight | united paints and chemicals industries",
+    "brand": "Sunlight",
+    "manufacturer": "United Paints and Chemicals Industries, Plot No. 120/121, Industrial Estate, Sangli 416416",
+    "last_test_year": 2020,
+    "last_test_rows": 1,
+    "last_above_limit": "yes",
+    "last_above_count": 1,
+    "law_after_test": "no",
+    "strict_priority": false,
+    "above_later_limit": false,
+    "later_laws": [],
+    "test_sources": [
+      [
+        "india-2020",
+        "15",
+        "https://toxicslink.org/wp-content/uploads/2022/08/How%20safe%20is%20your%20paint.pdf#page=15"
+      ]
+    ]
+  },
+  {
+    "country": "India",
+    "brand_key": "syncoat | eesdee paints ltd 203",
+    "brand": "Syncoat",
+    "manufacturer": "EESDEE paints Ltd 203, Navketan, CA Road, Chembur, Mumbai",
+    "last_test_year": 2020,
+    "last_test_rows": 1,
+    "last_above_limit": "unknown",
+    "last_above_count": 0,
+    "law_after_test": "no",
+    "strict_priority": false,
+    "above_later_limit": false,
+    "later_laws": [],
+    "test_sources": [
+      [
+        "india-2020",
+        "14",
+        "https://toxicslink.org/wp-content/uploads/2022/08/How%20safe%20is%20your%20paint.pdf#page=14"
+      ]
+    ]
+  },
+  {
+    "country": "India",
+    "brand_key": "tanu | royal paint and chemicals jaipur",
+    "brand": "Tanu",
+    "manufacturer": "Royal Paint and Chemicals Jaipur",
+    "last_test_year": 2020,
+    "last_test_rows": 1,
+    "last_above_limit": "unknown",
+    "last_above_count": 0,
+    "law_after_test": "no",
+    "strict_priority": false,
+    "above_later_limit": false,
+    "later_laws": [],
+    "test_sources": [
+      [
+        "india-2020",
+        "14",
+        "https://toxicslink.org/wp-content/uploads/2022/08/How%20safe%20is%20your%20paint.pdf#page=14"
+      ]
+    ]
+  },
+  {
+    "country": "India",
+    "brand_key": "usha super synthetic enamel | usha paints",
+    "brand": "Usha super synthetic enamel",
+    "manufacturer": "Usha Paints, C-20-1, Sardar Estate, Ajwa Road, Vadodara-19",
+    "last_test_year": 2020,
+    "last_test_rows": 1,
+    "last_above_limit": "yes",
+    "last_above_count": 1,
+    "law_after_test": "no",
+    "strict_priority": false,
+    "above_later_limit": false,
+    "later_laws": [],
+    "test_sources": [
+      [
+        "india-2020",
+        "15",
+        "https://toxicslink.org/wp-content/uploads/2022/08/How%20safe%20is%20your%20paint.pdf#page=15"
+      ]
+    ]
+  },
+  {
+    "country": "India",
+    "brand_key": "venlac super synthetic enamel | pee veekay industries sf 159 5a 5b",
+    "brand": "Venlac Super synthetic enamel",
+    "manufacturer": "Pee veekay Industries SF 159/5A-5B, Meikalnaickenpatty, Thalamalaipatty (PO), ThotiyamTuluk, Trichy District, Pin- 621215",
+    "last_test_year": 2020,
+    "last_test_rows": 1,
+    "last_above_limit": "yes",
+    "last_above_count": 1,
+    "law_after_test": "no",
+    "strict_priority": false,
+    "above_later_limit": false,
+    "later_laws": [],
+    "test_sources": [
+      [
+        "india-2020",
+        "15",
+        "https://toxicslink.org/wp-content/uploads/2022/08/How%20safe%20is%20your%20paint.pdf#page=15"
+      ]
+    ]
+  },
+  {
+    "country": "India",
+    "brand_key": "venlac super synthetic enamel | pee veekayindustries sf 159 5a 5b",
+    "brand": "Venlac Super synthetic enamel",
+    "manufacturer": "Pee veekayIndustries SF 159/5A-5B, Meikalnaickenpatty, Thalamalaipatty (PO), ThotiyamTuluk, Trichy District, Pin- 621215",
+    "last_test_year": 2020,
+    "last_test_rows": 1,
+    "last_above_limit": "yes",
+    "last_above_count": 1,
+    "law_after_test": "no",
+    "strict_priority": false,
+    "above_later_limit": false,
+    "later_laws": [],
+    "test_sources": [
+      [
+        "india-2020",
+        "15",
+        "https://toxicslink.org/wp-content/uploads/2022/08/How%20safe%20is%20your%20paint.pdf#page=15"
+      ]
+    ]
+  },
+  {
+    "country": "Nepal",
+    "brand_key": "always | jasmine paints",
+    "brand": "Always",
+    "manufacturer": "Jasmine Paints Pvt Ltd, Chitwan, Nepal",
+    "last_test_year": 2021,
+    "last_test_rows": 1,
+    "last_above_limit": "yes",
+    "last_above_count": 1,
+    "law_after_test": "no",
+    "strict_priority": false,
+    "above_later_limit": false,
+    "later_laws": [],
+    "test_sources": [
+      [
+        "nepal-2021",
+        "44",
+        "https://cephed.org.np/wp-content/uploads/2021/10/Compliance-Monitoring-of-Lead-Paint-Standard-in-Nepal-Print-FIle-NEW-FILE.pdf#page=44"
+      ]
+    ]
+  },
+  {
+    "country": "Nepal",
+    "brand_key": "apcolac | ashoka paint and chemical industries",
+    "brand": "Apcolac",
+    "manufacturer": "Ashoka paint and chemical industries, Birgunj, Parsa, Nepal",
+    "last_test_year": 2021,
+    "last_test_rows": 1,
+    "last_above_limit": "yes",
+    "last_above_count": 1,
+    "law_after_test": "no",
+    "strict_priority": false,
+    "above_later_limit": false,
+    "later_laws": [],
+    "test_sources": [
+      [
+        "nepal-2021",
+        "46",
+        "https://cephed.org.np/wp-content/uploads/2021/10/Compliance-Monitoring-of-Lead-Paint-Standard-in-Nepal-Print-FIle-NEW-FILE.pdf#page=46"
+      ]
+    ]
+  },
+  {
+    "country": "Nepal",
+    "brand_key": "apollo gp | apollo paints",
+    "brand": "Apollo GP",
+    "manufacturer": "Apollo Paints Pvt Ltd, Chitwan, Nepal",
+    "last_test_year": 2021,
+    "last_test_rows": 2,
+    "last_above_limit": "yes",
+    "last_above_count": 1,
+    "law_after_test": "no",
+    "strict_priority": false,
+    "above_later_limit": false,
+    "later_laws": [],
+    "test_sources": [
+      [
+        "nepal-2021",
+        "43",
+        "https://cephed.org.np/wp-content/uploads/2021/10/Compliance-Monitoring-of-Lead-Paint-Standard-in-Nepal-Print-FIle-NEW-FILE.pdf#page=43"
+      ],
+      [
+        "nepal-2021",
+        "45",
+        "https://cephed.org.np/wp-content/uploads/2021/10/Compliance-Monitoring-of-Lead-Paint-Standard-in-Nepal-Print-FIle-NEW-FILE.pdf#page=45"
+      ]
+    ]
+  },
+  {
+    "country": "Nepal",
+    "brand_key": "b eden | biraj paints",
+    "brand": "B-Eden",
+    "manufacturer": "Biraj Paints Pvt Ltd., Chitwan, Nepal",
+    "last_test_year": 2021,
+    "last_test_rows": 1,
+    "last_above_limit": "yes",
+    "last_above_count": 1,
+    "law_after_test": "no",
+    "strict_priority": false,
+    "above_later_limit": false,
+    "later_laws": [],
+    "test_sources": [
+      [
+        "nepal-2021",
+        "44",
+        "https://cephed.org.np/wp-content/uploads/2021/10/Compliance-Monitoring-of-Lead-Paint-Standard-in-Nepal-Print-FIle-NEW-FILE.pdf#page=44"
+      ]
+    ]
+  },
+  {
+    "country": "Nepal",
+    "brand_key": "baba | baba paints",
+    "brand": "Baba",
+    "manufacturer": "Baba Paints Pvt. Ltd, Sonapur, Sunsari, Nepal",
+    "last_test_year": 2021,
+    "last_test_rows": 1,
+    "last_above_limit": "yes",
+    "last_above_count": 1,
+    "law_after_test": "no",
+    "strict_priority": false,
+    "above_later_limit": false,
+    "later_laws": [],
+    "test_sources": [
+      [
+        "nepal-2021",
+        "42",
+        "https://cephed.org.np/wp-content/uploads/2021/10/Compliance-Monitoring-of-Lead-Paint-Standard-in-Nepal-Print-FIle-NEW-FILE.pdf#page=42"
+      ]
+    ]
+  },
+  {
+    "country": "Nepal",
+    "brand_key": "bosny | rj london chemical",
+    "brand": "Bosny",
+    "manufacturer": "RJ London Chemical , Thailand",
+    "last_test_year": 2021,
+    "last_test_rows": 4,
+    "last_above_limit": "yes",
+    "last_above_count": 1,
+    "law_after_test": "no",
+    "strict_priority": false,
+    "above_later_limit": false,
+    "later_laws": [],
+    "test_sources": [
+      [
+        "nepal-spray-2021",
+        "26",
+        "https://cephed.org.np/wp-content/uploads/2021/10/Study-of-Lead-in-Spray-Paints-Nepal-PRINT-File-NEW-file.pdf#page=26"
+      ]
+    ]
+  },
+  {
+    "country": "Nepal",
+    "brand_key": "brolac | berger jenson and nicholson nepal",
+    "brand": "Brolac",
+    "manufacturer": "Berger Jenson and Nicholson (Nepal) Pvt Ltd, Byansi tole, Bhaktapur",
+    "last_test_year": 2021,
+    "last_test_rows": 2,
+    "last_above_limit": "yes",
+    "last_above_count": 1,
+    "law_after_test": "no",
+    "strict_priority": false,
+    "above_later_limit": false,
+    "later_laws": [],
+    "test_sources": [
+      [
+        "nepal-2021",
+        "43",
+        "https://cephed.org.np/wp-content/uploads/2021/10/Compliance-Monitoring-of-Lead-Paint-Standard-in-Nepal-Print-FIle-NEW-FILE.pdf#page=43"
+      ],
+      [
+        "nepal-2021",
+        "46",
+        "https://cephed.org.np/wp-content/uploads/2021/10/Compliance-Monitoring-of-Lead-Paint-Standard-in-Nepal-Print-FIle-NEW-FILE.pdf#page=46"
+      ]
+    ]
+  },
+  {
+    "country": "Nepal",
+    "brand_key": "canvas | ashirbad paints",
+    "brand": "Canvas",
+    "manufacturer": "Ashirbad Paints Private Limited, Nepalgunj Industrial Estate-13- Banke, Nepal",
+    "last_test_year": 2021,
+    "last_test_rows": 2,
+    "last_above_limit": "yes",
+    "last_above_count": 1,
+    "law_after_test": "no",
+    "strict_priority": false,
+    "above_later_limit": false,
+    "later_laws": [],
+    "test_sources": [
+      [
+        "nepal-2021",
+        "45",
+        "https://cephed.org.np/wp-content/uploads/2021/10/Compliance-Monitoring-of-Lead-Paint-Standard-in-Nepal-Print-FIle-NEW-FILE.pdf#page=45"
+      ]
+    ]
+  },
+  {
+    "country": "Nepal",
+    "brand_key": "cheery | american paints",
+    "brand": "Cheery",
+    "manufacturer": "American Paints Pvt. Ltd, Bharatpur-5, Chitwan, Nepal",
+    "last_test_year": 2021,
+    "last_test_rows": 1,
+    "last_above_limit": "yes",
+    "last_above_count": 1,
+    "law_after_test": "no",
+    "strict_priority": false,
+    "above_later_limit": false,
+    "later_laws": [],
+    "test_sources": [
+      [
+        "nepal-2021",
+        "42",
+        "https://cephed.org.np/wp-content/uploads/2021/10/Compliance-Monitoring-of-Lead-Paint-Standard-in-Nepal-Print-FIle-NEW-FILE.pdf#page=42"
+      ]
+    ]
+  },
+  {
+    "country": "Nepal",
+    "brand_key": "color lite | mahalaxmi paints",
+    "brand": "Color lite",
+    "manufacturer": "Mahalaxmi paints, Bhaktapur",
+    "last_test_year": 2021,
+    "last_test_rows": 1,
+    "last_above_limit": "no",
+    "last_above_count": 0,
+    "law_after_test": "no",
+    "strict_priority": false,
+    "above_later_limit": false,
+    "later_laws": [],
+    "test_sources": [
+      [
+        "nepal-2021",
+        "44",
+        "https://cephed.org.np/wp-content/uploads/2021/10/Compliance-Monitoring-of-Lead-Paint-Standard-in-Nepal-Print-FIle-NEW-FILE.pdf#page=44"
+      ]
+    ]
+  },
+  {
+    "country": "Nepal",
+    "brand_key": "compac | compac industries",
+    "brand": "Compac",
+    "manufacturer": "COMPAC industries, Thailand",
+    "last_test_year": 2021,
+    "last_test_rows": 1,
+    "last_above_limit": "no",
+    "last_above_count": 0,
+    "law_after_test": "no",
+    "strict_priority": false,
+    "above_later_limit": false,
+    "later_laws": [],
+    "test_sources": [
+      [
+        "nepal-spray-2021",
+        "26",
+        "https://cephed.org.np/wp-content/uploads/2021/10/Study-of-Lead-in-Spray-Paints-Nepal-PRINT-File-NEW-file.pdf#page=26"
+      ]
+    ]
+  },
+  {
+    "country": "Nepal",
+    "brand_key": "compac | taveepaibul",
+    "brand": "Compac",
+    "manufacturer": "Taveepaibul Co. Ltd, Thailand",
+    "last_test_year": 2021,
+    "last_test_rows": 1,
+    "last_above_limit": "no",
+    "last_above_count": 0,
+    "law_after_test": "no",
+    "strict_priority": false,
+    "above_later_limit": false,
+    "later_laws": [],
+    "test_sources": [
+      [
+        "nepal-2021",
+        "44",
+        "https://cephed.org.np/wp-content/uploads/2021/10/Compliance-Monitoring-of-Lead-Paint-Standard-in-Nepal-Print-FIle-NEW-FILE.pdf#page=44"
+      ]
+    ]
+  },
+  {
+    "country": "Nepal",
+    "brand_key": "cube | cube",
+    "brand": "CUBE",
+    "manufacturer": "CUBE",
+    "last_test_year": 2021,
+    "last_test_rows": 1,
+    "last_above_limit": "yes",
+    "last_above_count": 1,
+    "law_after_test": "no",
+    "strict_priority": false,
+    "above_later_limit": false,
+    "later_laws": [],
+    "test_sources": [
+      [
+        "nepal-spray-2021",
+        "26",
+        "https://cephed.org.np/wp-content/uploads/2021/10/Study-of-Lead-in-Spray-Paints-Nepal-PRINT-File-NEW-file.pdf#page=26"
+      ]
+    ]
+  },
+  {
+    "country": "Nepal",
+    "brand_key": "dalmia | dalmia paints and chemicals industries",
+    "brand": "Dalmia",
+    "manufacturer": "Dalmia Paints and Chemicals industries, Birgunj, Nepal",
+    "last_test_year": 2021,
+    "last_test_rows": 1,
+    "last_above_limit": "yes",
+    "last_above_count": 1,
+    "law_after_test": "no",
+    "strict_priority": false,
+    "above_later_limit": false,
+    "later_laws": [],
+    "test_sources": [
+      [
+        "nepal-2021",
+        "43",
+        "https://cephed.org.np/wp-content/uploads/2021/10/Compliance-Monitoring-of-Lead-Paint-Standard-in-Nepal-Print-FIle-NEW-FILE.pdf#page=43"
+      ]
+    ]
+  },
+  {
+    "country": "Nepal",
+    "brand_key": "danfe | pashupati paints",
+    "brand": "Danfe",
+    "manufacturer": "Pashupati Paints Pvt. Ltd, Biratnagar",
+    "last_test_year": 2021,
+    "last_test_rows": 3,
+    "last_above_limit": "yes",
+    "last_above_count": 1,
+    "law_after_test": "no",
+    "strict_priority": false,
+    "above_later_limit": false,
+    "later_laws": [],
+    "test_sources": [
+      [
+        "nepal-2021",
+        "42",
+        "https://cephed.org.np/wp-content/uploads/2021/10/Compliance-Monitoring-of-Lead-Paint-Standard-in-Nepal-Print-FIle-NEW-FILE.pdf#page=42"
+      ]
+    ]
+  },
+  {
+    "country": "Nepal",
+    "brand_key": "dulux | akzonobel india",
+    "brand": "Dulux",
+    "manufacturer": "AkzoNobel India Ltd, Kolkata, India",
+    "last_test_year": 2021,
+    "last_test_rows": 2,
+    "last_above_limit": "no",
+    "last_above_count": 0,
+    "law_after_test": "no",
+    "strict_priority": false,
+    "above_later_limit": false,
+    "later_laws": [],
+    "test_sources": [
+      [
+        "nepal-2021",
+        "42",
+        "https://cephed.org.np/wp-content/uploads/2021/10/Compliance-Monitoring-of-Lead-Paint-Standard-in-Nepal-Print-FIle-NEW-FILE.pdf#page=42"
+      ]
+    ]
+  },
+  {
+    "country": "Nepal",
+    "brand_key": "euro | jagannath group of industries",
+    "brand": "Euro",
+    "manufacturer": "Jagannath group of industries Pvt Ltd, Bharatpur-16, Chitwan",
+    "last_test_year": 2021,
+    "last_test_rows": 1,
+    "last_above_limit": "no",
+    "last_above_count": 0,
+    "law_after_test": "no",
+    "strict_priority": false,
+    "above_later_limit": false,
+    "later_laws": [],
+    "test_sources": [
+      [
+        "nepal-2021",
+        "44",
+        "https://cephed.org.np/wp-content/uploads/2021/10/Compliance-Monitoring-of-Lead-Paint-Standard-in-Nepal-Print-FIle-NEW-FILE.pdf#page=44"
+      ]
+    ]
+  },
+  {
+    "country": "Nepal",
+    "brand_key": "fashion | fashion paints pvt ltd hetauda",
+    "brand": "Fashion",
+    "manufacturer": "Fashion Paints Pvt Ltd. Hetauda, Makwanpur",
+    "last_test_year": 2021,
+    "last_test_rows": 4,
+    "last_above_limit": "no",
+    "last_above_count": 0,
+    "law_after_test": "no",
+    "strict_priority": false,
+    "above_later_limit": false,
+    "later_laws": [],
+    "test_sources": [
+      [
+        "nepal-2021",
+        "44",
+        "https://cephed.org.np/wp-content/uploads/2021/10/Compliance-Monitoring-of-Lead-Paint-Standard-in-Nepal-Print-FIle-NEW-FILE.pdf#page=44"
+      ]
+    ]
+  },
+  {
+    "country": "Nepal",
+    "brand_key": "goldlac | knp japan",
+    "brand": "Goldlac",
+    "manufacturer": "KNP Japan Pvt. Ltd, Adarshanagar-13, Birgunj Nepal",
+    "last_test_year": 2021,
+    "last_test_rows": 2,
+    "last_above_limit": "no",
+    "last_above_count": 0,
+    "law_after_test": "no",
+    "strict_priority": false,
+    "above_later_limit": false,
+    "later_laws": [],
+    "test_sources": [
+      [
+        "nepal-2021",
+        "42",
+        "https://cephed.org.np/wp-content/uploads/2021/10/Compliance-Monitoring-of-Lead-Paint-Standard-in-Nepal-Print-FIle-NEW-FILE.pdf#page=42"
+      ]
+    ]
+  },
+  {
+    "country": "Nepal",
+    "brand_key": "jureli | everest color",
+    "brand": "Jureli",
+    "manufacturer": "Everest Color Pvt. Ltd, Chitwan, Nepal",
+    "last_test_year": 2021,
+    "last_test_rows": 1,
+    "last_above_limit": "yes",
+    "last_above_count": 1,
+    "law_after_test": "no",
+    "strict_priority": false,
+    "above_later_limit": false,
+    "later_laws": [],
+    "test_sources": [
+      [
+        "nepal-2021",
+        "45",
+        "https://cephed.org.np/wp-content/uploads/2021/10/Compliance-Monitoring-of-Lead-Paint-Standard-in-Nepal-Print-FIle-NEW-FILE.pdf#page=45"
+      ]
+    ]
+  },
+  {
+    "country": "Nepal",
+    "brand_key": "lazer | nipon paints",
+    "brand": "Lazer",
+    "manufacturer": "NIPON Paints, China",
+    "last_test_year": 2021,
+    "last_test_rows": 5,
+    "last_above_limit": "yes",
+    "last_above_count": 4,
+    "law_after_test": "no",
+    "strict_priority": false,
+    "above_later_limit": false,
+    "later_laws": [],
+    "test_sources": [
+      [
+        "nepal-spray-2021",
+        "26",
+        "https://cephed.org.np/wp-content/uploads/2021/10/Study-of-Lead-in-Spray-Paints-Nepal-PRINT-File-NEW-file.pdf#page=26"
+      ]
+    ]
+  },
+  {
+    "country": "Nepal",
+    "brand_key": "marco | surya paints",
+    "brand": "Marco",
+    "manufacturer": "Surya Paints Pvt Ltd, Chitwan, Nepal",
+    "last_test_year": 2021,
+    "last_test_rows": 1,
+    "last_above_limit": "no",
+    "last_above_count": 0,
+    "law_after_test": "no",
+    "strict_priority": false,
+    "above_later_limit": false,
+    "later_laws": [],
+    "test_sources": [
+      [
+        "nepal-2021",
+        "42",
+        "https://cephed.org.np/wp-content/uploads/2021/10/Compliance-Monitoring-of-Lead-Paint-Standard-in-Nepal-Print-FIle-NEW-FILE.pdf#page=42"
+      ]
+    ]
+  },
+  {
+    "country": "Nepal",
+    "brand_key": "maya | indigo paints",
+    "brand": "Maya",
+    "manufacturer": "Indigo Paints Pvt Ltd, Tarkeshwor-9, Kathmandu, Nepal",
+    "last_test_year": 2021,
+    "last_test_rows": 1,
+    "last_above_limit": "no",
+    "last_above_count": 0,
+    "law_after_test": "no",
+    "strict_priority": false,
+    "above_later_limit": false,
+    "later_laws": [],
+    "test_sources": [
+      [
+        "nepal-2021",
+        "44",
+        "https://cephed.org.np/wp-content/uploads/2021/10/Compliance-Monitoring-of-Lead-Paint-Standard-in-Nepal-Print-FIle-NEW-FILE.pdf#page=44"
+      ]
+    ]
+  },
+  {
+    "country": "Nepal",
+    "brand_key": "mayur | aratee paints udhyog",
+    "brand": "Mayur",
+    "manufacturer": "Aratee paints Udhyog Pvt.Ltd, Industrial Estate, Pokhara",
+    "last_test_year": 2021,
+    "last_test_rows": 3,
+    "last_above_limit": "yes",
+    "last_above_count": 2,
+    "law_after_test": "no",
+    "strict_priority": false,
+    "above_later_limit": false,
+    "later_laws": [],
+    "test_sources": [
+      [
+        "nepal-2021",
+        "46",
+        "https://cephed.org.np/wp-content/uploads/2021/10/Compliance-Monitoring-of-Lead-Paint-Standard-in-Nepal-Print-FIle-NEW-FILE.pdf#page=46"
+      ]
+    ]
+  },
+  {
+    "country": "Nepal",
+    "brand_key": "mr magic | anjali chem india",
+    "brand": "Mr Magic",
+    "manufacturer": "Anjali chem India",
+    "last_test_year": 2021,
+    "last_test_rows": 1,
+    "last_above_limit": "no",
+    "last_above_count": 0,
+    "law_after_test": "no",
+    "strict_priority": false,
+    "above_later_limit": false,
+    "later_laws": [],
+    "test_sources": [
+      [
+        "nepal-spray-2021",
+        "26",
+        "https://cephed.org.np/wp-content/uploads/2021/10/Study-of-Lead-in-Spray-Paints-Nepal-PRINT-File-NEW-file.pdf#page=26"
+      ]
+    ]
+  },
+  {
+    "country": "Nepal",
+    "brand_key": "mr ink | mr ink",
+    "brand": "Mr. Ink",
+    "manufacturer": "Mr. Ink, India",
+    "last_test_year": 2021,
+    "last_test_rows": 5,
+    "last_above_limit": "no",
+    "last_above_count": 0,
+    "law_after_test": "no",
+    "strict_priority": false,
+    "above_later_limit": false,
+    "later_laws": [],
+    "test_sources": [
+      [
+        "nepal-spray-2021",
+        "26",
+        "https://cephed.org.np/wp-content/uploads/2021/10/Study-of-Lead-in-Spray-Paints-Nepal-PRINT-File-NEW-file.pdf#page=26"
+      ]
+    ]
+  },
+  {
+    "country": "Nepal",
+    "brand_key": "naas | national auto and spray udhog hetauda",
+    "brand": "NAAS",
+    "manufacturer": "National Auto and Spray Udhog Hetauda",
+    "last_test_year": 2021,
+    "last_test_rows": 2,
+    "last_above_limit": "yes",
+    "last_above_count": 1,
+    "law_after_test": "no",
+    "strict_priority": false,
+    "above_later_limit": false,
+    "later_laws": [],
+    "test_sources": [
+      [
+        "nepal-spray-2021",
+        "26",
+        "https://cephed.org.np/wp-content/uploads/2021/10/Study-of-Lead-in-Spray-Paints-Nepal-PRINT-File-NEW-file.pdf#page=26"
+      ]
+    ]
+  },
+  {
+    "country": "Nepal",
+    "brand_key": "premium | asian paints nepal",
+    "brand": "Premium",
+    "manufacturer": "Asian Paints Nepal Pvt Ltd, Hetauda, Nepal",
+    "last_test_year": 2021,
+    "last_test_rows": 2,
+    "last_above_limit": "no",
+    "last_above_count": 0,
+    "law_after_test": "no",
+    "strict_priority": false,
+    "above_later_limit": false,
+    "later_laws": [],
+    "test_sources": [
+      [
+        "nepal-2021",
+        "46",
+        "https://cephed.org.np/wp-content/uploads/2021/10/Compliance-Monitoring-of-Lead-Paint-Standard-in-Nepal-Print-FIle-NEW-FILE.pdf#page=46"
+      ]
+    ]
+  },
+  {
+    "country": "Nepal",
+    "brand_key": "quitelite | jasmine paints",
+    "brand": "Quitelite",
+    "manufacturer": "Jasmine Paints Pvt Ltd, Chitwan, Nepal",
+    "last_test_year": 2021,
+    "last_test_rows": 1,
+    "last_above_limit": "yes",
+    "last_above_count": 1,
+    "law_after_test": "no",
+    "strict_priority": false,
+    "above_later_limit": false,
+    "later_laws": [],
+    "test_sources": [
+      [
+        "nepal-2021",
+        "44",
+        "https://cephed.org.np/wp-content/uploads/2021/10/Compliance-Monitoring-of-Lead-Paint-Standard-in-Nepal-Print-FIle-NEW-FILE.pdf#page=44"
+      ]
+    ]
+  },
+  {
+    "country": "Nepal",
+    "brand_key": "rainbow | jenish paints and chemicals",
+    "brand": "Rainbow",
+    "manufacturer": "Jenish Paints and chemicals, Kathmandu, Nepal",
+    "last_test_year": 2021,
+    "last_test_rows": 1,
+    "last_above_limit": "yes",
+    "last_above_count": 1,
+    "law_after_test": "no",
+    "strict_priority": false,
+    "above_later_limit": false,
+    "later_laws": [],
+    "test_sources": [
+      [
+        "nepal-2021",
+        "44",
+        "https://cephed.org.np/wp-content/uploads/2021/10/Compliance-Monitoring-of-Lead-Paint-Standard-in-Nepal-Print-FIle-NEW-FILE.pdf#page=44"
+      ]
+    ]
+  },
+  {
+    "country": "Nepal",
+    "brand_key": "raunak | rico paints and chemical industries",
+    "brand": "Raunak",
+    "manufacturer": "Rico Paints and chemical Industries, Birgunj, Nepal",
+    "last_test_year": 2021,
+    "last_test_rows": 1,
+    "last_above_limit": "no",
+    "last_above_count": 0,
+    "law_after_test": "no",
+    "strict_priority": false,
+    "above_later_limit": false,
+    "later_laws": [],
+    "test_sources": [
+      [
+        "nepal-2021",
+        "43",
+        "https://cephed.org.np/wp-content/uploads/2021/10/Compliance-Monitoring-of-Lead-Paint-Standard-in-Nepal-Print-FIle-NEW-FILE.pdf#page=43"
+      ]
+    ]
+  },
+  {
+    "country": "Nepal",
+    "brand_key": "renew | tara paints and chemical industry",
+    "brand": "Renew",
+    "manufacturer": "Tara Paints and chemical industry, Birgunj, Parsa, Nepal",
+    "last_test_year": 2021,
+    "last_test_rows": 3,
+    "last_above_limit": "yes",
+    "last_above_count": 3,
+    "law_after_test": "no",
+    "strict_priority": false,
+    "above_later_limit": false,
+    "later_laws": [],
+    "test_sources": [
+      [
+        "nepal-2021",
+        "43",
+        "https://cephed.org.np/wp-content/uploads/2021/10/Compliance-Monitoring-of-Lead-Paint-Standard-in-Nepal-Print-FIle-NEW-FILE.pdf#page=43"
+      ]
+    ]
+  },
+  {
+    "country": "Nepal",
+    "brand_key": "ruby | tirupati paints",
+    "brand": "Ruby",
+    "manufacturer": "Tirupati Paints Pvt Ltd, Ratna Nagar-1 Chitwan",
+    "last_test_year": 2021,
+    "last_test_rows": 2,
+    "last_above_limit": "yes",
+    "last_above_count": 1,
+    "law_after_test": "no",
+    "strict_priority": false,
+    "above_later_limit": false,
+    "later_laws": [],
+    "test_sources": [
+      [
+        "nepal-2021",
+        "44",
+        "https://cephed.org.np/wp-content/uploads/2021/10/Compliance-Monitoring-of-Lead-Paint-Standard-in-Nepal-Print-FIle-NEW-FILE.pdf#page=44"
+      ],
+      [
+        "nepal-2021",
+        "45",
+        "https://cephed.org.np/wp-content/uploads/2021/10/Compliance-Monitoring-of-Lead-Paint-Standard-in-Nepal-Print-FIle-NEW-FILE.pdf#page=45"
+      ]
+    ]
+  },
+  {
+    "country": "Nepal",
+    "brand_key": "sangri la | reliance paints industries",
+    "brand": "Sangri-La",
+    "manufacturer": "Reliance Paints Industries Pvt. Ltd, Jorpati, Kathmandu, Nepal",
+    "last_test_year": 2021,
+    "last_test_rows": 2,
+    "last_above_limit": "no",
+    "last_above_count": 0,
+    "law_after_test": "no",
+    "strict_priority": false,
+    "above_later_limit": false,
+    "later_laws": [],
+    "test_sources": [
+      [
+        "nepal-2021",
+        "42",
+        "https://cephed.org.np/wp-content/uploads/2021/10/Compliance-Monitoring-of-Lead-Paint-Standard-in-Nepal-Print-FIle-NEW-FILE.pdf#page=42"
+      ]
+    ]
+  },
+  {
+    "country": "Nepal",
+    "brand_key": "sarvottam | sarvottam paint industries",
+    "brand": "Sarvottam",
+    "manufacturer": "Sarvottam Paint Industries Pvt. Ltd, Attaria-04, Kailali, Nepal",
+    "last_test_year": 2021,
+    "last_test_rows": 2,
+    "last_above_limit": "yes",
+    "last_above_count": 1,
+    "law_after_test": "no",
+    "strict_priority": false,
+    "above_later_limit": false,
+    "later_laws": [],
+    "test_sources": [
+      [
+        "nepal-2021",
+        "45",
+        "https://cephed.org.np/wp-content/uploads/2021/10/Compliance-Monitoring-of-Lead-Paint-Standard-in-Nepal-Print-FIle-NEW-FILE.pdf#page=45"
+      ]
+    ]
+  },
+  {
+    "country": "Nepal",
+    "brand_key": "shell | r g",
+    "brand": "Shell",
+    "manufacturer": "R.G.",
+    "last_test_year": 2021,
+    "last_test_rows": 2,
+    "last_above_limit": "no",
+    "last_above_count": 0,
+    "law_after_test": "no",
+    "strict_priority": false,
+    "above_later_limit": false,
+    "later_laws": [],
+    "test_sources": [
+      [
+        "nepal-spray-2021",
+        "26",
+        "https://cephed.org.np/wp-content/uploads/2021/10/Study-of-Lead-in-Spray-Paints-Nepal-PRINT-File-NEW-file.pdf#page=26"
+      ]
+    ]
+  },
+  {
+    "country": "Nepal",
+    "brand_key": "smart | manjari paints",
+    "brand": "SMART",
+    "manufacturer": "Manjari Paints, Ithari-12, Sunsari",
+    "last_test_year": 2021,
+    "last_test_rows": 2,
+    "last_above_limit": "yes",
+    "last_above_count": 2,
+    "law_after_test": "no",
+    "strict_priority": false,
+    "above_later_limit": false,
+    "later_laws": [],
+    "test_sources": [
+      [
+        "nepal-2021",
+        "43",
+        "https://cephed.org.np/wp-content/uploads/2021/10/Compliance-Monitoring-of-Lead-Paint-Standard-in-Nepal-Print-FIle-NEW-FILE.pdf#page=43"
+      ]
+    ]
+  },
+  {
+    "country": "Nepal",
+    "brand_key": "smart | manjiro paints",
+    "brand": "SMART",
+    "manufacturer": "Manjiro Paints, Ithari-12, Sunsari",
+    "last_test_year": 2021,
+    "last_test_rows": 1,
+    "last_above_limit": "yes",
+    "last_above_count": 1,
+    "law_after_test": "no",
+    "strict_priority": false,
+    "above_later_limit": false,
+    "later_laws": [],
+    "test_sources": [
+      [
+        "nepal-2021",
+        "43",
+        "https://cephed.org.np/wp-content/uploads/2021/10/Compliance-Monitoring-of-Lead-Paint-Standard-in-Nepal-Print-FIle-NEW-FILE.pdf#page=43"
+      ]
+    ]
+  },
+  {
+    "country": "Nepal",
+    "brand_key": "spn marco | suryodaya paints nepal",
+    "brand": "SPN Marco",
+    "manufacturer": "Suryodaya Paints Nepal Pvt Ltd, Chitwan, Nepal",
+    "last_test_year": 2021,
+    "last_test_rows": 1,
+    "last_above_limit": "no",
+    "last_above_count": 0,
+    "law_after_test": "no",
+    "strict_priority": false,
+    "above_later_limit": false,
+    "later_laws": [],
+    "test_sources": [
+      [
+        "nepal-2021",
+        "42",
+        "https://cephed.org.np/wp-content/uploads/2021/10/Compliance-Monitoring-of-Lead-Paint-Standard-in-Nepal-Print-FIle-NEW-FILE.pdf#page=42"
+      ]
+    ]
+  },
+  {
+    "country": "Nepal",
+    "brand_key": "starlite | nepal paint industries",
+    "brand": "Starlite",
+    "manufacturer": "Nepal Paint industries Pvt Ltd, Bhaktapur, Nepal",
+    "last_test_year": 2021,
+    "last_test_rows": 1,
+    "last_above_limit": "yes",
+    "last_above_count": 1,
+    "law_after_test": "no",
+    "strict_priority": false,
+    "above_later_limit": false,
+    "later_laws": [],
+    "test_sources": [
+      [
+        "nepal-2021",
+        "44",
+        "https://cephed.org.np/wp-content/uploads/2021/10/Compliance-Monitoring-of-Lead-Paint-Standard-in-Nepal-Print-FIle-NEW-FILE.pdf#page=44"
+      ]
+    ]
+  },
+  {
+    "country": "Nepal",
+    "brand_key": "sunlight | himal home care",
+    "brand": "Sunlight",
+    "manufacturer": "Himal Home care, Biratnagar",
+    "last_test_year": 2021,
+    "last_test_rows": 1,
+    "last_above_limit": "yes",
+    "last_above_count": 1,
+    "law_after_test": "no",
+    "strict_priority": false,
+    "above_later_limit": false,
+    "later_laws": [],
+    "test_sources": [
+      [
+        "nepal-2021",
+        "43",
+        "https://cephed.org.np/wp-content/uploads/2021/10/Compliance-Monitoring-of-Lead-Paint-Standard-in-Nepal-Print-FIle-NEW-FILE.pdf#page=43"
+      ]
+    ]
+  },
+  {
+    "country": "Nepal",
+    "brand_key": "super | ici dulux paints",
+    "brand": "Super",
+    "manufacturer": "ICI Dulux Paints, USA",
+    "last_test_year": 2021,
+    "last_test_rows": 1,
+    "last_above_limit": "no",
+    "last_above_count": 0,
+    "law_after_test": "no",
+    "strict_priority": false,
+    "above_later_limit": false,
+    "later_laws": [],
+    "test_sources": [
+      [
+        "nepal-2021",
+        "44",
+        "https://cephed.org.np/wp-content/uploads/2021/10/Compliance-Monitoring-of-Lead-Paint-Standard-in-Nepal-Print-FIle-NEW-FILE.pdf#page=44"
+      ]
+    ]
+  },
+  {
+    "country": "Nepal",
+    "brand_key": "swallow | nepal paint industries",
+    "brand": "Swallow",
+    "manufacturer": "Nepal Paint industries Pvt Ltd, Bhaktapur, Nepal",
+    "last_test_year": 2021,
+    "last_test_rows": 1,
+    "last_above_limit": "no",
+    "last_above_count": 0,
+    "law_after_test": "no",
+    "strict_priority": false,
+    "above_later_limit": false,
+    "later_laws": [],
+    "test_sources": [
+      [
+        "nepal-2021",
+        "44",
+        "https://cephed.org.np/wp-content/uploads/2021/10/Compliance-Monitoring-of-Lead-Paint-Standard-in-Nepal-Print-FIle-NEW-FILE.pdf#page=44"
+      ]
+    ]
+  },
+  {
+    "country": "Nepal",
+    "brand_key": "syntec gleam | surya paints and chemical industries",
+    "brand": "Syntec gleam",
+    "manufacturer": "Surya Paints and chemical industries Pvt Ltd, Hetauda, Nepal",
+    "last_test_year": 2021,
+    "last_test_rows": 1,
+    "last_above_limit": "no",
+    "last_above_count": 0,
+    "law_after_test": "no",
+    "strict_priority": false,
+    "above_later_limit": false,
+    "later_laws": [],
+    "test_sources": [
+      [
+        "nepal-2021",
+        "44",
+        "https://cephed.org.np/wp-content/uploads/2021/10/Compliance-Monitoring-of-Lead-Paint-Standard-in-Nepal-Print-FIle-NEW-FILE.pdf#page=44"
+      ]
+    ]
+  },
+  {
+    "country": "Nepal",
+    "brand_key": "tara gold | tara paints and chemical industries",
+    "brand": "Tara gold",
+    "manufacturer": "Tara Paints & Chemical industries, Bara, Nepal",
+    "last_test_year": 2021,
+    "last_test_rows": 1,
+    "last_above_limit": "yes",
+    "last_above_count": 1,
+    "law_after_test": "no",
+    "strict_priority": false,
+    "above_later_limit": false,
+    "later_laws": [],
+    "test_sources": [
+      [
+        "nepal-2021",
+        "43",
+        "https://cephed.org.np/wp-content/uploads/2021/10/Compliance-Monitoring-of-Lead-Paint-Standard-in-Nepal-Print-FIle-NEW-FILE.pdf#page=43"
+      ]
+    ]
+  },
+  {
+    "country": "Nepal",
+    "brand_key": "tata | tata paints and chemicals industries",
+    "brand": "Tata",
+    "manufacturer": "Tata Paints & Chemicals Industries Pvt Ltd, Chitwan, Nepal",
+    "last_test_year": 2021,
+    "last_test_rows": 1,
+    "last_above_limit": "yes",
+    "last_above_count": 1,
+    "law_after_test": "no",
+    "strict_priority": false,
+    "above_later_limit": false,
+    "later_laws": [],
+    "test_sources": [
+      [
+        "nepal-2021",
+        "45",
+        "https://cephed.org.np/wp-content/uploads/2021/10/Compliance-Monitoring-of-Lead-Paint-Standard-in-Nepal-Print-FIle-NEW-FILE.pdf#page=45"
+      ]
+    ]
+  },
+  {
+    "country": "Nepal",
+    "brand_key": "timex | jain paints and chemicals",
+    "brand": "Timex",
+    "manufacturer": "Jain Paints and Chemicals, Delhi, India",
+    "last_test_year": 2021,
+    "last_test_rows": 1,
+    "last_above_limit": "yes",
+    "last_above_count": 1,
+    "law_after_test": "no",
+    "strict_priority": false,
+    "above_later_limit": false,
+    "later_laws": [],
+    "test_sources": [
+      [
+        "nepal-2021",
+        "43",
+        "https://cephed.org.np/wp-content/uploads/2021/10/Compliance-Monitoring-of-Lead-Paint-Standard-in-Nepal-Print-FIle-NEW-FILE.pdf#page=43"
+      ]
+    ]
+  },
+  {
+    "country": "Nepal",
+    "brand_key": "tractor | asian paints nepal",
+    "brand": "Tractor",
+    "manufacturer": "Asian Paints Nepal Pvt Ltd, Hetauda, Nepal",
+    "last_test_year": 2021,
+    "last_test_rows": 1,
+    "last_above_limit": "yes",
+    "last_above_count": 1,
+    "law_after_test": "no",
+    "strict_priority": false,
+    "above_later_limit": false,
+    "later_laws": [],
+    "test_sources": [
+      [
+        "nepal-2021",
+        "43",
+        "https://cephed.org.np/wp-content/uploads/2021/10/Compliance-Monitoring-of-Lead-Paint-Standard-in-Nepal-Print-FIle-NEW-FILE.pdf#page=43"
+      ]
+    ]
+  },
+  {
+    "country": "Nepal",
+    "brand_key": "umbrella | berger jenson and nicholson nepal",
+    "brand": "Umbrella",
+    "manufacturer": "Berger Jenson and Nicholson (Nepal) Pvt Ltd, Byansi tole, Bhaktapur",
+    "last_test_year": 2021,
+    "last_test_rows": 2,
+    "last_above_limit": "no",
+    "last_above_count": 0,
+    "law_after_test": "no",
+    "strict_priority": false,
+    "above_later_limit": false,
+    "later_laws": [],
+    "test_sources": [
+      [
+        "nepal-2021",
+        "42",
+        "https://cephed.org.np/wp-content/uploads/2021/10/Compliance-Monitoring-of-Lead-Paint-Standard-in-Nepal-Print-FIle-NEW-FILE.pdf#page=42"
+      ],
+      [
+        "nepal-2021",
+        "46",
+        "https://cephed.org.np/wp-content/uploads/2021/10/Compliance-Monitoring-of-Lead-Paint-Standard-in-Nepal-Print-FIle-NEW-FILE.pdf#page=46"
+      ]
+    ]
+  },
+  {
+    "country": "Nepal",
+    "brand_key": "yeti | yeti paints nepal",
+    "brand": "Yeti",
+    "manufacturer": "Yeti Paints Nepal Pvt Ltd, Hetauda, Nepal",
+    "last_test_year": 2021,
+    "last_test_rows": 1,
+    "last_above_limit": "yes",
+    "last_above_count": 1,
+    "law_after_test": "no",
+    "strict_priority": false,
+    "above_later_limit": false,
+    "later_laws": [],
+    "test_sources": [
+      [
+        "nepal-2021",
+        "44",
+        "https://cephed.org.np/wp-content/uploads/2021/10/Compliance-Monitoring-of-Lead-Paint-Standard-in-Nepal-Print-FIle-NEW-FILE.pdf#page=44"
+      ]
+    ]
+  },
+  {
+    "country": "India",
+    "brand_key": "abro spray paints",
+    "brand": "Abro spray paints",
+    "manufacturer": "",
+    "last_test_year": 2023,
+    "last_test_rows": 1,
+    "last_above_limit": "yes",
+    "last_above_count": 1,
+    "law_after_test": "no",
+    "strict_priority": false,
+    "above_later_limit": false,
+    "later_laws": [],
+    "test_sources": [
+      [
+        "india-2025",
+        "33",
+        "https://toxicslink.org/wp-content/uploads/2025/06/Lead%20in%20Paint%20-%20May%202025%20%281%29.pdf#page=33"
+      ]
+    ]
+  },
+  {
+    "country": "India",
+    "brand_key": "angel",
+    "brand": "Angel (enamel decorative)",
+    "manufacturer": "",
+    "last_test_year": 2023,
+    "last_test_rows": 2,
+    "last_above_limit": "yes",
+    "last_above_count": 2,
+    "law_after_test": "no",
+    "strict_priority": false,
+    "above_later_limit": false,
+    "later_laws": [],
+    "test_sources": [
+      [
+        "india-2025",
+        "32",
+        "https://toxicslink.org/wp-content/uploads/2025/06/Lead%20in%20Paint%20-%20May%202025%20%281%29.pdf#page=32"
+      ],
+      [
+        "india-2025",
+        "34",
+        "https://toxicslink.org/wp-content/uploads/2025/06/Lead%20in%20Paint%20-%20May%202025%20%281%29.pdf#page=34"
+      ]
+    ]
+  },
+  {
+    "country": "India",
+    "brand_key": "apnalike | star chemical",
+    "brand": "Apnalike (enamel decorative)",
+    "manufacturer": "Star Chemical Company",
+    "last_test_year": 2023,
+    "last_test_rows": 1,
+    "last_above_limit": "yes",
+    "last_above_count": 1,
+    "law_after_test": "no",
+    "strict_priority": false,
+    "above_later_limit": false,
+    "later_laws": [],
+    "test_sources": [
+      [
+        "india-2025",
+        "32",
+        "https://toxicslink.org/wp-content/uploads/2025/06/Lead%20in%20Paint%20-%20May%202025%20%281%29.pdf#page=32"
+      ]
+    ]
+  },
+  {
+    "country": "India",
+    "brand_key": "banna | banna aerosol",
+    "brand": "BANNA (spray paint)",
+    "manufacturer": "Banna Aerosol",
+    "last_test_year": 2023,
+    "last_test_rows": 1,
+    "last_above_limit": "yes",
+    "last_above_count": 1,
+    "law_after_test": "no",
+    "strict_priority": false,
+    "above_later_limit": false,
+    "later_laws": [],
+    "test_sources": [
+      [
+        "india-2025",
+        "32",
+        "https://toxicslink.org/wp-content/uploads/2025/06/Lead%20in%20Paint%20-%20May%202025%20%281%29.pdf#page=32"
+      ]
+    ]
+  },
+  {
+    "country": "India",
+    "brand_key": "bcc paints | carlo paints and chemicals",
+    "brand": "BCC Paints (enamel decorative)",
+    "manufacturer": "Carlo Paints & Chemicals Pvt. Ltd.",
+    "last_test_year": 2023,
+    "last_test_rows": 2,
+    "last_above_limit": "yes",
+    "last_above_count": 2,
+    "law_after_test": "no",
+    "strict_priority": false,
+    "above_later_limit": false,
+    "later_laws": [],
+    "test_sources": [
+      [
+        "india-2025",
+        "33",
+        "https://toxicslink.org/wp-content/uploads/2025/06/Lead%20in%20Paint%20-%20May%202025%20%281%29.pdf#page=33"
+      ]
+    ]
+  },
+  {
+    "country": "India",
+    "brand_key": "bugle",
+    "brand": "Bugle (enamel decorative)",
+    "manufacturer": "",
+    "last_test_year": 2023,
+    "last_test_rows": 1,
+    "last_above_limit": "yes",
+    "last_above_count": 1,
+    "law_after_test": "no",
+    "strict_priority": false,
+    "above_later_limit": false,
+    "later_laws": [],
+    "test_sources": [
+      [
+        "india-2025",
+        "34",
+        "https://toxicslink.org/wp-content/uploads/2025/06/Lead%20in%20Paint%20-%20May%202025%20%281%29.pdf#page=34"
+      ]
+    ]
+  },
+  {
+    "country": "India",
+    "brand_key": "classic",
+    "brand": "Classic (enamel decorative)",
+    "manufacturer": "",
+    "last_test_year": 2023,
+    "last_test_rows": 1,
+    "last_above_limit": "yes",
+    "last_above_count": 1,
+    "law_after_test": "no",
+    "strict_priority": false,
+    "above_later_limit": false,
+    "later_laws": [],
+    "test_sources": [
+      [
+        "india-2025",
+        "32",
+        "https://toxicslink.org/wp-content/uploads/2025/06/Lead%20in%20Paint%20-%20May%202025%20%281%29.pdf#page=32"
+      ]
+    ]
+  },
+  {
+    "country": "India",
+    "brand_key": "cosmo | jaina paints and chemicals industries",
+    "brand": "Cosmo (enamel decorative)",
+    "manufacturer": "Jaina Paints & Chemicals Industries",
+    "last_test_year": 2023,
+    "last_test_rows": 1,
+    "last_above_limit": "yes",
+    "last_above_count": 1,
+    "law_after_test": "no",
+    "strict_priority": false,
+    "above_later_limit": false,
+    "later_laws": [],
+    "test_sources": [
+      [
+        "india-2025",
+        "33",
+        "https://toxicslink.org/wp-content/uploads/2025/06/Lead%20in%20Paint%20-%20May%202025%20%281%29.pdf#page=33"
+      ]
+    ]
+  },
+  {
+    "country": "India",
+    "brand_key": "cosmolac",
+    "brand": "Cosmolac (enamel decorative)",
+    "manufacturer": "",
+    "last_test_year": 2023,
+    "last_test_rows": 1,
+    "last_above_limit": "yes",
+    "last_above_count": 1,
+    "law_after_test": "no",
+    "strict_priority": false,
+    "above_later_limit": false,
+    "later_laws": [],
+    "test_sources": [
+      [
+        "india-2025",
+        "34",
+        "https://toxicslink.org/wp-content/uploads/2025/06/Lead%20in%20Paint%20-%20May%202025%20%281%29.pdf#page=34"
+      ]
+    ]
+  },
+  {
+    "country": "India",
+    "brand_key": "delxo",
+    "brand": "Delxo (enamel decorative)",
+    "manufacturer": "",
+    "last_test_year": 2023,
+    "last_test_rows": 1,
+    "last_above_limit": "yes",
+    "last_above_count": 1,
+    "law_after_test": "no",
+    "strict_priority": false,
+    "above_later_limit": false,
+    "later_laws": [],
+    "test_sources": [
+      [
+        "india-2025",
+        "33",
+        "https://toxicslink.org/wp-content/uploads/2025/06/Lead%20in%20Paint%20-%20May%202025%20%281%29.pdf#page=33"
+      ]
+    ]
+  },
+  {
+    "country": "India",
+    "brand_key": "dutchstag",
+    "brand": "Dutchstag (enamel decorative)",
+    "manufacturer": "",
+    "last_test_year": 2023,
+    "last_test_rows": 2,
+    "last_above_limit": "yes",
+    "last_above_count": 2,
+    "law_after_test": "no",
+    "strict_priority": false,
+    "above_later_limit": false,
+    "later_laws": [],
+    "test_sources": [
+      [
+        "india-2025",
+        "32",
+        "https://toxicslink.org/wp-content/uploads/2025/06/Lead%20in%20Paint%20-%20May%202025%20%281%29.pdf#page=32"
+      ]
+    ]
+  },
+  {
+    "country": "India",
+    "brand_key": "emerald",
+    "brand": "Emerald (enamel decorative)",
+    "manufacturer": "",
+    "last_test_year": 2023,
+    "last_test_rows": 1,
+    "last_above_limit": "unknown",
+    "last_above_count": 0,
+    "law_after_test": "no",
+    "strict_priority": false,
+    "above_later_limit": false,
+    "later_laws": [],
+    "test_sources": [
+      [
+        "india-2025",
+        "32",
+        "https://toxicslink.org/wp-content/uploads/2025/06/Lead%20in%20Paint%20-%20May%202025%20%281%29.pdf#page=32"
+      ]
+    ]
+  },
+  {
+    "country": "India",
+    "brand_key": "ezycr8",
+    "brand": "ezyCR8 (enamel spray paint)",
+    "manufacturer": "",
+    "last_test_year": 2023,
+    "last_test_rows": 1,
+    "last_above_limit": "unknown",
+    "last_above_count": 0,
+    "law_after_test": "no",
+    "strict_priority": false,
+    "above_later_limit": false,
+    "later_laws": [],
+    "test_sources": [
+      [
+        "india-2025",
+        "31",
+        "https://toxicslink.org/wp-content/uploads/2025/06/Lead%20in%20Paint%20-%20May%202025%20%281%29.pdf#page=31"
+      ]
+    ]
+  },
+  {
+    "country": "India",
+    "brand_key": "falguni",
+    "brand": "Falguni (enamel decorative)",
+    "manufacturer": "",
+    "last_test_year": 2023,
+    "last_test_rows": 2,
+    "last_above_limit": "yes",
+    "last_above_count": 2,
+    "law_after_test": "no",
+    "strict_priority": false,
+    "above_later_limit": false,
+    "later_laws": [],
+    "test_sources": [
+      [
+        "india-2025",
+        "34",
+        "https://toxicslink.org/wp-content/uploads/2025/06/Lead%20in%20Paint%20-%20May%202025%20%281%29.pdf#page=34"
+      ]
+    ]
+  },
+  {
+    "country": "India",
+    "brand_key": "fine lac | mercury agency",
+    "brand": "Fine Lac (enamel decorative)",
+    "manufacturer": "Mercury Agency",
+    "last_test_year": 2023,
+    "last_test_rows": 1,
+    "last_above_limit": "yes",
+    "last_above_count": 1,
+    "law_after_test": "no",
+    "strict_priority": false,
+    "above_later_limit": false,
+    "later_laws": [],
+    "test_sources": [
+      [
+        "india-2025",
+        "32",
+        "https://toxicslink.org/wp-content/uploads/2025/06/Lead%20in%20Paint%20-%20May%202025%20%281%29.pdf#page=32"
+      ]
+    ]
+  },
+  {
+    "country": "India",
+    "brand_key": "glaxci | glaxci paints",
+    "brand": "Glaxci (enamel decorative)",
+    "manufacturer": "Glaxci Paints Pvt. Ltd.",
+    "last_test_year": 2023,
+    "last_test_rows": 1,
+    "last_above_limit": "yes",
+    "last_above_count": 1,
+    "law_after_test": "no",
+    "strict_priority": false,
+    "above_later_limit": false,
+    "later_laws": [],
+    "test_sources": [
+      [
+        "india-2025",
+        "33",
+        "https://toxicslink.org/wp-content/uploads/2025/06/Lead%20in%20Paint%20-%20May%202025%20%281%29.pdf#page=33"
+      ]
+    ]
+  },
+  {
+    "country": "India",
+    "brand_key": "hi fy",
+    "brand": "HI-FY (enamel decorative)",
+    "manufacturer": "",
+    "last_test_year": 2023,
+    "last_test_rows": 2,
+    "last_above_limit": "yes",
+    "last_above_count": 2,
+    "law_after_test": "no",
+    "strict_priority": false,
+    "above_later_limit": false,
+    "later_laws": [],
+    "test_sources": [
+      [
+        "india-2025",
+        "31",
+        "https://toxicslink.org/wp-content/uploads/2025/06/Lead%20in%20Paint%20-%20May%202025%20%281%29.pdf#page=31"
+      ]
+    ]
+  },
+  {
+    "country": "India",
+    "brand_key": "johnson",
+    "brand": "Johnson (enamel decorative)",
+    "manufacturer": "",
+    "last_test_year": 2023,
+    "last_test_rows": 1,
+    "last_above_limit": "yes",
+    "last_above_count": 1,
+    "law_after_test": "no",
+    "strict_priority": false,
+    "above_later_limit": false,
+    "later_laws": [],
+    "test_sources": [
+      [
+        "india-2025",
+        "34",
+        "https://toxicslink.org/wp-content/uploads/2025/06/Lead%20in%20Paint%20-%20May%202025%20%281%29.pdf#page=34"
+      ]
+    ]
+  },
+  {
+    "country": "India",
+    "brand_key": "jumbo",
+    "brand": "Jumbo (enamel decorative)",
+    "manufacturer": "",
+    "last_test_year": 2023,
+    "last_test_rows": 2,
+    "last_above_limit": "yes",
+    "last_above_count": 2,
+    "law_after_test": "no",
+    "strict_priority": false,
+    "above_later_limit": false,
+    "later_laws": [],
+    "test_sources": [
+      [
+        "india-2025",
+        "33",
+        "https://toxicslink.org/wp-content/uploads/2025/06/Lead%20in%20Paint%20-%20May%202025%20%281%29.pdf#page=33"
+      ]
+    ]
+  },
+  {
+    "country": "India",
+    "brand_key": "lion",
+    "brand": "Lion (enamel decorative)",
+    "manufacturer": "",
+    "last_test_year": 2023,
+    "last_test_rows": 1,
+    "last_above_limit": "yes",
+    "last_above_count": 1,
+    "law_after_test": "no",
+    "strict_priority": false,
+    "above_later_limit": false,
+    "later_laws": [],
+    "test_sources": [
+      [
+        "india-2025",
+        "32",
+        "https://toxicslink.org/wp-content/uploads/2025/06/Lead%20in%20Paint%20-%20May%202025%20%281%29.pdf#page=32"
+      ]
+    ]
+  },
+  {
+    "country": "India",
+    "brand_key": "mark",
+    "brand": "Mark (enamel decorative)",
+    "manufacturer": "",
+    "last_test_year": 2023,
+    "last_test_rows": 1,
+    "last_above_limit": "unknown",
+    "last_above_count": 0,
+    "law_after_test": "no",
+    "strict_priority": false,
+    "above_later_limit": false,
+    "later_laws": [],
+    "test_sources": [
+      [
+        "india-2025",
+        "31",
+        "https://toxicslink.org/wp-content/uploads/2025/06/Lead%20in%20Paint%20-%20May%202025%20%281%29.pdf#page=31"
+      ]
+    ]
+  },
+  {
+    "country": "India",
+    "brand_key": "maxben",
+    "brand": "Maxben (enamel decorative)",
+    "manufacturer": "",
+    "last_test_year": 2023,
+    "last_test_rows": 1,
+    "last_above_limit": "yes",
+    "last_above_count": 1,
+    "law_after_test": "no",
+    "strict_priority": false,
+    "above_later_limit": false,
+    "later_laws": [],
+    "test_sources": [
+      [
+        "india-2025",
+        "32",
+        "https://toxicslink.org/wp-content/uploads/2025/06/Lead%20in%20Paint%20-%20May%202025%20%281%29.pdf#page=32"
+      ]
+    ]
+  },
+  {
+    "country": "India",
+    "brand_key": "national",
+    "brand": "National (enamel decorative)",
+    "manufacturer": "",
+    "last_test_year": 2023,
+    "last_test_rows": 2,
+    "last_above_limit": "yes",
+    "last_above_count": 2,
+    "law_after_test": "no",
+    "strict_priority": false,
+    "above_later_limit": false,
+    "later_laws": [],
+    "test_sources": [
+      [
+        "india-2025",
+        "31",
+        "https://toxicslink.org/wp-content/uploads/2025/06/Lead%20in%20Paint%20-%20May%202025%20%281%29.pdf#page=31"
+      ]
+    ]
+  },
+  {
+    "country": "India",
+    "brand_key": "new prime",
+    "brand": "New Prime (enamel decorative)",
+    "manufacturer": "",
+    "last_test_year": 2023,
+    "last_test_rows": 1,
+    "last_above_limit": "yes",
+    "last_above_count": 1,
+    "law_after_test": "no",
+    "strict_priority": false,
+    "above_later_limit": false,
+    "later_laws": [],
+    "test_sources": [
+      [
+        "india-2025",
+        "34",
+        "https://toxicslink.org/wp-content/uploads/2025/06/Lead%20in%20Paint%20-%20May%202025%20%281%29.pdf#page=34"
+      ]
+    ]
+  },
+  {
+    "country": "India",
+    "brand_key": "opel paints | opel paints",
+    "brand": "Opel Paints (enamel decorative)",
+    "manufacturer": "Opel Paints",
+    "last_test_year": 2023,
+    "last_test_rows": 1,
+    "last_above_limit": "yes",
+    "last_above_count": 1,
+    "law_after_test": "no",
+    "strict_priority": false,
+    "above_later_limit": false,
+    "later_laws": [],
+    "test_sources": [
+      [
+        "india-2025",
+        "32",
+        "https://toxicslink.org/wp-content/uploads/2025/06/Lead%20in%20Paint%20-%20May%202025%20%281%29.pdf#page=32"
+      ]
+    ]
+  },
+  {
+    "country": "India",
+    "brand_key": "pan | rounak paint works",
+    "brand": "Pan (enamel decorative)",
+    "manufacturer": "Rounak Paint Works",
+    "last_test_year": 2023,
+    "last_test_rows": 1,
+    "last_above_limit": "yes",
+    "last_above_count": 1,
+    "law_after_test": "no",
+    "strict_priority": false,
+    "above_later_limit": false,
+    "later_laws": [],
+    "test_sources": [
+      [
+        "india-2025",
+        "33",
+        "https://toxicslink.org/wp-content/uploads/2025/06/Lead%20in%20Paint%20-%20May%202025%20%281%29.pdf#page=33"
+      ]
+    ]
+  },
+  {
+    "country": "India",
+    "brand_key": "parachute | venus paints",
+    "brand": "Parachute (enamel decorative)",
+    "manufacturer": "",
+    "last_test_year": 2023,
+    "last_test_rows": 1,
+    "last_above_limit": "yes",
+    "last_above_count": 1,
+    "law_after_test": "no",
+    "strict_priority": false,
+    "above_later_limit": false,
+    "later_laws": [],
+    "test_sources": [
+      [
+        "india-2025",
+        "32",
+        "https://toxicslink.org/wp-content/uploads/2025/06/Lead%20in%20Paint%20-%20May%202025%20%281%29.pdf#page=32"
+      ]
+    ]
+  },
+  {
+    "country": "India",
+    "brand_key": "pionolac",
+    "brand": "Pionolac (enamel decorative)",
+    "manufacturer": "",
+    "last_test_year": 2023,
+    "last_test_rows": 2,
+    "last_above_limit": "yes",
+    "last_above_count": 2,
+    "law_after_test": "no",
+    "strict_priority": false,
+    "above_later_limit": false,
+    "later_laws": [],
+    "test_sources": [
+      [
+        "india-2025",
+        "33",
+        "https://toxicslink.org/wp-content/uploads/2025/06/Lead%20in%20Paint%20-%20May%202025%20%281%29.pdf#page=33"
+      ]
+    ]
+  },
+  {
+    "country": "India",
+    "brand_key": "primco",
+    "brand": "Primco (enamel decorative)",
+    "manufacturer": "",
+    "last_test_year": 2023,
+    "last_test_rows": 1,
+    "last_above_limit": "yes",
+    "last_above_count": 1,
+    "law_after_test": "no",
+    "strict_priority": false,
+    "above_later_limit": false,
+    "later_laws": [],
+    "test_sources": [
+      [
+        "india-2025",
+        "33",
+        "https://toxicslink.org/wp-content/uploads/2025/06/Lead%20in%20Paint%20-%20May%202025%20%281%29.pdf#page=33"
+      ]
+    ]
+  },
+  {
+    "country": "India",
+    "brand_key": "quality",
+    "brand": "Quality (enamel decorative)",
+    "manufacturer": "",
+    "last_test_year": 2023,
+    "last_test_rows": 1,
+    "last_above_limit": "yes",
+    "last_above_count": 1,
+    "law_after_test": "no",
+    "strict_priority": false,
+    "above_later_limit": false,
+    "later_laws": [],
+    "test_sources": [
+      [
+        "india-2025",
+        "32",
+        "https://toxicslink.org/wp-content/uploads/2025/06/Lead%20in%20Paint%20-%20May%202025%20%281%29.pdf#page=32"
+      ]
+    ]
+  },
+  {
+    "country": "India",
+    "brand_key": "rayband s",
+    "brand": "Rayband’s (enamel decorative)",
+    "manufacturer": "",
+    "last_test_year": 2023,
+    "last_test_rows": 1,
+    "last_above_limit": "yes",
+    "last_above_count": 1,
+    "law_after_test": "no",
+    "strict_priority": false,
+    "above_later_limit": false,
+    "later_laws": [],
+    "test_sources": [
+      [
+        "india-2025",
+        "34",
+        "https://toxicslink.org/wp-content/uploads/2025/06/Lead%20in%20Paint%20-%20May%202025%20%281%29.pdf#page=34"
+      ]
+    ]
+  },
+  {
+    "country": "India",
+    "brand_key": "reliable coats",
+    "brand": "Reliable Coats (enamel decorative)",
+    "manufacturer": "",
+    "last_test_year": 2023,
+    "last_test_rows": 1,
+    "last_above_limit": "yes",
+    "last_above_count": 1,
+    "law_after_test": "no",
+    "strict_priority": false,
+    "above_later_limit": false,
+    "later_laws": [],
+    "test_sources": [
+      [
+        "india-2025",
+        "34",
+        "https://toxicslink.org/wp-content/uploads/2025/06/Lead%20in%20Paint%20-%20May%202025%20%281%29.pdf#page=34"
+      ]
+    ]
+  },
+  {
+    "country": "India",
+    "brand_key": "roslac",
+    "brand": "Roslac (enamel decorative)",
+    "manufacturer": "",
+    "last_test_year": 2023,
+    "last_test_rows": 2,
+    "last_above_limit": "yes",
+    "last_above_count": 2,
+    "law_after_test": "no",
+    "strict_priority": false,
+    "above_later_limit": false,
+    "later_laws": [],
+    "test_sources": [
+      [
+        "india-2025",
+        "31",
+        "https://toxicslink.org/wp-content/uploads/2025/06/Lead%20in%20Paint%20-%20May%202025%20%281%29.pdf#page=31"
+      ]
+    ]
+  },
+  {
+    "country": "India",
+    "brand_key": "rustoleum",
+    "brand": "Rustoleum (enamel spray paint)",
+    "manufacturer": "",
+    "last_test_year": 2023,
+    "last_test_rows": 1,
+    "last_above_limit": "unknown",
+    "last_above_count": 0,
+    "law_after_test": "no",
+    "strict_priority": false,
+    "above_later_limit": false,
+    "later_laws": [],
+    "test_sources": [
+      [
+        "india-2025",
+        "32",
+        "https://toxicslink.org/wp-content/uploads/2025/06/Lead%20in%20Paint%20-%20May%202025%20%281%29.pdf#page=32"
+      ]
+    ]
+  },
+  {
+    "country": "India",
+    "brand_key": "shalimar | shalimar paints",
+    "brand": "Shalimar (enamel decorative)",
+    "manufacturer": "",
+    "last_test_year": 2023,
+    "last_test_rows": 1,
+    "last_above_limit": "unknown",
+    "last_above_count": 0,
+    "law_after_test": "no",
+    "strict_priority": false,
+    "above_later_limit": false,
+    "later_laws": [],
+    "test_sources": [
+      [
+        "india-2025",
+        "33",
+        "https://toxicslink.org/wp-content/uploads/2025/06/Lead%20in%20Paint%20-%20May%202025%20%281%29.pdf#page=33"
+      ]
+    ]
+  },
+  {
+    "country": "India",
+    "brand_key": "spark | kumar paints india",
+    "brand": "Spark (enamel decorative)",
+    "manufacturer": "Kumar Paints India Pvt. Ltd.",
+    "last_test_year": 2023,
+    "last_test_rows": 1,
+    "last_above_limit": "yes",
+    "last_above_count": 1,
+    "law_after_test": "no",
+    "strict_priority": false,
+    "above_later_limit": false,
+    "later_laws": [],
+    "test_sources": [
+      [
+        "india-2025",
+        "33",
+        "https://toxicslink.org/wp-content/uploads/2025/06/Lead%20in%20Paint%20-%20May%202025%20%281%29.pdf#page=33"
+      ]
+    ]
+  },
+  {
+    "country": "India",
+    "brand_key": "sun gold | vasco paints and chemicals",
+    "brand": "Sun Gold (enamel decorative)",
+    "manufacturer": "Vasco Paints & Chemicals",
+    "last_test_year": 2023,
+    "last_test_rows": 2,
+    "last_above_limit": "yes",
+    "last_above_count": 2,
+    "law_after_test": "no",
+    "strict_priority": false,
+    "above_later_limit": false,
+    "later_laws": [],
+    "test_sources": [
+      [
+        "india-2025",
+        "32",
+        "https://toxicslink.org/wp-content/uploads/2025/06/Lead%20in%20Paint%20-%20May%202025%20%281%29.pdf#page=32"
+      ]
+    ]
+  },
+  {
+    "country": "India",
+    "brand_key": "sun mask enamel spray paints",
+    "brand": "Sun Mask (enamel spray paints)",
+    "manufacturer": "",
+    "last_test_year": 2023,
+    "last_test_rows": 1,
+    "last_above_limit": "yes",
+    "last_above_count": 1,
+    "law_after_test": "no",
+    "strict_priority": false,
+    "above_later_limit": false,
+    "later_laws": [],
+    "test_sources": [
+      [
+        "india-2025",
+        "33",
+        "https://toxicslink.org/wp-content/uploads/2025/06/Lead%20in%20Paint%20-%20May%202025%20%281%29.pdf#page=33"
+      ]
+    ]
+  },
+  {
+    "country": "India",
+    "brand_key": "vencoat",
+    "brand": "Vencoat (enamel decorative)",
+    "manufacturer": "",
+    "last_test_year": 2023,
+    "last_test_rows": 1,
+    "last_above_limit": "yes",
+    "last_above_count": 1,
+    "law_after_test": "no",
+    "strict_priority": false,
+    "above_later_limit": false,
+    "later_laws": [],
+    "test_sources": [
+      [
+        "india-2025",
+        "34",
+        "https://toxicslink.org/wp-content/uploads/2025/06/Lead%20in%20Paint%20-%20May%202025%20%281%29.pdf#page=34"
+      ]
+    ]
+  },
+  {
+    "country": "India",
+    "brand_key": "york",
+    "brand": "York (enamel decorative)",
+    "manufacturer": "",
+    "last_test_year": 2023,
+    "last_test_rows": 2,
+    "last_above_limit": "yes",
+    "last_above_count": 2,
+    "law_after_test": "no",
+    "strict_priority": false,
+    "above_later_limit": false,
+    "later_laws": [],
+    "test_sources": [
+      [
+        "india-2025",
+        "33",
+        "https://toxicslink.org/wp-content/uploads/2025/06/Lead%20in%20Paint%20-%20May%202025%20%281%29.pdf#page=33"
+      ]
+    ]
+  }
+]

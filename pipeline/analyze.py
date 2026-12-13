@@ -40,14 +40,21 @@ def law_at_purchase(sample, law):
 
 
 def apply_laws(samples, laws):
-    by_scope = {(law["country"], law["scope"]): law for law in laws}
+    by_scope = defaultdict(list)
+    dated = [law for law in laws if law["effective_date"] not in {"", "UNVERIFIED"}]
+    for law in sorted(dated, key=lambda row: date_bounds(row["effective_date"])[0], reverse=True):
+        by_scope[law["country"], law["scope"]].append(law)
     for sample in samples:
-        law = by_scope.get((sample["country"], sample["paint_type"]))
-        status, limit = law_at_purchase(sample, law)
+        status, limit = "unverified", ""
+        for law in by_scope[sample["country"], sample["paint_type"]]:
+            status, limit = law_at_purchase(sample, law)
+            if status != "before":
+                break
         sample["law_status"] = status
         sample["limit_in_force_ppm"] = limit
-        if limit:
-            sample["above_limit"] = exceeds(sample["lead_ppm"], sample["censor_limit_ppm"], int(limit))
+        sample["above_limit"] = (
+            exceeds(sample["lead_ppm"], sample["censor_limit_ppm"], int(limit)) if limit else "unknown"
+        )
     return samples
 
 
@@ -135,6 +142,64 @@ def label_vs_lab(samples):
     )
 
 
+def retest_radar(samples, laws):
+    by_brand = defaultdict(list)
+    by_scope = defaultdict(list)
+    for law in laws:
+        if law["effective_date"] not in {"", "UNVERIFIED"}:
+            by_scope[law["country"], law["scope"]].append(law)
+    for sample in samples:
+        if sample["brand_key"]:
+            by_brand[sample["country"], sample["brand_key"]].append(sample)
+    result = []
+    for (country, brand_key), history in by_brand.items():
+        year = max(int(sample["test_year"]) for sample in history)
+        last = [sample for sample in history if int(sample["test_year"]) == year]
+        applicable = [sample for sample in last if sample["limit_in_force_ppm"]]
+        above = [sample for sample in applicable if sample["above_limit"] == "true"]
+        if above:
+            legal_result = "yes"
+        elif len(applicable) == len(last) and all(s["above_limit"] == "false" for s in applicable):
+            legal_result = "no"
+        elif all(s["law_status"] in {"before", "transition stock"} for s in last):
+            legal_result = "no binding limit at purchase"
+        else:
+            legal_result = "unknown"
+        after = set()
+        unresolved_date = False
+        verified_scope = False
+        above_later = []
+        above_then_changed = False
+        for sample in last:
+            scoped = by_scope[country, sample["paint_type"]]
+            verified_scope |= bool(scoped)
+            for law in scoped:
+                first, final = date_bounds(law["effective_date"])
+                if first.year > year:
+                    after.add((law["effective_date"], law["limit_ppm"], law["scope"], law["source_url"], law["source_page"]))
+                    above_then_changed |= sample["above_limit"] == "true"
+                    if exceeds(sample["lead_ppm"], sample["censor_limit_ppm"], int(law["limit_ppm"])) == "true":
+                        above_later.append(sample)
+                elif first.year <= year <= final.year:
+                    start = sample["purchase_start"]
+                    if not start or date.fromisoformat(start) < final:
+                        unresolved_date = True
+        after_status = "yes" if after else ("unknown" if unresolved_date or not verified_scope else "no")
+        result.append({
+            "country": country, "brand_key": brand_key, "brand": last[0]["brand_raw"],
+            "manufacturer": last[0]["manufacturer_raw"],
+            "last_test_year": year, "last_test_rows": len(last), "last_above_limit": legal_result,
+            "last_above_count": len(above), "law_after_test": after_status,
+            "strict_priority": above_then_changed,
+            "above_later_limit": bool(above_later),
+            "later_laws": [dict(zip(("effective_date", "limit_ppm", "scope", "source_url", "source_page"), law))
+                           for law in sorted(after)],
+            "test_sources": sorted({(s["report_id"], s["source_page"], s["source_url"]) for s in last}),
+        })
+    return sorted(result, key=lambda row: (not row["strict_priority"], row["last_test_year"],
+                                          row["country"], row["brand"].casefold(), row["brand_key"]))
+
+
 def main():
     laws = read_csv(DATA / "laws.csv")
     samples = apply_laws(normalize(), laws)
@@ -149,6 +214,9 @@ def main():
               "limit_in_force_ppm", "source_page", "source_url", "label_source_url"]
     write_csv(DATA / "label_vs_lab.csv", fields,
               ({field: sample[field] for field in fields} for sample in label_vs_lab(samples)))
+    (DATA / "retest_radar.json").write_text(
+        json.dumps(retest_radar(samples, laws), ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
+    )
 
 
 if __name__ == "__main__":

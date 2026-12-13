@@ -16,3 +16,4 @@
 - Kenya's 2018 legal limit is recorded to year precision. The 2016 purchase cohort predates the rule under any date within 2018.
 - For 403 responses, verify available indexed PDF pages where possible. Keep the PDFs pending and exclude partial views from extraction.
 - Label vs Lab counts affirmative lead-free and no-added-lead claims with a confirmed binding-limit exceedance. Numerical label claims are retained in the sample data and visible in search and brand histories. Generic label flags stay in the raw extracts.
+- Re-test radar uses the documented test year or, where it is unpublished, the study year. It keeps all records for the latest year and requires a newer documented rule applicable to the same paint type for the overdue ranking. Results above a threshold adopted later are displayed as benchmarks beside the strict ranking.

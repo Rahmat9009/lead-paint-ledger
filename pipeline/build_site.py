@@ -43,7 +43,8 @@ def percent(count, n):
 def document(title, main, *, prefix="", script=""):
     nav = "".join(link(label, prefix + href) for label, href in (
         ("Timelines", "index.html#timelines"), ("Cross-country", "index.html#cross-country"),
-        ("Search", "search.html"), ("Label vs Lab", "label-vs-lab.html"), ("Validation", "index.html#validation"),
+        ("Search", "search.html"), ("Label vs Lab", "label-vs-lab.html"),
+        ("Re-test radar", "retest-radar.html"), ("Validation", "index.html#validation"),
         ("Methods", "index.html#methods"),
     ))
     return f"""<!doctype html>
@@ -255,6 +256,7 @@ def main():
     (DOCS / "index.html").write_text(document("Lead Paint Ledger", home(timelines, validation, sources, matches)), encoding="utf-8")
     build_search(samples)
     build_label_vs_lab(samples)
+    build_retest_radar(json.loads((DATA / "retest_radar.json").read_text(encoding="utf-8")), sources)
 
 
 def options(values, first):
@@ -331,6 +333,64 @@ def build_label_vs_lab(samples):
 <p class="notice">{NOTICE}</p>
 </section>"""
     (DOCS / "label-vs-lab.html").write_text(document("Label vs Lab | Lead Paint Ledger", content), encoding="utf-8")
+
+
+def radar_table(rows, sources):
+    result = []
+    for r in rows:
+        name = link(r["brand"], brand_path(r["brand_key"]))
+        where = esc(r["country"])
+        identity = esc(r["manufacturer"].split(",", 1)[0]) if r["manufacturer"] else "Manufacturer undisclosed"
+        date = r["last_test_year"]
+        latest = f'No public NGO test found since {date}'
+        outcome = {
+            "yes": f'{r["last_above_count"]} sample(s) above the binding limit',
+            "no": "All applicable samples at or below the binding limit",
+            "no binding limit at purchase": "No binding limit in force at purchase",
+            "unknown": "Binding comparison unresolved",
+        }[r["last_above_limit"]]
+        evidence = " · ".join(link(f'{sources[report]["year"]} report p. {page}', url)
+                              for report, page, url in r["test_sources"])
+        later = {"yes": "Yes", "no": "No later rule found", "unknown": "Unverified"}[r["law_after_test"]]
+        if r["later_laws"]:
+            later = "<br>".join(link(
+                f'{law["limit_ppm"]} ppm · {law["effective_date"]} · {law["scope"]}',
+                law["source_url"] + "#page=" + law["source_page"].split("-")[0],
+            ) for law in r["later_laws"])
+        if r["above_later_limit"]:
+            later += '<span class="sub">At least one sample was above this later benchmark</span>'
+        result.append(f"""<tr><td><strong>{name}</strong><span class="sub">{where} · {identity}</span></td>
+<td><strong>{date}</strong><span class="sub">{latest}</span></td>
+<td>{outcome}<span class="sub">{r["last_test_rows"]} sample(s) in that test year</span></td>
+<td>{later}</td><td>{evidence}</td></tr>""")
+    return table(("Country / brand", "Last test year", "Last test result", "Law after the test", "Last test sources"), result)
+
+
+def build_retest_radar(rows, sources):
+    ranked = [row for row in rows if row["strict_priority"]]
+    previous = [row for row in rows if row["above_later_limit"] and not row["strict_priority"]]
+    by_country = defaultdict(list)
+    for row in rows:
+        by_country[row["country"]].append(row)
+    countries = "".join(f'<details class="match"><summary>{esc(country)} · {len(group)} brand records</summary>'
+                        f'{radar_table(group, sources)}</details>' for country, group in sorted(by_country.items()))
+    ranking = radar_table(ranked, sources) if ranked else "<p>No entries meet both ranking criteria in the reports checked.</p>"
+    older = radar_table(previous, sources) if previous else "<p>No entries in the reports checked.</p>"
+    content = f"""<section class="wrap section">
+<div class="section-heading"><h1 class="page-title">Re-test radar</h1>
+<p>Latest public NGO test year in the ledger for each country and brand. When only the report year is available, we use that year. “No public NGO test found” refers to the reports in this ledger.</p></div>
+<p class="notice">{NOTICE}</p>
+<h2>Most overdue re-tests</h2>
+<p>Ranked oldest first when a sample exceeded a binding limit in the last test and a newer rule for that paint type took effect afterward.</p>
+{ranking}
+<details class="match"><summary>{len(previous)} brand records with a sample above a later limit</summary>
+<p class="sub">These comparisons use a numerical threshold that took effect after the last test.</p>
+{older}</details>
+<div class="section-heading radar-heading"><h2>All country and brand records</h2>
+<p>When multiple reports give samples for the same latest test year, the results include those records together.</p></div>
+{countries}
+</section>"""
+    (DOCS / "retest-radar.html").write_text(document("Re-test radar | Lead Paint Ledger", content), encoding="utf-8")
 
 
 if __name__ == "__main__":

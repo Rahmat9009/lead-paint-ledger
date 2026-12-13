@@ -1,7 +1,7 @@
 from collections import Counter
 from decimal import Decimal
 
-from pipeline.analyze import apply_laws, label_vs_lab
+from pipeline.analyze import apply_laws, label_vs_lab, retest_radar
 from pipeline.common import DATA, read_csv
 from pipeline.normalize import exceeds, measurement, normalize
 from pipeline.validate import validate
@@ -52,3 +52,19 @@ def test_label_comparison_requires_an_affirmative_claim_and_a_binding_limit():
     assert results["nepal-spray-2021:NPL1"]["label_source_url"].endswith("#page=22")
     assert "nepal-2021:NPL50" not in results
     assert "kenya-2017:KEN-35" not in results
+
+
+def test_radar_requires_a_later_rule_in_the_same_scope_as_an_exceedance():
+    laws = read_csv(DATA / "laws.csv")
+    samples = apply_laws(normalize(), laws)
+    rows = retest_radar(samples, laws)
+    kenya = next(row for row in rows if row["country"] == "Kenya" and row["brand"] == "Molar Paints")
+    assert kenya["law_after_test"] == "yes"
+    assert kenya["last_above_limit"] == "no binding limit at purchase"
+    assert kenya["above_later_limit"] and not kenya["strict_priority"]
+    old = next(law for law in laws if (law["country"], law["scope"]) == ("Nepal", "spray"))
+    new = dict(old, effective_date="2022-01-01", limit_ppm="60")
+    radar = retest_radar(apply_laws(normalize(), laws + [new]), laws + [new])
+    bosny = next(row for row in radar if row["brand"] == "Bosny")
+    assert bosny["last_test_year"] == 2021 and bosny["strict_priority"]
+    assert bosny["last_above_count"] == 1
