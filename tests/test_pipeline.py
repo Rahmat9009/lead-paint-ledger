@@ -47,24 +47,29 @@ def test_purchase_time_comparisons_respect_effective_dates_and_stock_window():
 def test_label_comparison_requires_an_affirmative_claim_and_a_binding_limit():
     samples = apply_laws(normalize(), read_csv(DATA / "laws.csv"))
     results = {row["sample_id"]: row for row in label_vs_lab(samples)}
-    assert len(results) == 8
+    assert len(results) == 18
     assert results["india-2025:IND-417"]["test_year"] == "2023"
     assert results["nepal-spray-2021:NPL1"]["label_source_url"].endswith("#page=22")
+    assert results["philippines-2023:PH-36"]["lead_ppm"] == "78000"
+    assert results["philippines-2023:PH-37"]["label_claim"] == "No Pb"
+    assert results["bangladesh-2021:BGD-339"]["lead_ppm"] == "22000"
     assert "nepal-2021:NPL50" not in results
     assert "kenya-2017:KEN-35" not in results
 
 
-def test_radar_requires_a_later_rule_in_the_same_scope_as_an_exceedance():
+def test_radar_ranks_latest_binding_exceedances_and_pre_law_brands():
     laws = read_csv(DATA / "laws.csv")
     samples = apply_laws(normalize(), laws)
     rows = retest_radar(samples, laws)
+    overdue = [row for row in rows if row["overdue_retest"]]
+    assert overdue
+    assert [row["last_test_year"] for row in overdue] == sorted(row["last_test_year"] for row in overdue)
     kenya = next(row for row in rows if row["country"] == "Kenya" and row["brand"] == "Molar Paints")
     assert kenya["law_after_test"] == "yes"
     assert kenya["last_above_limit"] == "no binding limit at purchase"
-    assert kenya["above_later_limit"] and not kenya["strict_priority"]
-    old = next(law for law in laws if (law["country"], law["scope"]) == ("Nepal", "spray"))
-    new = dict(old, effective_date="2022-01-01", limit_ppm="60")
-    radar = retest_radar(apply_laws(normalize(), laws + [new]), laws + [new])
-    bosny = next(row for row in radar if row["brand"] == "Bosny")
-    assert bosny["last_test_year"] == 2021 and bosny["strict_priority"]
+    assert kenya["above_90_before_law"] and not kenya["overdue_retest"]
+    bosny = next(row for row in rows if row["country"] == "Nepal" and row["brand"] == "Bosny")
+    assert bosny["last_test_year"] == 2021 and bosny["overdue_retest"]
     assert bosny["last_above_count"] == 1
+    bd = next(row for row in rows if row["country"] == "Bangladesh" and row["brand"] == "Alfa")
+    assert bd["last_test_year"] == 2015 and bd["above_90_before_law"] and not bd["overdue_retest"]

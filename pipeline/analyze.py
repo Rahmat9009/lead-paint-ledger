@@ -169,17 +169,18 @@ def retest_radar(samples, laws):
         unresolved_date = False
         verified_scope = False
         above_later = []
-        above_then_changed = False
+        above_90_before_law = False
         for sample in last:
             scoped = by_scope[country, sample["paint_type"]]
             verified_scope |= bool(scoped)
             for law in scoped:
                 first, final = date_bounds(law["effective_date"])
-                if first.year > year:
+                if first.year > year or (sample["law_status"] == "before" and sample["purchase_end"] and date.fromisoformat(sample["purchase_end"]) < first):
                     after.add((law["effective_date"], law["limit_ppm"], law["scope"], law["source_url"], law["source_page"]))
-                    above_then_changed |= sample["above_limit"] == "true"
                     if exceeds(sample["lead_ppm"], sample["censor_limit_ppm"], int(law["limit_ppm"])) == "true":
                         above_later.append(sample)
+                    if sample["law_status"] == "before" and sample["above_90"] == "true":
+                        above_90_before_law = True
                 elif first.year <= year <= final.year:
                     start = sample["purchase_start"]
                     if not start or date.fromisoformat(start) < final:
@@ -190,14 +191,15 @@ def retest_radar(samples, laws):
             "manufacturer": last[0]["manufacturer_raw"],
             "last_test_year": year, "last_test_rows": len(last), "last_above_limit": legal_result,
             "last_above_count": len(above), "law_after_test": after_status,
-            "strict_priority": above_then_changed,
+            "overdue_retest": bool(above),
+            "above_90_before_law": above_90_before_law,
             "above_later_limit": bool(above_later),
             "later_laws": [dict(zip(("effective_date", "limit_ppm", "scope", "source_url", "source_page"), law))
                            for law in sorted(after)],
             "test_sources": sorted({(s["report_id"], s["source_page"], s["source_url"]) for s in last}),
         })
-    return sorted(result, key=lambda row: (not row["strict_priority"], row["last_test_year"],
-                                          row["country"], row["brand"].casefold(), row["brand_key"]))
+    return sorted(result, key=lambda row: (not row["overdue_retest"], not row["above_90_before_law"],
+                                          row["last_test_year"], row["country"], row["brand"].casefold(), row["brand_key"]))
 
 
 def main():

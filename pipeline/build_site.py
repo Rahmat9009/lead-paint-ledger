@@ -372,26 +372,32 @@ def radar_table(rows, sources):
 
 
 def build_retest_radar(rows, sources):
-    ranked = [row for row in rows if row["strict_priority"]]
-    previous = [row for row in rows if row["above_later_limit"] and not row["strict_priority"]]
+    ranked = sorted(
+        (row for row in rows if row["overdue_retest"]),
+        key=lambda r: (r["last_test_year"], r["country"], r["brand"].casefold(), r["brand_key"]),
+    )
+    pre_law = sorted(
+        (row for row in rows if row["above_90_before_law"] and not row["overdue_retest"]),
+        key=lambda r: (r["last_test_year"], r["country"], r["brand"].casefold(), r["brand_key"]),
+    )
     by_country = defaultdict(list)
     for row in rows:
         by_country[row["country"]].append(row)
     countries = "".join(f'<details class="match"><summary>{esc(country)} · {len(group)} brand records</summary>'
                         f'{radar_table(group, sources)}</details>' for country, group in sorted(by_country.items()))
-    ranking = radar_table(ranked, sources) if ranked else "<p>No entries meet both ranking criteria in the reports checked.</p>"
-    older = radar_table(previous, sources) if previous else "<p>No entries in the reports checked.</p>"
+    ranking = radar_table(ranked, sources) if ranked else "<p>No entries meet this criterion in the reports checked.</p>"
+    older = radar_table(pre_law, sources) if pre_law else "<p>No entries in the reports checked.</p>"
     content = f"""<section class="wrap section">
 <div class="section-heading"><h1 class="page-title">Re-test radar</h1>
-<p>Latest public NGO test year in the ledger for each country and brand. When only the report year is available, we use that year. “No public NGO test found” refers to the reports in this ledger.</p></div>
+<p>Latest public NGO test year in the ledger for each country and brand. When only the report year is available, we use that year. “No public NGO test found since YEAR” refers only to the sources checked in this ledger.</p></div>
 <p class="notice">{NOTICE}</p>
-<h2>Most overdue re-tests</h2>
-<p>Ranked oldest first when a sample exceeded a binding limit in the last test and a newer rule for that paint type took effect afterward.</p>
+<h2>Most overdue re-tests ({len(ranked)} brand records)</h2>
+<p>Brands whose most recent public test in this ledger had a sample above the binding limit in force at purchase, ranked oldest test first.</p>
 {ranking}
-<details class="match"><summary>{len(previous)} brand records with a sample above a later limit</summary>
-<p class="sub">These comparisons use a numerical threshold that took effect after the last test.</p>
+<details class="match"><summary>{len(pre_law)} brand records above 90 ppm before a law took effect, with no public test since</summary>
+<p class="sub">These brands had at least one sample above 90 ppm before a binding limit took effect for that paint type and have no public NGO test since in the sources checked.</p>
 {older}</details>
-<div class="section-heading radar-heading"><h2>All country and brand records</h2>
+<div class="section-heading radar-heading"><h2>All country and brand records ({len(rows)})</h2>
 <p>When multiple reports give samples for the same latest test year, the results include those records together.</p></div>
 {countries}
 </section>"""
