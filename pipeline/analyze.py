@@ -75,6 +75,7 @@ def physical_samples(samples):
 
 def timeline_data(samples, laws):
     sources = {row["report_id"]: row for row in read_csv(DATA / "source_manifest.csv")}
+    studies_meta = {(row["report_id"], row["country"]): row for row in read_csv(DATA / "studies.csv")}
     selected = ("Bangladesh", "India", "Nepal", "Philippines", "Sri Lanka")
     notes = {
         "Bangladesh": (
@@ -122,10 +123,14 @@ def timeline_data(samples, laws):
             first_purchase = min((s["purchase_start"] for s in rows if s["purchase_start"]), default="")
             last_purchase = max((s["purchase_end"] for s in rows if s["purchase_end"]), default="")
             source = sources[report_id]
+            study_meta = studies_meta[report_id, country]
+            reported_purchase = study_meta["purchase_period"]
+            if report_id == "india-cse-2009":
+                reported_purchase = "November 2007–May 2008; May 2009 follow-up"
             studies.append({
                 "report_id": report_id, "year": source["year"], "title": source["title"],
                 "first_purchase": first_purchase, "last_purchase": last_purchase,
-                "reported_purchase": rows[0]["purchase_period"], "url": rows[0]["source_url"],
+                "reported_purchase": reported_purchase, "url": rows[0]["source_url"],
                 "period": next(iter(periods)) if len(periods) == 1 else "partly dated",
                 "n": len(rows), "benchmark_above": checks.count("true"),
                 "benchmark_measured_below": checks.count("false"),

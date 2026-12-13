@@ -171,10 +171,7 @@ def study_row(study, limit):
         "partly dated": "Some purchase dates unresolved",
         "undated": "Purchase dates unresolved",
     }[study["period"]]
-    start, end = study["first_purchase"], study["last_purchase"]
     dates = study["reported_purchase"]
-    if start and end and study["period"] != "partly dated" and dates == start and start != end:
-        dates = f"{date_label(start)} to {date_label(end)}"
     if legal_n:
         legal = (
             f'<p class="sub">Binding comparison ({legal_n} samples): <b>{study["legal_above"]}</b> measured above {limit} ppm'

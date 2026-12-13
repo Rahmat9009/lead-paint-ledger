@@ -187,6 +187,11 @@ def normalize():
                 start, end, period = bounds
             elif row["purchase_raw"] == "May 2009":
                 start, end, period = "2009-05-01", "2009-05-31", "May 2009"
+            elif row["report_id"] == "sri-lanka-2021":
+                if str(row["source_page"]) == "17":
+                    start, end, period = "2020-09-01", "2021-01-31", "September 2020–January 2021"
+                else:
+                    start, end, period = "2021-09-01", "2021-10-31", "September–October 2021"
             elif row["report_id"] == "india-2018" and (floor := manufacture_floor(row["manufacture_raw"])):
                 start = floor.isoformat()
             sample_code = re.sub(r"\s+", "", row["sample_code"]).upper()

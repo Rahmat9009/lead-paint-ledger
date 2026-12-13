@@ -126,6 +126,18 @@ def test_sri_lanka_2021_labs_types_dates_alias_footnote_and_urls():
     assert sl["sri-lanka-2021:SL21-30"]["lab"] == "SGS Galson Laboratories (USA)"
     assert sl["sri-lanka-2021:SL21-31"]["lab"] == "SGS Lanka (Pvt) Ltd"
     assert sl["sri-lanka-2021:SL21-37"]["lab"] == "SGS Lanka (Pvt) Ltd"
+    assert (sl["sri-lanka-2021:SL21-01"]["purchase_period"], sl["sri-lanka-2021:SL21-01"]["purchase_start"], sl["sri-lanka-2021:SL21-01"]["purchase_end"]) == ("September 2020–January 2021", "2020-09-01", "2021-01-31")
+    assert (sl["sri-lanka-2021:SL21-30"]["purchase_period"], sl["sri-lanka-2021:SL21-30"]["purchase_end"]) == ("September 2020–January 2021", "2021-01-31")
+    assert (sl["sri-lanka-2021:SL21-31"]["purchase_period"], sl["sri-lanka-2021:SL21-31"]["purchase_start"], sl["sri-lanka-2021:SL21-31"]["purchase_end"]) == ("September–October 2021", "2021-09-01", "2021-10-31")
+    assert sl["sri-lanka-2021:SL21-37"]["purchase_period"] == "September–October 2021"
+    timelines = {c["country"]: c for c in timeline_data(list(samples.values()), laws)}
+    india_studies = {s["report_id"]: s for s in timelines["India"]["studies"]}
+    assert india_studies["india-cse-2009"]["reported_purchase"] == "November 2007–May 2008; May 2009 follow-up"
+    assert india_studies["india-2015"]["reported_purchase"] == "October 2014–February 2015"
+    assert india_studies["india-2025"]["reported_purchase"] == "February–May 2023"
+    for country in timelines.values():
+        for st in country["studies"]:
+            assert not (len(st["reported_purchase"]) == 10 and st["reported_purchase"][4] == "-"), st
     assert (sl["sri-lanka-2021:SL21-01"]["paint_type"], sl["sri-lanka-2021:SL21-01"]["paint_type_raw"]) == ("enamel", "Enamel")
     assert (sl["sri-lanka-2021:SL21-22"]["paint_type"], sl["sri-lanka-2021:SL21-22"]["paint_type_raw"]) == ("auto paint", "Auto paint")
     assert (sl["sri-lanka-2021:SL21-31"]["paint_type"], sl["sri-lanka-2021:SL21-31"]["paint_type_raw"]) == ("hammer finish", "Hammer Finish")
