@@ -255,6 +255,7 @@
             "key": "british paint | unverified | india-2018",
             "samples": [
               {
+                "match_note": "possible match — not confirmed",
                 "brand_status": "named",
                 "label_raw": "Yes",
                 "label_status": "Label present, wording unreported",
@@ -309,6 +310,7 @@
                 "duplicate_of": ""
               },
               {
+                "match_note": "possible match — not confirmed",
                 "brand_status": "named",
                 "label_raw": "Yes",
                 "label_status": "Label present, wording unreported",
@@ -369,6 +371,7 @@
             "key": "colour plus | unverified | india-2018",
             "samples": [
               {
+                "match_note": "possible match — not confirmed",
                 "brand_status": "named",
                 "label_raw": "Not mentioned",
                 "label_status": "Label data unavailable",
@@ -429,6 +432,7 @@
             "key": "flora | unverified | india-2018",
             "samples": [
               {
+                "match_note": "possible match — not confirmed",
                 "brand_status": "named",
                 "label_raw": "Not Mentioned",
                 "label_status": "Label data unavailable",
@@ -489,6 +493,7 @@
             "key": "glaxy | unverified | india-2018",
             "samples": [
               {
+                "match_note": "",
                 "brand_status": "named",
                 "label_raw": "Not mentioned",
                 "label_status": "Label data unavailable",
@@ -549,6 +554,7 @@
             "key": "home care | unverified | india-2018",
             "samples": [
               {
+                "match_note": "",
                 "brand_status": "named",
                 "label_raw": "Yes",
                 "label_status": "Other label information",
@@ -609,6 +615,7 @@
             "key": "johnson | unverified | india-2018",
             "samples": [
               {
+                "match_note": "possible match — not confirmed",
                 "brand_status": "named",
                 "label_raw": "Not mentioned",
                 "label_status": "Label data unavailable",
@@ -669,6 +676,7 @@
             "key": "laxmi | unverified | india-2018",
             "samples": [
               {
+                "match_note": "",
                 "brand_status": "named",
                 "label_raw": "Not mentioned",
                 "label_status": "Label data unavailable",
@@ -729,6 +737,7 @@
             "key": "micolite | unverified | india-2018",
             "samples": [
               {
+                "match_note": "",
                 "brand_status": "named",
                 "label_raw": "Not mentioned",
                 "label_status": "Label data unavailable",
@@ -789,6 +798,7 @@
             "key": "new reliance | unverified | india-2018",
             "samples": [
               {
+                "match_note": "possible match — not confirmed",
                 "brand_status": "named",
                 "label_raw": "Not mentioned",
                 "label_status": "Label data unavailable",
@@ -849,6 +859,7 @@
             "key": "poinolac | unverified | india-2018",
             "samples": [
               {
+                "match_note": "",
                 "brand_status": "named",
                 "label_raw": "Yes",
                 "label_status": "Label present, wording unreported",
@@ -909,6 +920,7 @@
             "key": "prolite | unverified | india-2018",
             "samples": [
               {
+                "match_note": "possible match — not confirmed",
                 "brand_status": "named",
                 "label_raw": "Not mentioned",
                 "label_status": "Label data unavailable",
@@ -969,6 +981,7 @@
             "key": "spark | unverified | india-2018",
             "samples": [
               {
+                "match_note": "possible match — not confirmed",
                 "brand_status": "named",
                 "label_raw": "Not mentioned",
                 "label_status": "Label data unavailable",
@@ -1029,6 +1042,7 @@
             "key": "sun gold | unverified | india-2018",
             "samples": [
               {
+                "match_note": "possible match — not confirmed",
                 "brand_status": "named",
                 "label_raw": "Yes",
                 "label_status": "Other label information",
@@ -1089,6 +1103,7 @@
             "key": "sunnrite | unverified | india-2018",
             "samples": [
               {
+                "match_note": "",
                 "brand_status": "named",
                 "label_raw": "Not mentioned",
                 "label_status": "Label data unavailable",
@@ -1149,6 +1164,7 @@
             "key": "super deluxe | unverified | india-2018",
             "samples": [
               {
+                "match_note": "",
                 "brand_status": "named",
                 "label_raw": "Not Mentioned",
                 "label_status": "Label data unavailable",
@@ -1209,6 +1225,7 @@
             "key": "york | unverified | india-2018",
             "samples": [
               {
+                "match_note": "possible match — not confirmed",
                 "brand_status": "named",
                 "label_raw": "Not mentioned",
                 "label_status": "Label data unavailable",
@@ -1314,6 +1331,7 @@
             "key": "ajooba | zar metamorphose combine gram dunda 492015",
             "samples": [
               {
+                "match_note": "",
                 "brand_status": "named",
                 "label_raw": "Not mentioned",
                 "label_status": "Label data unavailable",
@@ -1368,6 +1386,7 @@
                 "duplicate_of": ""
               },
               {
+                "match_note": "",
                 "brand_status": "named",
                 "label_raw": "Not mentioned",
                 "label_status": "Label data unavailable",
@@ -1428,6 +1447,7 @@
             "key": "alpha synthetic enamel | sri senthil paints",
             "samples": [
               {
+                "match_note": "",
                 "brand_status": "named",
                 "label_raw": "Not mentioned",
                 "label_status": "Label data unavailable",
@@ -1482,6 +1502,7 @@
                 "duplicate_of": ""
               },
               {
+                "match_note": "",
                 "brand_status": "named",
                 "label_raw": "Not mentioned",
                 "label_status": "Label data unavailable",
@@ -1542,6 +1563,7 @@
             "key": "capro prime | capri paints 109",
             "samples": [
               {
+                "match_note": "",
                 "brand_status": "named",
                 "label_raw": "Not mentioned",
                 "label_status": "Label data unavailable",
@@ -1602,6 +1624,7 @@
             "key": "deelax | prem paints industries",
             "samples": [
               {
+                "match_note": "",
                 "brand_status": "named",
                 "label_raw": "Not mentioned",
                 "label_status": "Label data unavailable",
@@ -1662,6 +1685,7 @@
             "key": "galaxy | venus paints",
             "samples": [
               {
+                "match_note": "",
                 "brand_status": "named",
                 "label_raw": "Not mentioned",
                 "label_status": "Label data unavailable",
@@ -1722,6 +1746,7 @@
             "key": "golden coin | silver bawa coatings",
             "samples": [
               {
+                "match_note": "",
                 "brand_status": "named",
                 "label_raw": "Not mentioned",
                 "label_status": "Label data unavailable",
@@ -1782,6 +1807,7 @@
             "key": "kamolite | kamdhenu",
             "samples": [
               {
+                "match_note": "",
                 "brand_status": "named",
                 "label_raw": "Lead content does not exceed 90 ppm",
                 "label_status": "Claim reported",
@@ -1836,6 +1862,7 @@
                 "duplicate_of": ""
               },
               {
+                "match_note": "",
                 "brand_status": "named",
                 "label_raw": "Lead content does not exceed 90 ppm",
                 "label_status": "Claim reported",
@@ -1896,6 +1923,7 @@
             "key": "modi | modiimpex panchawala jaipur",
             "samples": [
               {
+                "match_note": "",
                 "brand_status": "named",
                 "label_raw": "Not mentioned",
                 "label_status": "Label data unavailable",
@@ -1956,6 +1984,7 @@
             "key": "new reliance | navjyoti paints industries",
             "samples": [
               {
+                "match_note": "",
                 "brand_status": "named",
                 "label_raw": "Not mentioned",
                 "label_status": "Label data unavailable",
@@ -2016,6 +2045,7 @@
             "key": "nixon | universal coating",
             "samples": [
               {
+                "match_note": "",
                 "brand_status": "named",
                 "label_raw": "Not mentioned",
                 "label_status": "Label data unavailable",
@@ -2076,6 +2106,7 @@
             "key": "parachute | venus paints",
             "samples": [
               {
+                "match_note": "",
                 "brand_status": "named",
                 "label_raw": "Not mentioned",
                 "label_status": "Label data unavailable",
@@ -2136,6 +2167,7 @@
             "key": "port city | agsar paints p",
             "samples": [
               {
+                "match_note": "",
                 "brand_status": "named",
                 "label_raw": "Lead content does not exceed 90 ppm",
                 "label_status": "Claim reported",
@@ -2196,6 +2228,7 @@
             "key": "spark | kumar paints india pvt lts",
             "samples": [
               {
+                "match_note": "",
                 "brand_status": "named",
                 "label_raw": "Not mentioned",
                 "label_status": "Label data unavailable",
@@ -2256,6 +2289,7 @@
             "key": "sunlight | united paints and chemicals industries",
             "samples": [
               {
+                "match_note": "",
                 "brand_status": "named",
                 "label_raw": "Not mentioned",
                 "label_status": "Label data unavailable",
@@ -2316,6 +2350,7 @@
             "key": "usha super synthetic enamel | usha paints",
             "samples": [
               {
+                "match_note": "",
                 "brand_status": "named",
                 "label_raw": "Not mentioned",
                 "label_status": "Label data unavailable",
@@ -2376,6 +2411,7 @@
             "key": "venlac super synthetic enamel | pee veekay industries sf 159 5a 5b",
             "samples": [
               {
+                "match_note": "",
                 "brand_status": "named",
                 "label_raw": "Not mentioned",
                 "label_status": "Label data unavailable",
@@ -2436,6 +2472,7 @@
             "key": "venlac super synthetic enamel | pee veekayindustries sf 159 5a 5b",
             "samples": [
               {
+                "match_note": "",
                 "brand_status": "named",
                 "label_raw": "Not mentioned",
                 "label_status": "Label data unavailable",
@@ -2519,6 +2556,7 @@
             "key": "angel | unverified | india-2025",
             "samples": [
               {
+                "match_note": "",
                 "brand_status": "named",
                 "label_raw": "No",
                 "label_status": "No lead claim recorded by study",
@@ -2573,6 +2611,7 @@
                 "duplicate_of": ""
               },
               {
+                "match_note": "",
                 "brand_status": "named",
                 "label_raw": "No",
                 "label_status": "No lead claim recorded by study",
@@ -2633,6 +2672,7 @@
             "key": "apnalike | star chemical",
             "samples": [
               {
+                "match_note": "",
                 "brand_status": "named",
                 "label_raw": "No",
                 "label_status": "No lead claim recorded by study",
@@ -2693,6 +2733,7 @@
             "key": "bcc paints | carlo paints and chemicals",
             "samples": [
               {
+                "match_note": "",
                 "brand_status": "named",
                 "label_raw": "No",
                 "label_status": "No lead claim recorded by study",
@@ -2747,6 +2788,7 @@
                 "duplicate_of": ""
               },
               {
+                "match_note": "",
                 "brand_status": "named",
                 "label_raw": "No",
                 "label_status": "No lead claim recorded by study",
@@ -2807,6 +2849,7 @@
             "key": "bugle | unverified | india-2025",
             "samples": [
               {
+                "match_note": "",
                 "brand_status": "named",
                 "label_raw": "No",
                 "label_status": "No lead claim recorded by study",
@@ -2867,6 +2910,7 @@
             "key": "classic | unverified | india-2025",
             "samples": [
               {
+                "match_note": "possible match — not confirmed",
                 "brand_status": "named",
                 "label_raw": "No",
                 "label_status": "No lead claim recorded by study",
@@ -2927,6 +2971,7 @@
             "key": "cosmo | jaina paints and chemicals industries",
             "samples": [
               {
+                "match_note": "",
                 "brand_status": "named",
                 "label_raw": "No",
                 "label_status": "No lead claim recorded by study",
@@ -2987,6 +3032,7 @@
             "key": "cosmolac | unverified | india-2025",
             "samples": [
               {
+                "match_note": "",
                 "brand_status": "named",
                 "label_raw": "No",
                 "label_status": "No lead claim recorded by study",
@@ -3047,6 +3093,7 @@
             "key": "delxo | unverified | india-2025",
             "samples": [
               {
+                "match_note": "",
                 "brand_status": "named",
                 "label_raw": "no",
                 "label_status": "No lead claim recorded by study",
@@ -3107,6 +3154,7 @@
             "key": "dutchstag | unverified | india-2025",
             "samples": [
               {
+                "match_note": "",
                 "brand_status": "named",
                 "label_raw": "No",
                 "label_status": "No lead claim recorded by study",
@@ -3161,6 +3209,7 @@
                 "duplicate_of": ""
               },
               {
+                "match_note": "",
                 "brand_status": "named",
                 "label_raw": "No",
                 "label_status": "No lead claim recorded by study",
@@ -3221,6 +3270,7 @@
             "key": "falguni | unverified | india-2025",
             "samples": [
               {
+                "match_note": "",
                 "brand_status": "named",
                 "label_raw": "No",
                 "label_status": "No lead claim recorded by study",
@@ -3275,6 +3325,7 @@
                 "duplicate_of": ""
               },
               {
+                "match_note": "",
                 "brand_status": "named",
                 "label_raw": "No",
                 "label_status": "No lead claim recorded by study",
@@ -3335,6 +3386,7 @@
             "key": "fine lac | mercury agency",
             "samples": [
               {
+                "match_note": "",
                 "brand_status": "named",
                 "label_raw": "No",
                 "label_status": "No lead claim recorded by study",
@@ -3395,6 +3447,7 @@
             "key": "glaxci | glaxci paints",
             "samples": [
               {
+                "match_note": "",
                 "brand_status": "named",
                 "label_raw": "No",
                 "label_status": "No lead claim recorded by study",
@@ -3455,6 +3508,7 @@
             "key": "hi fy | unverified | india-2025",
             "samples": [
               {
+                "match_note": "",
                 "brand_status": "named",
                 "label_raw": "No",
                 "label_status": "No lead claim recorded by study",
@@ -3509,6 +3563,7 @@
                 "duplicate_of": ""
               },
               {
+                "match_note": "",
                 "brand_status": "named",
                 "label_raw": "No",
                 "label_status": "No lead claim recorded by study",
@@ -3569,6 +3624,7 @@
             "key": "johnson | unverified | india-2025",
             "samples": [
               {
+                "match_note": "possible match — not confirmed",
                 "brand_status": "named",
                 "label_raw": "No",
                 "label_status": "No lead claim recorded by study",
@@ -3629,6 +3685,7 @@
             "key": "jumbo | unverified | india-2025",
             "samples": [
               {
+                "match_note": "",
                 "brand_status": "named",
                 "label_raw": "No",
                 "label_status": "No lead claim recorded by study",
@@ -3683,6 +3740,7 @@
                 "duplicate_of": ""
               },
               {
+                "match_note": "",
                 "brand_status": "named",
                 "label_raw": "No",
                 "label_status": "No lead claim recorded by study",
@@ -3743,6 +3801,7 @@
             "key": "lion | unverified | india-2025",
             "samples": [
               {
+                "match_note": "possible match — not confirmed",
                 "brand_status": "named",
                 "label_raw": "No",
                 "label_status": "No lead claim recorded by study",
@@ -3803,6 +3862,7 @@
             "key": "maxben | unverified | india-2025",
             "samples": [
               {
+                "match_note": "",
                 "brand_status": "named",
                 "label_raw": "no",
                 "label_status": "No lead claim recorded by study",
@@ -3863,6 +3923,7 @@
             "key": "national | unverified | india-2025",
             "samples": [
               {
+                "match_note": "possible match — not confirmed",
                 "brand_status": "named",
                 "label_raw": "No",
                 "label_status": "No lead claim recorded by study",
@@ -3917,6 +3978,7 @@
                 "duplicate_of": ""
               },
               {
+                "match_note": "possible match — not confirmed",
                 "brand_status": "named",
                 "label_raw": "No",
                 "label_status": "No lead claim recorded by study",
@@ -3977,6 +4039,7 @@
             "key": "new prime | unverified | india-2025",
             "samples": [
               {
+                "match_note": "",
                 "brand_status": "named",
                 "label_raw": "No",
                 "label_status": "No lead claim recorded by study",
@@ -4037,6 +4100,7 @@
             "key": "opel paints | opel paints",
             "samples": [
               {
+                "match_note": "",
                 "brand_status": "named",
                 "label_raw": "No",
                 "label_status": "No lead claim recorded by study",
@@ -4097,6 +4161,7 @@
             "key": "pan | rounak paint works",
             "samples": [
               {
+                "match_note": "",
                 "brand_status": "named",
                 "label_raw": "No",
                 "label_status": "No lead claim recorded by study",
@@ -4157,6 +4222,7 @@
             "key": "parachute | unverified | india-2025",
             "samples": [
               {
+                "match_note": "possible match — not confirmed",
                 "brand_status": "named",
                 "label_raw": "No",
                 "label_status": "No lead claim recorded by study",
@@ -4217,6 +4283,7 @@
             "key": "pionolac | unverified | india-2025",
             "samples": [
               {
+                "match_note": "",
                 "brand_status": "named",
                 "label_raw": "no",
                 "label_status": "No lead claim recorded by study",
@@ -4271,6 +4338,7 @@
                 "duplicate_of": ""
               },
               {
+                "match_note": "",
                 "brand_status": "named",
                 "label_raw": "No",
                 "label_status": "No lead claim recorded by study",
@@ -4331,6 +4399,7 @@
             "key": "primco | unverified | india-2025",
             "samples": [
               {
+                "match_note": "",
                 "brand_status": "named",
                 "label_raw": "No",
                 "label_status": "No lead claim recorded by study",
@@ -4391,6 +4460,7 @@
             "key": "quality | unverified | india-2025",
             "samples": [
               {
+                "match_note": "",
                 "brand_status": "named",
                 "label_raw": "No",
                 "label_status": "No lead claim recorded by study",
@@ -4451,6 +4521,7 @@
             "key": "rayband s | unverified | india-2025",
             "samples": [
               {
+                "match_note": "",
                 "brand_status": "named",
                 "label_raw": "No",
                 "label_status": "No lead claim recorded by study",
@@ -4511,6 +4582,7 @@
             "key": "reliable coats | unverified | india-2025",
             "samples": [
               {
+                "match_note": "",
                 "brand_status": "named",
                 "label_raw": "No",
                 "label_status": "No lead claim recorded by study",
@@ -4571,6 +4643,7 @@
             "key": "roslac | unverified | india-2025",
             "samples": [
               {
+                "match_note": "",
                 "brand_status": "named",
                 "label_raw": "No",
                 "label_status": "No lead claim recorded by study",
@@ -4625,6 +4698,7 @@
                 "duplicate_of": ""
               },
               {
+                "match_note": "",
                 "brand_status": "named",
                 "label_raw": "No",
                 "label_status": "No lead claim recorded by study",
@@ -4685,6 +4759,7 @@
             "key": "spark | kumar paints india",
             "samples": [
               {
+                "match_note": "",
                 "brand_status": "named",
                 "label_raw": "No",
                 "label_status": "No lead claim recorded by study",
@@ -4745,6 +4820,7 @@
             "key": "sun gold | vasco paints and chemicals",
             "samples": [
               {
+                "match_note": "",
                 "brand_status": "named",
                 "label_raw": "Yes. “lead free paints”",
                 "label_status": "Claim reported",
@@ -4799,6 +4875,7 @@
                 "duplicate_of": ""
               },
               {
+                "match_note": "",
                 "brand_status": "named",
                 "label_raw": "Yes. “lead free paints”",
                 "label_status": "Claim reported",
@@ -4859,6 +4936,7 @@
             "key": "vencoat | unverified | india-2025",
             "samples": [
               {
+                "match_note": "",
                 "brand_status": "named",
                 "label_raw": "No",
                 "label_status": "No lead claim recorded by study",
@@ -4919,6 +4997,7 @@
             "key": "york | unverified | india-2025",
             "samples": [
               {
+                "match_note": "possible match — not confirmed",
                 "brand_status": "named",
                 "label_raw": "no",
                 "label_status": "No lead claim recorded by study",
@@ -4973,6 +5052,7 @@
                 "duplicate_of": ""
               },
               {
+                "match_note": "possible match — not confirmed",
                 "brand_status": "named",
                 "label_raw": "No",
                 "label_status": "No lead claim recorded by study",
@@ -5117,6 +5197,7 @@
             "key": "always | jasmine paints",
             "samples": [
               {
+                "match_note": "",
                 "brand_status": "named",
                 "label_raw": "",
                 "label_status": "Label data unavailable",
@@ -5177,6 +5258,7 @@
             "key": "apcolac | ashoka paint and chemical industries",
             "samples": [
               {
+                "match_note": "",
                 "brand_status": "named",
                 "label_raw": "",
                 "label_status": "Label data unavailable",
@@ -5237,6 +5319,7 @@
             "key": "apollo gp | apollo paints",
             "samples": [
               {
+                "match_note": "",
                 "brand_status": "named",
                 "label_raw": "Lead-free: Yes",
                 "label_status": "Claim reported",
@@ -5297,6 +5380,7 @@
             "key": "b eden | biraj paints",
             "samples": [
               {
+                "match_note": "",
                 "brand_status": "named",
                 "label_raw": "",
                 "label_status": "Label data unavailable",
@@ -5357,6 +5441,7 @@
             "key": "baba | baba paints",
             "samples": [
               {
+                "match_note": "",
                 "brand_status": "named",
                 "label_raw": "",
                 "label_status": "Label data unavailable",
@@ -5417,6 +5502,7 @@
             "key": "brolac | berger jenson and nicholson nepal",
             "samples": [
               {
+                "match_note": "",
                 "brand_status": "named",
                 "label_raw": "",
                 "label_status": "Label data unavailable",
@@ -5477,6 +5563,7 @@
             "key": "canvas | ashirbad paints",
             "samples": [
               {
+                "match_note": "",
                 "brand_status": "named",
                 "label_raw": "",
                 "label_status": "Label data unavailable",
@@ -5537,6 +5624,7 @@
             "key": "cheery | american paints",
             "samples": [
               {
+                "match_note": "",
                 "brand_status": "named",
                 "label_raw": "",
                 "label_status": "Label data unavailable",
@@ -5597,6 +5685,7 @@
             "key": "dalmia | dalmia paints and chemicals industries",
             "samples": [
               {
+                "match_note": "",
                 "brand_status": "named",
                 "label_raw": "",
                 "label_status": "Label data unavailable",
@@ -5657,6 +5746,7 @@
             "key": "danfe | pashupati paints",
             "samples": [
               {
+                "match_note": "",
                 "brand_status": "named",
                 "label_raw": "",
                 "label_status": "Label data unavailable",
@@ -5717,6 +5807,7 @@
             "key": "jureli | everest color",
             "samples": [
               {
+                "match_note": "",
                 "brand_status": "named",
                 "label_raw": "Lead-free: Yes",
                 "label_status": "Claim reported",
@@ -5777,6 +5868,7 @@
             "key": "mayur | aratee paints udhyog",
             "samples": [
               {
+                "match_note": "",
                 "brand_status": "named",
                 "label_raw": "",
                 "label_status": "Label data unavailable",
@@ -5831,6 +5923,7 @@
                 "duplicate_of": ""
               },
               {
+                "match_note": "",
                 "brand_status": "named",
                 "label_raw": "",
                 "label_status": "Label data unavailable",
@@ -5891,6 +5984,7 @@
             "key": "quitelite | jasmine paints",
             "samples": [
               {
+                "match_note": "",
                 "brand_status": "named",
                 "label_raw": "",
                 "label_status": "Label data unavailable",
@@ -5951,6 +6045,7 @@
             "key": "rainbow | jenish paints and chemicals",
             "samples": [
               {
+                "match_note": "",
                 "brand_status": "named",
                 "label_raw": "",
                 "label_status": "Label data unavailable",
@@ -6011,6 +6106,7 @@
             "key": "renew | tara paints and chemical industry",
             "samples": [
               {
+                "match_note": "",
                 "brand_status": "named",
                 "label_raw": "Lead-free: Yes",
                 "label_status": "Claim reported",
@@ -6065,6 +6161,7 @@
                 "duplicate_of": ""
               },
               {
+                "match_note": "",
                 "brand_status": "named",
                 "label_raw": "",
                 "label_status": "Label data unavailable",
@@ -6119,6 +6216,7 @@
                 "duplicate_of": ""
               },
               {
+                "match_note": "",
                 "brand_status": "named",
                 "label_raw": "Lead-free: yes",
                 "label_status": "Claim reported",
@@ -6179,6 +6277,7 @@
             "key": "ruby | tirupati paints",
             "samples": [
               {
+                "match_note": "",
                 "brand_status": "named",
                 "label_raw": "",
                 "label_status": "Label data unavailable",
@@ -6239,6 +6338,7 @@
             "key": "sarvottam | sarvottam paint industries",
             "samples": [
               {
+                "match_note": "",
                 "brand_status": "named",
                 "label_raw": "",
                 "label_status": "Label data unavailable",
@@ -6299,6 +6399,7 @@
             "key": "smart | manjari paints",
             "samples": [
               {
+                "match_note": "",
                 "brand_status": "named",
                 "label_raw": "",
                 "label_status": "Label data unavailable",
@@ -6353,6 +6454,7 @@
                 "duplicate_of": ""
               },
               {
+                "match_note": "",
                 "brand_status": "named",
                 "label_raw": "",
                 "label_status": "Label data unavailable",
@@ -6413,6 +6515,7 @@
             "key": "smart | manjiro paints",
             "samples": [
               {
+                "match_note": "",
                 "brand_status": "named",
                 "label_raw": "",
                 "label_status": "Label data unavailable",
@@ -6473,6 +6576,7 @@
             "key": "starlite | nepal paint industries",
             "samples": [
               {
+                "match_note": "",
                 "brand_status": "named",
                 "label_raw": "",
                 "label_status": "Label data unavailable",
@@ -6533,6 +6637,7 @@
             "key": "sunlight | himal home care",
             "samples": [
               {
+                "match_note": "",
                 "brand_status": "named",
                 "label_raw": "",
                 "label_status": "Label data unavailable",
@@ -6593,6 +6698,7 @@
             "key": "tara gold | tara paints and chemical industries",
             "samples": [
               {
+                "match_note": "",
                 "brand_status": "named",
                 "label_raw": "",
                 "label_status": "Label data unavailable",
@@ -6653,6 +6759,7 @@
             "key": "tata | tata paints and chemicals industries",
             "samples": [
               {
+                "match_note": "",
                 "brand_status": "named",
                 "label_raw": "Lead-free: 7 yr. Expiry",
                 "label_status": "Label data unavailable",
@@ -6713,6 +6820,7 @@
             "key": "timex | jain paints and chemicals",
             "samples": [
               {
+                "match_note": "",
                 "brand_status": "named",
                 "label_raw": "",
                 "label_status": "Label data unavailable",
@@ -6773,6 +6881,7 @@
             "key": "tractor | asian paints nepal",
             "samples": [
               {
+                "match_note": "",
                 "brand_status": "named",
                 "label_raw": "Lead-free: yes",
                 "label_status": "Claim reported",
@@ -6833,6 +6942,7 @@
             "key": "yeti | yeti paints nepal",
             "samples": [
               {
+                "match_note": "",
                 "brand_status": "named",
                 "label_raw": "",
                 "label_status": "Label data unavailable",
@@ -6933,6 +7043,7 @@
             "key": "rigid | unverified | philippines-2023",
             "samples": [
               {
+                "match_note": "",
                 "brand_status": "named",
                 "label_raw": "No",
                 "label_status": "No lead claim recorded by study",
@@ -6993,6 +7104,7 @@
             "key": "unitek paint | unverified | philippines-2023",
             "samples": [
               {
+                "match_note": "",
                 "brand_status": "named",
                 "label_raw": "No",
                 "label_status": "No lead claim recorded by study",

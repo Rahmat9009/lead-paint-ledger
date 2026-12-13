@@ -97,7 +97,9 @@ def display_brand(s):
 def dated(s):
     if s["verified_test_year"]:
         return f'Tested {s["verified_test_year"]} · Report {s["study_year"]}'
-    return f'Study {s["study_year"]} · Test year unconfirmed'
+    if s["report_id"] == "india-cse-2009":
+        return f'Collection cohort {s["test_year"]} · Study {s["study_year"]} · Test year unconfirmed'
+    return f'Study {s["study_year"]} · Test year unconfirmed' 
 
 
 def law_link(s):
@@ -125,9 +127,10 @@ def extra_evidence(s):
     parts = []
     if s["law_source_url"]:
         parts.append(law_link(s))
-    if s["manufacture_raw"] or s["batch_raw"]:
-        parts.append(f'Manufacture date · {esc(s["manufacture_raw"] or "Unreported")}<br>'
-                     f'Batch · {esc(s["batch_raw"] or "Unreported")}')
+    if s["manufacture_raw"].lower() not in {"", "no", "n/a", "-", "na"}:
+        parts.append("Manufacture date · " + esc(s["manufacture_raw"]))
+    if s["batch_raw"]:
+        parts.append("Batch · " + esc(s["batch_raw"]))
     if s["report_id"] == "bangladesh-2025":
         parts.append("The ledger assigns a row number because the report gives no sample IDs. "
                      "Purchase date and coverage of these categories are unconfirmed.")
@@ -200,7 +203,7 @@ def sample_table(samples, outcome_heading="Lead at purchase", *, search=False, b
                 ("brand", "brand_raw"), ("manufacturer", "manufacturer_raw"), ("country", "country"),
                 ("year", "study_year"), ("duplicate", "lab_duplicate"), ("kind", "paint_type"),
                 ("colour", "colour"), ("id", "sample_id"), ("named", "brand_status"),
-                ("date", "test_year"),
+                ("date", "test_year"), ("basis", "year_basis"),
             ))
         dup_note = ""
         if s.get("lab_duplicate") == "true":
@@ -221,9 +224,9 @@ def sample_table(samples, outcome_heading="Lead at purchase", *, search=False, b
         body.append(f"""<tr{data}>
 <td><strong>{label}</strong>
 <span class="sub">{esc(s["manufacturer_raw"])}</span>
-{f'<span class="sub">{esc(s["match_status"])}</span>' if s["match_status"].startswith("possible match") else ""}</td>
+{f'<span class="sub">{esc(s["match_note"])}</span>' if s["match_note"] else ""}</td>
 <td>{esc(s["sample_id"])} · {esc(s["colour"] or "colour unreported")}<span class="sub">{esc(s["paint_type"])}</span>{type_note}{dup_note}</td>
-<td>{esc(place)}<span class="sub">{dated(s)}<br>Purchase · {esc(s["purchase_period"])}</span>{date_note_html}</td>
+<td>{esc(place)}<span class="sub">{dated(s)}<br>{esc("Purchase · " + s["purchase_period"] if s["purchase_start"] or s["purchase_end"] else s["purchase_period"])}</span>{date_note_html}</td>
 <td>{esc(s["ngo"])}<span class="sub">Lab: {esc(s["lab"] or "unreported")}</span></td>
 <td class="numeric">{esc(measured)}<span class="sub">{esc(status)}</span></td>
 <td>{claim}</td>
@@ -389,6 +392,7 @@ def home(timelines, validation, sources, matches, samples):
 <div class="section-heading"><h2 id="validation-title">Validation</h2>
 <p>Compare extracted sample counts, shares strictly above 90 ppm, 600 ppm, and 10,000 ppm, and maximums with the published reports and IPEN’s October 2024 country-studies database (which lists one latest study per country).</p></div>
 {audit}
+<p>{link("Validation CSV", "validation.csv")} · {link("Validation JSON", "validation.json")} · {link("Separate XRF screenings", "screening.html")}</p>
 <p class="sub">{link("See the source pages and discrepancies", "https://github.com/Rahmat9009/lead-paint-ledger/blob/main/VERIFY.md")}</p>
 </section>
 <section class="wrap section" id="methods" aria-labelledby="methods-title">
@@ -415,6 +419,7 @@ def main():
         copyfile(DATA / (name + ".csv"), DOCS / (name + ".csv"))
         if name != "laws":
             export_json(name, read_csv(DATA / (name + ".csv")))
+    build_screening()
     build_laws_json()
     build_search(samples)
     build_label_vs_lab(samples)
@@ -423,6 +428,28 @@ def main():
 
 def export_json(name, rows):
     (DOCS / (name + ".json")).write_text(json.dumps(rows, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+
+
+def build_screening():
+    records = read_csv(DATA / "screening.csv")
+    copyfile(DATA / "screening.csv", DOCS / "screening.csv")
+    export_json("screening", records)
+    rows = []
+    for r in records:
+        rows.append(f"""<tr><td>{esc(r["area"])} · {esc(r["city"])}</td>
+<td>{esc(r["description"])}<span class="sub">{esc(r["item_id"])}</span></td>
+<td>{ppm(r["highest_xrf_ppm"])}<span class="sub">{r["measurements"]} reading(s) · individual values {r["individual_readings"]}</span></td>
+<td>{link("Data row " + r["source_row"], r["source_url"])}</td></tr>""")
+    content = f"""<section class="wrap section">
+<p>{link("← Search laboratory samples", "search.html")}</p>
+<div class="section-heading"><h1 class="page-title">XRF screening</h1>
+<p>{len(rows)} items in Pure Earth’s Paints category, September 2022–May 2023. Search the original descriptions, item IDs or locations. Product identities have not been inferred.</p></div>
+<p class="notice">Highest X-ray fluorescence (XRF) reading per item. A reported zero cannot establish absence of lead. These screening results are separate from lab samples, legal comparisons and product histories.</p>
+<p>{link("Screening CSV", "screening.csv")} · {link("Screening JSON", "screening.json")}</p>
+<p class="sub">Filtered extract from {link("Rapid Market Screening dataset", records[0]["source_url"])} by Emily Nash, Aelita Sarysyan and Stephan Bose-O’Reilly, Pure Earth (2024), {link("CC BY 4.0", "https://creativecommons.org/licenses/by/4.0/")}. Open the workbook’s Data sheet at the cited row.</p>
+{table(("Market", "Workbook description and item ID", "Highest XRF", "Source"), rows)}
+</section>"""
+    (DOCS / "screening.html").write_text(document("XRF screening | Lead Paint Ledger", content), encoding="utf-8")
 
 
 def build_laws_json():
@@ -510,7 +537,7 @@ def build_search(samples):
 <form id="filters" class="filters" role="search">
 <label>Country of purchase<select id="country" name="country">{countries}</select></label>
 <label>Brand<input id="brand" name="brand" type="search"></label>
-<label>Paint type<select id="kind" name="kind">{options(sorted({s["paint_type"] for s in samples}), "All types")}</select></label>
+<label>Paint type<select id="kind" name="kind">{options(sorted({" ".join(s["paint_type"].split()) for s in samples}), "All types")}</select></label>
 <label>Colour<input id="colour" name="colour" type="search" list="shades"></label>
 <datalist id="shades">{options(sorted({s["colour"] for s in samples if s["colour"]}), "")}</datalist>
 <label class="check"><input id="named" name="named" type="checkbox"> Named brands only</label>
@@ -520,9 +547,10 @@ def build_search(samples):
 <label>Sample ID<input id="sample" name="sample" type="search"></label></details>
 <button type="reset">Clear filters</button>
 </form>
+<p class="sub">Separate data · {link("Search Pure Earth XRF screenings", "screening.html")} · {link("Laws CSV", "laws.csv")} · {link("Laws JSON", "laws.json")}</p>
 <div class="results-bar"><p id="result-count" aria-live="polite">{count_label}</p>
 <div><a href="samples.csv" download>Download CSV</a> <a href="samples.json" download>Download JSON</a></div></div>
-<p id="latest" hidden></p>
+<div id="latest" hidden></div>
 {sample_table(samples, search=True)}
 <div class="pager" id="pager" hidden><button type="button" id="previous">Previous</button><button type="button" id="next">Next</button></div>
 <noscript><p>Enable JavaScript to filter the table. All rows and downloads are available above.</p></noscript>

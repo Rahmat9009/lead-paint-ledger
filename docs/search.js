@@ -10,7 +10,7 @@ const fields = ["brand", "manufacturer", "country", "year", "kind", "colour", "s
 const pageSize = 50;
 let page = 0;
 
-const fold = (text) => text.trim().normalize("NFKC").toLocaleLowerCase("en");
+const fold = (text) => text.trim().replace(/\s+/g, " ").normalize("NFKC").toLocaleLowerCase("en");
 const params = new URLSearchParams(location.search);
 for (const name of fields) {
   const field = form.elements.namedItem(name);
@@ -50,10 +50,13 @@ function update() {
   if (!latest.hidden) {
     const top = matches[0];
     const n = matches.filter(r => r.dataset.date === top.dataset.date && r.dataset.duplicate !== "true").length;
-    latest.append("Latest matching year · " + top.dataset.date + " · " + n + " physical sample(s). ");
+    const basis = matches.filter(r=>r.dataset.date === top.dataset.date).every(r=>r.dataset.basis === "test")
+      ? "test" : "study or test";
+    latest.append("Latest matching " + basis + " year · " + top.dataset.date + " · " + n +
+      (n === 1 ? " physical sample. " : " physical samples. "));
     if (matches.length > n) latest.append("Earlier entries and repeats follow. ");
     const evidence = top.querySelector("details");
-    if (evidence && evidence.querySelector("summary").textContent.includes("history")) {
+    if (brand && evidence && evidence.querySelector("summary").textContent.includes("history")) {
       latest.append(evidence.cloneNode(true));
     }
   }

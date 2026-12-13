@@ -202,7 +202,8 @@ const fs = require("fs");
 const vm = require("vm");
 const code = fs.readFileSync("docs/search.js", "utf8");
 const makeField = () => ({ value: "" });
-const fields = { brand: makeField(), manufacturer: makeField(), country: makeField(), year: makeField() };
+const fields = Object.fromEntries(["brand","manufacturer","country","year","colour","kind","sample"]
+    .map(k => [k, makeField()]));
 const listeners = {};
 const form = {
   elements: { namedItem: (name) => fields[name] },
@@ -218,15 +219,19 @@ const rows = [
   { dataset: { brand: "Beta", manufacturer: "BCo", country: "Nepal", year: "2021", duplicate: "false" }, hidden: false },
 ];
 const count = { textContent: "" };
+const named = { checked: false };
+const latest = { replaceChildren() {} };
+for (const row of rows) Object.assign(row.dataset, {colour:"red", kind:"enamel", id:"sample"});
 const pager = { hidden: true };
 const previous = { disabled: true, addEventListener() {} };
 const next = { disabled: true, addEventListener() {} };
 const ctx = {
   document: {
-    getElementById: (id) => ({ filters: form, "result-count": count, pager, previous, next })[id],
+    getElementById: (id) => ({ filters: form, "result-count": count, pager, previous, next, named, latest })[id],
     querySelectorAll: () => rows,
   },
-  location: { search: "" },
+  location: { search: "", pathname: "/search.html" },
+  history: { replaceState() {} },
   URLSearchParams,
   setTimeout,
   queueMicrotask,
@@ -236,7 +241,7 @@ if (rows.filter((r) => !r.hidden).length !== 2) throw new Error("Initial rows no
 fields.brand.value = "zzzz-no-match";
 for (const fn of listeners.input || []) fn();
 if (rows.filter((r) => !r.hidden).length !== 0) throw new Error("Zero-match query did not hide rows");
-if (count.textContent !== "No samples match these filters.") throw new Error("Unexpected count: " + count.textContent);
+if (count.textContent !== "No matching test found.") throw new Error("Unexpected count: " + count.textContent);
 form.reset();
 setTimeout(() => {
   if (rows.filter((r) => !r.hidden).length !== 2) {

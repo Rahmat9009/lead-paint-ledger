@@ -56,11 +56,11 @@
         const details = group.closest("details.match");
         if (details) details.hidden = group.hidden;
       });
-      output.textContent = count ? count + " results" : "No results. Try another name or country.";
+      output.textContent = count ? count + " results" : "No matching test found.";
     };
   }
   if (!$("#explore")) {
-    if (/label-vs-lab|retest-radar/.test(location.pathname)) {
+    if (/label-vs-lab|retest-radar|screening/.test(location.pathname)) {
       filterText($(".scroll-table"), all("tbody tr"), "Filter records");
     }
     return;

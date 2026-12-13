@@ -14,7 +14,7 @@ SAMPLE_FIELDS = (
     "censor_limit_ppm label_claim label_source_url test_year manufacture_raw manufacture_date date_note limit_in_force_ppm report_stated_limit_ppm above_limit above_90 above_600 above_10000 "
     "source_page extraction_method source_url law_status match_status lab_duplicate duplicate_of "
     "brand_status label_raw label_status claim_verdict verified_test_year year_basis batch_raw coverage "
-    "law_name law_source_url law_effective_date"
+    "law_name law_source_url law_effective_date match_note"
 ).split()
 
 
@@ -267,13 +267,14 @@ def normalize():
                     paint_type_raw = "anti-corrosive (Kenya PDF p. 20)"
                 elif sample_code in {"KEN-37", "KEN-38"}:
                     paint_type_raw = "one of KEN-37/KEN-38 is the Sadolin anti-corrosive paint (<60 ppm, Kenya PDF p. 20; table omits colour)"
-            verified = row["report_id"] in {"india-2025", "philippines-2023", "india-cse-2009"}
+            verified = row["report_id"] in {"india-2025", "philippines-2023"}
             coverage = {
                 "bangladesh-2025": "Only the 68 above 90 ppm were listed out of 161 tested. The other 93 are aggregate only.",
                 "philippines-2022-spray": "Only 85 lab confirmations above 90 ppm are listed from 100 XRF screenings.",
                 "indonesia-2021": "Table 10 covers 101 solvent-based samples out of 120 paints tested.",
             }.get(row["report_id"], "")
             samples.append({
+                "match_note": "",
                 "brand_status": "named" if label else ("anonymized" if brand else "undisclosed"),
                 "label_raw": clean(row["label_claim"]),
                 "label_status": label_status(clean(row["label_claim"]), claim),
@@ -309,6 +310,8 @@ def normalize():
                 "lab_duplicate": lab_duplicate, "duplicate_of": duplicate_of,
             })
     by_label = defaultdict(set)
+    original = defaultdict(set)
+    additions = {"bangladesh-2025", "indonesia-2021"}
     for sample in samples:
         label = sample["brand_key"]
         if not label:
@@ -319,12 +322,17 @@ def normalize():
         else:
             sample["brand_key"] = f"{label} | unverified | {sample['report_id']}"
         by_label[label].add(sample["brand_key"])
+        if sample["report_id"] not in additions:
+            original[label].add(sample["brand_key"])
     for sample in samples:
         if not sample["brand_key"]:
             continue
         label = sample["brand_key"].partition(" | ")[0]
         maker = sample["manufacturer_key"]
-        has_other = len(by_label[label]) > 1
+        # Retain the earlier review status. New overlaps are a separate, additive caution.
+        has_other = len(by_label[label] if sample["report_id"] in additions else original[label]) > 1
+        if len(by_label[label]) > 1 and not maker:
+            sample["match_note"] = "possible match — not confirmed"
         if maker:
             sample["match_status"] = "name and manufacturer"
         elif has_other:

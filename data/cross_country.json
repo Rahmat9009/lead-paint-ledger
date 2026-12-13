@@ -10,12 +10,13 @@
     "match_status": "Manufacturer identified in every sample",
     "samples": [
       {
+        "match_note": "",
         "brand_status": "named",
         "label_raw": "",
         "label_status": "Label data unavailable",
         "claim_verdict": "",
-        "verified_test_year": "2008",
-        "year_basis": "test",
+        "verified_test_year": "",
+        "year_basis": "study",
         "batch_raw": "",
         "coverage": "",
         "law_name": "Regulation of Lead Contents in Household and Decorative Paints Rules, 2016",
@@ -64,12 +65,13 @@
         "duplicate_of": ""
       },
       {
+        "match_note": "",
         "brand_status": "named",
         "label_raw": "",
         "label_status": "Label data unavailable",
         "claim_verdict": "",
-        "verified_test_year": "2009",
-        "year_basis": "test",
+        "verified_test_year": "",
+        "year_basis": "study",
         "batch_raw": "",
         "coverage": "",
         "law_name": "Regulation of Lead Contents in Household and Decorative Paints Rules, 2016",
@@ -118,6 +120,7 @@
         "duplicate_of": ""
       },
       {
+        "match_note": "",
         "brand_status": "named",
         "label_raw": "",
         "label_status": "Label data unavailable",
@@ -172,6 +175,7 @@
         "duplicate_of": ""
       },
       {
+        "match_note": "",
         "brand_status": "named",
         "label_raw": "",
         "label_status": "Label data unavailable",
@@ -238,6 +242,7 @@
     "match_status": "Possible match — not confirmed (separate country/report pages)",
     "samples": [
       {
+        "match_note": "possible match — not confirmed",
         "brand_status": "named",
         "label_raw": "No",
         "label_status": "No lead claim recorded by study",
@@ -292,6 +297,7 @@
         "duplicate_of": ""
       },
       {
+        "match_note": "possible match — not confirmed",
         "brand_status": "named",
         "label_raw": "No",
         "label_status": "No lead claim recorded by study",
@@ -346,6 +352,7 @@
         "duplicate_of": ""
       },
       {
+        "match_note": "",
         "brand_status": "named",
         "label_raw": "",
         "label_status": "Label data unavailable",
@@ -412,6 +419,7 @@
     "match_status": "Possible match — not confirmed (separate country/report pages)",
     "samples": [
       {
+        "match_note": "possible match — not confirmed",
         "brand_status": "named",
         "label_raw": "No",
         "label_status": "No lead claim recorded by study",
@@ -466,6 +474,7 @@
         "duplicate_of": ""
       },
       {
+        "match_note": "",
         "brand_status": "named",
         "label_raw": "Not mentioned",
         "label_status": "Label data unavailable",
@@ -520,6 +529,7 @@
         "duplicate_of": ""
       },
       {
+        "match_note": "possible match — not confirmed",
         "brand_status": "named",
         "label_raw": "No",
         "label_status": "No lead claim recorded by study",
@@ -574,6 +584,7 @@
         "duplicate_of": ""
       },
       {
+        "match_note": "possible match — not confirmed",
         "brand_status": "named",
         "label_raw": "No",
         "label_status": "No lead claim recorded by study",
@@ -640,6 +651,7 @@
     "match_status": "Possible match — not confirmed (separate country/report pages)",
     "samples": [
       {
+        "match_note": "possible match — not confirmed",
         "brand_status": "named",
         "label_raw": "No",
         "label_status": "No lead claim recorded by study",
@@ -694,6 +706,7 @@
         "duplicate_of": ""
       },
       {
+        "match_note": "possible match — not confirmed",
         "brand_status": "named",
         "label_raw": "No",
         "label_status": "No lead claim recorded by study",
@@ -748,6 +761,7 @@
         "duplicate_of": ""
       },
       {
+        "match_note": "possible match — not confirmed",
         "brand_status": "named",
         "label_raw": "No",
         "label_status": "No lead claim recorded by study",
@@ -814,6 +828,7 @@
     "match_status": "Possible match — not confirmed (separate country/report pages)",
     "samples": [
       {
+        "match_note": "possible match — not confirmed",
         "brand_status": "named",
         "label_raw": "",
         "label_status": "Label data unavailable",
@@ -868,6 +883,7 @@
         "duplicate_of": ""
       },
       {
+        "match_note": "possible match — not confirmed",
         "brand_status": "named",
         "label_raw": "No",
         "label_status": "No lead claim recorded by study",
@@ -922,6 +938,7 @@
         "duplicate_of": ""
       },
       {
+        "match_note": "possible match — not confirmed",
         "brand_status": "named",
         "label_raw": "No",
         "label_status": "No lead claim recorded by study",
