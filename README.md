@@ -23,7 +23,7 @@ The Lead Paint Alliance sought laws in every country by 2020. By 31 December 202
 ## What already exists and how we differ
 
 - IPEN’s country-studies database and map summarize country studies. Our World in Data’s map tracks country-level binding controls. [IPEN study index](https://ipen-china.org/projects/eliminating-lead-paint/ipen-research) · [IPEN map](https://ipen-china.org/projects/eliminating-lead-paint/lead-levels-paint-around-world) · [Our World in Data](https://ourworldindata.org/lead-paint)
-- LEEP publishes individual paint results and often uses anonymous brand labels, including in Ghana and the DRC. [Ghana follow-up](https://leadelimination.org/update-on-lead-paint-in-ghana/) · [DRC sample appendix](https://leadelimination.org/wp-content/uploads/2026/03/Appendix-DRC-paint-study-results-analysis.pdf)
+- LEEP publishes individual paint results and often uses anonymous brand labels, including in Ghana and Peru. [Ghana follow-up](https://leadelimination.org/update-on-lead-paint-in-ghana/) · [Peru study appendix](https://leadelimination.org/news/paint-study-in-peru#appendix)
 - Detect Lead publishes an open, downloadable paint category with 599 measurements across house paint, art paint, automotive coatings and industrial paints. Its sources include Pure Earth market surveys and consumer product surveillance and recalls. Its paint table includes a brand field and original source links. Lead Paint Ledger focuses on repeat NGO paint studies with brand identities where disclosed, explicit purchase windows and the applicable historical legal limit. [Detect Lead paint database](https://detectlead.com/pages/lead-database-paint)
 
 ## How it works
@@ -37,6 +37,8 @@ Re-test radar shows the latest test year found for 196 country and brand records
 ## Validation results
 
 The ledger extracted 523 samples across 12 reports, including 10 with named sample-level tables. The report audit records differences, including the exact-90 boundary in the 2011 dataset and an unresolved result below a reporting limit in the Kenya study. IPEN’s October 2024 database returned HTTP 403, so its comparison is UNVERIFIED. [Validation CSV](data/validation.csv) · [Verification notes](VERIFY.md)
+
+Of the 11 original candidate reports, three PDFs were downloaded and fully checked for sample tables. Eight returned HTTP 403. The manifest identifies the table pages visible in indexed copies, when available, and flags incomplete ranges. [Candidate manifest](data/source_manifest.csv) · [Pending downloads](TODO_DOWNLOADS.md)
 
 ## Limits
 

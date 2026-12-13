@@ -12,4 +12,6 @@ Nepal’s 90 ppm limit took effect on 20 June 2015. In July–August 2021, CEPHE
 
 **1:30–1:50 · Across countries.** “Kansai Nerolac Paints had samples above 90 ppm in separate reports from India and Nepal. Open either set of rows to see the paint, date and source. The cross-country view uses a shared 90 ppm benchmark.”
 
-**1:50–2:15 · Validation and limits.** “We audit the counts and maximums against the reports. The South Asia report counted a sample at exactly 90 ppm as above 90. Our count keeps it at the threshold and preserves the original number. These were convenience samples from past studies, and companies may have reformulated.”
+**1:50–2:15 · Label vs Lab and Re-test radar.** “This Sun Gold label claimed ‘lead free paints’; one sample tested at 81,000 ppm in 2023. The claim and the result are on page 32 of the Toxics Link report. Re-test radar shows the latest public NGO test found in this ledger and whether a law came into force afterward.”
+
+**2:15–2:40 · Validation and limits.** “We audit the counts and maximums against the reports. The South Asia report counted a sample at exactly 90 ppm as above 90. Our count keeps it at the threshold and preserves the original number. These were convenience samples from past studies, and companies may have reformulated.”
