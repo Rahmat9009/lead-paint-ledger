@@ -46,7 +46,10 @@ async function checks(b) {
   await one(".hero select").selectOption("India");
   await one(".hero input").fill("Spark");
   await one(".hero button").click();
-  await one("#result-count").waitFor();
+  await p.waitForURL(url => url.pathname.endsWith("/search.html") && url.searchParams.get("brand") === "Spark",
+                     {waitUntil:"load"});
+  assert.equal(await one("#country").inputValue(),"India");
+  assert.equal(await one("#brand").inputValue(),"Spark");
   const visible = "tbody tr:not([hidden])";
   await has(visible, "Tested 2023");
   await one("#latest summary").click();
@@ -101,7 +104,7 @@ async function checks(b) {
   await one("#country").selectOption("Indonesia");
   await has(visible,"Kansai");
   await one(visible+" td:first-child a").first().click();
-  await one(".page-title").waitFor();
+  await p.waitForURL("**/brands/*.html",{waitUntil:"load"});
   await has("main","Indonesia");
   await go("search.html?country=Bangladesh&year=2025");
   await has("#result-count","68 matching samples");
@@ -125,6 +128,7 @@ async function checks(b) {
   await go("");
   await one(".menu").click();
   await one("nav a[href='search.html']").click();
+  await p.waitForURL("**/search.html",{waitUntil:"load"});
   await one("#brand").fill("Kangaroo");
   await one("#country").selectOption("Bangladesh");
   await has(visible,"190,000 ppm");

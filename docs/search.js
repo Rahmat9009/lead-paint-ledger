@@ -56,7 +56,8 @@ function update() {
       (n === 1 ? " physical sample. " : " physical samples. "));
     if (matches.length > n) latest.append("Earlier entries and repeats follow. ");
     const evidence = top.querySelector("details");
-    if (brand && evidence && evidence.querySelector("summary").textContent.includes("history")) {
+    if (brand && country && fold(top.dataset.brand).split(" (")[0] === brand &&
+        evidence && evidence.querySelector("summary").textContent.includes("history")) {
       latest.append(evidence.cloneNode(true));
     }
   }

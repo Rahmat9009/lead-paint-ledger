@@ -77,6 +77,8 @@ def extract(path):
                     != (record["item_id"], record["area"], record["city"], record["description"],
                         record["measurements"], record["highest_xrf_ppm"])):
                 raise ValueError(f"Second reading differs at row {n}")
+            # Strip trailing padding in wrapped Excel text only after checking exact cells.
+            record["description"] = "\n".join(line.rstrip() for line in record["description"].split("\n"))
             record["excel_raw"] = cells["W"]
             checked.add(n)
         if checked != set(rows):
