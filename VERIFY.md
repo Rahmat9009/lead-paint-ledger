@@ -16,3 +16,9 @@ All current extractions use the PDFs’ text layers. Opening pages and tables we
 | CSE India 2009 | Annexure II (p. 27) prints `0.00` for codes 004 and 008. Page 16 identifies both as non-detects. Both retain the printed value and have blank measurement and detection-bound fields. Metadata for codes 025 and 028 was read directly from the page 26 text where its PDF rulings merge the cells. |
 
 The [candidate manifest](data/source_manifest.csv) identifies blocked reports with visible indexed pages. Partial page evidence does not establish complete table ranges. [Pending downloads](TODO_DOWNLOADS.md) has the original URLs.
+
+## Label claims
+
+- Nepal 2021, pp. 42–46, records yes/no in a column specifically titled “Lead-free”. We retain an affirmative claim when the column says yes. NPL 50’s entry on p. 45 reads “7 yr. Expiry” and supplies no lead-free claim.
+- Nepal spray 2021, p. 22, says the four affirmative lead-related labels claimed no added lead. The four corresponding entries appear in Table 8 on p. 26.
+- India 2018, p. 23, identifies TL-23 and TL-25 as labeled below 90 ppm. The remaining generic “Yes” flags do not supply sample-specific wording. India 2025, pp. 23–24 and 32, dates the Sun Gold results to 2023 and prints the lead-free claims.

@@ -11,7 +11,7 @@ from pipeline.common import DATA, EXTRACTED, read_csv, write_csv
 SAMPLE_FIELDS = (
     "sample_id report_id country study_year purchase_period purchase_start purchase_end city ngo lab "
     "paint_type brand_raw brand_key manufacturer_raw manufacturer_key colour lead_ppm_raw lead_ppm censored "
-    "censor_limit_ppm label_claim manufacture_raw limit_in_force_ppm above_limit above_90 above_600 above_10000 "
+    "censor_limit_ppm label_claim label_source_url test_year manufacture_raw limit_in_force_ppm above_limit above_90 above_600 above_10000 "
     "source_page extraction_method source_url law_status match_status"
 ).split()
 
@@ -54,7 +54,7 @@ def exceeds(value, censor_limit, threshold):
 def exact_purchase_date(raw):
     for fmt in ("%d/%m/%Y", "%d-%m-%Y", "%Y-%m-%d"):
         try:
-            return datetime.strptime(raw.strip(), fmt).date()
+            return datetime.strptime(re.sub(r"\s+", "", raw), fmt).date()
         except ValueError:
             continue
     return None
@@ -69,6 +69,24 @@ def manufacture_floor(raw):
         except ValueError:
             continue
     return None
+
+
+def label_evidence(report, code, raw, sample_page, context_page):
+    """Use the wording reported for the individual sample when available."""
+    claim = clean(raw)
+    page = context_page if report == "india-cse-2009" else sample_page
+    if report == "nepal-2021":
+        claim = "lead-free" if claim.casefold() == "lead-free: yes" else ""
+    elif report == "nepal-spray-2021":
+        claim = "no added lead" if claim == "Lead-related label: Y" else ""
+        page = "22"
+    elif report == "india-2018" and code in {"TL-23", "TL-25"}:
+        claim, page = "below 90 ppm", "23"
+    elif quoted := re.search(r'["“]([^"”]+)["”]', claim):
+        claim = quoted.group(1)
+    elif claim.casefold() in {"yes", "no", "no.", "none", "n/a", "not mentioned", "ns mark"}:
+        claim = ""
+    return claim, page
 
 
 def normalize():
@@ -104,6 +122,14 @@ def normalize():
             if row["report_id"] == "india-cse-2009" and sample_code in {"004", "008"} and raw_value == "0.00":
                 measured = "ND"  # Page 16 clarifies that these two readings are non-detects.
             value, censored, bound = measurement(measured, study["censor_default_ppm"])
+            claim, claim_page = label_evidence(
+                row["report_id"], sample_code, row["label_claim"], row["source_page"], row["context_page"],
+            )
+            test_year = report["year"]
+            if row["report_id"] == "india-2025":
+                test_year = "2023"
+            elif row["report_id"] == "india-cse-2009" and row["purchase_raw"] != "May 2009":
+                test_year = "2008"
             samples.append({
                 "sample_id": row["report_id"] + ":" + sample_code,
                 "report_id": row["report_id"], "country": row["country"], "study_year": report["year"],
@@ -112,7 +138,9 @@ def normalize():
                 "paint_type": row["paint_type"], "brand_raw": brand, "manufacturer_raw": maker,
                 "manufacturer_key": mkey, "colour": clean(row["colour"]),
                 "lead_ppm_raw": clean(row["lead_ppm_raw"]), "lead_ppm": value, "censored": censored,
-                "censor_limit_ppm": bound, "label_claim": clean(row["label_claim"]),
+                "censor_limit_ppm": bound, "label_claim": claim,
+                "label_source_url": report["url"] + "#page=" + claim_page if claim else "",
+                "test_year": test_year,
                 "manufacture_raw": clean(row["manufacture_raw"]), "limit_in_force_ppm": "",
                 "above_limit": "unknown", "above_90": exceeds(value, bound, 90),
                 "above_600": exceeds(value, bound, 600), "above_10000": exceeds(value, bound, 10000),

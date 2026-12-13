@@ -1,7 +1,7 @@
 from collections import Counter
 from decimal import Decimal
 
-from pipeline.analyze import apply_laws
+from pipeline.analyze import apply_laws, label_vs_lab
 from pipeline.common import DATA, read_csv
 from pipeline.normalize import exceeds, measurement, normalize
 from pipeline.validate import validate
@@ -42,3 +42,13 @@ def test_purchase_time_comparisons_respect_effective_dates_and_stock_window():
     assert samples["sri-lanka-2015:SRL-250"]["above_limit"] == "unknown"
     assert samples["india-2020:TL-12"]["law_status"] == "transition eligibility uncertain"
     assert samples["india-2020:TL-28"]["above_limit"] == "true"
+
+
+def test_label_comparison_requires_an_affirmative_claim_and_a_binding_limit():
+    samples = apply_laws(normalize(), read_csv(DATA / "laws.csv"))
+    results = {row["sample_id"]: row for row in label_vs_lab(samples)}
+    assert len(results) == 8
+    assert results["india-2025:IND-417"]["test_year"] == "2023"
+    assert results["nepal-spray-2021:NPL1"]["label_source_url"].endswith("#page=22")
+    assert "nepal-2021:NPL50" not in results
+    assert "kenya-2017:KEN-35" not in results

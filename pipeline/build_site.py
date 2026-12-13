@@ -10,6 +10,7 @@ from collections import defaultdict
 from shutil import copyfile
 
 from pipeline.common import DATA, ROOT, read_csv
+from pipeline.analyze import label_vs_lab
 
 DOCS = ROOT / "docs"
 WHO = "https://www.who.int/data/gho/data/themes/topics/indicator-groups/legally-binding-controls-on-lead-paint"
@@ -42,7 +43,7 @@ def percent(count, n):
 def document(title, main, *, prefix="", script=""):
     nav = "".join(link(label, prefix + href) for label, href in (
         ("Timelines", "index.html#timelines"), ("Cross-country", "index.html#cross-country"),
-        ("Search", "search.html"), ("Validation", "index.html#validation"),
+        ("Search", "search.html"), ("Label vs Lab", "label-vs-lab.html"), ("Validation", "index.html#validation"),
         ("Methods", "index.html#methods"),
     ))
     return f"""<!doctype html>
@@ -108,8 +109,9 @@ def sample_table(samples, outcome_heading="Lead at purchase", *, search=False, b
 <td>{esc(place)}<span class="sub">{esc(s["purchase_period"])} · {esc(s["study_year"])} study</span></td>
 <td>{esc(s["ngo"])}<span class="sub">Lab: {esc(s["lab"] or "unreported")}</span></td>
 <td class="numeric">{esc(measured)}<span class="sub">{esc(status)}</span></td>
+<td>{link(s["label_claim"], s["label_source_url"]) if s["label_claim"] else "—"}</td>
 <td>{link("PDF p. " + s["source_page"], s["source_url"])}</td></tr>""")
-    return table(("Brand / manufacturer", "Paint sample", "Purchase / study", "Study team / lab", outcome_heading, "Source"), body)
+    return table(("Brand / manufacturer", "Paint sample", "Purchase / study", "Study team / lab", outcome_heading, "Label claim", "Source"), body)
 
 
 def table(headers, rows):
@@ -252,6 +254,7 @@ def main():
     DOCS.mkdir(exist_ok=True)
     (DOCS / "index.html").write_text(document("Lead Paint Ledger", home(timelines, validation, sources, matches)), encoding="utf-8")
     build_search(samples)
+    build_label_vs_lab(samples)
 
 
 def options(values, first):
@@ -307,6 +310,27 @@ def build_search(samples):
         script='<script src="search.js" defer></script>'), encoding="utf-8")
     copyfile(DATA / "samples.csv", DOCS / "samples.csv")
     (DOCS / "samples.json").write_text(json.dumps(samples, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+
+
+def build_label_vs_lab(samples):
+    matches = label_vs_lab(samples)
+    rows = []
+    for s in matches:
+        name = link(s["brand_raw"], brand_path(s["brand_key"])) if s["brand_key"] else "Brand undisclosed"
+        claim = link("“" + s["label_claim"] + "”", s["label_source_url"])
+        place = ", ".join(filter(None, (s["city"], s["country"])))
+        sentence = f'This label claimed {claim}; one sample tested at {ppm(s["lead_ppm"])} in {s["test_year"]}.'
+        rows.append(f"""<tr><td>{name}<span class="sub">{esc(s["manufacturer_raw"])}</span></td>
+<td>{sentence}<span class="sub">{esc(s["colour"])} · {esc(s["paint_type"])} · {esc(place)} · {esc(s["purchase_period"])}</span>
+<span class="sub">{esc(s["ngo"])} · Lab: {esc(s["lab"])}</span></td>
+<td>{ppm(s["limit_in_force_ppm"])}</td><td>{link("PDF p. " + s["source_page"], s["source_url"])}</td></tr>""")
+    content = f"""<section class="wrap section">
+<div class="section-heading"><h1 class="page-title">Label vs Lab</h1>
+<p>{len(matches)} samples in the ledger had a reported lead-free or no-added-lead claim and tested above the binding limit at purchase.</p></div>
+{table(("Brand / manufacturer", "Sample and label evidence", "Limit at purchase", "Lab source"), rows)}
+<p class="notice">{NOTICE}</p>
+</section>"""
+    (DOCS / "label-vs-lab.html").write_text(document("Label vs Lab | Lead Paint Ledger", content), encoding="utf-8")
 
 
 if __name__ == "__main__":

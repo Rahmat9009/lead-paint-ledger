@@ -30,6 +30,8 @@ The Lead Paint Alliance sought laws in every country by 2020. By 31 December 202
 
 We extract rows directly from the original lab-test PDFs, keeping their raw measurements and PDF page numbers. A normalized brand name must match, and separately reported manufacturers must agree. The comparison code uses paint type, dates and documented transitions. Samples bought before a binding limit can be shown against the later numerical benchmark.
 
+Label vs Lab lists eight samples whose reports document a lead-free or no-added-lead claim and a measurement above the binding limit at purchase. The claim and lab result link to their source pages. [Label vs Lab](https://rahmat9009.github.io/lead-paint-ledger/label-vs-lab.html) · [Evidence CSV](data/label_vs_lab.csv)
+
 ## Validation results
 
 The ledger extracted 523 samples across 12 reports, including 10 with named sample-level tables. The report audit records differences, including the exact-90 boundary in the 2011 dataset and an unresolved result below a reporting limit in the Kenya study. IPEN’s October 2024 database returned HTTP 403, so its comparison is UNVERIFIED. [Validation CSV](data/validation.csv) · [Verification notes](VERIFY.md)
