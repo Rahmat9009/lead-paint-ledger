@@ -1,0 +1,61 @@
+report_id,country,sample_code,source_page,brand_raw,manufacturer_raw,colour,lead_ppm_raw,city,paint_type,purchase_raw,manufacture_raw,label_claim,extraction_method,source_cells,context_page,context_cells
+nepal-2010,Nepal,NP1,19,Dulux,"ICI, DULUX, USA",Green,3.98,,"Exterior
+Latex",,,Lead Free,pdf-text,"[""NP1"", ""ICI, DULUX, USA"", ""Dulux"", ""Exterior\nLatex"", ""3.98"", ""Green"", ""International"", ""Lead Free"", """"]",,
+nepal-2010,Nepal,NP2,19,Red Belt,"Red Belt Paint Co.
+Ltd, USA",Red,817.29,,solvent-based home use,,,Lead Free,pdf-text,"[""NP2"", ""Red Belt Paint Co.\nLtd, USA"", ""Red Belt"", ""Enamel"", ""817.29"", ""Red"", ""International"", ""Lead Free"", ""9 times""]",,
+nepal-2010,Nepal,NP3,19,PREMIER,"Premier, USA",Aquamarine,9.73,,solvent-based home use,,,,pdf-text,"[""NP3"", ""Premier, USA"", ""PREMIER"", ""Enamel"", ""9.73"", ""Aquamarine"", ""International"", """", """"]",,
+nepal-2010,Nepal,NP4,19,Berger,"Berger Jenson and
+Nicholson, Nepal (P)
+LTD",Red,8919.29,,solvent-based home use,,,,pdf-text,"[""NP4"", ""Berger Jenson and\nNicholson, Nepal (P)\nLTD"", ""Berger"", ""Enamel"", ""8919.29"", ""Red"", ""Multinatiaonl"", """", ""99 times""]",,
+nepal-2010,Nepal,NP5,19,"Asian
+Paints","Asian Paints Nepal P
+(LTD)",Orange,73966.44,,solvent-based home use,,,NS Mark,pdf-text,"[""NP5"", ""Asian Paints Nepal P\n(LTD)"", ""Asian\nPaints"", ""Enamel"", ""73966.44"", ""Orange"", ""Multinatiaonl"", ""NS Mark"", ""822 times""]",,
+nepal-2010,Nepal,NP6,19,Nerolac,"Kansai Nerolac Paints
+Limited, Mumbai",Yellow,33.67,,water-based,,,,pdf-text,"[""NP6"", ""Kansai Nerolac Paints\nLimited, Mumbai"", ""Nerolac"", ""Emulsion"", ""33.67"", ""Yellow"", ""International"", """", """"]",,
+nepal-2010,Nepal,NP7,19,Berger,"Berger Jenson and
+Nicholson, Nepal (P)
+LTD",Yellow,10.37,,water-based,,,,pdf-text,"[""NP7"", ""Berger Jenson and\nNicholson, Nepal (P)\nLTD"", ""Berger"", ""Emulsion"", ""10.37"", ""Yellow"", ""Multinatiaonl"", """", """"]",,
+nepal-2010,Nepal,NP8,19,Nerolac,"Kansai Nerolac Paints
+Limited, Mumbai",Black,5.49,,solvent-based home use,,,Lead Free,pdf-text,"[""NP8"", ""Kansai Nerolac Paints\nLimited, Mumbai"", ""Nerolac"", ""Enamel"", ""5.49"", ""Black"", ""International"", ""Lead Free"", """"]",,
+nepal-2010,Nepal,NP9,19,"Asian
+Paints","Asian Paints Nepal P
+(LTD)",Mild Green,4.78,,water-based,,,,pdf-text,"[""NP9"", ""Asian Paints Nepal P\n(LTD)"", ""Asian\nPaints"", ""Emulsion"", ""4.78"", ""Mild Green"", ""Multinatiaonl"", """", """"]",,
+nepal-2010,Nepal,NP10,19,Shalimar,"Shalimar Paints Ltd,
+India",Deep Yellow,5.49,,water-based,,,,pdf-text,"[""NP10"", ""Shalimar Paints Ltd,\nIndia"", ""Shalimar"", ""Emulsion"", ""5.49"", ""Deep Yellow"", ""International"", """", """"]",,
+nepal-2010,Nepal,NP11,19,Sangrila,"Reliance Paints
+Industries LTD","Ox-ford
+Blue",3986.99,,solvent-based home use,,,,pdf-text,"[""NP11"", ""Reliance Paints\nIndustries LTD"", ""Sangrila"", ""Enamel"", ""3986.99"", ""Ox-ford\nBlue"", ""Nepali"", """", ""44 times""]",,
+nepal-2010,Nepal,NP12,19,Nerolac,"Kansai Nerolac Paints
+Limited, Mumbai",White,9.72,,Distemper,,,,pdf-text,"[""NP12"", ""Kansai Nerolac Paints\nLimited, Mumbai"", ""Nerolac"", ""Distemper"", ""9.72"", ""White"", ""International"", """", """"]",,
+nepal-2010,Nepal,NP13,19,Yeti Paints,"Yeti Paints Nepal, (P)
+LTD",Nepal Red,2560.94,,solvent-based home use,,,NS Mark,pdf-text,"[""NP13"", ""Yeti Paints Nepal, (P)\nLTD"", ""Yeti Paints"", ""Enamel"", ""2560.94"", ""Nepal Red"", ""Nepali"", ""NS Mark"", ""28 times""]",,
+nepal-2010,Nepal,NP14,19,"Nepal
+Shalimar","Nepal Shalimar
+Paints (P) LTD",Smoke Grey,2107.57,,solvent-based home use,,,NS Mark,pdf-text,"[""NP14"", ""Nepal Shalimar\nPaints (P) LTD"", ""Nepal\nShalimar"", ""Enamel"", ""2107.57"", ""Smoke Grey"", ""Nepali"", ""NS Mark"", ""23 times""]",,
+nepal-2010,Nepal,NP15,19,"Nepal
+Shalimar","Nepal Shalimar
+Paints (P) LTD","Platino
+Mgre",9.55,,water-based,,,,pdf-text,"[""NP15"", ""Nepal Shalimar\nPaints (P) LTD"", ""Nepal\nShalimar"", ""Emulsion"", ""9.55"", ""Platino\nMgre"", ""Nepali"", """", """"]",,
+nepal-2010,Nepal,NP16,19,Shwallow,"Nepal Paints
+Industries (P) lTYD","Pale cream
+White",7.83,,water-based,,,"Korean
+Techical",pdf-text,"[""NP16"", ""Nepal Paints\nIndustries (P) lTYD"", ""Shwallow"", ""Emulsion"", ""7.83"", ""Pale cream\nWhite"", ""Nepali"", ""Korean\nTechical"", """"]",,
+nepal-2010,Nepal,NP17,19,Shwallow,"Nepal Paints
+Industries (P) lTYD",Bus Green,55790.28,,solvent-based home use,,,"Korean
+Techical",pdf-text,"[""NP17"", ""Nepal Paints\nIndustries (P) lTYD"", ""Shwallow"", ""Enamel"", ""55790.28"", ""Bus Green"", ""Nepali"", ""Korean\nTechical"", ""620 times""]",,
+nepal-2010,Nepal,NP18,19,Gauri,"Gaurishankar Paints
+Industries",Firoza Blue,1824.51,,solvent-based home use,,,,pdf-text,"[""NP18"", ""Gaurishankar Paints\nIndustries"", ""Gauri"", ""Enamel"", ""1824.51"", ""Firoza Blue"", ""Nepali"", """", ""20 times""]",,
+nepal-2010,Nepal,NP19,19,Nepolite,Pashupati Paints,Leaf Brown,3136.22,,solvent-based home use,,,NS Mark,pdf-text,"[""NP19"", ""Pashupati Paints"", ""Nepolite"", ""Enamel"", ""3136.22"", ""Leaf Brown"", ""Nepali"", ""NS Mark"", ""35 times""]",,
+nepal-2010,Nepal,NP20,19,Always,Jasmin Paints (P) Ltd,Black,2070.99,,solvent-based home use,,,NS Mark,pdf-text,"[""NP20"", ""Jasmin Paints (P) Ltd"", ""Always"", ""Enamel"", ""2070.99"", ""Black"", ""Nepali"", ""NS Mark"", ""23 times""]",,
+nepal-2010,Nepal,NP21,19,Super Lac,"Rukmini Chemical
+Industries",Blue,2285.20,,solvent-based home use,,,NS Mark,pdf-text,"[""NP21"", ""Rukmini Chemical\nIndustries"", ""Super Lac"", ""Enamel"", ""2285.20"", ""Blue"", ""Nepali"", ""NS Mark"", ""25 times""]",,
+nepal-2010,Nepal,NP22,19,"Tractor
+Asian","Asian Paints Nepal P
+(LTD)",Sky Blue,6.56,,Distemper,,,,pdf-text,"[""NP22"", ""Asian Paints Nepal P\n(LTD)"", ""Tractor\nAsian"", ""Distemper"", ""6.56"", ""Sky Blue"", ""Multinatiaonl"", """", """"]",,
+nepal-2010,Nepal,NP23,19,"Touch
+Wood","Asian Paints Nepal P
+(LTD)",Watery,177.75,,"Clear
+Glossy",,,,pdf-text,"[""NP23"", ""Asian Paints Nepal P\n(LTD)"", ""Touch\nWood"", ""Clear\nGlossy"", ""177.75"", ""Watery"", ""Multinatiaonl"", """", ""2 times""]",,
+nepal-2010,Nepal,NP24,19,Varnish,"Asian Paints Nepal P
+(LTD)",Watery,42.41,,"Clear
+Varnish",,,NS Mark,pdf-text,"[""NP24"", ""Asian Paints Nepal P\n(LTD)"", ""Varnish"", ""Clear\nVarnish"", ""42.41"", ""Watery"", ""International\nCollaboration"", ""NS Mark"", """"]",,

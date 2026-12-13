@@ -15,3 +15,4 @@ Page numbers are physical PDF pages. The original PDFs are local in \`sources/\`
 | kenya-2017.pdf | 36 | `7b8b7e474ff83f668a762b1927f4207b485d041f36586d06a13b3f854a357e0a` | [PDF](https://cejadkenya.org/sites/default/files/2025-09/cejad-lead-paint-kenya-v1_4-en.pdf) |
 | india-2025.pdf | 40 | `bf9f54eb81daa992e7c36434d9d75dd852454ecd451f9994776210b215bfe0b3` | [PDF](https://toxicslink.org/wp-content/uploads/2025/06/Lead%20in%20Paint%20-%20May%202025%20%281%29.pdf) |
 | nepal-spray-2021.pdf | 28 | `af8c3f76efab50338ac815379ada8d481078ebd4328d6f0924fe7dc49807151c` | [PDF](https://cephed.org.np/wp-content/uploads/2021/10/Study-of-Lead-in-Spray-Paints-Nepal-PRINT-File-NEW-file.pdf) |
+| nepal-2010.pdf | 23 | `b31e2f4d11095d5431952a22b5ca0d2d8bd6ef8ac4a56687e4c91448e74c0ed1` | [PDF](https://elibrary.nhrc.gov.np/bitstream/20.500.14356/709/1/680_Study%20of%20Lead%20in%20Paint%20in%20Nepal%202010.pdf) |
