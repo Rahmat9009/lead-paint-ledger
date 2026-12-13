@@ -128,8 +128,12 @@ def timeline_data(samples, laws):
                 "reported_purchase": rows[0]["purchase_period"], "url": rows[0]["source_url"],
                 "period": next(iter(periods)) if len(periods) == 1 else "partly dated",
                 "n": len(rows), "benchmark_above": checks.count("true"),
+                "benchmark_measured_below": checks.count("false"),
+                "benchmark_censored_below": checks.count("censored_below"),
                 "benchmark_unknown": checks.count("unknown"), "legal_n": len(limited),
                 "legal_above": len(above),
+                "legal_measured_below": sum(s["above_limit"] == "false" for s in limited),
+                "legal_censored_below": sum(s["above_limit"] == "censored_below" for s in limited),
                 "legal_unknown": sum(s["above_limit"] == "unknown" for s in limited),
                 "unnamed_above": sum(not s["brand_key"] for s in above),
                 "brands": [{"name": group[0]["brand_raw"], "key": key, "samples": group}
@@ -193,7 +197,7 @@ def retest_radar(samples, laws):
         above = [sample for sample in applicable if sample["above_limit"] == "true"]
         if above:
             legal_result = "yes"
-        elif len(applicable) == len(last) and all(s["above_limit"] == "false" for s in applicable):
+        elif len(applicable) == len(last) and all(s["above_limit"] in {"false", "censored_below"} for s in applicable):
             legal_result = "no"
         elif all(s["law_status"] in {"before", "transition stock"} for s in last):
             legal_result = "no binding limit at purchase"

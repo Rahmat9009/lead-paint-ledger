@@ -88,21 +88,45 @@ def sample_table(samples, outcome_heading="Lead at purchase", *, search=False, b
     body = []
     for s in samples:
         place = ", ".join(filter(None, (s["city"], s["country"])))
-        measured = ppm(s["lead_ppm"]) if s["lead_ppm"] else (
-            s["lead_ppm_raw"] + (" ppm" if s["lead_ppm_raw"].startswith(("<", "≤")) else "")
-            if s["lead_ppm_raw"] else "Unreported"
-        )
-        if s["censored"] == "true" and not s["lead_ppm_raw"].startswith(("<", "≤")):
-            measured = "ND" + (f' (<{s["censor_limit_ppm"]} ppm)' if s["censor_limit_ppm"] else "")
+        if s["lead_ppm"]:
+            measured = ppm(s["lead_ppm"])
+        elif s["censored"] == "true":
+            if s["censor_limit_ppm"]:
+                bound_str = f'<{s["censor_limit_ppm"]} ppm'
+                if s["lead_ppm_raw"].startswith(("<", "≤")):
+                    measured = bound_str
+                else:
+                    measured = f'{s["lead_ppm_raw"] or "ND"} ({bound_str})'
+                ref_limit = s["limit_in_force_ppm"] or s.get("report_stated_limit_ppm") or "90"
+                ref_rel = (
+                    s["above_limit"] if s["limit_in_force_ppm"]
+                    else exceeds(s["lead_ppm"], s["censor_limit_ppm"], int(ref_limit))
+                )
+                if ref_rel == "censored_below":
+                    measured += f" (below {ref_limit})"
+            else:
+                measured = f'{s["lead_ppm_raw"]} (ND, bound unreported)' if s["lead_ppm_raw"] else "ND (bound unreported)"
+        else:
+            measured = s["lead_ppm_raw"] or "Unreported"
         status = s["law_status"].capitalize()
         if s["law_status"] == "before":
             status = "No binding limit in force at purchase"
         if s["limit_in_force_ppm"]:
-            status = {"true": "Confirmed above ", "false": "Confirmed at or below ", "unknown": "Unresolved relative to "}[s["above_limit"]]
+            status = {
+                "true": "Measured above ",
+                "false": "Measured at or below ",
+                "censored_below": "Censored below ",
+                "unknown": "Unresolved relative to ",
+            }[s["above_limit"]]
             status += ppm(s["limit_in_force_ppm"])
         elif s.get("report_stated_limit_ppm"):
             rel = exceeds(s["lead_ppm"], s["censor_limit_ppm"], int(s["report_stated_limit_ppm"]))
-            prefix = {"true": "Confirmed above ", "false": "Confirmed at or below ", "unknown": "Unresolved relative to "}[rel]
+            prefix = {
+                "true": "Measured above ",
+                "false": "Measured at or below ",
+                "censored_below": "Censored below ",
+                "unknown": "Unresolved relative to ",
+            }[rel]
             status = f'{prefix}{ppm(s["report_stated_limit_ppm"])} · {s["law_status"]}'
         label = s["brand_raw"] or "Brand undisclosed"
         label = link(label, brand_path(s["brand_key"])) if brand_links and s["brand_key"] else esc(label)
@@ -135,8 +159,11 @@ def table(headers, rows):
 
 
 def study_row(study, limit):
-    n, count, unknown = study["n"], study["benchmark_above"], study["benchmark_unknown"]
-    below = n - count - unknown
+    n = study["n"]
+    count = study["benchmark_above"]
+    measured_below = study["benchmark_measured_below"]
+    censored_below = study["benchmark_censored_below"]
+    unknown = study["benchmark_unknown"]
     legal_n = study["legal_n"]
     note = {
         "before": "Before the law · no binding limit in force at purchase",
@@ -149,10 +176,11 @@ def study_row(study, limit):
     if start and end and study["period"] != "partly dated" and dates == start and start != end:
         dates = f"{date_label(start)} to {date_label(end)}"
     if legal_n:
-        legal_below = legal_n - study["legal_above"] - study["legal_unknown"]
         legal = (
-            f'<p class="sub">Binding comparison: <b>{study["legal_above"]}/{legal_n}</b> confirmed above {limit} ppm'
-            f' · {legal_below} confirmed at or below · {study["legal_unknown"]} unresolved'
+            f'<p class="sub">Binding comparison ({legal_n} samples): <b>{study["legal_above"]}</b> measured above {limit} ppm'
+            f' · {study["legal_measured_below"]} measured at or below'
+            f' · {study["legal_censored_below"]} censored below'
+            f' · {study["legal_unknown"]} unresolved'
         )
         if legal_n != n:
             legal += f' · limit applicability unresolved for {n - legal_n} samples'
@@ -170,9 +198,9 @@ def study_row(study, limit):
     return f"""<li class="study">
 <div class="study-top"><div><p class="study-date">{link(study["year"] + " study", study["url"])}</p>
 <p class="sub">{esc(dates)}</p><p class="sub">{esc(note)}</p></div>
-<p class="study-total"><strong>{count}/{n}</strong> <span>{percent(count, n)} confirmed above</span></p></div>
+<p class="study-total"><strong>{count}/{n}</strong> <span>{percent(count, n)} measured above</span></p></div>
 <div class="track" aria-hidden="true"><span style="width: {100 * count / n:.2f}%"></span>{unresolved_bar}</div>
-<p class="sub">At {limit} ppm: {count} confirmed above · {below} confirmed at or below · {unknown} unresolved</p>
+<p class="sub">At {limit} ppm: {count} measured above · {measured_below} measured at or below · {censored_below} censored below · {unknown} unresolved</p>
 {legal}{details}</li>"""
 
 
@@ -207,9 +235,9 @@ def validation_table(rows, sources):
             )
         body.append(f"""<tr>
 <td>{report_link}<span class="sub">{esc(source["year"])} · {esc(r["scope"])}</span></td>
-<td>{esc(r["extracted_n"])} samples · {esc(r["extracted_above_90"])} above 90 ppm
+<td>{esc(r["extracted_n"])} samples · {esc(r["extracted_above_90"])} measured above 90 ppm
 <span class="sub">{esc(r["extracted_percent_above_90"])}% >90 · {esc(r["extracted_percent_above_600"])}% >600 · {esc(r["extracted_percent_above_10000"])}% >10,000 · {ppm(r["extracted_max_ppm"])} max</span>
-{f'<span class="sub">{esc(r["extracted_unknown_at_90"])} unresolved at 90 ppm</span>' if int(r["extracted_unknown_at_90"]) else ""}</td>
+<span class="sub">At 90 ppm: {esc(r["extracted_above_90"])} measured above · {esc(r["extracted_measured_below_90"])} measured at or below · {esc(r["extracted_censored_below_90"])} censored below · {esc(r["extracted_unknown_at_90"])} unresolved</span></td>
 <td>{esc(r["report_n"])} samples · {esc(reported_above)} above 90 ppm<span class="sub">{ppm(r["report_max_ppm"])} max</span></td>
 <td>{esc(r["report_check"])}</td><td>{esc(ipen)}</td></tr>""")
     return table(("Report", "Ledger extraction", "Report summary", "Report check", "IPEN database"), body)
@@ -263,7 +291,7 @@ def home(timelines, validation, sources, matches):
 <div class="section-heading"><h2 id="methods-title">Methods &amp; limits</h2></div>
 <div class="method-grid">
 <div><h3>Sampling</h3><p>NGOs bought paints by convenience, often selecting specific brands and bright colours. The shares describe the samples in each study. Companies may have reformulated since purchase.</p></div>
-<div><h3>Measurements</h3><p>Results below a detection or reporting limit stay censored. If the reporting limit lies above the comparison threshold, the result is unresolved at that threshold. Exact equality is counted at the threshold. The 37 Sri Lanka 2021 rows were AI-transcribed from Annex 3 images and independently re-checked against the images with a second AI model (37/37 values matched).</p></div>
+<div><h3>Measurements</h3><p>Results below a detection or reporting limit stay censored with their raw text and bound. A censored value counts as censored-below a limit only if its bound is at or below that limit (e.g. &lt;60 ppm vs 90 ppm); otherwise it is unresolved at that threshold. Counts show measured-above, measured-at-or-below, censored-below, and unresolved separately. Exact equality is counted at the threshold. The 37 Sri Lanka 2021 rows were AI-transcribed from Annex 3 images and independently re-checked against the images with a second AI model (37/37 values matched).</p></div>
 <div><h3>Dates and identities</h3><p>We apply scope, effective dates and stock transitions to the purchase period. Matching uses normalized brand names, plus manufacturers where reported. Conflicting or undisclosed identities remain separate.</p></div>
 </div>
 <p class="notice">{NOTICE}</p>
@@ -303,7 +331,7 @@ def build_search(samples):
         content = f"""<section class="wrap section">
 <p>{link("← Search all samples", "../search.html")}</p>
 <div class="section-heading"><h1 class="page-title">{esc(display)}</h1>
-<p>{count} dated sample{"s" if count != 1 else ""}{dup_text}. The table includes results confirmed above, confirmed at or below, and unresolved relative to documented limits, where applicable.</p></div>
+<p>{count} dated sample{"s" if count != 1 else ""}{dup_text}. The table includes measured-above, measured-at-or-below, censored-below, and unresolved results relative to documented limits, where applicable.</p></div>
 <p class="notice">{NOTICE}</p>
 {sample_table(rows, brand_links=False)}
 <p class="sub">Companies may have reformulated since these samples were bought.</p>

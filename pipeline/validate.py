@@ -23,6 +23,8 @@ def validate(samples):
         cohort = by_report[row["report_id"]]
         measured = [Decimal(s["lead_ppm"]) for s in cohort if s["lead_ppm"]]
         above = sum(s["above_90"] == "true" for s in cohort)
+        measured_below = sum(s["above_90"] == "false" for s in cohort)
+        censored_below = sum(s["above_90"] == "censored_below" for s in cohort)
         above_600 = sum(s["above_600"] == "true" for s in cohort)
         above_10000 = sum(s["above_10000"] == "true" for s in cohort)
         unknown = sum(s["above_90"] == "unknown" for s in cohort)
@@ -57,6 +59,8 @@ def validate(samples):
             ]
             ipen_status = f"differs ({', '.join(ipen_diffs)})" if ipen_diffs else "matches"
         outputs.append(dict(row, extracted_n=len(cohort), extracted_above_90=above,
+                            extracted_measured_below_90=measured_below,
+                            extracted_censored_below_90=censored_below,
                             extracted_percent_above_90=f"{percent:.2f}",
                             extracted_above_600=above_600,
                             extracted_percent_above_600=f"{percent_600:.2f}",

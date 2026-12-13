@@ -49,7 +49,7 @@ A searchable, **dated**, brand-level record of lead in paint, built from NGO lab
 2. Compare a sample only against the legal limit **in force when it was bought**. If no binding limit was in force then, say "no binding limit in force at purchase", not "violation".
 3. Never use the words "offender", "violator", "illegal" or "guilty". Use: "had N sample(s) above X ppm in studies from [years]".
 4. A brand counts as failing in more than one study only if it had a sample above the limit in **two or more separately dated studies**. Show the dates.
-5. Values reported as below a detection or reporting limit (e.g. "<90", "<200", "ND") stay **censored**: store the raw text, store the limit, and never treat them as zero or as exceedances.
+5. Values reported as below a detection or reporting limit (e.g. "<60", "<90", "<200", "ND") stay **censored**: keep the raw value and the bound, and never treat them as zero or as exceedances. A censored value counts as at or below a limit ONLY if its bound is at or below that limit (e.g. "<60" vs 90); otherwise it is unresolved. Always display the bound (e.g. "<60 ppm (below 90)") and show measured-above, measured-at-or-below, censored-below, and unresolved counts separately.
 6. Match brands across reports only when the normalised brand name matches **and** the manufacturer matches where both reports give one. Otherwise mark "possible match – needs review". Keep anonymised brands ("Brand A") anonymised.
 7. State that NGO samples are purchased by convenience, not random sampling, so shares are **not** national averages.
 8. Show passes as well as fails for every brand. Note that companies may have reformulated since a study.
@@ -106,7 +106,7 @@ lead-paint-ledger/
 ## 7. Data model
 
 **samples.csv (one row per tested paint):**
-`sample_id, report_id, country, study_year, purchase_period, city, ngo, lab, paint_type, brand_raw, brand_key, manufacturer_raw, manufacturer_key, colour, lead_ppm_raw, lead_ppm (number or empty), censored (true/false), censor_limit_ppm, label_claim (e.g. "lead-free" if printed), limit_in_force_ppm (empty if none), above_limit (true/false/unknown), above_90, above_600, above_10000, source_page, extraction_method`
+`sample_id, report_id, country, study_year, purchase_period, city, ngo, lab, paint_type, brand_raw, brand_key, manufacturer_raw, manufacturer_key, colour, lead_ppm_raw, lead_ppm (number or empty), censored (true/false), censor_limit_ppm, label_claim (e.g. "lead-free" if printed), limit_in_force_ppm (empty if none), above_limit (true/false/censored_below/unknown), above_90, above_600, above_10000, source_page, extraction_method`
 
 **Validation (important, it's our proof of accuracy):** for each report, compare our extracted data with (a) the report's own stated totals (number of paints, number/percent above 90 ppm, maximum ppm) and (b) the matching row in IPEN's country database. Write `data/validation.csv` and show it on the site. Any mismatch goes to `VERIFY.md` with page numbers. **Never edit extracted values to force a match.**
 

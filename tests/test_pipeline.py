@@ -9,11 +9,35 @@ from pipeline.validate import validate
 
 def test_censoring_never_manufactures_a_measurement():
     assert measurement("<200") == ("", "true", "200")
+    assert measurement("<60") == ("", "true", "60")
     assert measurement("ND", "0.01") == ("", "true", "0.01")
     assert exceeds("", "200", 90) == "unknown"
-    assert exceeds("", "90", 90) == "false"
+    assert exceeds("", "100", 90) == "unknown"
+    assert exceeds("", "90", 90) == "censored_below"
+    assert exceeds("", "60", 90) == "censored_below"
     assert exceeds("90", "", 90) == "false"
     assert exceeds("90.01", "", 90) == "true"
+    laws = read_csv(DATA / "laws.csv")
+    samples = apply_laws(normalize(), laws)
+    by_id = {row["sample_id"]: row for row in samples}
+    assert by_id["bangladesh-2021:BGD-301"]["above_limit"] == "censored_below"
+    assert by_id["philippines-2023:PH-01"]["above_limit"] == "unknown"
+    for country in timeline_data(samples, laws):
+        for study in country["studies"]:
+            assert (
+                study["benchmark_above"]
+                + study["benchmark_measured_below"]
+                + study["benchmark_censored_below"]
+                + study["benchmark_unknown"]
+                == study["n"]
+            )
+            assert (
+                study["legal_above"]
+                + study["legal_measured_below"]
+                + study["legal_censored_below"]
+                + study["legal_unknown"]
+                == study["legal_n"]
+            )
 
 
 def test_source_rows_keep_distinct_sample_ids_and_unlinked_results():

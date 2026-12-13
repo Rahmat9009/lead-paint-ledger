@@ -53,7 +53,7 @@ def exceeds(value, censor_limit, threshold):
     if value != "":
         return "true" if Decimal(value) > threshold else "false"
     if censor_limit != "" and Decimal(censor_limit) <= threshold:
-        return "false"
+        return "censored_below"
     return "unknown"
 
 
