@@ -167,10 +167,12 @@ def country_card(entry):
     law, country = entry["law"], entry["country"]
     limit = law["limit_ppm"]
     law_url = f'{law["source_url"]}#page={law["source_page"].split("-")[0]}'
+    note = f'<p class="sub">{esc(entry["note"])}</p>' if entry.get("note") else ""
     cards = "".join(study_row(study, limit) for study in entry["studies"])
     return f"""<article class="country" id="{country.lower().replace(" ", "-")}">
 <h3>{esc(country)}</h3>
 <p class="law"><span>{limit} ppm</span> {link("Effective " + date_label(law["effective_date"]), law_url)}</p>
+{note}
 <ol class="studies">{cards}</ol></article>"""
 
 

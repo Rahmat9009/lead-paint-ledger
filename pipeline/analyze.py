@@ -60,18 +60,35 @@ def apply_laws(samples, laws):
 
 def timeline_data(samples, laws):
     sources = {row["report_id"]: row for row in read_csv(DATA / "source_manifest.csv")}
-    selected = ("India", "Nepal", "Sri Lanka")
+    selected = ("Bangladesh", "India", "Nepal", "Philippines", "Sri Lanka")
+    notes = {
+        "Bangladesh": (
+            "BSTI SRO No. 221-Law/2018 (90 ppm) applies to household decorative and emulsion paints. "
+            "The 2021 study also tested 7 industrial and 7 anticorrosive paints outside that household scope."
+        ),
+        "Philippines": (
+            "DENR DAO 2013-24 phased out lead >90 ppm in decorative paints by 31 December 2016 (effective 1 January 2017) "
+            "and in industrial paints by 31 December 2019 (effective 1 January 2020). Pre-law 2013/2015/2017 PDFs are pending "
+            "download (the 2023 report, p. 20, cites 61% of 122 decorative paints >90 ppm in 2013 and 23% of 104 in 2017). "
+            "In 2023, beyond the 9 decorative samples below, 5/17 industrial, 1/6 anticorrosive, and 12/14 spray samples also exceeded 90 ppm; "
+            "in 2020–2022, 85 of 100 XRF-screened imported spray paints were confirmed >90 ppm."
+        ),
+        "Sri Lanka": (
+            "Gazette No. 1725/30 (effective 1 January 2013) sets 600 ppm for enamel and floor paints and 90 ppm for emulsion and toy paints. "
+            "In 2021, all 13 enamel and 4 floor paint samples were below 90 ppm; 5 of 20 non-enamel paints (lacquer and anticorrosive) exceeded 90 ppm (1 exceeded 600 ppm)."
+        ),
+    }
     timelines = []
-    for law in laws:
-        country = law["country"]
-        if country not in selected or law["scope"] != HOUSEHOLD:
+    for country in selected:
+        law = next((row for row in laws if row["country"] == country and row["scope"] == HOUSEHOLD), None)
+        if not law:
             continue
         reports = defaultdict(list)
         for sample in samples:
             if sample["country"] == country and sample["paint_type"] == HOUSEHOLD:
                 reports[sample["report_id"]].append(sample)
         studies = []
-        for report_id, rows in sorted(reports.items(), key=lambda item: sources[item[0]]["year"]):
+        for report_id, rows in sorted(reports.items(), key=lambda item: (sources[item[0]]["year"], item[0])):
             checks = [exceeds(s["lead_ppm"], s["censor_limit_ppm"], int(law["limit_ppm"])) for s in rows]
             limited = [sample for sample in rows if sample["law_status"] == "in force"]
             above = [sample for sample in limited if sample["above_limit"] == "true"]
@@ -101,7 +118,7 @@ def timeline_data(samples, laws):
                 "brands": [{"name": group[0]["brand_raw"], "key": key, "samples": group}
                            for key, group in sorted(brands.items())],
             })
-        timelines.append({"country": country, "law": law, "studies": studies})
+        timelines.append({"country": country, "law": law, "note": notes.get(country, ""), "studies": studies})
     return timelines
 
 

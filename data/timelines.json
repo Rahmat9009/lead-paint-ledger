@@ -1,5 +1,75 @@
 [
   {
+    "country": "Bangladesh",
+    "law": {
+      "country": "Bangladesh",
+      "limit_ppm": "90",
+      "scope": "solvent-based home use",
+      "adopted_date": "2018-07-04",
+      "effective_date": "2018-09",
+      "source_url": "https://ipen.org/sites/default/files/documents/ipen-2021-lead-paint-esdo_v1_2aq-en.pdf",
+      "source_page": "16",
+      "transition_end": ""
+    },
+    "note": "BSTI SRO No. 221-Law/2018 (90 ppm) applies to household decorative and emulsion paints. The 2021 study also tested 7 industrial and 7 anticorrosive paints outside that household scope.",
+    "studies": [
+      {
+        "report_id": "south-asia-2011",
+        "year": "2011",
+        "title": "Double Standard: Investigating Lead Content in Leading Enamel Paint Brands in South Asia",
+        "first_purchase": "2010-10-01",
+        "last_purchase": "2010-12-31",
+        "reported_purchase": "October–December 2010",
+        "url": "https://toxicslink.org/wp-content/uploads/2022/08/Double_Standard_Lead_Paint_29_June_2011.pdf#page=31",
+        "period": "before",
+        "n": 6,
+        "benchmark_above": 6,
+        "benchmark_unknown": 0,
+        "legal_n": 0,
+        "legal_above": 0,
+        "legal_unknown": 0,
+        "unnamed_above": 0,
+        "brands": []
+      },
+      {
+        "report_id": "bangladesh-2015",
+        "year": "2015",
+        "title": "National Report on Lead in Enamel Household Paints in Bangladesh",
+        "first_purchase": "2014-11-01",
+        "last_purchase": "2015-01-31",
+        "reported_purchase": "2014-11-12",
+        "url": "https://ipen.org/documents/national-report-lead-enamel-household-paints-bangladesh-2015#page=28",
+        "period": "before",
+        "n": 56,
+        "benchmark_above": 43,
+        "benchmark_unknown": 0,
+        "legal_n": 0,
+        "legal_above": 0,
+        "legal_unknown": 0,
+        "unnamed_above": 0,
+        "brands": []
+      },
+      {
+        "report_id": "bangladesh-2021",
+        "year": "2021",
+        "title": "Lead in Solvent-Based Paints for Home Use in Bangladesh",
+        "first_purchase": "2021-02-01",
+        "last_purchase": "2021-04-30",
+        "reported_purchase": "February–April 2021",
+        "url": "https://ipen.org/sites/default/files/documents/ipen-2021-lead-paint-esdo_v1_2aq-en.pdf#page=29",
+        "period": "after",
+        "n": 49,
+        "benchmark_above": 15,
+        "benchmark_unknown": 0,
+        "legal_n": 49,
+        "legal_above": 15,
+        "legal_unknown": 0,
+        "unnamed_above": 15,
+        "brands": []
+      }
+    ]
+  },
+  {
     "country": "India",
     "law": {
       "country": "India",
@@ -11,6 +81,7 @@
       "source_page": "2-3",
       "transition_end": "2019-11-02"
     },
+    "note": "",
     "studies": [
       {
         "report_id": "india-2007",
@@ -3479,6 +3550,7 @@
       "source_page": "10",
       "transition_end": ""
     },
+    "note": "",
     "studies": [
       {
         "report_id": "nepal-2010",
@@ -4774,6 +4846,125 @@
     ]
   },
   {
+    "country": "Philippines",
+    "law": {
+      "country": "Philippines",
+      "limit_ppm": "90",
+      "scope": "solvent-based home use",
+      "adopted_date": "2013-12-23",
+      "effective_date": "2017-01-01",
+      "source_url": "https://air.emb.gov.ph/wp-content/uploads/2025/01/NSOBER-2016-2021-fin-1-1.pdf",
+      "source_page": "192",
+      "transition_end": ""
+    },
+    "note": "DENR DAO 2013-24 phased out lead >90 ppm in decorative paints by 31 December 2016 (effective 1 January 2017) and in industrial paints by 31 December 2019 (effective 1 January 2020). Pre-law 2013/2015/2017 PDFs are pending download (the 2023 report, p. 20, cites 61% of 122 decorative paints >90 ppm in 2013 and 23% of 104 in 2017). In 2023, beyond the 9 decorative samples below, 5/17 industrial, 1/6 anticorrosive, and 12/14 spray samples also exceeded 90 ppm; in 2020–2022, 85 of 100 XRF-screened imported spray paints were confirmed >90 ppm.",
+    "studies": [
+      {
+        "report_id": "philippines-2023",
+        "year": "2023",
+        "title": "Lead in Decorative and Industrial Paints Sold in the Philippines",
+        "first_purchase": "2023-06-01",
+        "last_purchase": "2023-06-30",
+        "reported_purchase": "June 2023",
+        "url": "https://ipen.org/documents/lead-paint-country-based-studies#page=28",
+        "period": "after",
+        "n": 9,
+        "benchmark_above": 2,
+        "benchmark_unknown": 7,
+        "legal_n": 9,
+        "legal_above": 2,
+        "legal_unknown": 7,
+        "unnamed_above": 0,
+        "brands": [
+          {
+            "name": "Rigid (Quick Dry Enamel)",
+            "key": "rigid",
+            "samples": [
+              {
+                "sample_id": "philippines-2023:PH-16",
+                "report_id": "philippines-2023",
+                "country": "Philippines",
+                "study_year": "2023",
+                "purchase_period": "2023-06-16",
+                "purchase_start": "2023-06-16",
+                "purchase_end": "2023-06-16",
+                "city": "",
+                "ngo": "EcoWaste Coalition with IPEN",
+                "lab": "SGS Forensic Laboratories",
+                "paint_type": "solvent-based home use",
+                "brand_raw": "Rigid (Quick Dry Enamel)",
+                "manufacturer_raw": "",
+                "manufacturer_key": "",
+                "colour": "Yellow",
+                "lead_ppm_raw": "17,000",
+                "lead_ppm": "17000",
+                "censored": "false",
+                "censor_limit_ppm": "",
+                "label_claim": "",
+                "label_source_url": "",
+                "test_year": "2023",
+                "manufacture_raw": "",
+                "limit_in_force_ppm": "90",
+                "above_limit": "true",
+                "above_90": "true",
+                "above_600": "true",
+                "above_10000": "true",
+                "source_page": "29",
+                "extraction_method": "pdf-text",
+                "source_url": "https://ipen.org/documents/lead-paint-country-based-studies#page=29",
+                "law_status": "in force",
+                "brand_key": "rigid",
+                "match_status": "name match; manufacturer not reported"
+              }
+            ]
+          },
+          {
+            "name": "Unitek Paint (Quick Dry Enamel)",
+            "key": "unitek paint",
+            "samples": [
+              {
+                "sample_id": "philippines-2023:PH-29",
+                "report_id": "philippines-2023",
+                "country": "Philippines",
+                "study_year": "2023",
+                "purchase_period": "2023-06-24",
+                "purchase_start": "2023-06-24",
+                "purchase_end": "2023-06-24",
+                "city": "",
+                "ngo": "EcoWaste Coalition with IPEN",
+                "lab": "SGS Forensic Laboratories",
+                "paint_type": "solvent-based home use",
+                "brand_raw": "Unitek Paint (Quick Dry Enamel)",
+                "manufacturer_raw": "",
+                "manufacturer_key": "",
+                "colour": "Yellow",
+                "lead_ppm_raw": "15,000",
+                "lead_ppm": "15000",
+                "censored": "false",
+                "censor_limit_ppm": "",
+                "label_claim": "",
+                "label_source_url": "",
+                "test_year": "2023",
+                "manufacture_raw": "",
+                "limit_in_force_ppm": "90",
+                "above_limit": "true",
+                "above_90": "true",
+                "above_600": "true",
+                "above_10000": "true",
+                "source_page": "30",
+                "extraction_method": "pdf-text",
+                "source_url": "https://ipen.org/documents/lead-paint-country-based-studies#page=30",
+                "law_status": "in force",
+                "brand_key": "unitek paint",
+                "match_status": "name match; manufacturer not reported"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
     "country": "Sri Lanka",
     "law": {
       "country": "Sri Lanka",
@@ -4785,6 +4976,7 @@
       "source_page": "9",
       "transition_end": ""
     },
+    "note": "Gazette No. 1725/30 (effective 1 January 2013) sets 600 ppm for enamel and floor paints and 90 ppm for emulsion and toy paints. In 2021, all 13 enamel and 4 floor paint samples were below 90 ppm; 5 of 20 non-enamel paints (lacquer and anticorrosive) exceeded 90 ppm (1 exceeded 600 ppm).",
     "studies": [
       {
         "report_id": "global-2009",
