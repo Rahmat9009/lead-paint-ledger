@@ -233,6 +233,87 @@ def india_cse_2009(document):
         raise ValueError(f"Unmatched purchase records: {context.keys()}")
 
 
+PDF_FILES = {
+    "philippines-2023": "philippines_ecowaste_compliance_monitoring_paint_report_october_2023-2_0.pdf",
+    "bangladesh-2021": "ipen-2021-lead-paint-esdo_v1_2aq-en_0.pdf",
+    "bangladesh-2015": "bangladesh-2015leadpaint_0.pdf",
+    "sri-lanka-2021": "2021_lead_report_cej_oki_joint_study_0.pdf",
+    "philippines-2022-spray": "lead_paint_report_0.pdf",
+}
+
+PH2023_TYPES = {
+    # Section 3.3 (p. 19) & Section 3.6 (p. 20) classify the 46 samples into 4 categories:
+    # 9 decorative, 6 anticorrosive, 14 spray, 17 industrial.
+    **{f"PH-{n:02d}": HOUSEHOLD for n in (5, 6, 8, 14, 16, 18, 19, 20, 29)},
+    **{f"PH-{n:02d}": "anticorrosive" for n in (4, 7, 11, 12, 17, 31)},
+    **{f"PH-{n:02d}": "spray" for n in range(33, 47)},
+    **{f"PH-{n:02d}": "industrial" for n in (1, 2, 3, 9, 10, 13, 15, 21, 22, 23, 24, 25, 26, 27, 28, 30, 32)},
+}
+
+
+def join_wrapped(text):
+    """Join wrapped words across lines inside narrow PDF cells."""
+    lines = [part.strip() for part in text.splitlines() if part.strip()]
+    out = ""
+    for part in lines:
+        first_word = part.split(" ", 1)[0]
+        if not out:
+            out = part
+        elif out.endswith("-"):
+            out = out + part
+        elif first_word in {"d", "e", "ed"} and out[-1].isalpha():
+            out = out + part
+        else:
+            out = out + " " + part
+    return re.sub(r"\s+", " ", out).strip()
+
+
+def philippines_2023(document):
+    context = {}
+    for page_num in (25, 26, 27):
+        for table in document[page_num - 1].find_tables().tables:
+            for row in table.extract():
+                cells = [cell or "" for cell in row]
+                code = cells[0].strip()
+                if re.fullmatch(r"PH-\d+", code):
+                    # Page 25 has extra empty columns from merged headers; normalize to non-empty slots
+                    if page_num == 25:
+                        mfg, purchase = cells[5], cells[9]
+                    else:
+                        mfg, purchase = cells[5], cells[7]
+                    context[code] = (page_num, cells, join_wrapped(mfg), join_wrapped(purchase))
+    raw_rows = []
+    for page_num in (28, 29, 30, 31):
+        for table in document[page_num - 1].find_tables().tables:
+            if page_num == 31 and table.col_count != 7:
+                continue
+            for row in table.extract():
+                cells = [cell or "" for cell in row]
+                code = cells[0].strip()
+                if re.fullmatch(r"PH-\d+", code):
+                    raw_rows.append([page_num, cells])
+                elif not code and cells[1].strip().startswith("(") and raw_rows:
+                    # Continuation line for PH-10's parenthetical paint description on p. 29
+                    raw_rows[-1][1][1] = raw_rows[-1][1][1] + "\n" + cells[1]
+    for page_num, cells in raw_rows:
+        code = cells[0].strip()
+        brand = join_wrapped(cells[1])
+        colour = join_wrapped(cells[2])
+        ppm = join_wrapped(cells[3])
+        claim = join_wrapped(cells[6])
+        ctx_page, ctx_row, mfg, purchase = context.pop(code)
+        yield record(
+            page_num, cells, code, colour, ppm, country="Philippines", brand_raw=brand,
+            paint_type=PH2023_TYPES[code],
+            manufacture_raw="" if mfg == "NA" else mfg,
+            purchase_raw="" if purchase in {"NA", "2023"} else purchase,
+            label_claim=claim, context_page=ctx_page,
+            context_cells=json.dumps(ctx_row, ensure_ascii=False),
+        )
+    if context:
+        raise ValueError(f"Unmatched purchase records: {context.keys()}")
+
+
 PARSERS = {
     "global-2009": global_2009,
     "south-asia-2011": south_asia_2011,
@@ -246,6 +327,7 @@ PARSERS = {
     "kenya-2017": kenya_2017,
     "nepal-2010": nepal_2010,
     "india-cse-2009": india_cse_2009,
+    "philippines-2023": philippines_2023,
 }
 
 
@@ -254,7 +336,8 @@ def main():
     cli.add_argument("reports", nargs="*", help="Report IDs, defaulting to all extractors")
     args = cli.parse_args()
     for name in args.reports or PARSERS:
-        with pymupdf.open(SOURCES / f"{name}.pdf") as document:
+        pdf_name = PDF_FILES.get(name, f"{name}.pdf")
+        with pymupdf.open(SOURCES / pdf_name) as document:
             rows = [dict(row, report_id=name) for row in PARSERS[name](document)]
         codes = [re.sub(r"\s+", "", row["sample_code"]).upper() for row in rows]
         if not codes or len(codes) != len(set(codes)):

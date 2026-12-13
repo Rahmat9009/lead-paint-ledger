@@ -52,9 +52,21 @@ def exceeds(value, censor_limit, threshold):
 
 
 def exact_purchase_date(raw):
-    for fmt in ("%d/%m/%Y", "%d-%m-%Y", "%Y-%m-%d"):
+    for fmt in ("%d/%m/%Y", "%d-%m-%Y", "%Y-%m-%d", "%Y/%m/%d", "%d.%m.%Y"):
         try:
             return datetime.strptime(re.sub(r"\s+", "", raw), fmt).date()
+        except ValueError:
+            continue
+    return None
+
+
+def month_purchase_bounds(raw):
+    value = re.sub(r"\s+", "", raw)
+    for fmt in ("%Y/%m", "%Y-%m"):
+        try:
+            first = datetime.strptime(value, fmt).date()
+            from calendar import monthrange
+            return first.isoformat(), first.replace(day=monthrange(first.year, first.month)[1]).isoformat(), first.strftime("%B %Y")
         except ValueError:
             continue
     return None
@@ -83,10 +95,15 @@ def label_evidence(report, code, raw, sample_page, context_page):
     elif report == "india-2018" and code in {"TL-23", "TL-25"}:
         claim, page = "below 90 ppm", "23"
     elif quoted := re.search(r'["“]([^"”]+)["”]', claim):
-        claim = quoted.group(1)
-    elif claim.casefold() in {"yes", "no", "no.", "none", "n/a", "not mentioned", "ns mark"}:
+        # Preserve any qualifier outside quotes like "(unlicensed)"
+        suffix = claim[quoted.end():].strip()
+        claim = f"{quoted.group(1)} {suffix}".strip() if suffix else quoted.group(1)
+    elif claim.casefold() in {"yes", "no", "no.", "none", "n/a", "not mentioned", "ns mark", "not given", "-", "—"} or re.fullmatch(r"[-–—]+", claim):
         claim = ""
     return claim, page
+
+
+ANONYMISED_BRAND = re.compile(r"^brand(?:\s+type)?\s+(?:[a-z]|\d+)$", re.I)
 
 
 def normalize():
@@ -100,8 +117,11 @@ def normalize():
             study = studies[row["report_id"], row["country"]]
             brand = clean(row["brand_raw"])
             maker = clean(row["manufacturer_raw"])
-            label = name_key(re.sub(r"\s+\((?:enamel decorative|enamel spray paint|spray paint)\)$",
-                                    "", brand, flags=re.I))
+            if ANONYMISED_BRAND.fullmatch(brand):
+                label = ""
+            else:
+                stripped_brand = re.sub(r"\s+\([^)]*\)$", "", brand)
+                label = name_key(stripped_brand)
             mkey = manufacturer_key(maker)
             if label and mkey:
                 known[label].add(mkey)
@@ -110,6 +130,8 @@ def normalize():
             period = study["purchase_period"]
             if purchase:
                 start = end = period = purchase.isoformat()
+            elif bounds := month_purchase_bounds(row["purchase_raw"]):
+                start, end, period = bounds
             elif row["purchase_raw"] == "May 2009":
                 start, end, period = "2009-05-01", "2009-05-31", "May 2009"
             elif row["report_id"] == "india-2018" and (floor := manufacture_floor(row["manufacture_raw"])):
