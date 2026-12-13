@@ -7,6 +7,7 @@ from html import escape
 import json
 import re
 from collections import defaultdict
+from pathlib import Path
 from shutil import copyfile
 
 from pipeline.common import DATA, ROOT, read_csv
@@ -47,6 +48,7 @@ def percent(count, n):
 
 
 def document(title, main, *, prefix="", script=""):
+    script = f'{script}\n<script defer src="{prefix}ledger.js"></script>' 
     nav = "".join(link(label, prefix + href) for label, href in (
         ("Timelines", "index.html#timelines"), ("Cross-country", "index.html#cross-country"),
         ("Search", "search.html"), ("Label vs Lab", "label-vs-lab.html"),
@@ -73,7 +75,7 @@ def document(title, main, *, prefix="", script=""):
 <main id="main">
 {main}
 </main>
-<footer class="footer"><div class="wrap"><strong>Lead Paint Ledger</strong>{link("Source code and data", "https://github.com/Rahmat9009/lead-paint-ledger")}</div></footer>
+<footer class="footer"><div class="wrap">{link("Download samples · CSV", prefix + "samples.csv")}{link("Source code and data", "https://github.com/Rahmat9009/lead-paint-ledger")}</div></footer>
 </body>
 </html>
 """
@@ -193,17 +195,19 @@ def study_row(study, limit):
         legal = ""
     details = ""
     if study["brands"]:
-        summary = f'{len(study["brands"])} named brand records with samples above {limit} ppm'
+        summary = f'View named brands · {len(study["brands"])} named brand records with samples above {limit} ppm'
         rows = [sample for brand in study["brands"] for sample in brand["samples"]]
         details = f'<details><summary>{summary}</summary>{sample_table(rows)}</details>'
     if study["unnamed_above"]:
         details += f'<p class="sub">The report leaves brands undisclosed for {study["unnamed_above"]} sample results above the limit.</p>'
     unresolved_bar = f'<span class="unresolved" style="width: {100 * unknown / n:.2f}%"></span>' if unknown else ""
-    return f"""<li class="study">
+    # Highlight only studies fully under a binding 90 ppm limit (matches the legend in home()).
+    binding = int(bool(legal_n) and legal_n == n and str(limit) == "90")
+    return f"""<li class="study" data-binding="{binding}">
 <div class="study-top"><div><p class="study-date">{link(study["year"] + " study", study["url"])}</p>
-<p class="sub">{esc(dates)}</p><p class="sub">{esc(note)}</p></div>
+<p class="sub">{esc(dates)}</p></div><span class="phase">{esc(note)}</span>
 <p class="study-total"><strong>{count}/{n}</strong> <span>{percent(count, n)} measured above</span></p></div>
-<div class="track" aria-hidden="true"><span style="width: {100 * count / n:.2f}%"></span>{unresolved_bar}</div>
+<div class="track" aria-hidden="true"><span style="width: {100 * count / n:.2f}%"></span><span class="below" style="width:{100 * measured_below / n}%"></span><span class="bound" style="width:{100 * censored_below / n}%"></span>{unresolved_bar}</div>
 <p class="sub">At {limit} ppm: {count} measured above · {measured_below} measured at or below · {censored_below} censored below · {unknown} unresolved</p>
 {legal}{details}</li>"""
 
@@ -215,9 +219,10 @@ def country_card(entry):
     note = f'<p class="sub">{esc(entry["note"])}</p>' if entry.get("note") else ""
     cards = "".join(study_row(study, limit) for study in entry["studies"])
     return f"""<article class="country" id="{country.lower().replace(" ", "-")}">
-<h3>{esc(country)}</h3>
+<h3>{esc(country)} <small>{limit} ppm</small></h3>
+<details class="context"><summary>Legal &amp; regulatory context</summary>
 <p class="law"><span>{limit} ppm</span> {link("Effective " + date_label(law["effective_date"]), law_url)}</p>
-{note}
+{note}</details>
 <ol class="studies">{cards}</ol></article>"""
 
 
@@ -230,20 +235,22 @@ def validation_table(rows, sources):
         reported_above = r["report_above_90"] or "unreported"
         if r["report_percent_above_90"]:
             reported_above += " · " + r["report_percent_above_90"] + "%"
-        ipen = r["ipen_check"]
+        ipen = ""
         if r["ipen_n"]:
-            ipen += (
-                f' · {r["ipen_n"]} samples · {r["ipen_percent_above_90"]}% >90'
+            ipen = (
+                f'{r["ipen_n"]} samples · {r["ipen_percent_above_90"]}% >90'
                 f' · {r["ipen_percent_above_600"]}% >600 · {r["ipen_percent_above_10000"]}% >10,000'
                 f' · {ppm(r["ipen_max_ppm"])} max (p. {r["ipen_page"]})'
             )
         body.append(f"""<tr>
 <td>{report_link}<span class="sub">{esc(source["year"])} · {esc(r["scope"])}</span></td>
-<td>{esc(r["extracted_n"])} samples · {esc(r["extracted_above_90"])} measured above 90 ppm
+<td class="metrics"><b>{esc(r["extracted_n"])} samples</b><br>{esc(r["extracted_above_90"])} above 90 ppm
+<dl><dt>&gt;90 ppm</dt><dd>{esc(r["extracted_percent_above_90"])}%</dd><dt>&gt;600 ppm</dt><dd>{esc(r["extracted_percent_above_600"])}%</dd><dt>&gt;10,000 ppm</dt><dd>{esc(r["extracted_percent_above_10000"])}%</dd><dt>Max</dt><dd>{ppm(r["extracted_max_ppm"])}</dd></dl>
+<details><summary>Measurement counts</summary>{esc(r["extracted_n"])} samples · {esc(r["extracted_above_90"])} measured above 90 ppm
 <span class="sub">{esc(r["extracted_percent_above_90"])}% >90 · {esc(r["extracted_percent_above_600"])}% >600 · {esc(r["extracted_percent_above_10000"])}% >10,000 · {ppm(r["extracted_max_ppm"])} max</span>
-<span class="sub">At 90 ppm: {esc(r["extracted_above_90"])} measured above · {esc(r["extracted_measured_below_90"])} measured at or below · {esc(r["extracted_censored_below_90"])} censored below · {esc(r["extracted_unknown_at_90"])} unresolved</span></td>
+<span class="sub">At 90 ppm: {esc(r["extracted_above_90"])} measured above · {esc(r["extracted_measured_below_90"])} measured at or below · {esc(r["extracted_censored_below_90"])} censored below · {esc(r["extracted_unknown_at_90"])} unresolved</span></details></td>
 <td>{esc(r["report_n"])} samples · {esc(reported_above)} above 90 ppm<span class="sub">{ppm(r["report_max_ppm"])} max</span></td>
-<td>{esc(r["report_check"])}</td><td>{esc(ipen)}</td></tr>""")
+<td><span class="status">{esc(r["report_check"])}</span></td><td><span class="status">{esc(r["ipen_check"])}</span><span class="sub">{esc(ipen)}</span></td></tr>""")
     return table(("Report", "Ledger extraction", "Report summary", "Report check", "IPEN database"), body)
 
 
@@ -257,21 +264,27 @@ def cross_country_section(matches):
 {sample_table(match["samples"])}</details>""")
     return f"""<section class="wrap section" id="cross-country" aria-labelledby="cross-title">
 <div class="section-heading"><h2 id="cross-title">Across countries</h2>
-<p>Brands and manufacturers with samples above 90 ppm in at least two countries, grouped by paint type. This is a shared numerical benchmark. Purchase-time limits appear with each sample.</p></div>
+<p>Brands and manufacturers with samples above 90 ppm in at least two countries, grouped by paint type. This is a shared numerical benchmark. A repeated name alone cannot establish a shared manufacturer. Purchase-time limits appear with each sample.</p></div>
 {"".join(groups) or "<p>No matches in the published dataset.</p>"}
 </section>"""
 
 
-def home(timelines, validation, sources, matches):
+def home(timelines, validation, sources, matches, samples):
     cards = "".join(country_card(entry) for entry in timelines)
     audit = validation_table(validation, sources)
     squares = '<span class="square high"></span>' * 20 + '<span class="square unresolved"></span>' * 26
+    physical = sum(s.get("lab_duplicate") != "true" for s in samples)
+    reports = len({s["report_id"] for s in samples})
+    countries = len({s["country"] for s in samples})
+    kicker = f"{physical:,} PHYSICAL SAMPLES / {reports} REPORTS / {countries} COUNTRIES"
+    atlas = (Path(__file__).with_name("explore_atlas.html")).read_text(encoding="utf-8").rstrip("\n")
     return f"""<section class="hero">
 <div class="wrap hero-inner"><div class="intro">
-<h1>Lead Paint Ledger<span class="h1-sub">What happened after the lead paint laws?</span></h1>
+<h1><span class="kicker">{kicker}</span>What happened after the <em>lead paint laws?</em></h1>
+<p class="deck">Even after the Philippines phased in its ban, a spray paint labelled “Lead Free” measured 78,000 ppm against a 90 ppm limit.</p>
 <p>The Lead Paint Alliance sought laws in every country by 2020. At year-end, 79 countries (41%) had confirmed binding controls. {link("UNEP 2020 update", UNEP)}</p>
 <p>Binding controls were confirmed by 48% of countries (WHO, as of 16 January 2024). {link("WHO indicator", WHO)}</p>
-<a class="primary" href="#timelines">Explore the timelines <span aria-hidden="true">↓</span></a>
+<a class="primary" href="#explore">Explore by country <span aria-hidden="true">↓</span></a>
 </div><figure class="spotlight">
 <figcaption><span class="kicker">PHILIPPINES · MAY–JUL 2023</span>
 <strong>20 of 46</strong> <span>confirmed above 90 ppm; 26 unresolved (reported as &lt;100 or &lt;200)</span></figcaption>
@@ -280,10 +293,15 @@ def home(timelines, validation, sources, matches):
 {link("Check sample PH-36 · PDF p. 30", DEMO_URL + "#page=30")}
 </figure></div>
 </section>
+<section class="wrap section" id="explore">
+<div class="section-heading"><h2>Explore by country</h2><p>Select a country for legal dates, study results and individual samples. Kenya has no eligible post-law study in this ledger.</p></div>
+{atlas}
+<dialog aria-labelledby="place"><button autofocus>Close ×</button><div id="ledger"></div></dialog><div id="tip" hidden></div>
+</section>
 <section class="wrap section" id="timelines" aria-labelledby="timeline-title">
 <div class="section-heading"><h2 id="timeline-title">Law vs reality</h2>
-<p>Share of solvent-based household paint samples above each country’s eventual limit. Each study shows its own sample count. Legal comparisons apply only where the limit was in force for the sample.</p></div>
-<div class="country-grid">{cards}</div></section>
+<p>Share of solvent-based household paint samples above each country’s eventual limit. Each study shows its own sample count. These shares are not national averages. Legal comparisons apply only where the limit was in force for the sample.</p></div>
+<div class="legend"><span>Measured above benchmark</span><span class="binding-key">Above binding 90 ppm limit</span><span>At or below</span><span>Censored below</span><span>Unresolved</span></div><div class="country-grid">{cards}</div></section>
 {cross_country_section(matches)}
 <section class="wrap section" id="validation" aria-labelledby="validation-title">
 <div class="section-heading"><h2 id="validation-title">Validation</h2>
@@ -309,10 +327,20 @@ def main():
     matches = json.loads((DATA / "cross_country.json").read_text(encoding="utf-8"))
     samples = read_csv(DATA / "samples.csv")
     DOCS.mkdir(exist_ok=True)
-    (DOCS / "index.html").write_text(document("Lead Paint Ledger", home(timelines, validation, sources, matches)), encoding="utf-8")
+    (DOCS / "index.html").write_text(document("Lead Paint Ledger", home(timelines, validation, sources, matches, samples)), encoding="utf-8")
+    build_laws_json()
     build_search(samples)
     build_label_vs_lab(samples)
     build_retest_radar(json.loads((DATA / "retest_radar.json").read_text(encoding="utf-8")), sources)
+
+
+def build_laws_json():
+    """Publish data/laws.csv grouped by country for the country explorer (docs/ledger.js)."""
+    laws = defaultdict(list)
+    for row in read_csv(DATA / "laws.csv"):
+        laws[row["country"]].append({**row, "date": date_label(row["effective_date"])})
+    laws = dict(sorted(laws.items()))
+    (DOCS / "laws.json").write_text(json.dumps(laws, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
 
 def options(values, first):
