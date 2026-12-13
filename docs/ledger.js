@@ -111,31 +111,24 @@
     const [name,...rest] = title.textContent.split(" · ");
     title.textContent = name;
     el("span",rest.join(" · "),title,"sub");
-    if (!rest[0].includes("manufacturer")) el("small","Identity unconfirmed", title);
+    if (!rest[0].includes("manufacturer")) el("small","Maker unconfirmed", title);
   });
-  if (matches.length) filterText(matches[0],matches,"Filter by name or country");
+  if (matches.length) filterText(matches[0],matches,"Search by name or country", "Try India");
 
   const audit = $("#validation .scroll-table");
   if (!audit) return;
   const rows = all("tbody tr",audit);
-  for (const pill of all(".status",audit)) {
-    const value = pill.textContent;
-    if (value.startsWith("matches")) pill.classList.add("ok");
-    else if (!value.startsWith("not ")) {
-      pill.classList.add("diff");
-      if (!value.startsWith("differs")) pill.textContent = "Differs · " + value;
-    }
-  }
   const filters = controls(audit);
-  const textFilter = el("input","",el("label","Filter reports",filters));
+  const textFilter = el("input","",el("label","Search reports by country or year",filters));
   textFilter.type = "search";
+  textFilter.placeholder = "Try Kenya or 2021";
   const searchable = rows.map(row => row.textContent.toLowerCase());
   let mode = 0;
   function filterReports() {
     const query = textFilter.value.trim().toLowerCase();
     rows.forEach((row,i) => {
       const [report,ipen] = all(".status",row);
-      const include = [true,report.matches(".ok"),report.matches(".diff"),!ipen.textContent.startsWith("not ")];
+      const include = [true,report.matches(".ok"),report.matches(".diff"),ipen.matches(".ok,.diff")];
       row.hidden = !include[mode] || !searchable[i].includes(query);
     });
     const count = rows.filter(r=>!r.hidden).length;

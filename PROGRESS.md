@@ -1,5 +1,11 @@
 # Progress
 
+## Copy for first-time visitors
+
+Following the navigation and carousel update in `814e725`, we rewrote the guides, study notes, search results and research explanations. The map explains what each study covered. PH-36 gives visitors a sample to look up in Label Checks. Validation explains why four reports differ. The site keeps all page titles and headings, navigation, source destinations, readings and data downloads.
+
+All 25 tests and the browser checks passed. The available-file audit found no broken internal links and checked 24 original PDFs. The [two outstanding originals](TODO_DOWNLOADS.md) are still unavailable for checksum checks. The design and copy are ready for local review and a single release to main when requested.
+
 ## Study explorer and research pages
 
 The header keeps Database, Search Paints, Validation and Label Checks visible. The three-dot menu opens Timelines, Methodology and the other research pages. Seven featured studies rotate independently of search and map selections. A paint sample comes before the map, followed by four headlines paired with the study counts. Report filters distinguish Nepal’s two 2021 studies. Label verdicts and purchase-time comparisons are separate. The [two outstanding source files](TODO_DOWNLOADS.md) remain unchanged.

@@ -78,7 +78,7 @@
     const exact = consumer && countryMatch(brand);
     const name = exact || field("country").value;
     retry.href = "search.html" + (name ? "?" + new URLSearchParams({country:name}) : "");
-    retry.textContent = (exact ? "Country match · " + exact + " — " : "") + "Browse all tested paints" +
+    retry.textContent = "Browse all tested paints" +
       (name ? " in " + name : "");
 
     latest.hidden = !matches.length || !!sample || !brand;
@@ -87,14 +87,14 @@
       const current = matches.filter(r => r.dataset.date === top.date && r.dataset.duplicate !== "true");
       const bases = new Set(current.map(r => r.dataset.basis));
       const basis = bases.size > 1 ? "study or test" : top.basis;
-      latest.textContent = "Latest matching " + basis + " year · " + top.date + " · " + current.length +
-        (current.length === 1 ? " physical sample." : " physical samples.") +
-        (physical > current.length ? " Earlier entries and repeats follow." : "");
+      latest.textContent = "Latest " + basis + " year here · " + top.date + " · " + current.length +
+        (current.length === 1 ? " sample." : " samples.") +
+        (physical > current.length ? " Earlier tests follow." : "");
     }
     const coverage = get("coverage");
     const notes = new Set(matches.map(row => row.dataset.coverage).filter(Boolean));
     coverage.textContent = [...notes].join("\n");
-    coverage.hidden = !notes.size;
+    coverage.hidden = !notes.size || !matches.every(row => row.dataset.country === matches[0].dataset.country);
     const query = new URLSearchParams(location.search);
     for (const key of [...fields, "named", "page"]) query.delete(key);
     for (const key of fields) {

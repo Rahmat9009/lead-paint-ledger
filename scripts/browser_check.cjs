@@ -299,7 +299,7 @@ async function tests(b) {
     if(name==="Indonesia"){
       await has("#overview","Indonesia · 2021");
       await has("#overview","78 of 101 above 90 ppm");
-      await has("#overview","binding limit was unverified");
+      await has("#overview","couldn’t confirm a legal limit for these samples at the time");
       assert.doesNotMatch(await one("#overview").innerText(),/violation|88 of/);
     }
     if(name==="Bangladesh") await has("#overview","68 of 161");
@@ -315,7 +315,7 @@ async function tests(b) {
   await has(".mark-key","26 inconclusive");
   await one(".finding:not([inert]) summary").click();
   await has(".finding details","below 100 or 200 ppm");
-  await has(".coverage-note","1,330 physical samples from 23 reports in 7 countries");
+  await has(".coverage-note","1,330 physical samples across 23 reports in 7 countries");
   const finding = await one(feature+" .sources a").first().getAttribute("href");
   const claim = await one(feature+" .sources a").last().getAttribute("href");
   await one(".finding:not([inert]) .chart-links a").click();
@@ -532,7 +532,7 @@ async function tests(b) {
   await has("#result-count","101 matching samples");
   assert.equal(await brand.inputValue(),"");
   await go("search.html?brand=Indonesia");
-  await has("#retry","Country match · Indonesia");
+  await has("#retry","Browse all tested paints in Indonesia");
   await one(".primary").click();
   await has("#result-count","101 matching samples");
   await emptySearch();
@@ -611,7 +611,7 @@ async function tests(b) {
     ["bangladesh-2021:BGD-328","Anonymized in source report (Brand 7)"],
     ["india-2019:TL-10","Brand undisclosed"],["indonesia-2021:IDA_212","< 70 ppm"],
     ["indonesia-2021:IDA_131","150,000 ppm"],["indonesia-2021:IDA_132","At or below 90 ppm benchmark"],
-    ["philippines-2023:PH-06","Unresolved relative to 90 ppm"],
+    ["philippines-2023:PH-06","Inconclusive at 90 ppm"],
     ["india-2020:TL-22","Exceeds stated limit"],["india-2019:TL-19","lab duplicate"]
   ]) {
     await one("#sample").fill(id);
