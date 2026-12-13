@@ -52,7 +52,7 @@ def exceeds(value, censor_limit, threshold):
 
 
 def exact_purchase_date(raw):
-    for fmt in ("%d/%m/%Y", "%d-%m-%Y", "%Y-%m-%d", "%Y/%m/%d", "%d.%m.%Y"):
+    for fmt in ("%d/%m/%Y", "%d-%m-%Y", "%Y-%m-%d", "%Y/%m/%d", "%d.%m.%Y", "%d.%m.%y"):
         try:
             return datetime.strptime(re.sub(r"\s+", "", raw), fmt).date()
         except ValueError:
@@ -131,7 +131,7 @@ def normalize():
             start, end = study["purchase_start"], study["purchase_end"]
             purchase = exact_purchase_date(row["purchase_raw"])
             period = study["purchase_period"]
-            if purchase:
+            if purchase and purchase.year <= int(report["year"]):
                 start = end = period = purchase.isoformat()
             elif bounds := month_purchase_bounds(row["purchase_raw"]):
                 start, end, period = bounds

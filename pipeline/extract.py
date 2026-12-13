@@ -339,6 +339,54 @@ def bangladesh_2021(document):
                 )
 
 
+def bangladesh_2015(document):
+    a1_cols = (70, 125, 165, 200, 238, 308, 353, 408, 455, 530)
+    a2_cols = (70, 125, 198, 248, 308, 370, 440, 530)
+    context = {}
+    for page_num in (25, 26, 27):
+        page = document[page_num - 1]
+        words = [w for w in page.get_text("words") if w[1] < 730]
+        anchors = sorted(w[1] for w in words if 70 <= w[0] < 125 and re.fullmatch(r"BGD-\d+", w[4]))
+        for top, bottom in zip(anchors, anchors[1:] + [anchors[-1] + 24]):
+            row = []
+            for a, b in zip(a1_cols, a1_cols[1:]):
+                items = sorted(
+                    (w for w in words if top - 10 <= w[1] < bottom - 6 and a <= w[0] < b),
+                    key=lambda w: (round(w[1]), w[0]),
+                )
+                row.append(" ".join(w[4] for w in items))
+            code = row[0].strip()
+            if re.fullmatch(r"BGD-\d+", code):
+                mfg = "" if re.fullmatch(r"[-–—\s]*", row[5]) else row[5].strip()
+                purchase = "" if re.fullmatch(r"[-–—\s]*", row[7]) else row[7].strip()
+                context[code] = (page_num, row, mfg, purchase)
+    for page_num in (28, 29):
+        page = document[page_num - 1]
+        max_y = 720 if page_num == 28 else 585
+        words = [w for w in page.get_text("words") if w[1] < max_y]
+        anchors = sorted(w[1] for w in words if 70 <= w[0] < 125 and re.fullmatch(r"BGD-\d+", w[4]))
+        bounds = [anchors[0] - 8] + [(a + b) / 2 for a, b in zip(anchors, anchors[1:])] + [min(anchors[-1] + 14, max_y)]
+        for top, bottom in zip(bounds, bounds[1:]):
+            row = []
+            for a, b in zip(a2_cols, a2_cols[1:]):
+                items = sorted(
+                    (w for w in words if top <= w[1] < bottom and a <= w[0] < b),
+                    key=lambda w: (round(w[1]), w[0]),
+                )
+                row.append(" ".join(w[4] for w in items))
+            code, brand, colour, ppm, _, _, claim = row
+            if re.fullmatch(r"BGD-\d+", code):
+                ctx = context.pop(code, None)
+                ctx_page, ctx_row, mfg, purchase = ctx if ctx else ("", [], "", "")
+                yield record(
+                    page_num, row, code, colour, ppm, country="Bangladesh", brand_raw=brand,
+                    manufacture_raw=mfg, purchase_raw=purchase,
+                    label_claim="" if re.fullmatch(r"[-–—\s]*", claim) else claim,
+                    context_page=ctx_page,
+                    context_cells=json.dumps(ctx_row, ensure_ascii=False) if ctx_row else "",
+                )
+
+
 PARSERS = {
     "global-2009": global_2009,
     "south-asia-2011": south_asia_2011,
@@ -354,6 +402,7 @@ PARSERS = {
     "india-cse-2009": india_cse_2009,
     "philippines-2023": philippines_2023,
     "bangladesh-2021": bangladesh_2021,
+    "bangladesh-2015": bangladesh_2015,
 }
 
 
