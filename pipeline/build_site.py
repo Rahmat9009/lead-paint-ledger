@@ -15,7 +15,7 @@ from pipeline.analyze import label_vs_lab
 DOCS = ROOT / "docs"
 WHO = "https://www.who.int/data/gho/data/themes/topics/indicator-groups/legally-binding-controls-on-lead-paint"
 UNEP = "https://www.unep.org/resources/report/2020-update-global-status-legal-limits-lead-paint"
-DEMO_URL = "https://ipen.org/documents/lead-paint-country-based-studies"
+DEMO_URL = "https://ipen.org/sites/default/files/documents/philippines_ecowaste_compliance_monitoring_paint_report_october_2023-2_0.pdf"
 NOTICE = "This tool does not tell you whether paint in your home is safe. Old paint can only be checked by testing."
 
 

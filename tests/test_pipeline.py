@@ -19,6 +19,11 @@ def test_censoring_never_manufactures_a_measurement():
 def test_source_rows_keep_distinct_sample_ids_and_unlinked_results():
     samples = normalize()
     assert len({row["sample_id"] for row in samples}) == len(samples)
+    assert all(row["source_url"].lower().endswith(f".pdf#page={row['source_page']}") for row in samples)
+    assert all(
+        not row["label_claim"] or ".pdf#page=" in row["label_source_url"].lower()
+        for row in samples
+    )
     counts = Counter(row["report_id"] for row in samples)
     assert counts["nepal-2021"] == 62
     assert counts["sri-lanka-2015"] == 56
