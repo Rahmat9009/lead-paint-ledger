@@ -15,7 +15,7 @@ from pipeline.analyze import label_vs_lab
 DOCS = ROOT / "docs"
 WHO = "https://www.who.int/data/gho/data/themes/topics/indicator-groups/legally-binding-controls-on-lead-paint"
 UNEP = "https://www.unep.org/resources/report/2020-update-global-status-legal-limits-lead-paint"
-DEMO_URL = "https://cephed.org.np/wp-content/uploads/2021/10/Compliance-Monitoring-of-Lead-Paint-Standard-in-Nepal-Print-FIle-NEW-FILE.pdf"
+DEMO_URL = "https://ipen.org/documents/lead-paint-country-based-studies"
 NOTICE = "This tool does not tell you whether paint in your home is safe. Old paint can only be checked by testing."
 
 
@@ -216,7 +216,7 @@ def cross_country_section(matches):
 def home(timelines, validation, sources, matches):
     cards = "".join(country_card(entry) for entry in timelines)
     audit = validation_table(validation, sources)
-    squares = '<span class="square high"></span>' * 30 + '<span class="square"></span>' * 32
+    squares = '<span class="square high"></span>' * 20 + '<span class="square"></span>' * 26
     return f"""<section class="hero">
 <div class="wrap hero-inner"><div class="intro">
 <h1>Lead Paint Ledger<span class="h1-sub">What happened after the lead paint laws?</span></h1>
@@ -224,11 +224,11 @@ def home(timelines, validation, sources, matches):
 <p>Binding controls were confirmed by 48% of countries (WHO, as of 16 January 2024). {link("WHO indicator", WHO)}</p>
 <a class="primary" href="#timelines">Explore the timelines <span aria-hidden="true">↓</span></a>
 </div><figure class="spotlight">
-<figcaption><span class="kicker">NEPAL · JUL–AUG 2021</span>
-<strong>30 of 62</strong><span>samples above the 90 ppm limit</span></figcaption>
+<figcaption><span class="kicker">PHILIPPINES · MAY–JUL 2023</span>
+<strong>20 of 46</strong><span>samples above the 90 ppm limit</span></figcaption>
 <div class="squares" aria-hidden="true">{squares}</div>
-<p class="spot-note">One golden yellow SMART sample bought in Bhardaha, Saptari, and tested by NESS measured <b>22,850.17 ppm</b>.</p>
-{link("Check sample NPL 2 · PDF p. 43", DEMO_URL + "#page=43")}
+<p class="spot-note">One yellow Sinag Paint Aerosol spray sample (manufactured May 2022, bought 2023, tested by SGS Forensic Laboratories) carried a “Lead Free” label yet measured <b>78,000 ppm</b>.</p>
+{link("Check sample PH-36 · PDF p. 30", DEMO_URL + "#page=30")}
 </figure></div>
 </section>
 <section class="wrap section" id="timelines" aria-labelledby="timeline-title">
