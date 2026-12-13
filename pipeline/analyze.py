@@ -134,7 +134,7 @@ def cross_country_data(samples):
 
 
 def label_vs_lab(samples):
-    claims = re.compile(r"\b(?:lead[\s-]+free|no[\s-]+added[\s-]+lead)\b", re.I)
+    claims = re.compile(r"\b(?:(?:lead|pb)[\s-]+free|no[\s-]+(?:added[\s-]+)?(?:lead|pb)|(?:lead|pb)[\s-]+safe)\b", re.I)
     return sorted(
         (sample for sample in samples
          if sample["above_limit"] == "true" and sample["lead_ppm"] and claims.search(sample["label_claim"])),

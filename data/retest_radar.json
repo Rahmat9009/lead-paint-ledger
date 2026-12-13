@@ -204,35 +204,6 @@
   },
   {
     "country": "Sri Lanka",
-    "brand_key": "berlux",
-    "brand": "Berlux",
-    "manufacturer": "",
-    "last_test_year": 2009,
-    "last_test_rows": 2,
-    "last_above_limit": "no binding limit at purchase",
-    "last_above_count": 0,
-    "law_after_test": "yes",
-    "strict_priority": false,
-    "above_later_limit": true,
-    "later_laws": [
-      {
-        "effective_date": "2013-01-01",
-        "limit_ppm": "600",
-        "scope": "solvent-based home use",
-        "source_url": "https://news.ejustice.lk/wp-content/uploads/2021/09/National-Report-Lead-in-New-Enamel-Household-Paints-in-Sri-Lanka-2015.pdf",
-        "source_page": "9"
-      }
-    ],
-    "test_sources": [
-      [
-        "global-2009",
-        "14",
-        "https://toxicslink.org/wp-content/uploads/2022/08/Lead_in_PaintsReport_Global_Report_mail.pdf#page=14"
-      ]
-    ]
-  },
-  {
-    "country": "Sri Lanka",
     "brand_key": "ici",
     "brand": "ICI",
     "manufacturer": "",
@@ -243,42 +214,6 @@
     "law_after_test": "yes",
     "strict_priority": false,
     "above_later_limit": false,
-    "later_laws": [
-      {
-        "effective_date": "2013-01-01",
-        "limit_ppm": "600",
-        "scope": "solvent-based home use",
-        "source_url": "https://news.ejustice.lk/wp-content/uploads/2021/09/National-Report-Lead-in-New-Enamel-Household-Paints-in-Sri-Lanka-2015.pdf",
-        "source_page": "9"
-      },
-      {
-        "effective_date": "2013-01-01",
-        "limit_ppm": "90",
-        "scope": "water-based",
-        "source_url": "https://news.ejustice.lk/wp-content/uploads/2021/09/National-Report-Lead-in-New-Enamel-Household-Paints-in-Sri-Lanka-2015.pdf",
-        "source_page": "9"
-      }
-    ],
-    "test_sources": [
-      [
-        "global-2009",
-        "14",
-        "https://toxicslink.org/wp-content/uploads/2022/08/Lead_in_PaintsReport_Global_Report_mail.pdf#page=14"
-      ]
-    ]
-  },
-  {
-    "country": "Sri Lanka",
-    "brand_key": "nippolac",
-    "brand": "Nippolac",
-    "manufacturer": "",
-    "last_test_year": 2009,
-    "last_test_rows": 11,
-    "last_above_limit": "unknown",
-    "last_above_count": 0,
-    "law_after_test": "yes",
-    "strict_priority": false,
-    "above_later_limit": true,
     "later_laws": [
       {
         "effective_date": "2013-01-01",
@@ -838,8 +773,8 @@
         "effective_date": "2018-09",
         "limit_ppm": "90",
         "scope": "solvent-based home use",
-        "source_url": "https://ipen.org/sites/default/files/documents/ipen-global-lead-report-2020-v1_3a-en.pdf",
-        "source_page": "26"
+        "source_url": "https://ipen.org/sites/default/files/documents/ipen-2021-lead-paint-esdo_v1_2aq-en.pdf",
+        "source_page": "16"
       }
     ],
     "test_sources": [
@@ -867,8 +802,8 @@
         "effective_date": "2018-09",
         "limit_ppm": "90",
         "scope": "solvent-based home use",
-        "source_url": "https://ipen.org/sites/default/files/documents/ipen-global-lead-report-2020-v1_3a-en.pdf",
-        "source_page": "26"
+        "source_url": "https://ipen.org/sites/default/files/documents/ipen-2021-lead-paint-esdo_v1_2aq-en.pdf",
+        "source_page": "16"
       }
     ],
     "test_sources": [
@@ -920,7 +855,7 @@
   },
   {
     "country": "India",
-    "brand_key": "berger lewis | berger paints india",
+    "brand_key": "berger | berger paints india",
     "brand": "Berger (Lewis)",
     "manufacturer": "Berger Paints India Ltd.,Berger House, 129 Park Street, Kolkata-700017",
     "last_test_year": 2011,
@@ -1113,6 +1048,4681 @@
     ]
   },
   {
+    "country": "India",
+    "brand_key": "3apples",
+    "brand": "3apples",
+    "manufacturer": "",
+    "last_test_year": 2013,
+    "last_test_rows": 2,
+    "last_above_limit": "no binding limit at purchase",
+    "last_above_count": 0,
+    "law_after_test": "yes",
+    "strict_priority": false,
+    "above_later_limit": true,
+    "later_laws": [
+      {
+        "effective_date": "2017-11-02",
+        "limit_ppm": "90",
+        "scope": "solvent-based home use",
+        "source_url": "https://eparlib.sansad.in/bitstream/123456789/992365/1/AU2604.pdf",
+        "source_page": "2-3"
+      }
+    ],
+    "test_sources": [
+      [
+        "india-2013",
+        "49",
+        "https://toxicslink.org/wp-content/uploads/2022/08/Lead-in-Paint2013.pdf#page=49"
+      ]
+    ]
+  },
+  {
+    "country": "India",
+    "brand_key": "ajanta",
+    "brand": "Ajanta",
+    "manufacturer": "",
+    "last_test_year": 2013,
+    "last_test_rows": 2,
+    "last_above_limit": "no binding limit at purchase",
+    "last_above_count": 0,
+    "law_after_test": "yes",
+    "strict_priority": false,
+    "above_later_limit": true,
+    "later_laws": [
+      {
+        "effective_date": "2017-11-02",
+        "limit_ppm": "90",
+        "scope": "solvent-based home use",
+        "source_url": "https://eparlib.sansad.in/bitstream/123456789/992365/1/AU2604.pdf",
+        "source_page": "2-3"
+      }
+    ],
+    "test_sources": [
+      [
+        "india-2013",
+        "48",
+        "https://toxicslink.org/wp-content/uploads/2022/08/Lead-in-Paint2013.pdf#page=48"
+      ]
+    ]
+  },
+  {
+    "country": "India",
+    "brand_key": "amul",
+    "brand": "Amul",
+    "manufacturer": "",
+    "last_test_year": 2013,
+    "last_test_rows": 2,
+    "last_above_limit": "no binding limit at purchase",
+    "last_above_count": 0,
+    "law_after_test": "yes",
+    "strict_priority": false,
+    "above_later_limit": true,
+    "later_laws": [
+      {
+        "effective_date": "2017-11-02",
+        "limit_ppm": "90",
+        "scope": "solvent-based home use",
+        "source_url": "https://eparlib.sansad.in/bitstream/123456789/992365/1/AU2604.pdf",
+        "source_page": "2-3"
+      }
+    ],
+    "test_sources": [
+      [
+        "india-2013",
+        "48",
+        "https://toxicslink.org/wp-content/uploads/2022/08/Lead-in-Paint2013.pdf#page=48"
+      ]
+    ]
+  },
+  {
+    "country": "India",
+    "brand_key": "aqua",
+    "brand": "Aqua",
+    "manufacturer": "",
+    "last_test_year": 2013,
+    "last_test_rows": 1,
+    "last_above_limit": "no binding limit at purchase",
+    "last_above_count": 0,
+    "law_after_test": "yes",
+    "strict_priority": false,
+    "above_later_limit": false,
+    "later_laws": [
+      {
+        "effective_date": "2017-11-02",
+        "limit_ppm": "90",
+        "scope": "solvent-based home use",
+        "source_url": "https://eparlib.sansad.in/bitstream/123456789/992365/1/AU2604.pdf",
+        "source_page": "2-3"
+      }
+    ],
+    "test_sources": [
+      [
+        "india-2013",
+        "49",
+        "https://toxicslink.org/wp-content/uploads/2022/08/Lead-in-Paint2013.pdf#page=49"
+      ]
+    ]
+  },
+  {
+    "country": "India",
+    "brand_key": "armour",
+    "brand": "Armour",
+    "manufacturer": "",
+    "last_test_year": 2013,
+    "last_test_rows": 2,
+    "last_above_limit": "no binding limit at purchase",
+    "last_above_count": 0,
+    "law_after_test": "yes",
+    "strict_priority": false,
+    "above_later_limit": true,
+    "later_laws": [
+      {
+        "effective_date": "2017-11-02",
+        "limit_ppm": "90",
+        "scope": "solvent-based home use",
+        "source_url": "https://eparlib.sansad.in/bitstream/123456789/992365/1/AU2604.pdf",
+        "source_page": "2-3"
+      }
+    ],
+    "test_sources": [
+      [
+        "india-2013",
+        "47",
+        "https://toxicslink.org/wp-content/uploads/2022/08/Lead-in-Paint2013.pdf#page=47"
+      ]
+    ]
+  },
+  {
+    "country": "India",
+    "brand_key": "ascolit",
+    "brand": "Ascolit",
+    "manufacturer": "",
+    "last_test_year": 2013,
+    "last_test_rows": 2,
+    "last_above_limit": "no binding limit at purchase",
+    "last_above_count": 0,
+    "law_after_test": "yes",
+    "strict_priority": false,
+    "above_later_limit": true,
+    "later_laws": [
+      {
+        "effective_date": "2017-11-02",
+        "limit_ppm": "90",
+        "scope": "solvent-based home use",
+        "source_url": "https://eparlib.sansad.in/bitstream/123456789/992365/1/AU2604.pdf",
+        "source_page": "2-3"
+      }
+    ],
+    "test_sources": [
+      [
+        "india-2013",
+        "43",
+        "https://toxicslink.org/wp-content/uploads/2022/08/Lead-in-Paint2013.pdf#page=43"
+      ]
+    ]
+  },
+  {
+    "country": "India",
+    "brand_key": "asha lite",
+    "brand": "Asha Lite",
+    "manufacturer": "",
+    "last_test_year": 2013,
+    "last_test_rows": 2,
+    "last_above_limit": "no binding limit at purchase",
+    "last_above_count": 0,
+    "law_after_test": "yes",
+    "strict_priority": false,
+    "above_later_limit": true,
+    "later_laws": [
+      {
+        "effective_date": "2017-11-02",
+        "limit_ppm": "90",
+        "scope": "solvent-based home use",
+        "source_url": "https://eparlib.sansad.in/bitstream/123456789/992365/1/AU2604.pdf",
+        "source_page": "2-3"
+      }
+    ],
+    "test_sources": [
+      [
+        "india-2013",
+        "47",
+        "https://toxicslink.org/wp-content/uploads/2022/08/Lead-in-Paint2013.pdf#page=47"
+      ]
+    ]
+  },
+  {
+    "country": "India",
+    "brand_key": "asia coat",
+    "brand": "Asia Coat",
+    "manufacturer": "",
+    "last_test_year": 2013,
+    "last_test_rows": 2,
+    "last_above_limit": "no binding limit at purchase",
+    "last_above_count": 0,
+    "law_after_test": "yes",
+    "strict_priority": false,
+    "above_later_limit": true,
+    "later_laws": [
+      {
+        "effective_date": "2017-11-02",
+        "limit_ppm": "90",
+        "scope": "solvent-based home use",
+        "source_url": "https://eparlib.sansad.in/bitstream/123456789/992365/1/AU2604.pdf",
+        "source_page": "2-3"
+      }
+    ],
+    "test_sources": [
+      [
+        "india-2013",
+        "48",
+        "https://toxicslink.org/wp-content/uploads/2022/08/Lead-in-Paint2013.pdf#page=48"
+      ]
+    ]
+  },
+  {
+    "country": "India",
+    "brand_key": "asian paint premium",
+    "brand": "Asian Paint Premium",
+    "manufacturer": "",
+    "last_test_year": 2013,
+    "last_test_rows": 2,
+    "last_above_limit": "no binding limit at purchase",
+    "last_above_count": 0,
+    "law_after_test": "yes",
+    "strict_priority": false,
+    "above_later_limit": false,
+    "later_laws": [
+      {
+        "effective_date": "2017-11-02",
+        "limit_ppm": "90",
+        "scope": "solvent-based home use",
+        "source_url": "https://eparlib.sansad.in/bitstream/123456789/992365/1/AU2604.pdf",
+        "source_page": "2-3"
+      }
+    ],
+    "test_sources": [
+      [
+        "india-2013",
+        "44",
+        "https://toxicslink.org/wp-content/uploads/2022/08/Lead-in-Paint2013.pdf#page=44"
+      ]
+    ]
+  },
+  {
+    "country": "India",
+    "brand_key": "asons premium",
+    "brand": "Asons Premium",
+    "manufacturer": "",
+    "last_test_year": 2013,
+    "last_test_rows": 1,
+    "last_above_limit": "no binding limit at purchase",
+    "last_above_count": 0,
+    "law_after_test": "yes",
+    "strict_priority": false,
+    "above_later_limit": true,
+    "later_laws": [
+      {
+        "effective_date": "2017-11-02",
+        "limit_ppm": "90",
+        "scope": "solvent-based home use",
+        "source_url": "https://eparlib.sansad.in/bitstream/123456789/992365/1/AU2604.pdf",
+        "source_page": "2-3"
+      }
+    ],
+    "test_sources": [
+      [
+        "india-2013",
+        "42",
+        "https://toxicslink.org/wp-content/uploads/2022/08/Lead-in-Paint2013.pdf#page=42"
+      ]
+    ]
+  },
+  {
+    "country": "India",
+    "brand_key": "autolite",
+    "brand": "Autolite",
+    "manufacturer": "",
+    "last_test_year": 2013,
+    "last_test_rows": 2,
+    "last_above_limit": "no binding limit at purchase",
+    "last_above_count": 0,
+    "law_after_test": "yes",
+    "strict_priority": false,
+    "above_later_limit": true,
+    "later_laws": [
+      {
+        "effective_date": "2017-11-02",
+        "limit_ppm": "90",
+        "scope": "solvent-based home use",
+        "source_url": "https://eparlib.sansad.in/bitstream/123456789/992365/1/AU2604.pdf",
+        "source_page": "2-3"
+      }
+    ],
+    "test_sources": [
+      [
+        "india-2013",
+        "46",
+        "https://toxicslink.org/wp-content/uploads/2022/08/Lead-in-Paint2013.pdf#page=46"
+      ]
+    ]
+  },
+  {
+    "country": "India",
+    "brand_key": "balaji",
+    "brand": "Balaji",
+    "manufacturer": "",
+    "last_test_year": 2013,
+    "last_test_rows": 1,
+    "last_above_limit": "no binding limit at purchase",
+    "last_above_count": 0,
+    "law_after_test": "yes",
+    "strict_priority": false,
+    "above_later_limit": true,
+    "later_laws": [
+      {
+        "effective_date": "2017-11-02",
+        "limit_ppm": "90",
+        "scope": "solvent-based home use",
+        "source_url": "https://eparlib.sansad.in/bitstream/123456789/992365/1/AU2604.pdf",
+        "source_page": "2-3"
+      }
+    ],
+    "test_sources": [
+      [
+        "india-2013",
+        "50",
+        "https://toxicslink.org/wp-content/uploads/2022/08/Lead-in-Paint2013.pdf#page=50"
+      ]
+    ]
+  },
+  {
+    "country": "India",
+    "brand_key": "berger luxol",
+    "brand": "Berger Luxol",
+    "manufacturer": "",
+    "last_test_year": 2013,
+    "last_test_rows": 2,
+    "last_above_limit": "no binding limit at purchase",
+    "last_above_count": 0,
+    "law_after_test": "yes",
+    "strict_priority": false,
+    "above_later_limit": false,
+    "later_laws": [
+      {
+        "effective_date": "2017-11-02",
+        "limit_ppm": "90",
+        "scope": "solvent-based home use",
+        "source_url": "https://eparlib.sansad.in/bitstream/123456789/992365/1/AU2604.pdf",
+        "source_page": "2-3"
+      }
+    ],
+    "test_sources": [
+      [
+        "india-2013",
+        "44",
+        "https://toxicslink.org/wp-content/uploads/2022/08/Lead-in-Paint2013.pdf#page=44"
+      ]
+    ]
+  },
+  {
+    "country": "India",
+    "brand_key": "bittu gold",
+    "brand": "Bittu Gold",
+    "manufacturer": "",
+    "last_test_year": 2013,
+    "last_test_rows": 2,
+    "last_above_limit": "no binding limit at purchase",
+    "last_above_count": 0,
+    "law_after_test": "yes",
+    "strict_priority": false,
+    "above_later_limit": true,
+    "later_laws": [
+      {
+        "effective_date": "2017-11-02",
+        "limit_ppm": "90",
+        "scope": "solvent-based home use",
+        "source_url": "https://eparlib.sansad.in/bitstream/123456789/992365/1/AU2604.pdf",
+        "source_page": "2-3"
+      }
+    ],
+    "test_sources": [
+      [
+        "india-2013",
+        "43",
+        "https://toxicslink.org/wp-content/uploads/2022/08/Lead-in-Paint2013.pdf#page=43"
+      ],
+      [
+        "india-2013",
+        "44",
+        "https://toxicslink.org/wp-content/uploads/2022/08/Lead-in-Paint2013.pdf#page=44"
+      ]
+    ]
+  },
+  {
+    "country": "India",
+    "brand_key": "bpl gold",
+    "brand": "BPL Gold",
+    "manufacturer": "",
+    "last_test_year": 2013,
+    "last_test_rows": 2,
+    "last_above_limit": "no binding limit at purchase",
+    "last_above_count": 0,
+    "law_after_test": "yes",
+    "strict_priority": false,
+    "above_later_limit": true,
+    "later_laws": [
+      {
+        "effective_date": "2017-11-02",
+        "limit_ppm": "90",
+        "scope": "solvent-based home use",
+        "source_url": "https://eparlib.sansad.in/bitstream/123456789/992365/1/AU2604.pdf",
+        "source_page": "2-3"
+      }
+    ],
+    "test_sources": [
+      [
+        "india-2013",
+        "44",
+        "https://toxicslink.org/wp-content/uploads/2022/08/Lead-in-Paint2013.pdf#page=44"
+      ]
+    ]
+  },
+  {
+    "country": "India",
+    "brand_key": "briston",
+    "brand": "Briston",
+    "manufacturer": "",
+    "last_test_year": 2013,
+    "last_test_rows": 2,
+    "last_above_limit": "no binding limit at purchase",
+    "last_above_count": 0,
+    "law_after_test": "yes",
+    "strict_priority": false,
+    "above_later_limit": true,
+    "later_laws": [
+      {
+        "effective_date": "2017-11-02",
+        "limit_ppm": "90",
+        "scope": "solvent-based home use",
+        "source_url": "https://eparlib.sansad.in/bitstream/123456789/992365/1/AU2604.pdf",
+        "source_page": "2-3"
+      }
+    ],
+    "test_sources": [
+      [
+        "india-2013",
+        "42",
+        "https://toxicslink.org/wp-content/uploads/2022/08/Lead-in-Paint2013.pdf#page=42"
+      ]
+    ]
+  },
+  {
+    "country": "India",
+    "brand_key": "brolac | berger jenson and nicholson nepal",
+    "brand": "Brolac",
+    "manufacturer": "",
+    "last_test_year": 2013,
+    "last_test_rows": 2,
+    "last_above_limit": "no binding limit at purchase",
+    "last_above_count": 0,
+    "law_after_test": "yes",
+    "strict_priority": false,
+    "above_later_limit": true,
+    "later_laws": [
+      {
+        "effective_date": "2017-11-02",
+        "limit_ppm": "90",
+        "scope": "solvent-based home use",
+        "source_url": "https://eparlib.sansad.in/bitstream/123456789/992365/1/AU2604.pdf",
+        "source_page": "2-3"
+      }
+    ],
+    "test_sources": [
+      [
+        "india-2013",
+        "45",
+        "https://toxicslink.org/wp-content/uploads/2022/08/Lead-in-Paint2013.pdf#page=45"
+      ]
+    ]
+  },
+  {
+    "country": "India",
+    "brand_key": "champion",
+    "brand": "Champion",
+    "manufacturer": "",
+    "last_test_year": 2013,
+    "last_test_rows": 1,
+    "last_above_limit": "no binding limit at purchase",
+    "last_above_count": 0,
+    "law_after_test": "yes",
+    "strict_priority": false,
+    "above_later_limit": true,
+    "later_laws": [
+      {
+        "effective_date": "2017-11-02",
+        "limit_ppm": "90",
+        "scope": "solvent-based home use",
+        "source_url": "https://eparlib.sansad.in/bitstream/123456789/992365/1/AU2604.pdf",
+        "source_page": "2-3"
+      }
+    ],
+    "test_sources": [
+      [
+        "india-2013",
+        "43",
+        "https://toxicslink.org/wp-content/uploads/2022/08/Lead-in-Paint2013.pdf#page=43"
+      ]
+    ]
+  },
+  {
+    "country": "India",
+    "brand_key": "cona",
+    "brand": "Cona",
+    "manufacturer": "",
+    "last_test_year": 2013,
+    "last_test_rows": 2,
+    "last_above_limit": "no binding limit at purchase",
+    "last_above_count": 0,
+    "law_after_test": "yes",
+    "strict_priority": false,
+    "above_later_limit": true,
+    "later_laws": [
+      {
+        "effective_date": "2017-11-02",
+        "limit_ppm": "90",
+        "scope": "solvent-based home use",
+        "source_url": "https://eparlib.sansad.in/bitstream/123456789/992365/1/AU2604.pdf",
+        "source_page": "2-3"
+      }
+    ],
+    "test_sources": [
+      [
+        "india-2013",
+        "48",
+        "https://toxicslink.org/wp-content/uploads/2022/08/Lead-in-Paint2013.pdf#page=48"
+      ]
+    ]
+  },
+  {
+    "country": "India",
+    "brand_key": "daffodil",
+    "brand": "Daffodil",
+    "manufacturer": "",
+    "last_test_year": 2013,
+    "last_test_rows": 2,
+    "last_above_limit": "no binding limit at purchase",
+    "last_above_count": 0,
+    "law_after_test": "yes",
+    "strict_priority": false,
+    "above_later_limit": true,
+    "later_laws": [
+      {
+        "effective_date": "2017-11-02",
+        "limit_ppm": "90",
+        "scope": "solvent-based home use",
+        "source_url": "https://eparlib.sansad.in/bitstream/123456789/992365/1/AU2604.pdf",
+        "source_page": "2-3"
+      }
+    ],
+    "test_sources": [
+      [
+        "india-2013",
+        "46",
+        "https://toxicslink.org/wp-content/uploads/2022/08/Lead-in-Paint2013.pdf#page=46"
+      ]
+    ]
+  },
+  {
+    "country": "India",
+    "brand_key": "deb",
+    "brand": "Deb",
+    "manufacturer": "",
+    "last_test_year": 2013,
+    "last_test_rows": 2,
+    "last_above_limit": "no binding limit at purchase",
+    "last_above_count": 0,
+    "law_after_test": "yes",
+    "strict_priority": false,
+    "above_later_limit": true,
+    "later_laws": [
+      {
+        "effective_date": "2017-11-02",
+        "limit_ppm": "90",
+        "scope": "solvent-based home use",
+        "source_url": "https://eparlib.sansad.in/bitstream/123456789/992365/1/AU2604.pdf",
+        "source_page": "2-3"
+      }
+    ],
+    "test_sources": [
+      [
+        "india-2013",
+        "45",
+        "https://toxicslink.org/wp-content/uploads/2022/08/Lead-in-Paint2013.pdf#page=45"
+      ],
+      [
+        "india-2013",
+        "46",
+        "https://toxicslink.org/wp-content/uploads/2022/08/Lead-in-Paint2013.pdf#page=46"
+      ]
+    ]
+  },
+  {
+    "country": "India",
+    "brand_key": "decco",
+    "brand": "Decco",
+    "manufacturer": "",
+    "last_test_year": 2013,
+    "last_test_rows": 1,
+    "last_above_limit": "no binding limit at purchase",
+    "last_above_count": 0,
+    "law_after_test": "yes",
+    "strict_priority": false,
+    "above_later_limit": true,
+    "later_laws": [
+      {
+        "effective_date": "2017-11-02",
+        "limit_ppm": "90",
+        "scope": "solvent-based home use",
+        "source_url": "https://eparlib.sansad.in/bitstream/123456789/992365/1/AU2604.pdf",
+        "source_page": "2-3"
+      }
+    ],
+    "test_sources": [
+      [
+        "india-2013",
+        "43",
+        "https://toxicslink.org/wp-content/uploads/2022/08/Lead-in-Paint2013.pdf#page=43"
+      ]
+    ]
+  },
+  {
+    "country": "India",
+    "brand_key": "decolite",
+    "brand": "Decolite",
+    "manufacturer": "",
+    "last_test_year": 2013,
+    "last_test_rows": 2,
+    "last_above_limit": "no binding limit at purchase",
+    "last_above_count": 0,
+    "law_after_test": "yes",
+    "strict_priority": false,
+    "above_later_limit": true,
+    "later_laws": [
+      {
+        "effective_date": "2017-11-02",
+        "limit_ppm": "90",
+        "scope": "solvent-based home use",
+        "source_url": "https://eparlib.sansad.in/bitstream/123456789/992365/1/AU2604.pdf",
+        "source_page": "2-3"
+      }
+    ],
+    "test_sources": [
+      [
+        "india-2013",
+        "48",
+        "https://toxicslink.org/wp-content/uploads/2022/08/Lead-in-Paint2013.pdf#page=48"
+      ]
+    ]
+  },
+  {
+    "country": "India",
+    "brand_key": "decor",
+    "brand": "Decor",
+    "manufacturer": "",
+    "last_test_year": 2013,
+    "last_test_rows": 1,
+    "last_above_limit": "no binding limit at purchase",
+    "last_above_count": 0,
+    "law_after_test": "yes",
+    "strict_priority": false,
+    "above_later_limit": true,
+    "later_laws": [
+      {
+        "effective_date": "2017-11-02",
+        "limit_ppm": "90",
+        "scope": "solvent-based home use",
+        "source_url": "https://eparlib.sansad.in/bitstream/123456789/992365/1/AU2604.pdf",
+        "source_page": "2-3"
+      }
+    ],
+    "test_sources": [
+      [
+        "india-2013",
+        "49",
+        "https://toxicslink.org/wp-content/uploads/2022/08/Lead-in-Paint2013.pdf#page=49"
+      ]
+    ]
+  },
+  {
+    "country": "India",
+    "brand_key": "decotite",
+    "brand": "Decotite",
+    "manufacturer": "",
+    "last_test_year": 2013,
+    "last_test_rows": 1,
+    "last_above_limit": "no binding limit at purchase",
+    "last_above_count": 0,
+    "law_after_test": "yes",
+    "strict_priority": false,
+    "above_later_limit": true,
+    "later_laws": [
+      {
+        "effective_date": "2017-11-02",
+        "limit_ppm": "90",
+        "scope": "solvent-based home use",
+        "source_url": "https://eparlib.sansad.in/bitstream/123456789/992365/1/AU2604.pdf",
+        "source_page": "2-3"
+      }
+    ],
+    "test_sources": [
+      [
+        "india-2013",
+        "49",
+        "https://toxicslink.org/wp-content/uploads/2022/08/Lead-in-Paint2013.pdf#page=49"
+      ]
+    ]
+  },
+  {
+    "country": "India",
+    "brand_key": "deepali",
+    "brand": "Deepali",
+    "manufacturer": "",
+    "last_test_year": 2013,
+    "last_test_rows": 2,
+    "last_above_limit": "no binding limit at purchase",
+    "last_above_count": 0,
+    "law_after_test": "yes",
+    "strict_priority": false,
+    "above_later_limit": true,
+    "later_laws": [
+      {
+        "effective_date": "2017-11-02",
+        "limit_ppm": "90",
+        "scope": "solvent-based home use",
+        "source_url": "https://eparlib.sansad.in/bitstream/123456789/992365/1/AU2604.pdf",
+        "source_page": "2-3"
+      }
+    ],
+    "test_sources": [
+      [
+        "india-2013",
+        "43",
+        "https://toxicslink.org/wp-content/uploads/2022/08/Lead-in-Paint2013.pdf#page=43"
+      ],
+      [
+        "india-2013",
+        "44",
+        "https://toxicslink.org/wp-content/uploads/2022/08/Lead-in-Paint2013.pdf#page=44"
+      ]
+    ]
+  },
+  {
+    "country": "India",
+    "brand_key": "delux",
+    "brand": "Delux",
+    "manufacturer": "",
+    "last_test_year": 2013,
+    "last_test_rows": 1,
+    "last_above_limit": "no binding limit at purchase",
+    "last_above_count": 0,
+    "law_after_test": "yes",
+    "strict_priority": false,
+    "above_later_limit": true,
+    "later_laws": [
+      {
+        "effective_date": "2017-11-02",
+        "limit_ppm": "90",
+        "scope": "solvent-based home use",
+        "source_url": "https://eparlib.sansad.in/bitstream/123456789/992365/1/AU2604.pdf",
+        "source_page": "2-3"
+      }
+    ],
+    "test_sources": [
+      [
+        "india-2013",
+        "42",
+        "https://toxicslink.org/wp-content/uploads/2022/08/Lead-in-Paint2013.pdf#page=42"
+      ]
+    ]
+  },
+  {
+    "country": "India",
+    "brand_key": "deluxe",
+    "brand": "Deluxe",
+    "manufacturer": "",
+    "last_test_year": 2013,
+    "last_test_rows": 3,
+    "last_above_limit": "no binding limit at purchase",
+    "last_above_count": 0,
+    "law_after_test": "yes",
+    "strict_priority": false,
+    "above_later_limit": true,
+    "later_laws": [
+      {
+        "effective_date": "2017-11-02",
+        "limit_ppm": "90",
+        "scope": "solvent-based home use",
+        "source_url": "https://eparlib.sansad.in/bitstream/123456789/992365/1/AU2604.pdf",
+        "source_page": "2-3"
+      }
+    ],
+    "test_sources": [
+      [
+        "india-2013",
+        "43",
+        "https://toxicslink.org/wp-content/uploads/2022/08/Lead-in-Paint2013.pdf#page=43"
+      ],
+      [
+        "india-2013",
+        "49",
+        "https://toxicslink.org/wp-content/uploads/2022/08/Lead-in-Paint2013.pdf#page=49"
+      ]
+    ]
+  },
+  {
+    "country": "India",
+    "brand_key": "dimond",
+    "brand": "Dimond",
+    "manufacturer": "",
+    "last_test_year": 2013,
+    "last_test_rows": 1,
+    "last_above_limit": "no binding limit at purchase",
+    "last_above_count": 0,
+    "law_after_test": "yes",
+    "strict_priority": false,
+    "above_later_limit": true,
+    "later_laws": [
+      {
+        "effective_date": "2017-11-02",
+        "limit_ppm": "90",
+        "scope": "solvent-based home use",
+        "source_url": "https://eparlib.sansad.in/bitstream/123456789/992365/1/AU2604.pdf",
+        "source_page": "2-3"
+      }
+    ],
+    "test_sources": [
+      [
+        "india-2013",
+        "49",
+        "https://toxicslink.org/wp-content/uploads/2022/08/Lead-in-Paint2013.pdf#page=49"
+      ]
+    ]
+  },
+  {
+    "country": "India",
+    "brand_key": "double power",
+    "brand": "Double Power",
+    "manufacturer": "",
+    "last_test_year": 2013,
+    "last_test_rows": 2,
+    "last_above_limit": "no binding limit at purchase",
+    "last_above_count": 0,
+    "law_after_test": "yes",
+    "strict_priority": false,
+    "above_later_limit": true,
+    "later_laws": [
+      {
+        "effective_date": "2017-11-02",
+        "limit_ppm": "90",
+        "scope": "solvent-based home use",
+        "source_url": "https://eparlib.sansad.in/bitstream/123456789/992365/1/AU2604.pdf",
+        "source_page": "2-3"
+      }
+    ],
+    "test_sources": [
+      [
+        "india-2013",
+        "46",
+        "https://toxicslink.org/wp-content/uploads/2022/08/Lead-in-Paint2013.pdf#page=46"
+      ]
+    ]
+  },
+  {
+    "country": "India",
+    "brand_key": "dumux",
+    "brand": "Dumux",
+    "manufacturer": "",
+    "last_test_year": 2013,
+    "last_test_rows": 1,
+    "last_above_limit": "no binding limit at purchase",
+    "last_above_count": 0,
+    "law_after_test": "yes",
+    "strict_priority": false,
+    "above_later_limit": true,
+    "later_laws": [
+      {
+        "effective_date": "2017-11-02",
+        "limit_ppm": "90",
+        "scope": "solvent-based home use",
+        "source_url": "https://eparlib.sansad.in/bitstream/123456789/992365/1/AU2604.pdf",
+        "source_page": "2-3"
+      }
+    ],
+    "test_sources": [
+      [
+        "india-2013",
+        "44",
+        "https://toxicslink.org/wp-content/uploads/2022/08/Lead-in-Paint2013.pdf#page=44"
+      ]
+    ]
+  },
+  {
+    "country": "India",
+    "brand_key": "durable",
+    "brand": "Durable",
+    "manufacturer": "",
+    "last_test_year": 2013,
+    "last_test_rows": 2,
+    "last_above_limit": "no binding limit at purchase",
+    "last_above_count": 0,
+    "law_after_test": "yes",
+    "strict_priority": false,
+    "above_later_limit": true,
+    "later_laws": [
+      {
+        "effective_date": "2017-11-02",
+        "limit_ppm": "90",
+        "scope": "solvent-based home use",
+        "source_url": "https://eparlib.sansad.in/bitstream/123456789/992365/1/AU2604.pdf",
+        "source_page": "2-3"
+      }
+    ],
+    "test_sources": [
+      [
+        "india-2013",
+        "47",
+        "https://toxicslink.org/wp-content/uploads/2022/08/Lead-in-Paint2013.pdf#page=47"
+      ]
+    ]
+  },
+  {
+    "country": "India",
+    "brand_key": "durocoat",
+    "brand": "Durocoat",
+    "manufacturer": "",
+    "last_test_year": 2013,
+    "last_test_rows": 1,
+    "last_above_limit": "no binding limit at purchase",
+    "last_above_count": 0,
+    "law_after_test": "yes",
+    "strict_priority": false,
+    "above_later_limit": true,
+    "later_laws": [
+      {
+        "effective_date": "2017-11-02",
+        "limit_ppm": "90",
+        "scope": "solvent-based home use",
+        "source_url": "https://eparlib.sansad.in/bitstream/123456789/992365/1/AU2604.pdf",
+        "source_page": "2-3"
+      }
+    ],
+    "test_sources": [
+      [
+        "india-2013",
+        "50",
+        "https://toxicslink.org/wp-content/uploads/2022/08/Lead-in-Paint2013.pdf#page=50"
+      ]
+    ]
+  },
+  {
+    "country": "India",
+    "brand_key": "dutch stag",
+    "brand": "Dutch Stag",
+    "manufacturer": "",
+    "last_test_year": 2013,
+    "last_test_rows": 2,
+    "last_above_limit": "no binding limit at purchase",
+    "last_above_count": 0,
+    "law_after_test": "yes",
+    "strict_priority": false,
+    "above_later_limit": true,
+    "later_laws": [
+      {
+        "effective_date": "2017-11-02",
+        "limit_ppm": "90",
+        "scope": "solvent-based home use",
+        "source_url": "https://eparlib.sansad.in/bitstream/123456789/992365/1/AU2604.pdf",
+        "source_page": "2-3"
+      }
+    ],
+    "test_sources": [
+      [
+        "india-2013",
+        "42",
+        "https://toxicslink.org/wp-content/uploads/2022/08/Lead-in-Paint2013.pdf#page=42"
+      ]
+    ]
+  },
+  {
+    "country": "India",
+    "brand_key": "eagle",
+    "brand": "Eagle",
+    "manufacturer": "",
+    "last_test_year": 2013,
+    "last_test_rows": 2,
+    "last_above_limit": "no binding limit at purchase",
+    "last_above_count": 0,
+    "law_after_test": "yes",
+    "strict_priority": false,
+    "above_later_limit": true,
+    "later_laws": [
+      {
+        "effective_date": "2017-11-02",
+        "limit_ppm": "90",
+        "scope": "solvent-based home use",
+        "source_url": "https://eparlib.sansad.in/bitstream/123456789/992365/1/AU2604.pdf",
+        "source_page": "2-3"
+      }
+    ],
+    "test_sources": [
+      [
+        "india-2013",
+        "46",
+        "https://toxicslink.org/wp-content/uploads/2022/08/Lead-in-Paint2013.pdf#page=46"
+      ]
+    ]
+  },
+  {
+    "country": "India",
+    "brand_key": "eurosyn",
+    "brand": "Eurosyn",
+    "manufacturer": "",
+    "last_test_year": 2013,
+    "last_test_rows": 2,
+    "last_above_limit": "no binding limit at purchase",
+    "last_above_count": 0,
+    "law_after_test": "yes",
+    "strict_priority": false,
+    "above_later_limit": true,
+    "later_laws": [
+      {
+        "effective_date": "2017-11-02",
+        "limit_ppm": "90",
+        "scope": "solvent-based home use",
+        "source_url": "https://eparlib.sansad.in/bitstream/123456789/992365/1/AU2604.pdf",
+        "source_page": "2-3"
+      }
+    ],
+    "test_sources": [
+      [
+        "india-2013",
+        "46",
+        "https://toxicslink.org/wp-content/uploads/2022/08/Lead-in-Paint2013.pdf#page=46"
+      ]
+    ]
+  },
+  {
+    "country": "India",
+    "brand_key": "fine touch",
+    "brand": "Fine Touch",
+    "manufacturer": "",
+    "last_test_year": 2013,
+    "last_test_rows": 1,
+    "last_above_limit": "no binding limit at purchase",
+    "last_above_count": 0,
+    "law_after_test": "yes",
+    "strict_priority": false,
+    "above_later_limit": true,
+    "later_laws": [
+      {
+        "effective_date": "2017-11-02",
+        "limit_ppm": "90",
+        "scope": "solvent-based home use",
+        "source_url": "https://eparlib.sansad.in/bitstream/123456789/992365/1/AU2604.pdf",
+        "source_page": "2-3"
+      }
+    ],
+    "test_sources": [
+      [
+        "india-2013",
+        "49",
+        "https://toxicslink.org/wp-content/uploads/2022/08/Lead-in-Paint2013.pdf#page=49"
+      ]
+    ]
+  },
+  {
+    "country": "India",
+    "brand_key": "galleria premium",
+    "brand": "Galleria Premium",
+    "manufacturer": "",
+    "last_test_year": 2013,
+    "last_test_rows": 1,
+    "last_above_limit": "no binding limit at purchase",
+    "last_above_count": 0,
+    "law_after_test": "yes",
+    "strict_priority": false,
+    "above_later_limit": true,
+    "later_laws": [
+      {
+        "effective_date": "2017-11-02",
+        "limit_ppm": "90",
+        "scope": "solvent-based home use",
+        "source_url": "https://eparlib.sansad.in/bitstream/123456789/992365/1/AU2604.pdf",
+        "source_page": "2-3"
+      }
+    ],
+    "test_sources": [
+      [
+        "india-2013",
+        "44",
+        "https://toxicslink.org/wp-content/uploads/2022/08/Lead-in-Paint2013.pdf#page=44"
+      ]
+    ]
+  },
+  {
+    "country": "India",
+    "brand_key": "gayatri",
+    "brand": "Gayatri",
+    "manufacturer": "",
+    "last_test_year": 2013,
+    "last_test_rows": 2,
+    "last_above_limit": "no binding limit at purchase",
+    "last_above_count": 0,
+    "law_after_test": "yes",
+    "strict_priority": false,
+    "above_later_limit": true,
+    "later_laws": [
+      {
+        "effective_date": "2017-11-02",
+        "limit_ppm": "90",
+        "scope": "solvent-based home use",
+        "source_url": "https://eparlib.sansad.in/bitstream/123456789/992365/1/AU2604.pdf",
+        "source_page": "2-3"
+      }
+    ],
+    "test_sources": [
+      [
+        "india-2013",
+        "48",
+        "https://toxicslink.org/wp-content/uploads/2022/08/Lead-in-Paint2013.pdf#page=48"
+      ]
+    ]
+  },
+  {
+    "country": "India",
+    "brand_key": "gem",
+    "brand": "Gem",
+    "manufacturer": "",
+    "last_test_year": 2013,
+    "last_test_rows": 1,
+    "last_above_limit": "no binding limit at purchase",
+    "last_above_count": 0,
+    "law_after_test": "yes",
+    "strict_priority": false,
+    "above_later_limit": true,
+    "later_laws": [
+      {
+        "effective_date": "2017-11-02",
+        "limit_ppm": "90",
+        "scope": "solvent-based home use",
+        "source_url": "https://eparlib.sansad.in/bitstream/123456789/992365/1/AU2604.pdf",
+        "source_page": "2-3"
+      }
+    ],
+    "test_sources": [
+      [
+        "india-2013",
+        "49",
+        "https://toxicslink.org/wp-content/uploads/2022/08/Lead-in-Paint2013.pdf#page=49"
+      ]
+    ]
+  },
+  {
+    "country": "India",
+    "brand_key": "gem paints",
+    "brand": "Gem paints",
+    "manufacturer": "",
+    "last_test_year": 2013,
+    "last_test_rows": 1,
+    "last_above_limit": "no binding limit at purchase",
+    "last_above_count": 0,
+    "law_after_test": "yes",
+    "strict_priority": false,
+    "above_later_limit": true,
+    "later_laws": [
+      {
+        "effective_date": "2017-11-02",
+        "limit_ppm": "90",
+        "scope": "solvent-based home use",
+        "source_url": "https://eparlib.sansad.in/bitstream/123456789/992365/1/AU2604.pdf",
+        "source_page": "2-3"
+      }
+    ],
+    "test_sources": [
+      [
+        "india-2013",
+        "49",
+        "https://toxicslink.org/wp-content/uploads/2022/08/Lead-in-Paint2013.pdf#page=49"
+      ]
+    ]
+  },
+  {
+    "country": "India",
+    "brand_key": "gemini",
+    "brand": "Gemini",
+    "manufacturer": "",
+    "last_test_year": 2013,
+    "last_test_rows": 2,
+    "last_above_limit": "no binding limit at purchase",
+    "last_above_count": 0,
+    "law_after_test": "yes",
+    "strict_priority": false,
+    "above_later_limit": true,
+    "later_laws": [
+      {
+        "effective_date": "2017-11-02",
+        "limit_ppm": "90",
+        "scope": "solvent-based home use",
+        "source_url": "https://eparlib.sansad.in/bitstream/123456789/992365/1/AU2604.pdf",
+        "source_page": "2-3"
+      }
+    ],
+    "test_sources": [
+      [
+        "india-2013",
+        "47",
+        "https://toxicslink.org/wp-content/uploads/2022/08/Lead-in-Paint2013.pdf#page=47"
+      ]
+    ]
+  },
+  {
+    "country": "India",
+    "brand_key": "glamour",
+    "brand": "Glamour",
+    "manufacturer": "",
+    "last_test_year": 2013,
+    "last_test_rows": 1,
+    "last_above_limit": "no binding limit at purchase",
+    "last_above_count": 0,
+    "law_after_test": "yes",
+    "strict_priority": false,
+    "above_later_limit": true,
+    "later_laws": [
+      {
+        "effective_date": "2017-11-02",
+        "limit_ppm": "90",
+        "scope": "solvent-based home use",
+        "source_url": "https://eparlib.sansad.in/bitstream/123456789/992365/1/AU2604.pdf",
+        "source_page": "2-3"
+      }
+    ],
+    "test_sources": [
+      [
+        "india-2013",
+        "44",
+        "https://toxicslink.org/wp-content/uploads/2022/08/Lead-in-Paint2013.pdf#page=44"
+      ]
+    ]
+  },
+  {
+    "country": "India",
+    "brand_key": "glaxo",
+    "brand": "Glaxo",
+    "manufacturer": "",
+    "last_test_year": 2013,
+    "last_test_rows": 2,
+    "last_above_limit": "no binding limit at purchase",
+    "last_above_count": 0,
+    "law_after_test": "yes",
+    "strict_priority": false,
+    "above_later_limit": true,
+    "later_laws": [
+      {
+        "effective_date": "2017-11-02",
+        "limit_ppm": "90",
+        "scope": "solvent-based home use",
+        "source_url": "https://eparlib.sansad.in/bitstream/123456789/992365/1/AU2604.pdf",
+        "source_page": "2-3"
+      }
+    ],
+    "test_sources": [
+      [
+        "india-2013",
+        "43",
+        "https://toxicslink.org/wp-content/uploads/2022/08/Lead-in-Paint2013.pdf#page=43"
+      ]
+    ]
+  },
+  {
+    "country": "India",
+    "brand_key": "glory",
+    "brand": "Glory",
+    "manufacturer": "",
+    "last_test_year": 2013,
+    "last_test_rows": 2,
+    "last_above_limit": "no binding limit at purchase",
+    "last_above_count": 0,
+    "law_after_test": "yes",
+    "strict_priority": false,
+    "above_later_limit": true,
+    "later_laws": [
+      {
+        "effective_date": "2017-11-02",
+        "limit_ppm": "90",
+        "scope": "solvent-based home use",
+        "source_url": "https://eparlib.sansad.in/bitstream/123456789/992365/1/AU2604.pdf",
+        "source_page": "2-3"
+      }
+    ],
+    "test_sources": [
+      [
+        "india-2013",
+        "46",
+        "https://toxicslink.org/wp-content/uploads/2022/08/Lead-in-Paint2013.pdf#page=46"
+      ]
+    ]
+  },
+  {
+    "country": "India",
+    "brand_key": "glow",
+    "brand": "Glow (Xtra)",
+    "manufacturer": "",
+    "last_test_year": 2013,
+    "last_test_rows": 2,
+    "last_above_limit": "no binding limit at purchase",
+    "last_above_count": 0,
+    "law_after_test": "yes",
+    "strict_priority": false,
+    "above_later_limit": true,
+    "later_laws": [
+      {
+        "effective_date": "2017-11-02",
+        "limit_ppm": "90",
+        "scope": "solvent-based home use",
+        "source_url": "https://eparlib.sansad.in/bitstream/123456789/992365/1/AU2604.pdf",
+        "source_page": "2-3"
+      }
+    ],
+    "test_sources": [
+      [
+        "india-2013",
+        "43",
+        "https://toxicslink.org/wp-content/uploads/2022/08/Lead-in-Paint2013.pdf#page=43"
+      ]
+    ]
+  },
+  {
+    "country": "India",
+    "brand_key": "goodluck",
+    "brand": "Goodluck",
+    "manufacturer": "",
+    "last_test_year": 2013,
+    "last_test_rows": 2,
+    "last_above_limit": "no binding limit at purchase",
+    "last_above_count": 0,
+    "law_after_test": "yes",
+    "strict_priority": false,
+    "above_later_limit": true,
+    "later_laws": [
+      {
+        "effective_date": "2017-11-02",
+        "limit_ppm": "90",
+        "scope": "solvent-based home use",
+        "source_url": "https://eparlib.sansad.in/bitstream/123456789/992365/1/AU2604.pdf",
+        "source_page": "2-3"
+      }
+    ],
+    "test_sources": [
+      [
+        "india-2013",
+        "48",
+        "https://toxicslink.org/wp-content/uploads/2022/08/Lead-in-Paint2013.pdf#page=48"
+      ]
+    ]
+  },
+  {
+    "country": "India",
+    "brand_key": "goutam",
+    "brand": "Goutam",
+    "manufacturer": "",
+    "last_test_year": 2013,
+    "last_test_rows": 2,
+    "last_above_limit": "no binding limit at purchase",
+    "last_above_count": 0,
+    "law_after_test": "yes",
+    "strict_priority": false,
+    "above_later_limit": true,
+    "later_laws": [
+      {
+        "effective_date": "2017-11-02",
+        "limit_ppm": "90",
+        "scope": "solvent-based home use",
+        "source_url": "https://eparlib.sansad.in/bitstream/123456789/992365/1/AU2604.pdf",
+        "source_page": "2-3"
+      }
+    ],
+    "test_sources": [
+      [
+        "india-2013",
+        "46",
+        "https://toxicslink.org/wp-content/uploads/2022/08/Lead-in-Paint2013.pdf#page=46"
+      ]
+    ]
+  },
+  {
+    "country": "India",
+    "brand_key": "gp",
+    "brand": "GP",
+    "manufacturer": "",
+    "last_test_year": 2013,
+    "last_test_rows": 2,
+    "last_above_limit": "no binding limit at purchase",
+    "last_above_count": 0,
+    "law_after_test": "yes",
+    "strict_priority": false,
+    "above_later_limit": true,
+    "later_laws": [
+      {
+        "effective_date": "2017-11-02",
+        "limit_ppm": "90",
+        "scope": "solvent-based home use",
+        "source_url": "https://eparlib.sansad.in/bitstream/123456789/992365/1/AU2604.pdf",
+        "source_page": "2-3"
+      }
+    ],
+    "test_sources": [
+      [
+        "india-2013",
+        "49",
+        "https://toxicslink.org/wp-content/uploads/2022/08/Lead-in-Paint2013.pdf#page=49"
+      ]
+    ]
+  },
+  {
+    "country": "India",
+    "brand_key": "harmony",
+    "brand": "Harmony",
+    "manufacturer": "",
+    "last_test_year": 2013,
+    "last_test_rows": 2,
+    "last_above_limit": "no binding limit at purchase",
+    "last_above_count": 0,
+    "law_after_test": "yes",
+    "strict_priority": false,
+    "above_later_limit": true,
+    "later_laws": [
+      {
+        "effective_date": "2017-11-02",
+        "limit_ppm": "90",
+        "scope": "solvent-based home use",
+        "source_url": "https://eparlib.sansad.in/bitstream/123456789/992365/1/AU2604.pdf",
+        "source_page": "2-3"
+      }
+    ],
+    "test_sources": [
+      [
+        "india-2013",
+        "50",
+        "https://toxicslink.org/wp-content/uploads/2022/08/Lead-in-Paint2013.pdf#page=50"
+      ]
+    ]
+  },
+  {
+    "country": "India",
+    "brand_key": "hen s paints",
+    "brand": "Hen’s Paints",
+    "manufacturer": "",
+    "last_test_year": 2013,
+    "last_test_rows": 2,
+    "last_above_limit": "no binding limit at purchase",
+    "last_above_count": 0,
+    "law_after_test": "yes",
+    "strict_priority": false,
+    "above_later_limit": true,
+    "later_laws": [
+      {
+        "effective_date": "2017-11-02",
+        "limit_ppm": "90",
+        "scope": "solvent-based home use",
+        "source_url": "https://eparlib.sansad.in/bitstream/123456789/992365/1/AU2604.pdf",
+        "source_page": "2-3"
+      }
+    ],
+    "test_sources": [
+      [
+        "india-2013",
+        "42",
+        "https://toxicslink.org/wp-content/uploads/2022/08/Lead-in-Paint2013.pdf#page=42"
+      ]
+    ]
+  },
+  {
+    "country": "India",
+    "brand_key": "hero synthtic",
+    "brand": "Hero Synthtic",
+    "manufacturer": "",
+    "last_test_year": 2013,
+    "last_test_rows": 2,
+    "last_above_limit": "no binding limit at purchase",
+    "last_above_count": 0,
+    "law_after_test": "yes",
+    "strict_priority": false,
+    "above_later_limit": true,
+    "later_laws": [
+      {
+        "effective_date": "2017-11-02",
+        "limit_ppm": "90",
+        "scope": "solvent-based home use",
+        "source_url": "https://eparlib.sansad.in/bitstream/123456789/992365/1/AU2604.pdf",
+        "source_page": "2-3"
+      }
+    ],
+    "test_sources": [
+      [
+        "india-2013",
+        "48",
+        "https://toxicslink.org/wp-content/uploads/2022/08/Lead-in-Paint2013.pdf#page=48"
+      ]
+    ]
+  },
+  {
+    "country": "India",
+    "brand_key": "hindlux",
+    "brand": "Hindlux",
+    "manufacturer": "",
+    "last_test_year": 2013,
+    "last_test_rows": 2,
+    "last_above_limit": "no binding limit at purchase",
+    "last_above_count": 0,
+    "law_after_test": "yes",
+    "strict_priority": false,
+    "above_later_limit": true,
+    "later_laws": [
+      {
+        "effective_date": "2017-11-02",
+        "limit_ppm": "90",
+        "scope": "solvent-based home use",
+        "source_url": "https://eparlib.sansad.in/bitstream/123456789/992365/1/AU2604.pdf",
+        "source_page": "2-3"
+      }
+    ],
+    "test_sources": [
+      [
+        "india-2013",
+        "45",
+        "https://toxicslink.org/wp-content/uploads/2022/08/Lead-in-Paint2013.pdf#page=45"
+      ]
+    ]
+  },
+  {
+    "country": "India",
+    "brand_key": "homecare premium",
+    "brand": "Homecare Premium",
+    "manufacturer": "",
+    "last_test_year": 2013,
+    "last_test_rows": 2,
+    "last_above_limit": "no binding limit at purchase",
+    "last_above_count": 0,
+    "law_after_test": "yes",
+    "strict_priority": false,
+    "above_later_limit": false,
+    "later_laws": [
+      {
+        "effective_date": "2017-11-02",
+        "limit_ppm": "90",
+        "scope": "solvent-based home use",
+        "source_url": "https://eparlib.sansad.in/bitstream/123456789/992365/1/AU2604.pdf",
+        "source_page": "2-3"
+      }
+    ],
+    "test_sources": [
+      [
+        "india-2013",
+        "43",
+        "https://toxicslink.org/wp-content/uploads/2022/08/Lead-in-Paint2013.pdf#page=43"
+      ]
+    ]
+  },
+  {
+    "country": "India",
+    "brand_key": "ici dulux | ici india",
+    "brand": "ICI Dulux",
+    "manufacturer": "",
+    "last_test_year": 2013,
+    "last_test_rows": 2,
+    "last_above_limit": "no binding limit at purchase",
+    "last_above_count": 0,
+    "law_after_test": "yes",
+    "strict_priority": false,
+    "above_later_limit": false,
+    "later_laws": [
+      {
+        "effective_date": "2017-11-02",
+        "limit_ppm": "90",
+        "scope": "solvent-based home use",
+        "source_url": "https://eparlib.sansad.in/bitstream/123456789/992365/1/AU2604.pdf",
+        "source_page": "2-3"
+      }
+    ],
+    "test_sources": [
+      [
+        "india-2013",
+        "45",
+        "https://toxicslink.org/wp-content/uploads/2022/08/Lead-in-Paint2013.pdf#page=45"
+      ]
+    ]
+  },
+  {
+    "country": "India",
+    "brand_key": "inside",
+    "brand": "Inside",
+    "manufacturer": "",
+    "last_test_year": 2013,
+    "last_test_rows": 1,
+    "last_above_limit": "no binding limit at purchase",
+    "last_above_count": 0,
+    "law_after_test": "yes",
+    "strict_priority": false,
+    "above_later_limit": true,
+    "later_laws": [
+      {
+        "effective_date": "2017-11-02",
+        "limit_ppm": "90",
+        "scope": "solvent-based home use",
+        "source_url": "https://eparlib.sansad.in/bitstream/123456789/992365/1/AU2604.pdf",
+        "source_page": "2-3"
+      }
+    ],
+    "test_sources": [
+      [
+        "india-2013",
+        "49",
+        "https://toxicslink.org/wp-content/uploads/2022/08/Lead-in-Paint2013.pdf#page=49"
+      ]
+    ]
+  },
+  {
+    "country": "India",
+    "brand_key": "jacko",
+    "brand": "Jacko",
+    "manufacturer": "",
+    "last_test_year": 2013,
+    "last_test_rows": 1,
+    "last_above_limit": "no binding limit at purchase",
+    "last_above_count": 0,
+    "law_after_test": "yes",
+    "strict_priority": false,
+    "above_later_limit": true,
+    "later_laws": [
+      {
+        "effective_date": "2017-11-02",
+        "limit_ppm": "90",
+        "scope": "solvent-based home use",
+        "source_url": "https://eparlib.sansad.in/bitstream/123456789/992365/1/AU2604.pdf",
+        "source_page": "2-3"
+      }
+    ],
+    "test_sources": [
+      [
+        "india-2013",
+        "42",
+        "https://toxicslink.org/wp-content/uploads/2022/08/Lead-in-Paint2013.pdf#page=42"
+      ]
+    ]
+  },
+  {
+    "country": "India",
+    "brand_key": "jai coat",
+    "brand": "Jai Coat",
+    "manufacturer": "",
+    "last_test_year": 2013,
+    "last_test_rows": 1,
+    "last_above_limit": "no binding limit at purchase",
+    "last_above_count": 0,
+    "law_after_test": "yes",
+    "strict_priority": false,
+    "above_later_limit": true,
+    "later_laws": [
+      {
+        "effective_date": "2017-11-02",
+        "limit_ppm": "90",
+        "scope": "solvent-based home use",
+        "source_url": "https://eparlib.sansad.in/bitstream/123456789/992365/1/AU2604.pdf",
+        "source_page": "2-3"
+      }
+    ],
+    "test_sources": [
+      [
+        "india-2013",
+        "50",
+        "https://toxicslink.org/wp-content/uploads/2022/08/Lead-in-Paint2013.pdf#page=50"
+      ]
+    ]
+  },
+  {
+    "country": "India",
+    "brand_key": "jay",
+    "brand": "Jay",
+    "manufacturer": "",
+    "last_test_year": 2013,
+    "last_test_rows": 1,
+    "last_above_limit": "no binding limit at purchase",
+    "last_above_count": 0,
+    "law_after_test": "yes",
+    "strict_priority": false,
+    "above_later_limit": true,
+    "later_laws": [
+      {
+        "effective_date": "2017-11-02",
+        "limit_ppm": "90",
+        "scope": "solvent-based home use",
+        "source_url": "https://eparlib.sansad.in/bitstream/123456789/992365/1/AU2604.pdf",
+        "source_page": "2-3"
+      }
+    ],
+    "test_sources": [
+      [
+        "india-2013",
+        "47",
+        "https://toxicslink.org/wp-content/uploads/2022/08/Lead-in-Paint2013.pdf#page=47"
+      ]
+    ]
+  },
+  {
+    "country": "India",
+    "brand_key": "jaycolite",
+    "brand": "Jaycolite",
+    "manufacturer": "",
+    "last_test_year": 2013,
+    "last_test_rows": 2,
+    "last_above_limit": "no binding limit at purchase",
+    "last_above_count": 0,
+    "law_after_test": "yes",
+    "strict_priority": false,
+    "above_later_limit": true,
+    "later_laws": [
+      {
+        "effective_date": "2017-11-02",
+        "limit_ppm": "90",
+        "scope": "solvent-based home use",
+        "source_url": "https://eparlib.sansad.in/bitstream/123456789/992365/1/AU2604.pdf",
+        "source_page": "2-3"
+      }
+    ],
+    "test_sources": [
+      [
+        "india-2013",
+        "48",
+        "https://toxicslink.org/wp-content/uploads/2022/08/Lead-in-Paint2013.pdf#page=48"
+      ]
+    ]
+  },
+  {
+    "country": "India",
+    "brand_key": "jecolite",
+    "brand": "Jecolite",
+    "manufacturer": "",
+    "last_test_year": 2013,
+    "last_test_rows": 2,
+    "last_above_limit": "no binding limit at purchase",
+    "last_above_count": 0,
+    "law_after_test": "yes",
+    "strict_priority": false,
+    "above_later_limit": true,
+    "later_laws": [
+      {
+        "effective_date": "2017-11-02",
+        "limit_ppm": "90",
+        "scope": "solvent-based home use",
+        "source_url": "https://eparlib.sansad.in/bitstream/123456789/992365/1/AU2604.pdf",
+        "source_page": "2-3"
+      }
+    ],
+    "test_sources": [
+      [
+        "india-2013",
+        "45",
+        "https://toxicslink.org/wp-content/uploads/2022/08/Lead-in-Paint2013.pdf#page=45"
+      ]
+    ]
+  },
+  {
+    "country": "India",
+    "brand_key": "jet plus premium",
+    "brand": "Jet Plus Premium",
+    "manufacturer": "",
+    "last_test_year": 2013,
+    "last_test_rows": 1,
+    "last_above_limit": "no binding limit at purchase",
+    "last_above_count": 0,
+    "law_after_test": "yes",
+    "strict_priority": false,
+    "above_later_limit": true,
+    "later_laws": [
+      {
+        "effective_date": "2017-11-02",
+        "limit_ppm": "90",
+        "scope": "solvent-based home use",
+        "source_url": "https://eparlib.sansad.in/bitstream/123456789/992365/1/AU2604.pdf",
+        "source_page": "2-3"
+      }
+    ],
+    "test_sources": [
+      [
+        "india-2013",
+        "44",
+        "https://toxicslink.org/wp-content/uploads/2022/08/Lead-in-Paint2013.pdf#page=44"
+      ]
+    ]
+  },
+  {
+    "country": "India",
+    "brand_key": "jpc s",
+    "brand": "JPC S",
+    "manufacturer": "",
+    "last_test_year": 2013,
+    "last_test_rows": 1,
+    "last_above_limit": "no binding limit at purchase",
+    "last_above_count": 0,
+    "law_after_test": "yes",
+    "strict_priority": false,
+    "above_later_limit": true,
+    "later_laws": [
+      {
+        "effective_date": "2017-11-02",
+        "limit_ppm": "90",
+        "scope": "solvent-based home use",
+        "source_url": "https://eparlib.sansad.in/bitstream/123456789/992365/1/AU2604.pdf",
+        "source_page": "2-3"
+      }
+    ],
+    "test_sources": [
+      [
+        "india-2013",
+        "49",
+        "https://toxicslink.org/wp-content/uploads/2022/08/Lead-in-Paint2013.pdf#page=49"
+      ]
+    ]
+  },
+  {
+    "country": "India",
+    "brand_key": "jycolite",
+    "brand": "Jycolite",
+    "manufacturer": "",
+    "last_test_year": 2013,
+    "last_test_rows": 1,
+    "last_above_limit": "no binding limit at purchase",
+    "last_above_count": 0,
+    "law_after_test": "yes",
+    "strict_priority": false,
+    "above_later_limit": true,
+    "later_laws": [
+      {
+        "effective_date": "2017-11-02",
+        "limit_ppm": "90",
+        "scope": "solvent-based home use",
+        "source_url": "https://eparlib.sansad.in/bitstream/123456789/992365/1/AU2604.pdf",
+        "source_page": "2-3"
+      }
+    ],
+    "test_sources": [
+      [
+        "india-2013",
+        "48",
+        "https://toxicslink.org/wp-content/uploads/2022/08/Lead-in-Paint2013.pdf#page=48"
+      ]
+    ]
+  },
+  {
+    "country": "India",
+    "brand_key": "kalpana",
+    "brand": "Kalpana",
+    "manufacturer": "",
+    "last_test_year": 2013,
+    "last_test_rows": 2,
+    "last_above_limit": "no binding limit at purchase",
+    "last_above_count": 0,
+    "law_after_test": "yes",
+    "strict_priority": false,
+    "above_later_limit": false,
+    "later_laws": [
+      {
+        "effective_date": "2017-11-02",
+        "limit_ppm": "90",
+        "scope": "solvent-based home use",
+        "source_url": "https://eparlib.sansad.in/bitstream/123456789/992365/1/AU2604.pdf",
+        "source_page": "2-3"
+      }
+    ],
+    "test_sources": [
+      [
+        "india-2013",
+        "48",
+        "https://toxicslink.org/wp-content/uploads/2022/08/Lead-in-Paint2013.pdf#page=48"
+      ]
+    ]
+  },
+  {
+    "country": "India",
+    "brand_key": "karam",
+    "brand": "Karam",
+    "manufacturer": "",
+    "last_test_year": 2013,
+    "last_test_rows": 1,
+    "last_above_limit": "no binding limit at purchase",
+    "last_above_count": 0,
+    "law_after_test": "yes",
+    "strict_priority": false,
+    "above_later_limit": true,
+    "later_laws": [
+      {
+        "effective_date": "2017-11-02",
+        "limit_ppm": "90",
+        "scope": "solvent-based home use",
+        "source_url": "https://eparlib.sansad.in/bitstream/123456789/992365/1/AU2604.pdf",
+        "source_page": "2-3"
+      }
+    ],
+    "test_sources": [
+      [
+        "india-2013",
+        "42",
+        "https://toxicslink.org/wp-content/uploads/2022/08/Lead-in-Paint2013.pdf#page=42"
+      ]
+    ]
+  },
+  {
+    "country": "India",
+    "brand_key": "kingcolac",
+    "brand": "Kingcolac",
+    "manufacturer": "",
+    "last_test_year": 2013,
+    "last_test_rows": 2,
+    "last_above_limit": "no binding limit at purchase",
+    "last_above_count": 0,
+    "law_after_test": "yes",
+    "strict_priority": false,
+    "above_later_limit": true,
+    "later_laws": [
+      {
+        "effective_date": "2017-11-02",
+        "limit_ppm": "90",
+        "scope": "solvent-based home use",
+        "source_url": "https://eparlib.sansad.in/bitstream/123456789/992365/1/AU2604.pdf",
+        "source_page": "2-3"
+      }
+    ],
+    "test_sources": [
+      [
+        "india-2013",
+        "45",
+        "https://toxicslink.org/wp-content/uploads/2022/08/Lead-in-Paint2013.pdf#page=45"
+      ]
+    ]
+  },
+  {
+    "country": "India",
+    "brand_key": "kiran",
+    "brand": "Kiran",
+    "manufacturer": "",
+    "last_test_year": 2013,
+    "last_test_rows": 4,
+    "last_above_limit": "no binding limit at purchase",
+    "last_above_count": 0,
+    "law_after_test": "yes",
+    "strict_priority": false,
+    "above_later_limit": true,
+    "later_laws": [
+      {
+        "effective_date": "2017-11-02",
+        "limit_ppm": "90",
+        "scope": "solvent-based home use",
+        "source_url": "https://eparlib.sansad.in/bitstream/123456789/992365/1/AU2604.pdf",
+        "source_page": "2-3"
+      }
+    ],
+    "test_sources": [
+      [
+        "india-2013",
+        "43",
+        "https://toxicslink.org/wp-content/uploads/2022/08/Lead-in-Paint2013.pdf#page=43"
+      ],
+      [
+        "india-2013",
+        "49",
+        "https://toxicslink.org/wp-content/uploads/2022/08/Lead-in-Paint2013.pdf#page=49"
+      ]
+    ]
+  },
+  {
+    "country": "India",
+    "brand_key": "kohinoor",
+    "brand": "Kohinoor",
+    "manufacturer": "",
+    "last_test_year": 2013,
+    "last_test_rows": 2,
+    "last_above_limit": "no binding limit at purchase",
+    "last_above_count": 0,
+    "law_after_test": "yes",
+    "strict_priority": false,
+    "above_later_limit": true,
+    "later_laws": [
+      {
+        "effective_date": "2017-11-02",
+        "limit_ppm": "90",
+        "scope": "solvent-based home use",
+        "source_url": "https://eparlib.sansad.in/bitstream/123456789/992365/1/AU2604.pdf",
+        "source_page": "2-3"
+      }
+    ],
+    "test_sources": [
+      [
+        "india-2013",
+        "46",
+        "https://toxicslink.org/wp-content/uploads/2022/08/Lead-in-Paint2013.pdf#page=46"
+      ]
+    ]
+  },
+  {
+    "country": "India",
+    "brand_key": "krishna",
+    "brand": "Krishna",
+    "manufacturer": "",
+    "last_test_year": 2013,
+    "last_test_rows": 2,
+    "last_above_limit": "no binding limit at purchase",
+    "last_above_count": 0,
+    "law_after_test": "yes",
+    "strict_priority": false,
+    "above_later_limit": true,
+    "later_laws": [
+      {
+        "effective_date": "2017-11-02",
+        "limit_ppm": "90",
+        "scope": "solvent-based home use",
+        "source_url": "https://eparlib.sansad.in/bitstream/123456789/992365/1/AU2604.pdf",
+        "source_page": "2-3"
+      }
+    ],
+    "test_sources": [
+      [
+        "india-2013",
+        "49",
+        "https://toxicslink.org/wp-content/uploads/2022/08/Lead-in-Paint2013.pdf#page=49"
+      ]
+    ]
+  },
+  {
+    "country": "India",
+    "brand_key": "kushal",
+    "brand": "Kushal",
+    "manufacturer": "",
+    "last_test_year": 2013,
+    "last_test_rows": 2,
+    "last_above_limit": "no binding limit at purchase",
+    "last_above_count": 0,
+    "law_after_test": "yes",
+    "strict_priority": false,
+    "above_later_limit": true,
+    "later_laws": [
+      {
+        "effective_date": "2017-11-02",
+        "limit_ppm": "90",
+        "scope": "solvent-based home use",
+        "source_url": "https://eparlib.sansad.in/bitstream/123456789/992365/1/AU2604.pdf",
+        "source_page": "2-3"
+      }
+    ],
+    "test_sources": [
+      [
+        "india-2013",
+        "50",
+        "https://toxicslink.org/wp-content/uploads/2022/08/Lead-in-Paint2013.pdf#page=50"
+      ]
+    ]
+  },
+  {
+    "country": "India",
+    "brand_key": "lakshay",
+    "brand": "Lakshay",
+    "manufacturer": "",
+    "last_test_year": 2013,
+    "last_test_rows": 2,
+    "last_above_limit": "no binding limit at purchase",
+    "last_above_count": 0,
+    "law_after_test": "yes",
+    "strict_priority": false,
+    "above_later_limit": true,
+    "later_laws": [
+      {
+        "effective_date": "2017-11-02",
+        "limit_ppm": "90",
+        "scope": "solvent-based home use",
+        "source_url": "https://eparlib.sansad.in/bitstream/123456789/992365/1/AU2604.pdf",
+        "source_page": "2-3"
+      }
+    ],
+    "test_sources": [
+      [
+        "india-2013",
+        "43",
+        "https://toxicslink.org/wp-content/uploads/2022/08/Lead-in-Paint2013.pdf#page=43"
+      ]
+    ]
+  },
+  {
+    "country": "India",
+    "brand_key": "lakshmi",
+    "brand": "Lakshmi",
+    "manufacturer": "",
+    "last_test_year": 2013,
+    "last_test_rows": 2,
+    "last_above_limit": "no binding limit at purchase",
+    "last_above_count": 0,
+    "law_after_test": "yes",
+    "strict_priority": false,
+    "above_later_limit": true,
+    "later_laws": [
+      {
+        "effective_date": "2017-11-02",
+        "limit_ppm": "90",
+        "scope": "solvent-based home use",
+        "source_url": "https://eparlib.sansad.in/bitstream/123456789/992365/1/AU2604.pdf",
+        "source_page": "2-3"
+      }
+    ],
+    "test_sources": [
+      [
+        "india-2013",
+        "42",
+        "https://toxicslink.org/wp-content/uploads/2022/08/Lead-in-Paint2013.pdf#page=42"
+      ],
+      [
+        "india-2013",
+        "43",
+        "https://toxicslink.org/wp-content/uploads/2022/08/Lead-in-Paint2013.pdf#page=43"
+      ]
+    ]
+  },
+  {
+    "country": "India",
+    "brand_key": "libra",
+    "brand": "Libra",
+    "manufacturer": "",
+    "last_test_year": 2013,
+    "last_test_rows": 1,
+    "last_above_limit": "no binding limit at purchase",
+    "last_above_count": 0,
+    "law_after_test": "yes",
+    "strict_priority": false,
+    "above_later_limit": false,
+    "later_laws": [
+      {
+        "effective_date": "2017-11-02",
+        "limit_ppm": "90",
+        "scope": "solvent-based home use",
+        "source_url": "https://eparlib.sansad.in/bitstream/123456789/992365/1/AU2604.pdf",
+        "source_page": "2-3"
+      }
+    ],
+    "test_sources": [
+      [
+        "india-2013",
+        "49",
+        "https://toxicslink.org/wp-content/uploads/2022/08/Lead-in-Paint2013.pdf#page=49"
+      ]
+    ]
+  },
+  {
+    "country": "India",
+    "brand_key": "magicoat",
+    "brand": "Magicoat",
+    "manufacturer": "",
+    "last_test_year": 2013,
+    "last_test_rows": 2,
+    "last_above_limit": "no binding limit at purchase",
+    "last_above_count": 0,
+    "law_after_test": "yes",
+    "strict_priority": false,
+    "above_later_limit": true,
+    "later_laws": [
+      {
+        "effective_date": "2017-11-02",
+        "limit_ppm": "90",
+        "scope": "solvent-based home use",
+        "source_url": "https://eparlib.sansad.in/bitstream/123456789/992365/1/AU2604.pdf",
+        "source_page": "2-3"
+      }
+    ],
+    "test_sources": [
+      [
+        "india-2013",
+        "48",
+        "https://toxicslink.org/wp-content/uploads/2022/08/Lead-in-Paint2013.pdf#page=48"
+      ]
+    ]
+  },
+  {
+    "country": "India",
+    "brand_key": "marino",
+    "brand": "Marino",
+    "manufacturer": "",
+    "last_test_year": 2013,
+    "last_test_rows": 1,
+    "last_above_limit": "no binding limit at purchase",
+    "last_above_count": 0,
+    "law_after_test": "yes",
+    "strict_priority": false,
+    "above_later_limit": true,
+    "later_laws": [
+      {
+        "effective_date": "2017-11-02",
+        "limit_ppm": "90",
+        "scope": "solvent-based home use",
+        "source_url": "https://eparlib.sansad.in/bitstream/123456789/992365/1/AU2604.pdf",
+        "source_page": "2-3"
+      }
+    ],
+    "test_sources": [
+      [
+        "india-2013",
+        "43",
+        "https://toxicslink.org/wp-content/uploads/2022/08/Lead-in-Paint2013.pdf#page=43"
+      ]
+    ]
+  },
+  {
+    "country": "India",
+    "brand_key": "maruti",
+    "brand": "Maruti",
+    "manufacturer": "",
+    "last_test_year": 2013,
+    "last_test_rows": 2,
+    "last_above_limit": "no binding limit at purchase",
+    "last_above_count": 0,
+    "law_after_test": "yes",
+    "strict_priority": false,
+    "above_later_limit": true,
+    "later_laws": [
+      {
+        "effective_date": "2017-11-02",
+        "limit_ppm": "90",
+        "scope": "solvent-based home use",
+        "source_url": "https://eparlib.sansad.in/bitstream/123456789/992365/1/AU2604.pdf",
+        "source_page": "2-3"
+      }
+    ],
+    "test_sources": [
+      [
+        "india-2013",
+        "47",
+        "https://toxicslink.org/wp-content/uploads/2022/08/Lead-in-Paint2013.pdf#page=47"
+      ]
+    ]
+  },
+  {
+    "country": "India",
+    "brand_key": "maruti delux",
+    "brand": "Maruti Delux",
+    "manufacturer": "",
+    "last_test_year": 2013,
+    "last_test_rows": 2,
+    "last_above_limit": "no binding limit at purchase",
+    "last_above_count": 0,
+    "law_after_test": "yes",
+    "strict_priority": false,
+    "above_later_limit": true,
+    "later_laws": [
+      {
+        "effective_date": "2017-11-02",
+        "limit_ppm": "90",
+        "scope": "solvent-based home use",
+        "source_url": "https://eparlib.sansad.in/bitstream/123456789/992365/1/AU2604.pdf",
+        "source_page": "2-3"
+      }
+    ],
+    "test_sources": [
+      [
+        "india-2013",
+        "42",
+        "https://toxicslink.org/wp-content/uploads/2022/08/Lead-in-Paint2013.pdf#page=42"
+      ]
+    ]
+  },
+  {
+    "country": "India",
+    "brand_key": "max",
+    "brand": "Max",
+    "manufacturer": "",
+    "last_test_year": 2013,
+    "last_test_rows": 2,
+    "last_above_limit": "no binding limit at purchase",
+    "last_above_count": 0,
+    "law_after_test": "yes",
+    "strict_priority": false,
+    "above_later_limit": true,
+    "later_laws": [
+      {
+        "effective_date": "2017-11-02",
+        "limit_ppm": "90",
+        "scope": "solvent-based home use",
+        "source_url": "https://eparlib.sansad.in/bitstream/123456789/992365/1/AU2604.pdf",
+        "source_page": "2-3"
+      }
+    ],
+    "test_sources": [
+      [
+        "india-2013",
+        "45",
+        "https://toxicslink.org/wp-content/uploads/2022/08/Lead-in-Paint2013.pdf#page=45"
+      ]
+    ]
+  },
+  {
+    "country": "India",
+    "brand_key": "maxicoat",
+    "brand": "Maxicoat",
+    "manufacturer": "",
+    "last_test_year": 2013,
+    "last_test_rows": 1,
+    "last_above_limit": "no binding limit at purchase",
+    "last_above_count": 0,
+    "law_after_test": "yes",
+    "strict_priority": false,
+    "above_later_limit": true,
+    "later_laws": [
+      {
+        "effective_date": "2017-11-02",
+        "limit_ppm": "90",
+        "scope": "solvent-based home use",
+        "source_url": "https://eparlib.sansad.in/bitstream/123456789/992365/1/AU2604.pdf",
+        "source_page": "2-3"
+      }
+    ],
+    "test_sources": [
+      [
+        "india-2013",
+        "49",
+        "https://toxicslink.org/wp-content/uploads/2022/08/Lead-in-Paint2013.pdf#page=49"
+      ]
+    ]
+  },
+  {
+    "country": "India",
+    "brand_key": "mb",
+    "brand": "MB",
+    "manufacturer": "",
+    "last_test_year": 2013,
+    "last_test_rows": 2,
+    "last_above_limit": "no binding limit at purchase",
+    "last_above_count": 0,
+    "law_after_test": "yes",
+    "strict_priority": false,
+    "above_later_limit": true,
+    "later_laws": [
+      {
+        "effective_date": "2017-11-02",
+        "limit_ppm": "90",
+        "scope": "solvent-based home use",
+        "source_url": "https://eparlib.sansad.in/bitstream/123456789/992365/1/AU2604.pdf",
+        "source_page": "2-3"
+      }
+    ],
+    "test_sources": [
+      [
+        "india-2013",
+        "49",
+        "https://toxicslink.org/wp-content/uploads/2022/08/Lead-in-Paint2013.pdf#page=49"
+      ]
+    ]
+  },
+  {
+    "country": "India",
+    "brand_key": "mox",
+    "brand": "Mox",
+    "manufacturer": "",
+    "last_test_year": 2013,
+    "last_test_rows": 3,
+    "last_above_limit": "no binding limit at purchase",
+    "last_above_count": 0,
+    "law_after_test": "yes",
+    "strict_priority": false,
+    "above_later_limit": true,
+    "later_laws": [
+      {
+        "effective_date": "2017-11-02",
+        "limit_ppm": "90",
+        "scope": "solvent-based home use",
+        "source_url": "https://eparlib.sansad.in/bitstream/123456789/992365/1/AU2604.pdf",
+        "source_page": "2-3"
+      }
+    ],
+    "test_sources": [
+      [
+        "india-2013",
+        "48",
+        "https://toxicslink.org/wp-content/uploads/2022/08/Lead-in-Paint2013.pdf#page=48"
+      ]
+    ]
+  },
+  {
+    "country": "India",
+    "brand_key": "nerolac | unverified | india-2013",
+    "brand": "Nerolac",
+    "manufacturer": "",
+    "last_test_year": 2013,
+    "last_test_rows": 2,
+    "last_above_limit": "no binding limit at purchase",
+    "last_above_count": 0,
+    "law_after_test": "yes",
+    "strict_priority": false,
+    "above_later_limit": false,
+    "later_laws": [
+      {
+        "effective_date": "2017-11-02",
+        "limit_ppm": "90",
+        "scope": "solvent-based home use",
+        "source_url": "https://eparlib.sansad.in/bitstream/123456789/992365/1/AU2604.pdf",
+        "source_page": "2-3"
+      }
+    ],
+    "test_sources": [
+      [
+        "india-2013",
+        "44",
+        "https://toxicslink.org/wp-content/uploads/2022/08/Lead-in-Paint2013.pdf#page=44"
+      ]
+    ]
+  },
+  {
+    "country": "India",
+    "brand_key": "new wilson",
+    "brand": "New Wilson",
+    "manufacturer": "",
+    "last_test_year": 2013,
+    "last_test_rows": 2,
+    "last_above_limit": "no binding limit at purchase",
+    "last_above_count": 0,
+    "law_after_test": "yes",
+    "strict_priority": false,
+    "above_later_limit": true,
+    "later_laws": [
+      {
+        "effective_date": "2017-11-02",
+        "limit_ppm": "90",
+        "scope": "solvent-based home use",
+        "source_url": "https://eparlib.sansad.in/bitstream/123456789/992365/1/AU2604.pdf",
+        "source_page": "2-3"
+      }
+    ],
+    "test_sources": [
+      [
+        "india-2013",
+        "47",
+        "https://toxicslink.org/wp-content/uploads/2022/08/Lead-in-Paint2013.pdf#page=47"
+      ]
+    ]
+  },
+  {
+    "country": "India",
+    "brand_key": "nine 9 pemium",
+    "brand": "Nine 9 pemium",
+    "manufacturer": "",
+    "last_test_year": 2013,
+    "last_test_rows": 2,
+    "last_above_limit": "no binding limit at purchase",
+    "last_above_count": 0,
+    "law_after_test": "yes",
+    "strict_priority": false,
+    "above_later_limit": true,
+    "later_laws": [
+      {
+        "effective_date": "2017-11-02",
+        "limit_ppm": "90",
+        "scope": "solvent-based home use",
+        "source_url": "https://eparlib.sansad.in/bitstream/123456789/992365/1/AU2604.pdf",
+        "source_page": "2-3"
+      }
+    ],
+    "test_sources": [
+      [
+        "india-2013",
+        "48",
+        "https://toxicslink.org/wp-content/uploads/2022/08/Lead-in-Paint2013.pdf#page=48"
+      ]
+    ]
+  },
+  {
+    "country": "India",
+    "brand_key": "novinil",
+    "brand": "Novinil",
+    "manufacturer": "",
+    "last_test_year": 2013,
+    "last_test_rows": 1,
+    "last_above_limit": "no binding limit at purchase",
+    "last_above_count": 0,
+    "law_after_test": "yes",
+    "strict_priority": false,
+    "above_later_limit": true,
+    "later_laws": [
+      {
+        "effective_date": "2017-11-02",
+        "limit_ppm": "90",
+        "scope": "solvent-based home use",
+        "source_url": "https://eparlib.sansad.in/bitstream/123456789/992365/1/AU2604.pdf",
+        "source_page": "2-3"
+      }
+    ],
+    "test_sources": [
+      [
+        "india-2013",
+        "42",
+        "https://toxicslink.org/wp-content/uploads/2022/08/Lead-in-Paint2013.pdf#page=42"
+      ]
+    ]
+  },
+  {
+    "country": "India",
+    "brand_key": "oscar plus",
+    "brand": "Oscar Plus",
+    "manufacturer": "",
+    "last_test_year": 2013,
+    "last_test_rows": 2,
+    "last_above_limit": "no binding limit at purchase",
+    "last_above_count": 0,
+    "law_after_test": "yes",
+    "strict_priority": false,
+    "above_later_limit": true,
+    "later_laws": [
+      {
+        "effective_date": "2017-11-02",
+        "limit_ppm": "90",
+        "scope": "solvent-based home use",
+        "source_url": "https://eparlib.sansad.in/bitstream/123456789/992365/1/AU2604.pdf",
+        "source_page": "2-3"
+      }
+    ],
+    "test_sources": [
+      [
+        "india-2013",
+        "45",
+        "https://toxicslink.org/wp-content/uploads/2022/08/Lead-in-Paint2013.pdf#page=45"
+      ]
+    ]
+  },
+  {
+    "country": "India",
+    "brand_key": "painter s choice",
+    "brand": "Painter’s Choice",
+    "manufacturer": "",
+    "last_test_year": 2013,
+    "last_test_rows": 2,
+    "last_above_limit": "no binding limit at purchase",
+    "last_above_count": 0,
+    "law_after_test": "yes",
+    "strict_priority": false,
+    "above_later_limit": true,
+    "later_laws": [
+      {
+        "effective_date": "2017-11-02",
+        "limit_ppm": "90",
+        "scope": "solvent-based home use",
+        "source_url": "https://eparlib.sansad.in/bitstream/123456789/992365/1/AU2604.pdf",
+        "source_page": "2-3"
+      }
+    ],
+    "test_sources": [
+      [
+        "india-2013",
+        "45",
+        "https://toxicslink.org/wp-content/uploads/2022/08/Lead-in-Paint2013.pdf#page=45"
+      ]
+    ]
+  },
+  {
+    "country": "India",
+    "brand_key": "palrecha",
+    "brand": "Palrecha",
+    "manufacturer": "",
+    "last_test_year": 2013,
+    "last_test_rows": 2,
+    "last_above_limit": "no binding limit at purchase",
+    "last_above_count": 0,
+    "law_after_test": "yes",
+    "strict_priority": false,
+    "above_later_limit": true,
+    "later_laws": [
+      {
+        "effective_date": "2017-11-02",
+        "limit_ppm": "90",
+        "scope": "solvent-based home use",
+        "source_url": "https://eparlib.sansad.in/bitstream/123456789/992365/1/AU2604.pdf",
+        "source_page": "2-3"
+      }
+    ],
+    "test_sources": [
+      [
+        "india-2013",
+        "49",
+        "https://toxicslink.org/wp-content/uploads/2022/08/Lead-in-Paint2013.pdf#page=49"
+      ]
+    ]
+  },
+  {
+    "country": "India",
+    "brand_key": "peacolac",
+    "brand": "Peacolac",
+    "manufacturer": "",
+    "last_test_year": 2013,
+    "last_test_rows": 2,
+    "last_above_limit": "no binding limit at purchase",
+    "last_above_count": 0,
+    "law_after_test": "yes",
+    "strict_priority": false,
+    "above_later_limit": true,
+    "later_laws": [
+      {
+        "effective_date": "2017-11-02",
+        "limit_ppm": "90",
+        "scope": "solvent-based home use",
+        "source_url": "https://eparlib.sansad.in/bitstream/123456789/992365/1/AU2604.pdf",
+        "source_page": "2-3"
+      }
+    ],
+    "test_sources": [
+      [
+        "india-2013",
+        "46",
+        "https://toxicslink.org/wp-content/uploads/2022/08/Lead-in-Paint2013.pdf#page=46"
+      ]
+    ]
+  },
+  {
+    "country": "India",
+    "brand_key": "phinex",
+    "brand": "Phinex",
+    "manufacturer": "",
+    "last_test_year": 2013,
+    "last_test_rows": 1,
+    "last_above_limit": "no binding limit at purchase",
+    "last_above_count": 0,
+    "law_after_test": "yes",
+    "strict_priority": false,
+    "above_later_limit": true,
+    "later_laws": [
+      {
+        "effective_date": "2017-11-02",
+        "limit_ppm": "90",
+        "scope": "solvent-based home use",
+        "source_url": "https://eparlib.sansad.in/bitstream/123456789/992365/1/AU2604.pdf",
+        "source_page": "2-3"
+      }
+    ],
+    "test_sources": [
+      [
+        "india-2013",
+        "50",
+        "https://toxicslink.org/wp-content/uploads/2022/08/Lead-in-Paint2013.pdf#page=50"
+      ]
+    ]
+  },
+  {
+    "country": "India",
+    "brand_key": "platinium",
+    "brand": "Platinium",
+    "manufacturer": "",
+    "last_test_year": 2013,
+    "last_test_rows": 2,
+    "last_above_limit": "no binding limit at purchase",
+    "last_above_count": 0,
+    "law_after_test": "yes",
+    "strict_priority": false,
+    "above_later_limit": true,
+    "later_laws": [
+      {
+        "effective_date": "2017-11-02",
+        "limit_ppm": "90",
+        "scope": "solvent-based home use",
+        "source_url": "https://eparlib.sansad.in/bitstream/123456789/992365/1/AU2604.pdf",
+        "source_page": "2-3"
+      }
+    ],
+    "test_sources": [
+      [
+        "india-2013",
+        "47",
+        "https://toxicslink.org/wp-content/uploads/2022/08/Lead-in-Paint2013.pdf#page=47"
+      ]
+    ]
+  },
+  {
+    "country": "India",
+    "brand_key": "premier | premier",
+    "brand": "Premier",
+    "manufacturer": "",
+    "last_test_year": 2013,
+    "last_test_rows": 4,
+    "last_above_limit": "no binding limit at purchase",
+    "last_above_count": 0,
+    "law_after_test": "yes",
+    "strict_priority": false,
+    "above_later_limit": true,
+    "later_laws": [
+      {
+        "effective_date": "2017-11-02",
+        "limit_ppm": "90",
+        "scope": "solvent-based home use",
+        "source_url": "https://eparlib.sansad.in/bitstream/123456789/992365/1/AU2604.pdf",
+        "source_page": "2-3"
+      }
+    ],
+    "test_sources": [
+      [
+        "india-2013",
+        "45",
+        "https://toxicslink.org/wp-content/uploads/2022/08/Lead-in-Paint2013.pdf#page=45"
+      ],
+      [
+        "india-2013",
+        "50",
+        "https://toxicslink.org/wp-content/uploads/2022/08/Lead-in-Paint2013.pdf#page=50"
+      ]
+    ]
+  },
+  {
+    "country": "India",
+    "brand_key": "prime coat",
+    "brand": "Prime Coat",
+    "manufacturer": "",
+    "last_test_year": 2013,
+    "last_test_rows": 2,
+    "last_above_limit": "no binding limit at purchase",
+    "last_above_count": 0,
+    "law_after_test": "yes",
+    "strict_priority": false,
+    "above_later_limit": true,
+    "later_laws": [
+      {
+        "effective_date": "2017-11-02",
+        "limit_ppm": "90",
+        "scope": "solvent-based home use",
+        "source_url": "https://eparlib.sansad.in/bitstream/123456789/992365/1/AU2604.pdf",
+        "source_page": "2-3"
+      }
+    ],
+    "test_sources": [
+      [
+        "india-2013",
+        "47",
+        "https://toxicslink.org/wp-content/uploads/2022/08/Lead-in-Paint2013.pdf#page=47"
+      ]
+    ]
+  },
+  {
+    "country": "India",
+    "brand_key": "rassi",
+    "brand": "Rassi",
+    "manufacturer": "",
+    "last_test_year": 2013,
+    "last_test_rows": 1,
+    "last_above_limit": "no binding limit at purchase",
+    "last_above_count": 0,
+    "law_after_test": "yes",
+    "strict_priority": false,
+    "above_later_limit": true,
+    "later_laws": [
+      {
+        "effective_date": "2017-11-02",
+        "limit_ppm": "90",
+        "scope": "solvent-based home use",
+        "source_url": "https://eparlib.sansad.in/bitstream/123456789/992365/1/AU2604.pdf",
+        "source_page": "2-3"
+      }
+    ],
+    "test_sources": [
+      [
+        "india-2013",
+        "49",
+        "https://toxicslink.org/wp-content/uploads/2022/08/Lead-in-Paint2013.pdf#page=49"
+      ]
+    ]
+  },
+  {
+    "country": "India",
+    "brand_key": "rayol gold",
+    "brand": "Rayol Gold",
+    "manufacturer": "",
+    "last_test_year": 2013,
+    "last_test_rows": 1,
+    "last_above_limit": "no binding limit at purchase",
+    "last_above_count": 0,
+    "law_after_test": "yes",
+    "strict_priority": false,
+    "above_later_limit": false,
+    "later_laws": [
+      {
+        "effective_date": "2017-11-02",
+        "limit_ppm": "90",
+        "scope": "solvent-based home use",
+        "source_url": "https://eparlib.sansad.in/bitstream/123456789/992365/1/AU2604.pdf",
+        "source_page": "2-3"
+      }
+    ],
+    "test_sources": [
+      [
+        "india-2013",
+        "48",
+        "https://toxicslink.org/wp-content/uploads/2022/08/Lead-in-Paint2013.pdf#page=48"
+      ]
+    ]
+  },
+  {
+    "country": "India",
+    "brand_key": "real utsav",
+    "brand": "Real Utsav",
+    "manufacturer": "",
+    "last_test_year": 2013,
+    "last_test_rows": 2,
+    "last_above_limit": "no binding limit at purchase",
+    "last_above_count": 0,
+    "law_after_test": "yes",
+    "strict_priority": false,
+    "above_later_limit": true,
+    "later_laws": [
+      {
+        "effective_date": "2017-11-02",
+        "limit_ppm": "90",
+        "scope": "solvent-based home use",
+        "source_url": "https://eparlib.sansad.in/bitstream/123456789/992365/1/AU2604.pdf",
+        "source_page": "2-3"
+      }
+    ],
+    "test_sources": [
+      [
+        "india-2013",
+        "47",
+        "https://toxicslink.org/wp-content/uploads/2022/08/Lead-in-Paint2013.pdf#page=47"
+      ]
+    ]
+  },
+  {
+    "country": "India",
+    "brand_key": "rolac | lankem ceylon plc",
+    "brand": "Rolac",
+    "manufacturer": "",
+    "last_test_year": 2013,
+    "last_test_rows": 2,
+    "last_above_limit": "no binding limit at purchase",
+    "last_above_count": 0,
+    "law_after_test": "yes",
+    "strict_priority": false,
+    "above_later_limit": true,
+    "later_laws": [
+      {
+        "effective_date": "2017-11-02",
+        "limit_ppm": "90",
+        "scope": "solvent-based home use",
+        "source_url": "https://eparlib.sansad.in/bitstream/123456789/992365/1/AU2604.pdf",
+        "source_page": "2-3"
+      }
+    ],
+    "test_sources": [
+      [
+        "india-2013",
+        "46",
+        "https://toxicslink.org/wp-content/uploads/2022/08/Lead-in-Paint2013.pdf#page=46"
+      ]
+    ]
+  },
+  {
+    "country": "India",
+    "brand_key": "rose",
+    "brand": "Rose",
+    "manufacturer": "",
+    "last_test_year": 2013,
+    "last_test_rows": 1,
+    "last_above_limit": "no binding limit at purchase",
+    "last_above_count": 0,
+    "law_after_test": "yes",
+    "strict_priority": false,
+    "above_later_limit": true,
+    "later_laws": [
+      {
+        "effective_date": "2017-11-02",
+        "limit_ppm": "90",
+        "scope": "solvent-based home use",
+        "source_url": "https://eparlib.sansad.in/bitstream/123456789/992365/1/AU2604.pdf",
+        "source_page": "2-3"
+      }
+    ],
+    "test_sources": [
+      [
+        "india-2013",
+        "45",
+        "https://toxicslink.org/wp-content/uploads/2022/08/Lead-in-Paint2013.pdf#page=45"
+      ]
+    ]
+  },
+  {
+    "country": "India",
+    "brand_key": "royal | royal paints lanka",
+    "brand": "Royal",
+    "manufacturer": "",
+    "last_test_year": 2013,
+    "last_test_rows": 1,
+    "last_above_limit": "no binding limit at purchase",
+    "last_above_count": 0,
+    "law_after_test": "yes",
+    "strict_priority": false,
+    "above_later_limit": true,
+    "later_laws": [
+      {
+        "effective_date": "2017-11-02",
+        "limit_ppm": "90",
+        "scope": "solvent-based home use",
+        "source_url": "https://eparlib.sansad.in/bitstream/123456789/992365/1/AU2604.pdf",
+        "source_page": "2-3"
+      }
+    ],
+    "test_sources": [
+      [
+        "india-2013",
+        "50",
+        "https://toxicslink.org/wp-content/uploads/2022/08/Lead-in-Paint2013.pdf#page=50"
+      ]
+    ]
+  },
+  {
+    "country": "India",
+    "brand_key": "royal gold",
+    "brand": "Royal Gold",
+    "manufacturer": "",
+    "last_test_year": 2013,
+    "last_test_rows": 1,
+    "last_above_limit": "no binding limit at purchase",
+    "last_above_count": 0,
+    "law_after_test": "yes",
+    "strict_priority": false,
+    "above_later_limit": true,
+    "later_laws": [
+      {
+        "effective_date": "2017-11-02",
+        "limit_ppm": "90",
+        "scope": "solvent-based home use",
+        "source_url": "https://eparlib.sansad.in/bitstream/123456789/992365/1/AU2604.pdf",
+        "source_page": "2-3"
+      }
+    ],
+    "test_sources": [
+      [
+        "india-2013",
+        "48",
+        "https://toxicslink.org/wp-content/uploads/2022/08/Lead-in-Paint2013.pdf#page=48"
+      ]
+    ]
+  },
+  {
+    "country": "India",
+    "brand_key": "shenlack",
+    "brand": "Shenlack",
+    "manufacturer": "",
+    "last_test_year": 2013,
+    "last_test_rows": 1,
+    "last_above_limit": "no binding limit at purchase",
+    "last_above_count": 0,
+    "law_after_test": "yes",
+    "strict_priority": false,
+    "above_later_limit": true,
+    "later_laws": [
+      {
+        "effective_date": "2017-11-02",
+        "limit_ppm": "90",
+        "scope": "solvent-based home use",
+        "source_url": "https://eparlib.sansad.in/bitstream/123456789/992365/1/AU2604.pdf",
+        "source_page": "2-3"
+      }
+    ],
+    "test_sources": [
+      [
+        "india-2013",
+        "49",
+        "https://toxicslink.org/wp-content/uploads/2022/08/Lead-in-Paint2013.pdf#page=49"
+      ]
+    ]
+  },
+  {
+    "country": "India",
+    "brand_key": "shivam",
+    "brand": "Shivam",
+    "manufacturer": "",
+    "last_test_year": 2013,
+    "last_test_rows": 2,
+    "last_above_limit": "no binding limit at purchase",
+    "last_above_count": 0,
+    "law_after_test": "yes",
+    "strict_priority": false,
+    "above_later_limit": true,
+    "later_laws": [
+      {
+        "effective_date": "2017-11-02",
+        "limit_ppm": "90",
+        "scope": "solvent-based home use",
+        "source_url": "https://eparlib.sansad.in/bitstream/123456789/992365/1/AU2604.pdf",
+        "source_page": "2-3"
+      }
+    ],
+    "test_sources": [
+      [
+        "india-2013",
+        "45",
+        "https://toxicslink.org/wp-content/uploads/2022/08/Lead-in-Paint2013.pdf#page=45"
+      ]
+    ]
+  },
+  {
+    "country": "India",
+    "brand_key": "shreeji",
+    "brand": "Shreeji",
+    "manufacturer": "",
+    "last_test_year": 2013,
+    "last_test_rows": 1,
+    "last_above_limit": "no binding limit at purchase",
+    "last_above_count": 0,
+    "law_after_test": "yes",
+    "strict_priority": false,
+    "above_later_limit": true,
+    "later_laws": [
+      {
+        "effective_date": "2017-11-02",
+        "limit_ppm": "90",
+        "scope": "solvent-based home use",
+        "source_url": "https://eparlib.sansad.in/bitstream/123456789/992365/1/AU2604.pdf",
+        "source_page": "2-3"
+      }
+    ],
+    "test_sources": [
+      [
+        "india-2013",
+        "50",
+        "https://toxicslink.org/wp-content/uploads/2022/08/Lead-in-Paint2013.pdf#page=50"
+      ]
+    ]
+  },
+  {
+    "country": "India",
+    "brand_key": "snowlac",
+    "brand": "Snowlac",
+    "manufacturer": "",
+    "last_test_year": 2013,
+    "last_test_rows": 2,
+    "last_above_limit": "no binding limit at purchase",
+    "last_above_count": 0,
+    "law_after_test": "yes",
+    "strict_priority": false,
+    "above_later_limit": true,
+    "later_laws": [
+      {
+        "effective_date": "2017-11-02",
+        "limit_ppm": "90",
+        "scope": "solvent-based home use",
+        "source_url": "https://eparlib.sansad.in/bitstream/123456789/992365/1/AU2604.pdf",
+        "source_page": "2-3"
+      }
+    ],
+    "test_sources": [
+      [
+        "india-2013",
+        "43",
+        "https://toxicslink.org/wp-content/uploads/2022/08/Lead-in-Paint2013.pdf#page=43"
+      ]
+    ]
+  },
+  {
+    "country": "India",
+    "brand_key": "sonata",
+    "brand": "Sonata",
+    "manufacturer": "",
+    "last_test_year": 2013,
+    "last_test_rows": 2,
+    "last_above_limit": "no binding limit at purchase",
+    "last_above_count": 0,
+    "law_after_test": "yes",
+    "strict_priority": false,
+    "above_later_limit": true,
+    "later_laws": [
+      {
+        "effective_date": "2017-11-02",
+        "limit_ppm": "90",
+        "scope": "solvent-based home use",
+        "source_url": "https://eparlib.sansad.in/bitstream/123456789/992365/1/AU2604.pdf",
+        "source_page": "2-3"
+      }
+    ],
+    "test_sources": [
+      [
+        "india-2013",
+        "47",
+        "https://toxicslink.org/wp-content/uploads/2022/08/Lead-in-Paint2013.pdf#page=47"
+      ]
+    ]
+  },
+  {
+    "country": "India",
+    "brand_key": "sony coat",
+    "brand": "Sony coat",
+    "manufacturer": "",
+    "last_test_year": 2013,
+    "last_test_rows": 1,
+    "last_above_limit": "no binding limit at purchase",
+    "last_above_count": 0,
+    "law_after_test": "yes",
+    "strict_priority": false,
+    "above_later_limit": true,
+    "later_laws": [
+      {
+        "effective_date": "2017-11-02",
+        "limit_ppm": "90",
+        "scope": "solvent-based home use",
+        "source_url": "https://eparlib.sansad.in/bitstream/123456789/992365/1/AU2604.pdf",
+        "source_page": "2-3"
+      }
+    ],
+    "test_sources": [
+      [
+        "india-2013",
+        "50",
+        "https://toxicslink.org/wp-content/uploads/2022/08/Lead-in-Paint2013.pdf#page=50"
+      ]
+    ]
+  },
+  {
+    "country": "India",
+    "brand_key": "spartan velox",
+    "brand": "Spartan Velox",
+    "manufacturer": "",
+    "last_test_year": 2013,
+    "last_test_rows": 1,
+    "last_above_limit": "no binding limit at purchase",
+    "last_above_count": 0,
+    "law_after_test": "yes",
+    "strict_priority": false,
+    "above_later_limit": true,
+    "later_laws": [
+      {
+        "effective_date": "2017-11-02",
+        "limit_ppm": "90",
+        "scope": "solvent-based home use",
+        "source_url": "https://eparlib.sansad.in/bitstream/123456789/992365/1/AU2604.pdf",
+        "source_page": "2-3"
+      }
+    ],
+    "test_sources": [
+      [
+        "india-2013",
+        "45",
+        "https://toxicslink.org/wp-content/uploads/2022/08/Lead-in-Paint2013.pdf#page=45"
+      ]
+    ]
+  },
+  {
+    "country": "India",
+    "brand_key": "sri balaji",
+    "brand": "Sri Balaji",
+    "manufacturer": "",
+    "last_test_year": 2013,
+    "last_test_rows": 1,
+    "last_above_limit": "no binding limit at purchase",
+    "last_above_count": 0,
+    "law_after_test": "yes",
+    "strict_priority": false,
+    "above_later_limit": true,
+    "later_laws": [
+      {
+        "effective_date": "2017-11-02",
+        "limit_ppm": "90",
+        "scope": "solvent-based home use",
+        "source_url": "https://eparlib.sansad.in/bitstream/123456789/992365/1/AU2604.pdf",
+        "source_page": "2-3"
+      }
+    ],
+    "test_sources": [
+      [
+        "india-2013",
+        "49",
+        "https://toxicslink.org/wp-content/uploads/2022/08/Lead-in-Paint2013.pdf#page=49"
+      ]
+    ]
+  },
+  {
+    "country": "India",
+    "brand_key": "star",
+    "brand": "Star",
+    "manufacturer": "",
+    "last_test_year": 2013,
+    "last_test_rows": 2,
+    "last_above_limit": "no binding limit at purchase",
+    "last_above_count": 0,
+    "law_after_test": "yes",
+    "strict_priority": false,
+    "above_later_limit": true,
+    "later_laws": [
+      {
+        "effective_date": "2017-11-02",
+        "limit_ppm": "90",
+        "scope": "solvent-based home use",
+        "source_url": "https://eparlib.sansad.in/bitstream/123456789/992365/1/AU2604.pdf",
+        "source_page": "2-3"
+      }
+    ],
+    "test_sources": [
+      [
+        "india-2013",
+        "46",
+        "https://toxicslink.org/wp-content/uploads/2022/08/Lead-in-Paint2013.pdf#page=46"
+      ]
+    ]
+  },
+  {
+    "country": "India",
+    "brand_key": "star lite",
+    "brand": "Star Lite",
+    "manufacturer": "",
+    "last_test_year": 2013,
+    "last_test_rows": 2,
+    "last_above_limit": "no binding limit at purchase",
+    "last_above_count": 0,
+    "law_after_test": "yes",
+    "strict_priority": false,
+    "above_later_limit": true,
+    "later_laws": [
+      {
+        "effective_date": "2017-11-02",
+        "limit_ppm": "90",
+        "scope": "solvent-based home use",
+        "source_url": "https://eparlib.sansad.in/bitstream/123456789/992365/1/AU2604.pdf",
+        "source_page": "2-3"
+      }
+    ],
+    "test_sources": [
+      [
+        "india-2013",
+        "47",
+        "https://toxicslink.org/wp-content/uploads/2022/08/Lead-in-Paint2013.pdf#page=47"
+      ]
+    ]
+  },
+  {
+    "country": "India",
+    "brand_key": "subh",
+    "brand": "Subh",
+    "manufacturer": "",
+    "last_test_year": 2013,
+    "last_test_rows": 2,
+    "last_above_limit": "no binding limit at purchase",
+    "last_above_count": 0,
+    "law_after_test": "yes",
+    "strict_priority": false,
+    "above_later_limit": true,
+    "later_laws": [
+      {
+        "effective_date": "2017-11-02",
+        "limit_ppm": "90",
+        "scope": "solvent-based home use",
+        "source_url": "https://eparlib.sansad.in/bitstream/123456789/992365/1/AU2604.pdf",
+        "source_page": "2-3"
+      }
+    ],
+    "test_sources": [
+      [
+        "india-2013",
+        "47",
+        "https://toxicslink.org/wp-content/uploads/2022/08/Lead-in-Paint2013.pdf#page=47"
+      ]
+    ]
+  },
+  {
+    "country": "India",
+    "brand_key": "sun coat",
+    "brand": "Sun coat",
+    "manufacturer": "",
+    "last_test_year": 2013,
+    "last_test_rows": 1,
+    "last_above_limit": "no binding limit at purchase",
+    "last_above_count": 0,
+    "law_after_test": "yes",
+    "strict_priority": false,
+    "above_later_limit": true,
+    "later_laws": [
+      {
+        "effective_date": "2017-11-02",
+        "limit_ppm": "90",
+        "scope": "solvent-based home use",
+        "source_url": "https://eparlib.sansad.in/bitstream/123456789/992365/1/AU2604.pdf",
+        "source_page": "2-3"
+      }
+    ],
+    "test_sources": [
+      [
+        "india-2013",
+        "50",
+        "https://toxicslink.org/wp-content/uploads/2022/08/Lead-in-Paint2013.pdf#page=50"
+      ]
+    ]
+  },
+  {
+    "country": "India",
+    "brand_key": "sunbrite",
+    "brand": "Sunbrite",
+    "manufacturer": "",
+    "last_test_year": 2013,
+    "last_test_rows": 2,
+    "last_above_limit": "no binding limit at purchase",
+    "last_above_count": 0,
+    "law_after_test": "yes",
+    "strict_priority": false,
+    "above_later_limit": true,
+    "later_laws": [
+      {
+        "effective_date": "2017-11-02",
+        "limit_ppm": "90",
+        "scope": "solvent-based home use",
+        "source_url": "https://eparlib.sansad.in/bitstream/123456789/992365/1/AU2604.pdf",
+        "source_page": "2-3"
+      }
+    ],
+    "test_sources": [
+      [
+        "india-2013",
+        "47",
+        "https://toxicslink.org/wp-content/uploads/2022/08/Lead-in-Paint2013.pdf#page=47"
+      ]
+    ]
+  },
+  {
+    "country": "India",
+    "brand_key": "sunlac",
+    "brand": "Sunlac",
+    "manufacturer": "",
+    "last_test_year": 2013,
+    "last_test_rows": 2,
+    "last_above_limit": "no binding limit at purchase",
+    "last_above_count": 0,
+    "law_after_test": "yes",
+    "strict_priority": false,
+    "above_later_limit": true,
+    "later_laws": [
+      {
+        "effective_date": "2017-11-02",
+        "limit_ppm": "90",
+        "scope": "solvent-based home use",
+        "source_url": "https://eparlib.sansad.in/bitstream/123456789/992365/1/AU2604.pdf",
+        "source_page": "2-3"
+      }
+    ],
+    "test_sources": [
+      [
+        "india-2013",
+        "44",
+        "https://toxicslink.org/wp-content/uploads/2022/08/Lead-in-Paint2013.pdf#page=44"
+      ]
+    ]
+  },
+  {
+    "country": "India",
+    "brand_key": "sunrise",
+    "brand": "Sunrise",
+    "manufacturer": "",
+    "last_test_year": 2013,
+    "last_test_rows": 2,
+    "last_above_limit": "no binding limit at purchase",
+    "last_above_count": 0,
+    "law_after_test": "yes",
+    "strict_priority": false,
+    "above_later_limit": true,
+    "later_laws": [
+      {
+        "effective_date": "2017-11-02",
+        "limit_ppm": "90",
+        "scope": "solvent-based home use",
+        "source_url": "https://eparlib.sansad.in/bitstream/123456789/992365/1/AU2604.pdf",
+        "source_page": "2-3"
+      }
+    ],
+    "test_sources": [
+      [
+        "india-2013",
+        "46",
+        "https://toxicslink.org/wp-content/uploads/2022/08/Lead-in-Paint2013.pdf#page=46"
+      ]
+    ]
+  },
+  {
+    "country": "India",
+    "brand_key": "sunshine",
+    "brand": "Sunshine",
+    "manufacturer": "",
+    "last_test_year": 2013,
+    "last_test_rows": 2,
+    "last_above_limit": "no binding limit at purchase",
+    "last_above_count": 0,
+    "law_after_test": "yes",
+    "strict_priority": false,
+    "above_later_limit": true,
+    "later_laws": [
+      {
+        "effective_date": "2017-11-02",
+        "limit_ppm": "90",
+        "scope": "solvent-based home use",
+        "source_url": "https://eparlib.sansad.in/bitstream/123456789/992365/1/AU2604.pdf",
+        "source_page": "2-3"
+      }
+    ],
+    "test_sources": [
+      [
+        "india-2013",
+        "45",
+        "https://toxicslink.org/wp-content/uploads/2022/08/Lead-in-Paint2013.pdf#page=45"
+      ]
+    ]
+  },
+  {
+    "country": "India",
+    "brand_key": "super shine",
+    "brand": "Super Shine",
+    "manufacturer": "",
+    "last_test_year": 2013,
+    "last_test_rows": 1,
+    "last_above_limit": "no binding limit at purchase",
+    "last_above_count": 0,
+    "law_after_test": "yes",
+    "strict_priority": false,
+    "above_later_limit": true,
+    "later_laws": [
+      {
+        "effective_date": "2017-11-02",
+        "limit_ppm": "90",
+        "scope": "solvent-based home use",
+        "source_url": "https://eparlib.sansad.in/bitstream/123456789/992365/1/AU2604.pdf",
+        "source_page": "2-3"
+      }
+    ],
+    "test_sources": [
+      [
+        "india-2013",
+        "43",
+        "https://toxicslink.org/wp-content/uploads/2022/08/Lead-in-Paint2013.pdf#page=43"
+      ]
+    ]
+  },
+  {
+    "country": "India",
+    "brand_key": "swastik",
+    "brand": "Swastik",
+    "manufacturer": "",
+    "last_test_year": 2013,
+    "last_test_rows": 2,
+    "last_above_limit": "no binding limit at purchase",
+    "last_above_count": 0,
+    "law_after_test": "yes",
+    "strict_priority": false,
+    "above_later_limit": true,
+    "later_laws": [
+      {
+        "effective_date": "2017-11-02",
+        "limit_ppm": "90",
+        "scope": "solvent-based home use",
+        "source_url": "https://eparlib.sansad.in/bitstream/123456789/992365/1/AU2604.pdf",
+        "source_page": "2-3"
+      }
+    ],
+    "test_sources": [
+      [
+        "india-2013",
+        "47",
+        "https://toxicslink.org/wp-content/uploads/2022/08/Lead-in-Paint2013.pdf#page=47"
+      ]
+    ]
+  },
+  {
+    "country": "India",
+    "brand_key": "tirupati",
+    "brand": "Tirupati",
+    "manufacturer": "",
+    "last_test_year": 2013,
+    "last_test_rows": 2,
+    "last_above_limit": "no binding limit at purchase",
+    "last_above_count": 0,
+    "law_after_test": "yes",
+    "strict_priority": false,
+    "above_later_limit": true,
+    "later_laws": [
+      {
+        "effective_date": "2017-11-02",
+        "limit_ppm": "90",
+        "scope": "solvent-based home use",
+        "source_url": "https://eparlib.sansad.in/bitstream/123456789/992365/1/AU2604.pdf",
+        "source_page": "2-3"
+      }
+    ],
+    "test_sources": [
+      [
+        "india-2013",
+        "47",
+        "https://toxicslink.org/wp-content/uploads/2022/08/Lead-in-Paint2013.pdf#page=47"
+      ]
+    ]
+  },
+  {
+    "country": "India",
+    "brand_key": "toplite",
+    "brand": "Toplite",
+    "manufacturer": "",
+    "last_test_year": 2013,
+    "last_test_rows": 1,
+    "last_above_limit": "no binding limit at purchase",
+    "last_above_count": 0,
+    "law_after_test": "yes",
+    "strict_priority": false,
+    "above_later_limit": true,
+    "later_laws": [
+      {
+        "effective_date": "2017-11-02",
+        "limit_ppm": "90",
+        "scope": "solvent-based home use",
+        "source_url": "https://eparlib.sansad.in/bitstream/123456789/992365/1/AU2604.pdf",
+        "source_page": "2-3"
+      }
+    ],
+    "test_sources": [
+      [
+        "india-2013",
+        "50",
+        "https://toxicslink.org/wp-content/uploads/2022/08/Lead-in-Paint2013.pdf#page=50"
+      ]
+    ]
+  },
+  {
+    "country": "India",
+    "brand_key": "triton",
+    "brand": "Triton",
+    "manufacturer": "",
+    "last_test_year": 2013,
+    "last_test_rows": 1,
+    "last_above_limit": "no binding limit at purchase",
+    "last_above_count": 0,
+    "law_after_test": "yes",
+    "strict_priority": false,
+    "above_later_limit": true,
+    "later_laws": [
+      {
+        "effective_date": "2017-11-02",
+        "limit_ppm": "90",
+        "scope": "solvent-based home use",
+        "source_url": "https://eparlib.sansad.in/bitstream/123456789/992365/1/AU2604.pdf",
+        "source_page": "2-3"
+      }
+    ],
+    "test_sources": [
+      [
+        "india-2013",
+        "46",
+        "https://toxicslink.org/wp-content/uploads/2022/08/Lead-in-Paint2013.pdf#page=46"
+      ]
+    ]
+  },
+  {
+    "country": "India",
+    "brand_key": "ujala",
+    "brand": "Ujala",
+    "manufacturer": "",
+    "last_test_year": 2013,
+    "last_test_rows": 2,
+    "last_above_limit": "no binding limit at purchase",
+    "last_above_count": 0,
+    "law_after_test": "yes",
+    "strict_priority": false,
+    "above_later_limit": true,
+    "later_laws": [
+      {
+        "effective_date": "2017-11-02",
+        "limit_ppm": "90",
+        "scope": "solvent-based home use",
+        "source_url": "https://eparlib.sansad.in/bitstream/123456789/992365/1/AU2604.pdf",
+        "source_page": "2-3"
+      }
+    ],
+    "test_sources": [
+      [
+        "india-2013",
+        "46",
+        "https://toxicslink.org/wp-content/uploads/2022/08/Lead-in-Paint2013.pdf#page=46"
+      ]
+    ]
+  },
+  {
+    "country": "India",
+    "brand_key": "ultralite",
+    "brand": "Ultralite",
+    "manufacturer": "",
+    "last_test_year": 2013,
+    "last_test_rows": 2,
+    "last_above_limit": "no binding limit at purchase",
+    "last_above_count": 0,
+    "law_after_test": "yes",
+    "strict_priority": false,
+    "above_later_limit": true,
+    "later_laws": [
+      {
+        "effective_date": "2017-11-02",
+        "limit_ppm": "90",
+        "scope": "solvent-based home use",
+        "source_url": "https://eparlib.sansad.in/bitstream/123456789/992365/1/AU2604.pdf",
+        "source_page": "2-3"
+      }
+    ],
+    "test_sources": [
+      [
+        "india-2013",
+        "49",
+        "https://toxicslink.org/wp-content/uploads/2022/08/Lead-in-Paint2013.pdf#page=49"
+      ]
+    ]
+  },
+  {
+    "country": "India",
+    "brand_key": "unik",
+    "brand": "Unik",
+    "manufacturer": "",
+    "last_test_year": 2013,
+    "last_test_rows": 1,
+    "last_above_limit": "no binding limit at purchase",
+    "last_above_count": 0,
+    "law_after_test": "yes",
+    "strict_priority": false,
+    "above_later_limit": true,
+    "later_laws": [
+      {
+        "effective_date": "2017-11-02",
+        "limit_ppm": "90",
+        "scope": "solvent-based home use",
+        "source_url": "https://eparlib.sansad.in/bitstream/123456789/992365/1/AU2604.pdf",
+        "source_page": "2-3"
+      }
+    ],
+    "test_sources": [
+      [
+        "india-2013",
+        "45",
+        "https://toxicslink.org/wp-content/uploads/2022/08/Lead-in-Paint2013.pdf#page=45"
+      ]
+    ]
+  },
+  {
+    "country": "India",
+    "brand_key": "unilax",
+    "brand": "Unilax",
+    "manufacturer": "",
+    "last_test_year": 2013,
+    "last_test_rows": 1,
+    "last_above_limit": "no binding limit at purchase",
+    "last_above_count": 0,
+    "law_after_test": "yes",
+    "strict_priority": false,
+    "above_later_limit": true,
+    "later_laws": [
+      {
+        "effective_date": "2017-11-02",
+        "limit_ppm": "90",
+        "scope": "solvent-based home use",
+        "source_url": "https://eparlib.sansad.in/bitstream/123456789/992365/1/AU2604.pdf",
+        "source_page": "2-3"
+      }
+    ],
+    "test_sources": [
+      [
+        "india-2013",
+        "45",
+        "https://toxicslink.org/wp-content/uploads/2022/08/Lead-in-Paint2013.pdf#page=45"
+      ]
+    ]
+  },
+  {
+    "country": "India",
+    "brand_key": "universal",
+    "brand": "Universal",
+    "manufacturer": "",
+    "last_test_year": 2013,
+    "last_test_rows": 2,
+    "last_above_limit": "no binding limit at purchase",
+    "last_above_count": 0,
+    "law_after_test": "yes",
+    "strict_priority": false,
+    "above_later_limit": true,
+    "later_laws": [
+      {
+        "effective_date": "2017-11-02",
+        "limit_ppm": "90",
+        "scope": "solvent-based home use",
+        "source_url": "https://eparlib.sansad.in/bitstream/123456789/992365/1/AU2604.pdf",
+        "source_page": "2-3"
+      }
+    ],
+    "test_sources": [
+      [
+        "india-2013",
+        "42",
+        "https://toxicslink.org/wp-content/uploads/2022/08/Lead-in-Paint2013.pdf#page=42"
+      ]
+    ]
+  },
+  {
+    "country": "India",
+    "brand_key": "unnati",
+    "brand": "Unnati",
+    "manufacturer": "",
+    "last_test_year": 2013,
+    "last_test_rows": 1,
+    "last_above_limit": "no binding limit at purchase",
+    "last_above_count": 0,
+    "law_after_test": "yes",
+    "strict_priority": false,
+    "above_later_limit": true,
+    "later_laws": [
+      {
+        "effective_date": "2017-11-02",
+        "limit_ppm": "90",
+        "scope": "solvent-based home use",
+        "source_url": "https://eparlib.sansad.in/bitstream/123456789/992365/1/AU2604.pdf",
+        "source_page": "2-3"
+      }
+    ],
+    "test_sources": [
+      [
+        "india-2013",
+        "50",
+        "https://toxicslink.org/wp-content/uploads/2022/08/Lead-in-Paint2013.pdf#page=50"
+      ]
+    ]
+  },
+  {
+    "country": "India",
+    "brand_key": "vaastava",
+    "brand": "Vaastava",
+    "manufacturer": "",
+    "last_test_year": 2013,
+    "last_test_rows": 1,
+    "last_above_limit": "no binding limit at purchase",
+    "last_above_count": 0,
+    "law_after_test": "yes",
+    "strict_priority": false,
+    "above_later_limit": true,
+    "later_laws": [
+      {
+        "effective_date": "2017-11-02",
+        "limit_ppm": "90",
+        "scope": "solvent-based home use",
+        "source_url": "https://eparlib.sansad.in/bitstream/123456789/992365/1/AU2604.pdf",
+        "source_page": "2-3"
+      }
+    ],
+    "test_sources": [
+      [
+        "india-2013",
+        "50",
+        "https://toxicslink.org/wp-content/uploads/2022/08/Lead-in-Paint2013.pdf#page=50"
+      ]
+    ]
+  },
+  {
+    "country": "India",
+    "brand_key": "vasco",
+    "brand": "Vasco",
+    "manufacturer": "",
+    "last_test_year": 2013,
+    "last_test_rows": 1,
+    "last_above_limit": "no binding limit at purchase",
+    "last_above_count": 0,
+    "law_after_test": "yes",
+    "strict_priority": false,
+    "above_later_limit": true,
+    "later_laws": [
+      {
+        "effective_date": "2017-11-02",
+        "limit_ppm": "90",
+        "scope": "solvent-based home use",
+        "source_url": "https://eparlib.sansad.in/bitstream/123456789/992365/1/AU2604.pdf",
+        "source_page": "2-3"
+      }
+    ],
+    "test_sources": [
+      [
+        "india-2013",
+        "42",
+        "https://toxicslink.org/wp-content/uploads/2022/08/Lead-in-Paint2013.pdf#page=42"
+      ]
+    ]
+  },
+  {
+    "country": "India",
+    "brand_key": "vespa",
+    "brand": "Vespa",
+    "manufacturer": "",
+    "last_test_year": 2013,
+    "last_test_rows": 2,
+    "last_above_limit": "no binding limit at purchase",
+    "last_above_count": 0,
+    "law_after_test": "yes",
+    "strict_priority": false,
+    "above_later_limit": true,
+    "later_laws": [
+      {
+        "effective_date": "2017-11-02",
+        "limit_ppm": "90",
+        "scope": "solvent-based home use",
+        "source_url": "https://eparlib.sansad.in/bitstream/123456789/992365/1/AU2604.pdf",
+        "source_page": "2-3"
+      }
+    ],
+    "test_sources": [
+      [
+        "india-2013",
+        "43",
+        "https://toxicslink.org/wp-content/uploads/2022/08/Lead-in-Paint2013.pdf#page=43"
+      ]
+    ]
+  },
+  {
+    "country": "India",
+    "brand_key": "vibrant",
+    "brand": "Vibrant",
+    "manufacturer": "",
+    "last_test_year": 2013,
+    "last_test_rows": 2,
+    "last_above_limit": "no binding limit at purchase",
+    "last_above_count": 0,
+    "law_after_test": "yes",
+    "strict_priority": false,
+    "above_later_limit": true,
+    "later_laws": [
+      {
+        "effective_date": "2017-11-02",
+        "limit_ppm": "90",
+        "scope": "solvent-based home use",
+        "source_url": "https://eparlib.sansad.in/bitstream/123456789/992365/1/AU2604.pdf",
+        "source_page": "2-3"
+      }
+    ],
+    "test_sources": [
+      [
+        "india-2013",
+        "46",
+        "https://toxicslink.org/wp-content/uploads/2022/08/Lead-in-Paint2013.pdf#page=46"
+      ]
+    ]
+  },
+  {
+    "country": "India",
+    "brand_key": "vitty",
+    "brand": "Vitty",
+    "manufacturer": "",
+    "last_test_year": 2013,
+    "last_test_rows": 2,
+    "last_above_limit": "no binding limit at purchase",
+    "last_above_count": 0,
+    "law_after_test": "yes",
+    "strict_priority": false,
+    "above_later_limit": true,
+    "later_laws": [
+      {
+        "effective_date": "2017-11-02",
+        "limit_ppm": "90",
+        "scope": "solvent-based home use",
+        "source_url": "https://eparlib.sansad.in/bitstream/123456789/992365/1/AU2604.pdf",
+        "source_page": "2-3"
+      }
+    ],
+    "test_sources": [
+      [
+        "india-2013",
+        "49",
+        "https://toxicslink.org/wp-content/uploads/2022/08/Lead-in-Paint2013.pdf#page=49"
+      ]
+    ]
+  },
+  {
+    "country": "India",
+    "brand_key": "walson",
+    "brand": "Walson",
+    "manufacturer": "",
+    "last_test_year": 2013,
+    "last_test_rows": 1,
+    "last_above_limit": "no binding limit at purchase",
+    "last_above_count": 0,
+    "law_after_test": "yes",
+    "strict_priority": false,
+    "above_later_limit": true,
+    "later_laws": [
+      {
+        "effective_date": "2017-11-02",
+        "limit_ppm": "90",
+        "scope": "solvent-based home use",
+        "source_url": "https://eparlib.sansad.in/bitstream/123456789/992365/1/AU2604.pdf",
+        "source_page": "2-3"
+      }
+    ],
+    "test_sources": [
+      [
+        "india-2013",
+        "44",
+        "https://toxicslink.org/wp-content/uploads/2022/08/Lead-in-Paint2013.pdf#page=44"
+      ]
+    ]
+  },
+  {
+    "country": "India",
+    "brand_key": "western",
+    "brand": "Western",
+    "manufacturer": "",
+    "last_test_year": 2013,
+    "last_test_rows": 2,
+    "last_above_limit": "no binding limit at purchase",
+    "last_above_count": 0,
+    "law_after_test": "yes",
+    "strict_priority": false,
+    "above_later_limit": true,
+    "later_laws": [
+      {
+        "effective_date": "2017-11-02",
+        "limit_ppm": "90",
+        "scope": "solvent-based home use",
+        "source_url": "https://eparlib.sansad.in/bitstream/123456789/992365/1/AU2604.pdf",
+        "source_page": "2-3"
+      }
+    ],
+    "test_sources": [
+      [
+        "india-2013",
+        "45",
+        "https://toxicslink.org/wp-content/uploads/2022/08/Lead-in-Paint2013.pdf#page=45"
+      ]
+    ]
+  },
+  {
+    "country": "India",
+    "brand_key": "wonderman",
+    "brand": "Wonderman",
+    "manufacturer": "",
+    "last_test_year": 2013,
+    "last_test_rows": 2,
+    "last_above_limit": "no binding limit at purchase",
+    "last_above_count": 0,
+    "law_after_test": "yes",
+    "strict_priority": false,
+    "above_later_limit": true,
+    "later_laws": [
+      {
+        "effective_date": "2017-11-02",
+        "limit_ppm": "90",
+        "scope": "solvent-based home use",
+        "source_url": "https://eparlib.sansad.in/bitstream/123456789/992365/1/AU2604.pdf",
+        "source_page": "2-3"
+      }
+    ],
+    "test_sources": [
+      [
+        "india-2013",
+        "49",
+        "https://toxicslink.org/wp-content/uploads/2022/08/Lead-in-Paint2013.pdf#page=49"
+      ]
+    ]
+  },
+  {
+    "country": "Bangladesh",
+    "brand_key": "al hossain",
+    "brand": "Al Hossain",
+    "manufacturer": "",
+    "last_test_year": 2015,
+    "last_test_rows": 3,
+    "last_above_limit": "no binding limit at purchase",
+    "last_above_count": 0,
+    "law_after_test": "yes",
+    "strict_priority": false,
+    "above_later_limit": true,
+    "later_laws": [
+      {
+        "effective_date": "2018-09",
+        "limit_ppm": "90",
+        "scope": "solvent-based home use",
+        "source_url": "https://ipen.org/sites/default/files/documents/ipen-2021-lead-paint-esdo_v1_2aq-en.pdf",
+        "source_page": "16"
+      }
+    ],
+    "test_sources": [
+      [
+        "bangladesh-2015",
+        "28",
+        "https://ipen.org/documents/national-report-lead-enamel-household-paints-bangladesh-2015#page=28"
+      ]
+    ]
+  },
+  {
+    "country": "Bangladesh",
+    "brand_key": "alfa",
+    "brand": "Alfa",
+    "manufacturer": "",
+    "last_test_year": 2015,
+    "last_test_rows": 3,
+    "last_above_limit": "no binding limit at purchase",
+    "last_above_count": 0,
+    "law_after_test": "yes",
+    "strict_priority": false,
+    "above_later_limit": true,
+    "later_laws": [
+      {
+        "effective_date": "2018-09",
+        "limit_ppm": "90",
+        "scope": "solvent-based home use",
+        "source_url": "https://ipen.org/sites/default/files/documents/ipen-2021-lead-paint-esdo_v1_2aq-en.pdf",
+        "source_page": "16"
+      }
+    ],
+    "test_sources": [
+      [
+        "bangladesh-2015",
+        "29",
+        "https://ipen.org/documents/national-report-lead-enamel-household-paints-bangladesh-2015#page=29"
+      ]
+    ]
+  },
+  {
+    "country": "Bangladesh",
+    "brand_key": "anchor",
+    "brand": "Anchor",
+    "manufacturer": "",
+    "last_test_year": 2015,
+    "last_test_rows": 3,
+    "last_above_limit": "no binding limit at purchase",
+    "last_above_count": 0,
+    "law_after_test": "yes",
+    "strict_priority": false,
+    "above_later_limit": true,
+    "later_laws": [
+      {
+        "effective_date": "2018-09",
+        "limit_ppm": "90",
+        "scope": "solvent-based home use",
+        "source_url": "https://ipen.org/sites/default/files/documents/ipen-2021-lead-paint-esdo_v1_2aq-en.pdf",
+        "source_page": "16"
+      }
+    ],
+    "test_sources": [
+      [
+        "bangladesh-2015",
+        "29",
+        "https://ipen.org/documents/national-report-lead-enamel-household-paints-bangladesh-2015#page=29"
+      ]
+    ]
+  },
+  {
+    "country": "Bangladesh",
+    "brand_key": "aqua",
+    "brand": "Aqua",
+    "manufacturer": "",
+    "last_test_year": 2015,
+    "last_test_rows": 1,
+    "last_above_limit": "no binding limit at purchase",
+    "last_above_count": 0,
+    "law_after_test": "yes",
+    "strict_priority": false,
+    "above_later_limit": true,
+    "later_laws": [
+      {
+        "effective_date": "2018-09",
+        "limit_ppm": "90",
+        "scope": "solvent-based home use",
+        "source_url": "https://ipen.org/sites/default/files/documents/ipen-2021-lead-paint-esdo_v1_2aq-en.pdf",
+        "source_page": "16"
+      }
+    ],
+    "test_sources": [
+      [
+        "bangladesh-2015",
+        "29",
+        "https://ipen.org/documents/national-report-lead-enamel-household-paints-bangladesh-2015#page=29"
+      ]
+    ]
+  },
+  {
+    "country": "Bangladesh",
+    "brand_key": "deer",
+    "brand": "Deer",
+    "manufacturer": "",
+    "last_test_year": 2015,
+    "last_test_rows": 1,
+    "last_above_limit": "no binding limit at purchase",
+    "last_above_count": 0,
+    "law_after_test": "yes",
+    "strict_priority": false,
+    "above_later_limit": true,
+    "later_laws": [
+      {
+        "effective_date": "2018-09",
+        "limit_ppm": "90",
+        "scope": "solvent-based home use",
+        "source_url": "https://ipen.org/sites/default/files/documents/ipen-2021-lead-paint-esdo_v1_2aq-en.pdf",
+        "source_page": "16"
+      }
+    ],
+    "test_sources": [
+      [
+        "bangladesh-2015",
+        "29",
+        "https://ipen.org/documents/national-report-lead-enamel-household-paints-bangladesh-2015#page=29"
+      ]
+    ]
+  },
+  {
+    "country": "Bangladesh",
+    "brand_key": "elite",
+    "brand": "Elite",
+    "manufacturer": "",
+    "last_test_year": 2015,
+    "last_test_rows": 3,
+    "last_above_limit": "no binding limit at purchase",
+    "last_above_count": 0,
+    "law_after_test": "yes",
+    "strict_priority": false,
+    "above_later_limit": true,
+    "later_laws": [
+      {
+        "effective_date": "2018-09",
+        "limit_ppm": "90",
+        "scope": "solvent-based home use",
+        "source_url": "https://ipen.org/sites/default/files/documents/ipen-2021-lead-paint-esdo_v1_2aq-en.pdf",
+        "source_page": "16"
+      }
+    ],
+    "test_sources": [
+      [
+        "bangladesh-2015",
+        "28",
+        "https://ipen.org/documents/national-report-lead-enamel-household-paints-bangladesh-2015#page=28"
+      ]
+    ]
+  },
+  {
+    "country": "Bangladesh",
+    "brand_key": "eurolac",
+    "brand": "Eurolac",
+    "manufacturer": "",
+    "last_test_year": 2015,
+    "last_test_rows": 3,
+    "last_above_limit": "no binding limit at purchase",
+    "last_above_count": 0,
+    "law_after_test": "yes",
+    "strict_priority": false,
+    "above_later_limit": true,
+    "later_laws": [
+      {
+        "effective_date": "2018-09",
+        "limit_ppm": "90",
+        "scope": "solvent-based home use",
+        "source_url": "https://ipen.org/sites/default/files/documents/ipen-2021-lead-paint-esdo_v1_2aq-en.pdf",
+        "source_page": "16"
+      }
+    ],
+    "test_sources": [
+      [
+        "bangladesh-2015",
+        "28",
+        "https://ipen.org/documents/national-report-lead-enamel-household-paints-bangladesh-2015#page=28"
+      ]
+    ]
+  },
+  {
+    "country": "Bangladesh",
+    "brand_key": "fmc",
+    "brand": "FMC",
+    "manufacturer": "",
+    "last_test_year": 2015,
+    "last_test_rows": 1,
+    "last_above_limit": "no binding limit at purchase",
+    "last_above_count": 0,
+    "law_after_test": "yes",
+    "strict_priority": false,
+    "above_later_limit": true,
+    "later_laws": [
+      {
+        "effective_date": "2018-09",
+        "limit_ppm": "90",
+        "scope": "solvent-based home use",
+        "source_url": "https://ipen.org/sites/default/files/documents/ipen-2021-lead-paint-esdo_v1_2aq-en.pdf",
+        "source_page": "16"
+      }
+    ],
+    "test_sources": [
+      [
+        "bangladesh-2015",
+        "29",
+        "https://ipen.org/documents/national-report-lead-enamel-household-paints-bangladesh-2015#page=29"
+      ]
+    ]
+  },
+  {
+    "country": "Bangladesh",
+    "brand_key": "german",
+    "brand": "German",
+    "manufacturer": "",
+    "last_test_year": 2015,
+    "last_test_rows": 1,
+    "last_above_limit": "no binding limit at purchase",
+    "last_above_count": 0,
+    "law_after_test": "yes",
+    "strict_priority": false,
+    "above_later_limit": true,
+    "later_laws": [
+      {
+        "effective_date": "2018-09",
+        "limit_ppm": "90",
+        "scope": "solvent-based home use",
+        "source_url": "https://ipen.org/sites/default/files/documents/ipen-2021-lead-paint-esdo_v1_2aq-en.pdf",
+        "source_page": "16"
+      }
+    ],
+    "test_sources": [
+      [
+        "bangladesh-2015",
+        "29",
+        "https://ipen.org/documents/national-report-lead-enamel-household-paints-bangladesh-2015#page=29"
+      ]
+    ]
+  },
+  {
+    "country": "Bangladesh",
+    "brand_key": "good luck",
+    "brand": "Good luck",
+    "manufacturer": "",
+    "last_test_year": 2015,
+    "last_test_rows": 2,
+    "last_above_limit": "no binding limit at purchase",
+    "last_above_count": 0,
+    "law_after_test": "yes",
+    "strict_priority": false,
+    "above_later_limit": true,
+    "later_laws": [
+      {
+        "effective_date": "2018-09",
+        "limit_ppm": "90",
+        "scope": "solvent-based home use",
+        "source_url": "https://ipen.org/sites/default/files/documents/ipen-2021-lead-paint-esdo_v1_2aq-en.pdf",
+        "source_page": "16"
+      }
+    ],
+    "test_sources": [
+      [
+        "bangladesh-2015",
+        "28",
+        "https://ipen.org/documents/national-report-lead-enamel-household-paints-bangladesh-2015#page=28"
+      ]
+    ]
+  },
+  {
+    "country": "Bangladesh",
+    "brand_key": "jotun",
+    "brand": "Jotun",
+    "manufacturer": "",
+    "last_test_year": 2015,
+    "last_test_rows": 3,
+    "last_above_limit": "no binding limit at purchase",
+    "last_above_count": 0,
+    "law_after_test": "yes",
+    "strict_priority": false,
+    "above_later_limit": false,
+    "later_laws": [
+      {
+        "effective_date": "2018-09",
+        "limit_ppm": "90",
+        "scope": "solvent-based home use",
+        "source_url": "https://ipen.org/sites/default/files/documents/ipen-2021-lead-paint-esdo_v1_2aq-en.pdf",
+        "source_page": "16"
+      }
+    ],
+    "test_sources": [
+      [
+        "bangladesh-2015",
+        "29",
+        "https://ipen.org/documents/national-report-lead-enamel-household-paints-bangladesh-2015#page=29"
+      ]
+    ]
+  },
+  {
+    "country": "Bangladesh",
+    "brand_key": "mayna",
+    "brand": "Mayna",
+    "manufacturer": "",
+    "last_test_year": 2015,
+    "last_test_rows": 1,
+    "last_above_limit": "no binding limit at purchase",
+    "last_above_count": 0,
+    "law_after_test": "yes",
+    "strict_priority": false,
+    "above_later_limit": true,
+    "later_laws": [
+      {
+        "effective_date": "2018-09",
+        "limit_ppm": "90",
+        "scope": "solvent-based home use",
+        "source_url": "https://ipen.org/sites/default/files/documents/ipen-2021-lead-paint-esdo_v1_2aq-en.pdf",
+        "source_page": "16"
+      }
+    ],
+    "test_sources": [
+      [
+        "bangladesh-2015",
+        "28",
+        "https://ipen.org/documents/national-report-lead-enamel-household-paints-bangladesh-2015#page=28"
+      ]
+    ]
+  },
+  {
+    "country": "Bangladesh",
+    "brand_key": "monilac",
+    "brand": "Monilac",
+    "manufacturer": "",
+    "last_test_year": 2015,
+    "last_test_rows": 3,
+    "last_above_limit": "no binding limit at purchase",
+    "last_above_count": 0,
+    "law_after_test": "yes",
+    "strict_priority": false,
+    "above_later_limit": true,
+    "later_laws": [
+      {
+        "effective_date": "2018-09",
+        "limit_ppm": "90",
+        "scope": "solvent-based home use",
+        "source_url": "https://ipen.org/sites/default/files/documents/ipen-2021-lead-paint-esdo_v1_2aq-en.pdf",
+        "source_page": "16"
+      }
+    ],
+    "test_sources": [
+      [
+        "bangladesh-2015",
+        "28",
+        "https://ipen.org/documents/national-report-lead-enamel-household-paints-bangladesh-2015#page=28"
+      ]
+    ]
+  },
+  {
+    "country": "Bangladesh",
+    "brand_key": "moon moon",
+    "brand": "Moon moon",
+    "manufacturer": "",
+    "last_test_year": 2015,
+    "last_test_rows": 3,
+    "last_above_limit": "no binding limit at purchase",
+    "last_above_count": 0,
+    "law_after_test": "yes",
+    "strict_priority": false,
+    "above_later_limit": true,
+    "later_laws": [
+      {
+        "effective_date": "2018-09",
+        "limit_ppm": "90",
+        "scope": "solvent-based home use",
+        "source_url": "https://ipen.org/sites/default/files/documents/ipen-2021-lead-paint-esdo_v1_2aq-en.pdf",
+        "source_page": "16"
+      }
+    ],
+    "test_sources": [
+      [
+        "bangladesh-2015",
+        "28",
+        "https://ipen.org/documents/national-report-lead-enamel-household-paints-bangladesh-2015#page=28"
+      ]
+    ]
+  },
+  {
+    "country": "Bangladesh",
+    "brand_key": "moon star",
+    "brand": "Moon star",
+    "manufacturer": "",
+    "last_test_year": 2015,
+    "last_test_rows": 3,
+    "last_above_limit": "no binding limit at purchase",
+    "last_above_count": 0,
+    "law_after_test": "yes",
+    "strict_priority": false,
+    "above_later_limit": true,
+    "later_laws": [
+      {
+        "effective_date": "2018-09",
+        "limit_ppm": "90",
+        "scope": "solvent-based home use",
+        "source_url": "https://ipen.org/sites/default/files/documents/ipen-2021-lead-paint-esdo_v1_2aq-en.pdf",
+        "source_page": "16"
+      }
+    ],
+    "test_sources": [
+      [
+        "bangladesh-2015",
+        "28",
+        "https://ipen.org/documents/national-report-lead-enamel-household-paints-bangladesh-2015#page=28"
+      ]
+    ]
+  },
+  {
+    "country": "Bangladesh",
+    "brand_key": "pailac",
+    "brand": "Pailac",
+    "manufacturer": "",
+    "last_test_year": 2015,
+    "last_test_rows": 3,
+    "last_above_limit": "no binding limit at purchase",
+    "last_above_count": 0,
+    "law_after_test": "yes",
+    "strict_priority": false,
+    "above_later_limit": true,
+    "later_laws": [
+      {
+        "effective_date": "2018-09",
+        "limit_ppm": "90",
+        "scope": "solvent-based home use",
+        "source_url": "https://ipen.org/sites/default/files/documents/ipen-2021-lead-paint-esdo_v1_2aq-en.pdf",
+        "source_page": "16"
+      }
+    ],
+    "test_sources": [
+      [
+        "bangladesh-2015",
+        "28",
+        "https://ipen.org/documents/national-report-lead-enamel-household-paints-bangladesh-2015#page=28"
+      ]
+    ]
+  },
+  {
+    "country": "Bangladesh",
+    "brand_key": "paintex",
+    "brand": "Paintex",
+    "manufacturer": "",
+    "last_test_year": 2015,
+    "last_test_rows": 3,
+    "last_above_limit": "no binding limit at purchase",
+    "last_above_count": 0,
+    "law_after_test": "yes",
+    "strict_priority": false,
+    "above_later_limit": true,
+    "later_laws": [
+      {
+        "effective_date": "2018-09",
+        "limit_ppm": "90",
+        "scope": "solvent-based home use",
+        "source_url": "https://ipen.org/sites/default/files/documents/ipen-2021-lead-paint-esdo_v1_2aq-en.pdf",
+        "source_page": "16"
+      }
+    ],
+    "test_sources": [
+      [
+        "bangladesh-2015",
+        "29",
+        "https://ipen.org/documents/national-report-lead-enamel-household-paints-bangladesh-2015#page=29"
+      ]
+    ]
+  },
+  {
+    "country": "Bangladesh",
+    "brand_key": "paramex",
+    "brand": "Paramex",
+    "manufacturer": "",
+    "last_test_year": 2015,
+    "last_test_rows": 3,
+    "last_above_limit": "no binding limit at purchase",
+    "last_above_count": 0,
+    "law_after_test": "yes",
+    "strict_priority": false,
+    "above_later_limit": true,
+    "later_laws": [
+      {
+        "effective_date": "2018-09",
+        "limit_ppm": "90",
+        "scope": "solvent-based home use",
+        "source_url": "https://ipen.org/sites/default/files/documents/ipen-2021-lead-paint-esdo_v1_2aq-en.pdf",
+        "source_page": "16"
+      }
+    ],
+    "test_sources": [
+      [
+        "bangladesh-2015",
+        "29",
+        "https://ipen.org/documents/national-report-lead-enamel-household-paints-bangladesh-2015#page=29"
+      ]
+    ]
+  },
+  {
+    "country": "Bangladesh",
+    "brand_key": "raaz",
+    "brand": "Raaz",
+    "manufacturer": "",
+    "last_test_year": 2015,
+    "last_test_rows": 2,
+    "last_above_limit": "no binding limit at purchase",
+    "last_above_count": 0,
+    "law_after_test": "yes",
+    "strict_priority": false,
+    "above_later_limit": true,
+    "later_laws": [
+      {
+        "effective_date": "2018-09",
+        "limit_ppm": "90",
+        "scope": "solvent-based home use",
+        "source_url": "https://ipen.org/sites/default/files/documents/ipen-2021-lead-paint-esdo_v1_2aq-en.pdf",
+        "source_page": "16"
+      }
+    ],
+    "test_sources": [
+      [
+        "bangladesh-2015",
+        "29",
+        "https://ipen.org/documents/national-report-lead-enamel-household-paints-bangladesh-2015#page=29"
+      ]
+    ]
+  },
+  {
+    "country": "Bangladesh",
+    "brand_key": "rangs",
+    "brand": "Rangs",
+    "manufacturer": "",
+    "last_test_year": 2015,
+    "last_test_rows": 2,
+    "last_above_limit": "no binding limit at purchase",
+    "last_above_count": 0,
+    "law_after_test": "yes",
+    "strict_priority": false,
+    "above_later_limit": true,
+    "later_laws": [
+      {
+        "effective_date": "2018-09",
+        "limit_ppm": "90",
+        "scope": "solvent-based home use",
+        "source_url": "https://ipen.org/sites/default/files/documents/ipen-2021-lead-paint-esdo_v1_2aq-en.pdf",
+        "source_page": "16"
+      }
+    ],
+    "test_sources": [
+      [
+        "bangladesh-2015",
+        "29",
+        "https://ipen.org/documents/national-report-lead-enamel-household-paints-bangladesh-2015#page=29"
+      ]
+    ]
+  },
+  {
+    "country": "Bangladesh",
+    "brand_key": "rollic",
+    "brand": "Rollic",
+    "manufacturer": "",
+    "last_test_year": 2015,
+    "last_test_rows": 3,
+    "last_above_limit": "no binding limit at purchase",
+    "last_above_count": 0,
+    "law_after_test": "yes",
+    "strict_priority": false,
+    "above_later_limit": true,
+    "later_laws": [
+      {
+        "effective_date": "2018-09",
+        "limit_ppm": "90",
+        "scope": "solvent-based home use",
+        "source_url": "https://ipen.org/sites/default/files/documents/ipen-2021-lead-paint-esdo_v1_2aq-en.pdf",
+        "source_page": "16"
+      }
+    ],
+    "test_sources": [
+      [
+        "bangladesh-2015",
+        "28",
+        "https://ipen.org/documents/national-report-lead-enamel-household-paints-bangladesh-2015#page=28"
+      ]
+    ]
+  },
+  {
+    "country": "Bangladesh",
+    "brand_key": "romana",
+    "brand": "Romana",
+    "manufacturer": "",
+    "last_test_year": 2015,
+    "last_test_rows": 3,
+    "last_above_limit": "no binding limit at purchase",
+    "last_above_count": 0,
+    "law_after_test": "yes",
+    "strict_priority": false,
+    "above_later_limit": true,
+    "later_laws": [
+      {
+        "effective_date": "2018-09",
+        "limit_ppm": "90",
+        "scope": "solvent-based home use",
+        "source_url": "https://ipen.org/sites/default/files/documents/ipen-2021-lead-paint-esdo_v1_2aq-en.pdf",
+        "source_page": "16"
+      }
+    ],
+    "test_sources": [
+      [
+        "bangladesh-2015",
+        "28",
+        "https://ipen.org/documents/national-report-lead-enamel-household-paints-bangladesh-2015#page=28"
+      ]
+    ]
+  },
+  {
+    "country": "Bangladesh",
+    "brand_key": "roxy",
+    "brand": "Roxy",
+    "manufacturer": "",
+    "last_test_year": 2015,
+    "last_test_rows": 2,
+    "last_above_limit": "no binding limit at purchase",
+    "last_above_count": 0,
+    "law_after_test": "yes",
+    "strict_priority": false,
+    "above_later_limit": true,
+    "later_laws": [
+      {
+        "effective_date": "2018-09",
+        "limit_ppm": "90",
+        "scope": "solvent-based home use",
+        "source_url": "https://ipen.org/sites/default/files/documents/ipen-2021-lead-paint-esdo_v1_2aq-en.pdf",
+        "source_page": "16"
+      }
+    ],
+    "test_sources": [
+      [
+        "bangladesh-2015",
+        "29",
+        "https://ipen.org/documents/national-report-lead-enamel-household-paints-bangladesh-2015#page=29"
+      ]
+    ]
+  },
+  {
+    "country": "Bangladesh",
+    "brand_key": "ujala",
+    "brand": "Ujala",
+    "manufacturer": "",
+    "last_test_year": 2015,
+    "last_test_rows": 1,
+    "last_above_limit": "no binding limit at purchase",
+    "last_above_count": 0,
+    "law_after_test": "yes",
+    "strict_priority": false,
+    "above_later_limit": true,
+    "later_laws": [
+      {
+        "effective_date": "2018-09",
+        "limit_ppm": "90",
+        "scope": "solvent-based home use",
+        "source_url": "https://ipen.org/sites/default/files/documents/ipen-2021-lead-paint-esdo_v1_2aq-en.pdf",
+        "source_page": "16"
+      }
+    ],
+    "test_sources": [
+      [
+        "bangladesh-2015",
+        "29",
+        "https://ipen.org/documents/national-report-lead-enamel-household-paints-bangladesh-2015#page=29"
+      ]
+    ]
+  },
+  {
     "country": "Kenya",
     "brand_key": "apex",
     "brand": "Apex",
@@ -1172,7 +5782,7 @@
   },
   {
     "country": "Kenya",
-    "brand_key": "berger | berger jenson and nicholson",
+    "brand_key": "berger | unverified | kenya-2017",
     "brand": "Berger",
     "manufacturer": "",
     "last_test_year": 2017,
@@ -1849,7 +6459,7 @@
   },
   {
     "country": "India",
-    "brand_key": "home care glossy",
+    "brand_key": "home care",
     "brand": "Home Care (Glossy)",
     "manufacturer": "",
     "last_test_year": 2018,
@@ -1870,7 +6480,7 @@
   },
   {
     "country": "India",
-    "brand_key": "home light marshal paints",
+    "brand_key": "home light",
     "brand": "Home Light (Marshal Paints)",
     "manufacturer": "",
     "last_test_year": 2018,
@@ -2080,7 +6690,7 @@
   },
   {
     "country": "India",
-    "brand_key": "sunnrite rainbow paints",
+    "brand_key": "sunnrite",
     "brand": "Sunnrite (Rainbow Paints)",
     "manufacturer": "",
     "last_test_year": 2018,
@@ -2290,9 +6900,9 @@
   },
   {
     "country": "India",
-    "brand_key": "deelax | prem paints indus tries",
+    "brand_key": "deelax | prem paints industries",
     "brand": "Deelax",
-    "manufacturer": "Prem Paints Indus tries",
+    "manufacturer": "Prem Paints Industries",
     "last_test_year": 2020,
     "last_test_rows": 1,
     "last_above_limit": "yes",
@@ -3779,6 +8389,1238 @@
     ]
   },
   {
+    "country": "Sri Lanka",
+    "brand_key": "ash | ash chem industries",
+    "brand": "ASH",
+    "manufacturer": "ASH chem Industries",
+    "last_test_year": 2021,
+    "last_test_rows": 1,
+    "last_above_limit": "unknown",
+    "last_above_count": 0,
+    "law_after_test": "unknown",
+    "strict_priority": false,
+    "above_later_limit": false,
+    "later_laws": [],
+    "test_sources": [
+      [
+        "sri-lanka-2021",
+        "17",
+        "https://ipen.org/sites/default/files/documents/2021_lead_report_cej_oki_joint_study.pdf#page=17"
+      ]
+    ]
+  },
+  {
+    "country": "Sri Lanka",
+    "brand_key": "asian paints | asian paints lanka",
+    "brand": "Asian paints",
+    "manufacturer": "ASIAN PAINTS (Lanka) LIMITED",
+    "last_test_year": 2021,
+    "last_test_rows": 1,
+    "last_above_limit": "no",
+    "last_above_count": 0,
+    "law_after_test": "no",
+    "strict_priority": false,
+    "above_later_limit": false,
+    "later_laws": [],
+    "test_sources": [
+      [
+        "sri-lanka-2021",
+        "17",
+        "https://ipen.org/sites/default/files/documents/2021_lead_report_cej_oki_joint_study.pdf#page=17"
+      ]
+    ]
+  },
+  {
+    "country": "Sri Lanka",
+    "brand_key": "bergo | peacock enterprises",
+    "brand": "Bergo",
+    "manufacturer": "Peacock Enterprises (pvt) Ltd",
+    "last_test_year": 2021,
+    "last_test_rows": 1,
+    "last_above_limit": "no",
+    "last_above_count": 0,
+    "law_after_test": "no",
+    "strict_priority": false,
+    "above_later_limit": false,
+    "later_laws": [],
+    "test_sources": [
+      [
+        "sri-lanka-2021",
+        "17",
+        "https://ipen.org/sites/default/files/documents/2021_lead_report_cej_oki_joint_study.pdf#page=17"
+      ]
+    ]
+  },
+  {
+    "country": "Sri Lanka",
+    "brand_key": "berlux | berlux paints",
+    "brand": "Berlux",
+    "manufacturer": "Berlux Paints (pvt) Ltd",
+    "last_test_year": 2021,
+    "last_test_rows": 1,
+    "last_above_limit": "no",
+    "last_above_count": 0,
+    "law_after_test": "no",
+    "strict_priority": false,
+    "above_later_limit": false,
+    "later_laws": [],
+    "test_sources": [
+      [
+        "sri-lanka-2021",
+        "17",
+        "https://ipen.org/sites/default/files/documents/2021_lead_report_cej_oki_joint_study.pdf#page=17"
+      ]
+    ]
+  },
+  {
+    "country": "Sri Lanka",
+    "brand_key": "britex | industrial asphalts ceylon plc",
+    "brand": "Britex",
+    "manufacturer": "Industrial Asphalts (Ceylon) PLC",
+    "last_test_year": 2021,
+    "last_test_rows": 1,
+    "last_above_limit": "unknown",
+    "last_above_count": 0,
+    "law_after_test": "unknown",
+    "strict_priority": false,
+    "above_later_limit": false,
+    "later_laws": [],
+    "test_sources": [
+      [
+        "sri-lanka-2021",
+        "17",
+        "https://ipen.org/sites/default/files/documents/2021_lead_report_cej_oki_joint_study.pdf#page=17"
+      ]
+    ]
+  },
+  {
+    "country": "Sri Lanka",
+    "brand_key": "causeway | causeway oaints lanka",
+    "brand": "Causeway",
+    "manufacturer": "CAUSEWAY OAINTS LANKA (PVT)LTD",
+    "last_test_year": 2021,
+    "last_test_rows": 1,
+    "last_above_limit": "unknown",
+    "last_above_count": 0,
+    "law_after_test": "unknown",
+    "strict_priority": false,
+    "above_later_limit": false,
+    "later_laws": [],
+    "test_sources": [
+      [
+        "sri-lanka-2021",
+        "18",
+        "https://ipen.org/sites/default/files/documents/2021_lead_report_cej_oki_joint_study.pdf#page=18"
+      ]
+    ]
+  },
+  {
+    "country": "Sri Lanka",
+    "brand_key": "causeway kenlux | causeway paints lanka",
+    "brand": "Causeway - Kenlux",
+    "manufacturer": "Causeway Paints Lanka (pvt) Ltd",
+    "last_test_year": 2021,
+    "last_test_rows": 1,
+    "last_above_limit": "no",
+    "last_above_count": 0,
+    "law_after_test": "no",
+    "strict_priority": false,
+    "above_later_limit": false,
+    "later_laws": [],
+    "test_sources": [
+      [
+        "sri-lanka-2021",
+        "17",
+        "https://ipen.org/sites/default/files/documents/2021_lead_report_cej_oki_joint_study.pdf#page=17"
+      ]
+    ]
+  },
+  {
+    "country": "Sri Lanka",
+    "brand_key": "colormax | lionx paints",
+    "brand": "Colormax",
+    "manufacturer": "Lionx Paints",
+    "last_test_year": 2021,
+    "last_test_rows": 1,
+    "last_above_limit": "unknown",
+    "last_above_count": 0,
+    "law_after_test": "unknown",
+    "strict_priority": false,
+    "above_later_limit": false,
+    "later_laws": [],
+    "test_sources": [
+      [
+        "sri-lanka-2021",
+        "17",
+        "https://ipen.org/sites/default/files/documents/2021_lead_report_cej_oki_joint_study.pdf#page=17"
+      ]
+    ]
+  },
+  {
+    "country": "Sri Lanka",
+    "brand_key": "colourlac | colourlac paints",
+    "brand": "Colourlac",
+    "manufacturer": "Colourlac Paints",
+    "last_test_year": 2021,
+    "last_test_rows": 1,
+    "last_above_limit": "no",
+    "last_above_count": 0,
+    "law_after_test": "no",
+    "strict_priority": false,
+    "above_later_limit": false,
+    "later_laws": [],
+    "test_sources": [
+      [
+        "sri-lanka-2021",
+        "17",
+        "https://ipen.org/sites/default/files/documents/2021_lead_report_cej_oki_joint_study.pdf#page=17"
+      ]
+    ]
+  },
+  {
+    "country": "Sri Lanka",
+    "brand_key": "deltex | sarathchandra chemicals",
+    "brand": "Deltex",
+    "manufacturer": "Sarathchandra Chemicals (pvt) Ltd",
+    "last_test_year": 2021,
+    "last_test_rows": 1,
+    "last_above_limit": "unknown",
+    "last_above_count": 0,
+    "law_after_test": "unknown",
+    "strict_priority": false,
+    "above_later_limit": false,
+    "later_laws": [],
+    "test_sources": [
+      [
+        "sri-lanka-2021",
+        "17",
+        "https://ipen.org/sites/default/files/documents/2021_lead_report_cej_oki_joint_study.pdf#page=17"
+      ]
+    ]
+  },
+  {
+    "country": "Sri Lanka",
+    "brand_key": "duco | paints and general industries",
+    "brand": "Duco",
+    "manufacturer": "Paints & General Industries Limited",
+    "last_test_year": 2021,
+    "last_test_rows": 1,
+    "last_above_limit": "unknown",
+    "last_above_count": 0,
+    "law_after_test": "unknown",
+    "strict_priority": false,
+    "above_later_limit": false,
+    "later_laws": [],
+    "test_sources": [
+      [
+        "sri-lanka-2021",
+        "17",
+        "https://ipen.org/sites/default/files/documents/2021_lead_report_cej_oki_joint_study.pdf#page=17"
+      ]
+    ]
+  },
+  {
+    "country": "Sri Lanka",
+    "brand_key": "enico | enico chemical industries",
+    "brand": "Enico",
+    "manufacturer": "Enico Chemical Industries (Pvt) Ltd",
+    "last_test_year": 2021,
+    "last_test_rows": 1,
+    "last_above_limit": "unknown",
+    "last_above_count": 0,
+    "law_after_test": "unknown",
+    "strict_priority": false,
+    "above_later_limit": false,
+    "later_laws": [],
+    "test_sources": [
+      [
+        "sri-lanka-2021",
+        "17",
+        "https://ipen.org/sites/default/files/documents/2021_lead_report_cej_oki_joint_study.pdf#page=17"
+      ]
+    ]
+  },
+  {
+    "country": "Sri Lanka",
+    "brand_key": "evershine | lanka paint solutions",
+    "brand": "Evershine",
+    "manufacturer": "Lanka Paint Solutions (Pvt) Ltd",
+    "last_test_year": 2021,
+    "last_test_rows": 2,
+    "last_above_limit": "no",
+    "last_above_count": 0,
+    "law_after_test": "no",
+    "strict_priority": false,
+    "above_later_limit": false,
+    "later_laws": [],
+    "test_sources": [
+      [
+        "sri-lanka-2021",
+        "17",
+        "https://ipen.org/sites/default/files/documents/2021_lead_report_cej_oki_joint_study.pdf#page=17"
+      ]
+    ]
+  },
+  {
+    "country": "Sri Lanka",
+    "brand_key": "hailco | superchem chemicals",
+    "brand": "Hailco",
+    "manufacturer": "Superchem Chemicals",
+    "last_test_year": 2021,
+    "last_test_rows": 1,
+    "last_above_limit": "no",
+    "last_above_count": 0,
+    "law_after_test": "no",
+    "strict_priority": false,
+    "above_later_limit": false,
+    "later_laws": [],
+    "test_sources": [
+      [
+        "sri-lanka-2021",
+        "17",
+        "https://ipen.org/sites/default/files/documents/2021_lead_report_cej_oki_joint_study.pdf#page=17"
+      ]
+    ]
+  },
+  {
+    "country": "Sri Lanka",
+    "brand_key": "kansai paint | kansai paints lanka",
+    "brand": "Kansai paint",
+    "manufacturer": "Kansai paints Lanka (pvt) Ltd",
+    "last_test_year": 2021,
+    "last_test_rows": 1,
+    "last_above_limit": "no",
+    "last_above_count": 0,
+    "law_after_test": "no",
+    "strict_priority": false,
+    "above_later_limit": false,
+    "later_laws": [],
+    "test_sources": [
+      [
+        "sri-lanka-2021",
+        "17",
+        "https://ipen.org/sites/default/files/documents/2021_lead_report_cej_oki_joint_study.pdf#page=17"
+      ]
+    ]
+  },
+  {
+    "country": "Sri Lanka",
+    "brand_key": "kenlux | causeway paints lanka",
+    "brand": "Kenlux",
+    "manufacturer": "Causeway Paints Lanka (Pvt) Ltd",
+    "last_test_year": 2021,
+    "last_test_rows": 1,
+    "last_above_limit": "unknown",
+    "last_above_count": 0,
+    "law_after_test": "unknown",
+    "strict_priority": false,
+    "above_later_limit": false,
+    "later_laws": [],
+    "test_sources": [
+      [
+        "sri-lanka-2021",
+        "17",
+        "https://ipen.org/sites/default/files/documents/2021_lead_report_cej_oki_joint_study.pdf#page=17"
+      ]
+    ]
+  },
+  {
+    "country": "Sri Lanka",
+    "brand_key": "microglaze | universal paints industries",
+    "brand": "Microglaze",
+    "manufacturer": "Universal Paints Industries (Pvt) Ltd",
+    "last_test_year": 2021,
+    "last_test_rows": 1,
+    "last_above_limit": "no",
+    "last_above_count": 0,
+    "law_after_test": "no",
+    "strict_priority": false,
+    "above_later_limit": false,
+    "later_laws": [],
+    "test_sources": [
+      [
+        "sri-lanka-2021",
+        "17",
+        "https://ipen.org/sites/default/files/documents/2021_lead_report_cej_oki_joint_study.pdf#page=17"
+      ]
+    ]
+  },
+  {
+    "country": "Sri Lanka",
+    "brand_key": "micron | macksons paints worldwide",
+    "brand": "Micron",
+    "manufacturer": "Macksons paints Worldwide",
+    "last_test_year": 2021,
+    "last_test_rows": 1,
+    "last_above_limit": "no",
+    "last_above_count": 0,
+    "law_after_test": "no",
+    "strict_priority": false,
+    "above_later_limit": false,
+    "later_laws": [],
+    "test_sources": [
+      [
+        "sri-lanka-2021",
+        "17",
+        "https://ipen.org/sites/default/files/documents/2021_lead_report_cej_oki_joint_study.pdf#page=17"
+      ]
+    ]
+  },
+  {
+    "country": "Sri Lanka",
+    "brand_key": "mitsuko | macksons paints worldwide",
+    "brand": "Mitsuko",
+    "manufacturer": "Macksons paints Worldwide",
+    "last_test_year": 2021,
+    "last_test_rows": 1,
+    "last_above_limit": "unknown",
+    "last_above_count": 0,
+    "law_after_test": "unknown",
+    "strict_priority": false,
+    "above_later_limit": false,
+    "later_laws": [],
+    "test_sources": [
+      [
+        "sri-lanka-2021",
+        "17",
+        "https://ipen.org/sites/default/files/documents/2021_lead_report_cej_oki_joint_study.pdf#page=17"
+      ]
+    ]
+  },
+  {
+    "country": "Sri Lanka",
+    "brand_key": "multico | mayura colour paint lanka",
+    "brand": "Multico",
+    "manufacturer": "Mayura Colour Paint Lanka (pvt) Ltd",
+    "last_test_year": 2021,
+    "last_test_rows": 1,
+    "last_above_limit": "no",
+    "last_above_count": 0,
+    "law_after_test": "no",
+    "strict_priority": false,
+    "above_later_limit": false,
+    "later_laws": [],
+    "test_sources": [
+      [
+        "sri-lanka-2021",
+        "17",
+        "https://ipen.org/sites/default/files/documents/2021_lead_report_cej_oki_joint_study.pdf#page=17"
+      ]
+    ]
+  },
+  {
+    "country": "Sri Lanka",
+    "brand_key": "multilac | macksons paints lanka",
+    "brand": "Multilac",
+    "manufacturer": "Macksons Paints Lanka (Pvt)Ltd",
+    "last_test_year": 2021,
+    "last_test_rows": 3,
+    "last_above_limit": "unknown",
+    "last_above_count": 0,
+    "law_after_test": "unknown",
+    "strict_priority": false,
+    "above_later_limit": false,
+    "later_laws": [],
+    "test_sources": [
+      [
+        "sri-lanka-2021",
+        "18",
+        "https://ipen.org/sites/default/files/documents/2021_lead_report_cej_oki_joint_study.pdf#page=18"
+      ]
+    ]
+  },
+  {
+    "country": "Sri Lanka",
+    "brand_key": "nature | nature paints and chemical industries",
+    "brand": "Nature",
+    "manufacturer": "Nature Paints & Chemical Industries",
+    "last_test_year": 2021,
+    "last_test_rows": 1,
+    "last_above_limit": "no",
+    "last_above_count": 0,
+    "law_after_test": "no",
+    "strict_priority": false,
+    "above_later_limit": false,
+    "later_laws": [],
+    "test_sources": [
+      [
+        "sri-lanka-2021",
+        "17",
+        "https://ipen.org/sites/default/files/documents/2021_lead_report_cej_oki_joint_study.pdf#page=17"
+      ]
+    ]
+  },
+  {
+    "country": "Sri Lanka",
+    "brand_key": "nimlac | nimro paint industries",
+    "brand": "Nimlac",
+    "manufacturer": "Nimro Paint Industries (pvt) Ltd",
+    "last_test_year": 2021,
+    "last_test_rows": 1,
+    "last_above_limit": "no",
+    "last_above_count": 0,
+    "law_after_test": "no",
+    "strict_priority": false,
+    "above_later_limit": false,
+    "later_laws": [],
+    "test_sources": [
+      [
+        "sri-lanka-2021",
+        "17",
+        "https://ipen.org/sites/default/files/documents/2021_lead_report_cej_oki_joint_study.pdf#page=17"
+      ]
+    ]
+  },
+  {
+    "country": "Sri Lanka",
+    "brand_key": "nippolac | nippon paint lanka",
+    "brand": "Nippolac",
+    "manufacturer": "Nippon paint Lanka (pvt) Ltd",
+    "last_test_year": 2021,
+    "last_test_rows": 3,
+    "last_above_limit": "unknown",
+    "last_above_count": 0,
+    "law_after_test": "no",
+    "strict_priority": false,
+    "above_later_limit": false,
+    "later_laws": [],
+    "test_sources": [
+      [
+        "sri-lanka-2021",
+        "17",
+        "https://ipen.org/sites/default/files/documents/2021_lead_report_cej_oki_joint_study.pdf#page=17"
+      ],
+      [
+        "sri-lanka-2021",
+        "18",
+        "https://ipen.org/sites/default/files/documents/2021_lead_report_cej_oki_joint_study.pdf#page=18"
+      ]
+    ]
+  },
+  {
+    "country": "Sri Lanka",
+    "brand_key": "paint master | universal paints industries",
+    "brand": "Paint Master",
+    "manufacturer": "Universal Paints Industries (Pvt) Ltd",
+    "last_test_year": 2021,
+    "last_test_rows": 1,
+    "last_above_limit": "unknown",
+    "last_above_count": 0,
+    "law_after_test": "unknown",
+    "strict_priority": false,
+    "above_later_limit": false,
+    "later_laws": [],
+    "test_sources": [
+      [
+        "sri-lanka-2021",
+        "17",
+        "https://ipen.org/sites/default/files/documents/2021_lead_report_cej_oki_joint_study.pdf#page=17"
+      ]
+    ]
+  },
+  {
+    "country": "Sri Lanka",
+    "brand_key": "purelac | purelac coatings",
+    "brand": "Purelac",
+    "manufacturer": "Purelac Coatings (Pvt) Ltd",
+    "last_test_year": 2021,
+    "last_test_rows": 1,
+    "last_above_limit": "unknown",
+    "last_above_count": 0,
+    "law_after_test": "unknown",
+    "strict_priority": false,
+    "above_later_limit": false,
+    "later_laws": [],
+    "test_sources": [
+      [
+        "sri-lanka-2021",
+        "17",
+        "https://ipen.org/sites/default/files/documents/2021_lead_report_cej_oki_joint_study.pdf#page=17"
+      ]
+    ]
+  },
+  {
+    "country": "Sri Lanka",
+    "brand_key": "rolac | lankem ceylon plc",
+    "brand": "Rolac",
+    "manufacturer": "Lankem Ceylon PLC",
+    "last_test_year": 2021,
+    "last_test_rows": 1,
+    "last_above_limit": "no",
+    "last_above_count": 0,
+    "law_after_test": "no",
+    "strict_priority": false,
+    "above_later_limit": false,
+    "later_laws": [],
+    "test_sources": [
+      [
+        "sri-lanka-2021",
+        "17",
+        "https://ipen.org/sites/default/files/documents/2021_lead_report_cej_oki_joint_study.pdf#page=17"
+      ]
+    ]
+  },
+  {
+    "country": "Sri Lanka",
+    "brand_key": "royal | royal paints lanka",
+    "brand": "Royal",
+    "manufacturer": "ROYAL PAINTS LANKA (PVT) LTD",
+    "last_test_year": 2021,
+    "last_test_rows": 1,
+    "last_above_limit": "unknown",
+    "last_above_count": 0,
+    "law_after_test": "unknown",
+    "strict_priority": false,
+    "above_later_limit": false,
+    "later_laws": [],
+    "test_sources": [
+      [
+        "sri-lanka-2021",
+        "18",
+        "https://ipen.org/sites/default/files/documents/2021_lead_report_cej_oki_joint_study.pdf#page=18"
+      ]
+    ]
+  },
+  {
+    "country": "Sri Lanka",
+    "brand_key": "royal paint | royal paints lanka",
+    "brand": "Royal paint",
+    "manufacturer": "Royal paints Lanka (Pvt) Ltd",
+    "last_test_year": 2021,
+    "last_test_rows": 1,
+    "last_above_limit": "no",
+    "last_above_count": 0,
+    "law_after_test": "no",
+    "strict_priority": false,
+    "above_later_limit": false,
+    "later_laws": [],
+    "test_sources": [
+      [
+        "sri-lanka-2021",
+        "17",
+        "https://ipen.org/sites/default/files/documents/2021_lead_report_cej_oki_joint_study.pdf#page=17"
+      ]
+    ]
+  },
+  {
+    "country": "Sri Lanka",
+    "brand_key": "seimax | semax chemical industries",
+    "brand": "Seimax",
+    "manufacturer": "Semax Chemical Industries",
+    "last_test_year": 2021,
+    "last_test_rows": 1,
+    "last_above_limit": "unknown",
+    "last_above_count": 0,
+    "law_after_test": "unknown",
+    "strict_priority": false,
+    "above_later_limit": false,
+    "later_laws": [],
+    "test_sources": [
+      [
+        "sri-lanka-2021",
+        "17",
+        "https://ipen.org/sites/default/files/documents/2021_lead_report_cej_oki_joint_study.pdf#page=17"
+      ]
+    ]
+  },
+  {
+    "country": "Sri Lanka",
+    "brand_key": "silver star | silver star",
+    "brand": "Silver Star",
+    "manufacturer": "Silver Star",
+    "last_test_year": 2021,
+    "last_test_rows": 1,
+    "last_above_limit": "unknown",
+    "last_above_count": 0,
+    "law_after_test": "unknown",
+    "strict_priority": false,
+    "above_later_limit": false,
+    "later_laws": [],
+    "test_sources": [
+      [
+        "sri-lanka-2021",
+        "17",
+        "https://ipen.org/sites/default/files/documents/2021_lead_report_cej_oki_joint_study.pdf#page=17"
+      ]
+    ]
+  },
+  {
+    "country": "Sri Lanka",
+    "brand_key": "universal paints | universal paints industries",
+    "brand": "Universal paints",
+    "manufacturer": "UNIVERSAL PAINTS INDUSTRIES (PVT) LTD",
+    "last_test_year": 2021,
+    "last_test_rows": 1,
+    "last_above_limit": "unknown",
+    "last_above_count": 0,
+    "law_after_test": "unknown",
+    "strict_priority": false,
+    "above_later_limit": false,
+    "later_laws": [],
+    "test_sources": [
+      [
+        "sri-lanka-2021",
+        "18",
+        "https://ipen.org/sites/default/files/documents/2021_lead_report_cej_oki_joint_study.pdf#page=18"
+      ]
+    ]
+  },
+  {
+    "country": "Philippines",
+    "brand_key": "anton",
+    "brand": "Anton",
+    "manufacturer": "",
+    "last_test_year": 2022,
+    "last_test_rows": 4,
+    "last_above_limit": "yes",
+    "last_above_count": 4,
+    "law_after_test": "no",
+    "strict_priority": false,
+    "above_later_limit": false,
+    "later_laws": [],
+    "test_sources": [
+      [
+        "philippines-2022-spray",
+        "13",
+        "https://ipen.org/documents/lead-paint-country-based-studies#page=13"
+      ]
+    ]
+  },
+  {
+    "country": "Philippines",
+    "brand_key": "automatic",
+    "brand": "Automatic",
+    "manufacturer": "",
+    "last_test_year": 2022,
+    "last_test_rows": 5,
+    "last_above_limit": "yes",
+    "last_above_count": 5,
+    "law_after_test": "no",
+    "strict_priority": false,
+    "above_later_limit": false,
+    "later_laws": [],
+    "test_sources": [
+      [
+        "philippines-2022-spray",
+        "13",
+        "https://ipen.org/documents/lead-paint-country-based-studies#page=13"
+      ],
+      [
+        "philippines-2022-spray",
+        "14",
+        "https://ipen.org/documents/lead-paint-country-based-studies#page=14"
+      ]
+    ]
+  },
+  {
+    "country": "Philippines",
+    "brand_key": "best drive extreme one",
+    "brand": "Best Drive Extreme One",
+    "manufacturer": "",
+    "last_test_year": 2022,
+    "last_test_rows": 4,
+    "last_above_limit": "yes",
+    "last_above_count": 4,
+    "law_after_test": "no",
+    "strict_priority": false,
+    "above_later_limit": false,
+    "later_laws": [],
+    "test_sources": [
+      [
+        "philippines-2022-spray",
+        "14",
+        "https://ipen.org/documents/lead-paint-country-based-studies#page=14"
+      ]
+    ]
+  },
+  {
+    "country": "Philippines",
+    "brand_key": "colorz",
+    "brand": "Colorz",
+    "manufacturer": "",
+    "last_test_year": 2022,
+    "last_test_rows": 4,
+    "last_above_limit": "yes",
+    "last_above_count": 4,
+    "law_after_test": "no",
+    "strict_priority": false,
+    "above_later_limit": false,
+    "later_laws": [],
+    "test_sources": [
+      [
+        "philippines-2022-spray",
+        "14",
+        "https://ipen.org/documents/lead-paint-country-based-studies#page=14"
+      ],
+      [
+        "philippines-2022-spray",
+        "15",
+        "https://ipen.org/documents/lead-paint-country-based-studies#page=15"
+      ]
+    ]
+  },
+  {
+    "country": "Philippines",
+    "brand_key": "colorz chisai",
+    "brand": "Colorz Chisai",
+    "manufacturer": "",
+    "last_test_year": 2022,
+    "last_test_rows": 2,
+    "last_above_limit": "yes",
+    "last_above_count": 2,
+    "law_after_test": "no",
+    "strict_priority": false,
+    "above_later_limit": false,
+    "later_laws": [],
+    "test_sources": [
+      [
+        "philippines-2022-spray",
+        "15",
+        "https://ipen.org/documents/lead-paint-country-based-studies#page=15"
+      ]
+    ]
+  },
+  {
+    "country": "Philippines",
+    "brand_key": "f1",
+    "brand": "F1",
+    "manufacturer": "",
+    "last_test_year": 2022,
+    "last_test_rows": 3,
+    "last_above_limit": "yes",
+    "last_above_count": 3,
+    "law_after_test": "no",
+    "strict_priority": false,
+    "above_later_limit": false,
+    "later_laws": [],
+    "test_sources": [
+      [
+        "philippines-2022-spray",
+        "15",
+        "https://ipen.org/documents/lead-paint-country-based-studies#page=15"
+      ]
+    ]
+  },
+  {
+    "country": "Philippines",
+    "brand_key": "haifei",
+    "brand": "Haifei",
+    "manufacturer": "",
+    "last_test_year": 2022,
+    "last_test_rows": 3,
+    "last_above_limit": "yes",
+    "last_above_count": 3,
+    "law_after_test": "no",
+    "strict_priority": false,
+    "above_later_limit": false,
+    "later_laws": [],
+    "test_sources": [
+      [
+        "philippines-2022-spray",
+        "15",
+        "https://ipen.org/documents/lead-paint-country-based-studies#page=15"
+      ],
+      [
+        "philippines-2022-spray",
+        "16",
+        "https://ipen.org/documents/lead-paint-country-based-studies#page=16"
+      ]
+    ]
+  },
+  {
+    "country": "Philippines",
+    "brand_key": "howar",
+    "brand": "Howar",
+    "manufacturer": "",
+    "last_test_year": 2022,
+    "last_test_rows": 1,
+    "last_above_limit": "yes",
+    "last_above_count": 1,
+    "law_after_test": "no",
+    "strict_priority": false,
+    "above_later_limit": false,
+    "later_laws": [],
+    "test_sources": [
+      [
+        "philippines-2022-spray",
+        "16",
+        "https://ipen.org/documents/lead-paint-country-based-studies#page=16"
+      ]
+    ]
+  },
+  {
+    "country": "Philippines",
+    "brand_key": "king sfon",
+    "brand": "King Sfon",
+    "manufacturer": "",
+    "last_test_year": 2022,
+    "last_test_rows": 7,
+    "last_above_limit": "yes",
+    "last_above_count": 7,
+    "law_after_test": "no",
+    "strict_priority": false,
+    "above_later_limit": false,
+    "later_laws": [],
+    "test_sources": [
+      [
+        "philippines-2022-spray",
+        "16",
+        "https://ipen.org/documents/lead-paint-country-based-studies#page=16"
+      ],
+      [
+        "philippines-2022-spray",
+        "17",
+        "https://ipen.org/documents/lead-paint-country-based-studies#page=17"
+      ]
+    ]
+  },
+  {
+    "country": "Philippines",
+    "brand_key": "koby",
+    "brand": "Koby",
+    "manufacturer": "",
+    "last_test_year": 2022,
+    "last_test_rows": 2,
+    "last_above_limit": "yes",
+    "last_above_count": 2,
+    "law_after_test": "no",
+    "strict_priority": false,
+    "above_later_limit": false,
+    "later_laws": [],
+    "test_sources": [
+      [
+        "philippines-2022-spray",
+        "17",
+        "https://ipen.org/documents/lead-paint-country-based-studies#page=17"
+      ]
+    ]
+  },
+  {
+    "country": "Philippines",
+    "brand_key": "korona",
+    "brand": "Korona",
+    "manufacturer": "",
+    "last_test_year": 2022,
+    "last_test_rows": 5,
+    "last_above_limit": "yes",
+    "last_above_count": 5,
+    "law_after_test": "no",
+    "strict_priority": false,
+    "above_later_limit": false,
+    "later_laws": [],
+    "test_sources": [
+      [
+        "philippines-2022-spray",
+        "17",
+        "https://ipen.org/documents/lead-paint-country-based-studies#page=17"
+      ]
+    ]
+  },
+  {
+    "country": "Philippines",
+    "brand_key": "meng qi bo shi qi pai zidong penqi",
+    "brand": "Meng Qi Bo Shi Qi Pai Zidong Penqi",
+    "manufacturer": "",
+    "last_test_year": 2022,
+    "last_test_rows": 3,
+    "last_above_limit": "yes",
+    "last_above_count": 3,
+    "law_after_test": "no",
+    "strict_priority": false,
+    "above_later_limit": false,
+    "later_laws": [],
+    "test_sources": [
+      [
+        "philippines-2022-spray",
+        "18",
+        "https://ipen.org/documents/lead-paint-country-based-studies#page=18"
+      ]
+    ]
+  },
+  {
+    "country": "Philippines",
+    "brand_key": "mkt",
+    "brand": "MKT",
+    "manufacturer": "",
+    "last_test_year": 2022,
+    "last_test_rows": 1,
+    "last_above_limit": "yes",
+    "last_above_count": 1,
+    "law_after_test": "no",
+    "strict_priority": false,
+    "above_later_limit": false,
+    "later_laws": [],
+    "test_sources": [
+      [
+        "philippines-2022-spray",
+        "18",
+        "https://ipen.org/documents/lead-paint-country-based-studies#page=18"
+      ]
+    ]
+  },
+  {
+    "country": "Philippines",
+    "brand_key": "mr d i y",
+    "brand": "MR. D.I.Y.",
+    "manufacturer": "",
+    "last_test_year": 2022,
+    "last_test_rows": 3,
+    "last_above_limit": "yes",
+    "last_above_count": 3,
+    "law_after_test": "no",
+    "strict_priority": false,
+    "above_later_limit": false,
+    "later_laws": [],
+    "test_sources": [
+      [
+        "philippines-2022-spray",
+        "18",
+        "https://ipen.org/documents/lead-paint-country-based-studies#page=18"
+      ]
+    ]
+  },
+  {
+    "country": "Philippines",
+    "brand_key": "one take",
+    "brand": "One Take",
+    "manufacturer": "",
+    "last_test_year": 2022,
+    "last_test_rows": 1,
+    "last_above_limit": "yes",
+    "last_above_count": 1,
+    "law_after_test": "no",
+    "strict_priority": false,
+    "above_later_limit": false,
+    "later_laws": [],
+    "test_sources": [
+      [
+        "philippines-2022-spray",
+        "18",
+        "https://ipen.org/documents/lead-paint-country-based-studies#page=18"
+      ]
+    ]
+  },
+  {
+    "country": "Philippines",
+    "brand_key": "rstar",
+    "brand": "RStar",
+    "manufacturer": "",
+    "last_test_year": 2022,
+    "last_test_rows": 1,
+    "last_above_limit": "yes",
+    "last_above_count": 1,
+    "law_after_test": "no",
+    "strict_priority": false,
+    "above_later_limit": false,
+    "later_laws": [],
+    "test_sources": [
+      [
+        "philippines-2022-spray",
+        "19",
+        "https://ipen.org/documents/lead-paint-country-based-studies#page=19"
+      ]
+    ]
+  },
+  {
+    "country": "Philippines",
+    "brand_key": "sanvo",
+    "brand": "Sanvo",
+    "manufacturer": "",
+    "last_test_year": 2022,
+    "last_test_rows": 1,
+    "last_above_limit": "yes",
+    "last_above_count": 1,
+    "law_after_test": "no",
+    "strict_priority": false,
+    "above_later_limit": false,
+    "later_laws": [],
+    "test_sources": [
+      [
+        "philippines-2022-spray",
+        "19",
+        "https://ipen.org/documents/lead-paint-country-based-studies#page=19"
+      ]
+    ]
+  },
+  {
+    "country": "Philippines",
+    "brand_key": "silvestre",
+    "brand": "Silvestre",
+    "manufacturer": "",
+    "last_test_year": 2022,
+    "last_test_rows": 1,
+    "last_above_limit": "yes",
+    "last_above_count": 1,
+    "law_after_test": "no",
+    "strict_priority": false,
+    "above_later_limit": false,
+    "later_laws": [],
+    "test_sources": [
+      [
+        "philippines-2022-spray",
+        "19",
+        "https://ipen.org/documents/lead-paint-country-based-studies#page=19"
+      ]
+    ]
+  },
+  {
+    "country": "Philippines",
+    "brand_key": "sinag",
+    "brand": "Sinag",
+    "manufacturer": "",
+    "last_test_year": 2022,
+    "last_test_rows": 9,
+    "last_above_limit": "yes",
+    "last_above_count": 9,
+    "law_after_test": "no",
+    "strict_priority": false,
+    "above_later_limit": false,
+    "later_laws": [],
+    "test_sources": [
+      [
+        "philippines-2022-spray",
+        "19",
+        "https://ipen.org/documents/lead-paint-country-based-studies#page=19"
+      ],
+      [
+        "philippines-2022-spray",
+        "20",
+        "https://ipen.org/documents/lead-paint-country-based-studies#page=20"
+      ]
+    ]
+  },
+  {
+    "country": "Philippines",
+    "brand_key": "standard",
+    "brand": "Standard",
+    "manufacturer": "",
+    "last_test_year": 2022,
+    "last_test_rows": 4,
+    "last_above_limit": "yes",
+    "last_above_count": 4,
+    "law_after_test": "no",
+    "strict_priority": false,
+    "above_later_limit": false,
+    "later_laws": [],
+    "test_sources": [
+      [
+        "philippines-2022-spray",
+        "20",
+        "https://ipen.org/documents/lead-paint-country-based-studies#page=20"
+      ]
+    ]
+  },
+  {
+    "country": "Philippines",
+    "brand_key": "super 7",
+    "brand": "Super 7",
+    "manufacturer": "",
+    "last_test_year": 2022,
+    "last_test_rows": 2,
+    "last_above_limit": "yes",
+    "last_above_count": 2,
+    "law_after_test": "no",
+    "strict_priority": false,
+    "above_later_limit": false,
+    "later_laws": [],
+    "test_sources": [
+      [
+        "philippines-2022-spray",
+        "21",
+        "https://ipen.org/documents/lead-paint-country-based-studies#page=21"
+      ]
+    ]
+  },
+  {
+    "country": "Philippines",
+    "brand_key": "tacoma",
+    "brand": "Tacoma (old variant)",
+    "manufacturer": "",
+    "last_test_year": 2022,
+    "last_test_rows": 6,
+    "last_above_limit": "yes",
+    "last_above_count": 6,
+    "law_after_test": "no",
+    "strict_priority": false,
+    "above_later_limit": false,
+    "later_laws": [],
+    "test_sources": [
+      [
+        "philippines-2022-spray",
+        "21",
+        "https://ipen.org/documents/lead-paint-country-based-studies#page=21"
+      ]
+    ]
+  },
+  {
+    "country": "Philippines",
+    "brand_key": "veslee",
+    "brand": "Veslee",
+    "manufacturer": "",
+    "last_test_year": 2022,
+    "last_test_rows": 2,
+    "last_above_limit": "yes",
+    "last_above_count": 2,
+    "law_after_test": "no",
+    "strict_priority": false,
+    "above_later_limit": false,
+    "later_laws": [],
+    "test_sources": [
+      [
+        "philippines-2022-spray",
+        "22",
+        "https://ipen.org/documents/lead-paint-country-based-studies#page=22"
+      ]
+    ]
+  },
+  {
+    "country": "Philippines",
+    "brand_key": "yandy",
+    "brand": "Yandy",
+    "manufacturer": "",
+    "last_test_year": 2022,
+    "last_test_rows": 10,
+    "last_above_limit": "yes",
+    "last_above_count": 10,
+    "law_after_test": "no",
+    "strict_priority": false,
+    "above_later_limit": false,
+    "later_laws": [],
+    "test_sources": [
+      [
+        "philippines-2022-spray",
+        "22",
+        "https://ipen.org/documents/lead-paint-country-based-studies#page=22"
+      ],
+      [
+        "philippines-2022-spray",
+        "23",
+        "https://ipen.org/documents/lead-paint-country-based-studies#page=23"
+      ]
+    ]
+  },
+  {
+    "country": "Philippines",
+    "brand_key": "yao dong bang",
+    "brand": "Yao Dong Bang",
+    "manufacturer": "",
+    "last_test_year": 2022,
+    "last_test_rows": 1,
+    "last_above_limit": "yes",
+    "last_above_count": 1,
+    "law_after_test": "no",
+    "strict_priority": false,
+    "above_later_limit": false,
+    "later_laws": [],
+    "test_sources": [
+      [
+        "philippines-2022-spray",
+        "23",
+        "https://ipen.org/documents/lead-paint-country-based-studies#page=23"
+      ]
+    ]
+  },
+  {
     "country": "India",
     "brand_key": "abro spray paints",
     "brand": "Abro spray paints",
@@ -4562,7 +10404,7 @@
   },
   {
     "country": "India",
-    "brand_key": "sun mask enamel spray paints",
+    "brand_key": "sun mask",
     "brand": "Sun Mask (enamel spray paints)",
     "manufacturer": "",
     "last_test_year": 2023,
@@ -4620,6 +10462,646 @@
         "india-2025",
         "33",
         "https://toxicslink.org/wp-content/uploads/2025/06/Lead%20in%20Paint%20-%20May%202025%20%281%29.pdf#page=33"
+      ]
+    ]
+  },
+  {
+    "country": "Philippines",
+    "brand_key": "alpha chroma",
+    "brand": "Alpha Chroma (Quick Dry Enamel)",
+    "manufacturer": "",
+    "last_test_year": 2023,
+    "last_test_rows": 3,
+    "last_above_limit": "unknown",
+    "last_above_count": 0,
+    "law_after_test": "no",
+    "strict_priority": false,
+    "above_later_limit": false,
+    "later_laws": [],
+    "test_sources": [
+      [
+        "philippines-2023",
+        "28",
+        "https://ipen.org/documents/lead-paint-country-based-studies#page=28"
+      ]
+    ]
+  },
+  {
+    "country": "Philippines",
+    "brand_key": "boston spray paint",
+    "brand": "Boston Spray Paint",
+    "manufacturer": "",
+    "last_test_year": 2023,
+    "last_test_rows": 1,
+    "last_above_limit": "yes",
+    "last_above_count": 1,
+    "law_after_test": "no",
+    "strict_priority": false,
+    "above_later_limit": false,
+    "later_laws": [],
+    "test_sources": [
+      [
+        "philippines-2023",
+        "30",
+        "https://ipen.org/documents/lead-paint-country-based-studies#page=30"
+      ]
+    ]
+  },
+  {
+    "country": "Philippines",
+    "brand_key": "bronco",
+    "brand": "Bronco (Rubberized Floor Coating)",
+    "manufacturer": "",
+    "last_test_year": 2023,
+    "last_test_rows": 1,
+    "last_above_limit": "unknown",
+    "last_above_count": 0,
+    "law_after_test": "no",
+    "strict_priority": false,
+    "above_later_limit": false,
+    "later_laws": [],
+    "test_sources": [
+      [
+        "philippines-2023",
+        "28",
+        "https://ipen.org/documents/lead-paint-country-based-studies#page=28"
+      ]
+    ]
+  },
+  {
+    "country": "Philippines",
+    "brand_key": "challenger",
+    "brand": "Challenger (Quick Dry Enamel)",
+    "manufacturer": "",
+    "last_test_year": 2023,
+    "last_test_rows": 1,
+    "last_above_limit": "unknown",
+    "last_above_count": 0,
+    "law_after_test": "no",
+    "strict_priority": false,
+    "above_later_limit": false,
+    "later_laws": [],
+    "test_sources": [
+      [
+        "philippines-2023",
+        "28",
+        "https://ipen.org/documents/lead-paint-country-based-studies#page=28"
+      ]
+    ]
+  },
+  {
+    "country": "Philippines",
+    "brand_key": "coat saver solo",
+    "brand": "Coat Saver Solo (Fast Dry Enamel)",
+    "manufacturer": "",
+    "last_test_year": 2023,
+    "last_test_rows": 1,
+    "last_above_limit": "unknown",
+    "last_above_count": 0,
+    "law_after_test": "no",
+    "strict_priority": false,
+    "above_later_limit": false,
+    "later_laws": [],
+    "test_sources": [
+      [
+        "philippines-2023",
+        "28",
+        "https://ipen.org/documents/lead-paint-country-based-studies#page=28"
+      ]
+    ]
+  },
+  {
+    "country": "Philippines",
+    "brand_key": "dallas",
+    "brand": "Dallas (Automotive Lacquer)",
+    "manufacturer": "",
+    "last_test_year": 2023,
+    "last_test_rows": 1,
+    "last_above_limit": "unknown",
+    "last_above_count": 0,
+    "law_after_test": "no",
+    "strict_priority": false,
+    "above_later_limit": false,
+    "later_laws": [],
+    "test_sources": [
+      [
+        "philippines-2023",
+        "29",
+        "https://ipen.org/documents/lead-paint-country-based-studies#page=29"
+      ]
+    ]
+  },
+  {
+    "country": "Philippines",
+    "brand_key": "destiny triple x",
+    "brand": "Destiny Triple-X (Floor Coating Chlorinated Rubber Base)",
+    "manufacturer": "",
+    "last_test_year": 2023,
+    "last_test_rows": 1,
+    "last_above_limit": "unknown",
+    "last_above_count": 0,
+    "law_after_test": "no",
+    "strict_priority": false,
+    "above_later_limit": false,
+    "later_laws": [],
+    "test_sources": [
+      [
+        "philippines-2023",
+        "29",
+        "https://ipen.org/documents/lead-paint-country-based-studies#page=29"
+      ]
+    ]
+  },
+  {
+    "country": "Philippines",
+    "brand_key": "getsun spray paint aerosol lacquer",
+    "brand": "Getsun Spray Paint Aerosol Lacquer",
+    "manufacturer": "",
+    "last_test_year": 2023,
+    "last_test_rows": 3,
+    "last_above_limit": "yes",
+    "last_above_count": 3,
+    "law_after_test": "no",
+    "strict_priority": false,
+    "above_later_limit": false,
+    "later_laws": [],
+    "test_sources": [
+      [
+        "philippines-2023",
+        "31",
+        "https://ipen.org/documents/lead-paint-country-based-studies#page=31"
+      ]
+    ]
+  },
+  {
+    "country": "Philippines",
+    "brand_key": "gold",
+    "brand": "Gold (Urethane Paint)",
+    "manufacturer": "",
+    "last_test_year": 2023,
+    "last_test_rows": 1,
+    "last_above_limit": "yes",
+    "last_above_count": 1,
+    "law_after_test": "no",
+    "strict_priority": false,
+    "above_later_limit": false,
+    "later_laws": [],
+    "test_sources": [
+      [
+        "philippines-2023",
+        "30",
+        "https://ipen.org/documents/lead-paint-country-based-studies#page=30"
+      ]
+    ]
+  },
+  {
+    "country": "Philippines",
+    "brand_key": "gold primera",
+    "brand": "Gold Primera (Automotive Acrylic)",
+    "manufacturer": "",
+    "last_test_year": 2023,
+    "last_test_rows": 1,
+    "last_above_limit": "yes",
+    "last_above_count": 1,
+    "law_after_test": "no",
+    "strict_priority": false,
+    "above_later_limit": false,
+    "later_laws": [],
+    "test_sources": [
+      [
+        "philippines-2023",
+        "30",
+        "https://ipen.org/documents/lead-paint-country-based-studies#page=30"
+      ]
+    ]
+  },
+  {
+    "country": "Philippines",
+    "brand_key": "gold ultima",
+    "brand": "Gold Ultima (Automotive Enamel)",
+    "manufacturer": "",
+    "last_test_year": 2023,
+    "last_test_rows": 2,
+    "last_above_limit": "yes",
+    "last_above_count": 2,
+    "law_after_test": "no",
+    "strict_priority": false,
+    "above_later_limit": false,
+    "later_laws": [],
+    "test_sources": [
+      [
+        "philippines-2023",
+        "30",
+        "https://ipen.org/documents/lead-paint-country-based-studies#page=30"
+      ]
+    ]
+  },
+  {
+    "country": "Philippines",
+    "brand_key": "island paints",
+    "brand": "Island Paints (Red Lead Primer)",
+    "manufacturer": "",
+    "last_test_year": 2023,
+    "last_test_rows": 1,
+    "last_above_limit": "unknown",
+    "last_above_count": 0,
+    "law_after_test": "no",
+    "strict_priority": false,
+    "above_later_limit": false,
+    "later_laws": [],
+    "test_sources": [
+      [
+        "philippines-2023",
+        "30",
+        "https://ipen.org/documents/lead-paint-country-based-studies#page=30"
+      ]
+    ]
+  },
+  {
+    "country": "Philippines",
+    "brand_key": "king sfon aerosol spray",
+    "brand": "King Sfon Aerosol Spray",
+    "manufacturer": "",
+    "last_test_year": 2023,
+    "last_test_rows": 1,
+    "last_above_limit": "yes",
+    "last_above_count": 1,
+    "law_after_test": "no",
+    "strict_priority": false,
+    "above_later_limit": false,
+    "later_laws": [],
+    "test_sources": [
+      [
+        "philippines-2023",
+        "30",
+        "https://ipen.org/documents/lead-paint-country-based-studies#page=30"
+      ]
+    ]
+  },
+  {
+    "country": "Philippines",
+    "brand_key": "megashield",
+    "brand": "Megashield (Epoxy Finish Marine)",
+    "manufacturer": "",
+    "last_test_year": 2023,
+    "last_test_rows": 1,
+    "last_above_limit": "unknown",
+    "last_above_count": 0,
+    "law_after_test": "no",
+    "strict_priority": false,
+    "above_later_limit": false,
+    "later_laws": [],
+    "test_sources": [
+      [
+        "philippines-2023",
+        "28",
+        "https://ipen.org/documents/lead-paint-country-based-studies#page=28"
+      ]
+    ]
+  },
+  {
+    "country": "Philippines",
+    "brand_key": "nova bull",
+    "brand": "Nova Bull (Metal Primer Red Oxide)",
+    "manufacturer": "",
+    "last_test_year": 2023,
+    "last_test_rows": 1,
+    "last_above_limit": "unknown",
+    "last_above_count": 0,
+    "law_after_test": "no",
+    "strict_priority": false,
+    "above_later_limit": false,
+    "later_laws": [],
+    "test_sources": [
+      [
+        "philippines-2023",
+        "29",
+        "https://ipen.org/documents/lead-paint-country-based-studies#page=29"
+      ]
+    ]
+  },
+  {
+    "country": "Philippines",
+    "brand_key": "one take whale fall",
+    "brand": "One Take Whale Fall (Aerosol)",
+    "manufacturer": "",
+    "last_test_year": 2023,
+    "last_test_rows": 2,
+    "last_above_limit": "yes",
+    "last_above_count": 2,
+    "law_after_test": "no",
+    "strict_priority": false,
+    "above_later_limit": false,
+    "later_laws": [],
+    "test_sources": [
+      [
+        "philippines-2023",
+        "31",
+        "https://ipen.org/documents/lead-paint-country-based-studies#page=31"
+      ]
+    ]
+  },
+  {
+    "country": "Philippines",
+    "brand_key": "paintrite",
+    "brand": "Paintrite (Traffic Paint)",
+    "manufacturer": "",
+    "last_test_year": 2023,
+    "last_test_rows": 1,
+    "last_above_limit": "unknown",
+    "last_above_count": 0,
+    "law_after_test": "no",
+    "strict_priority": false,
+    "above_later_limit": false,
+    "later_laws": [],
+    "test_sources": [
+      [
+        "philippines-2023",
+        "30",
+        "https://ipen.org/documents/lead-paint-country-based-studies#page=30"
+      ]
+    ]
+  },
+  {
+    "country": "Philippines",
+    "brand_key": "pioneer",
+    "brand": "Pioneer (Marine Quick Dry Enamel)",
+    "manufacturer": "",
+    "last_test_year": 2023,
+    "last_test_rows": 1,
+    "last_above_limit": "unknown",
+    "last_above_count": 0,
+    "law_after_test": "no",
+    "strict_priority": false,
+    "above_later_limit": false,
+    "later_laws": [],
+    "test_sources": [
+      [
+        "philippines-2023",
+        "28",
+        "https://ipen.org/documents/lead-paint-country-based-studies#page=28"
+      ]
+    ]
+  },
+  {
+    "country": "Philippines",
+    "brand_key": "r m",
+    "brand": "R-M (Epoxy Primer Red Iron Oxide)",
+    "manufacturer": "",
+    "last_test_year": 2023,
+    "last_test_rows": 2,
+    "last_above_limit": "unknown",
+    "last_above_count": 0,
+    "law_after_test": "no",
+    "strict_priority": false,
+    "above_later_limit": false,
+    "later_laws": [],
+    "test_sources": [
+      [
+        "philippines-2023",
+        "28",
+        "https://ipen.org/documents/lead-paint-country-based-studies#page=28"
+      ],
+      [
+        "philippines-2023",
+        "29",
+        "https://ipen.org/documents/lead-paint-country-based-studies#page=29"
+      ]
+    ]
+  },
+  {
+    "country": "Philippines",
+    "brand_key": "rhinecote",
+    "brand": "Rhinecote (Traffic Paint)",
+    "manufacturer": "",
+    "last_test_year": 2023,
+    "last_test_rows": 1,
+    "last_above_limit": "unknown",
+    "last_above_count": 0,
+    "law_after_test": "no",
+    "strict_priority": false,
+    "above_later_limit": false,
+    "later_laws": [],
+    "test_sources": [
+      [
+        "philippines-2023",
+        "30",
+        "https://ipen.org/documents/lead-paint-country-based-studies#page=30"
+      ]
+    ]
+  },
+  {
+    "country": "Philippines",
+    "brand_key": "rigid",
+    "brand": "Rigid (Reflectorized Traffic Paint)",
+    "manufacturer": "",
+    "last_test_year": 2023,
+    "last_test_rows": 3,
+    "last_above_limit": "yes",
+    "last_above_count": 3,
+    "law_after_test": "no",
+    "strict_priority": false,
+    "above_later_limit": false,
+    "later_laws": [],
+    "test_sources": [
+      [
+        "philippines-2023",
+        "29",
+        "https://ipen.org/documents/lead-paint-country-based-studies#page=29"
+      ]
+    ]
+  },
+  {
+    "country": "Philippines",
+    "brand_key": "shell flintkote pf 4",
+    "brand": "Shell Flintkote PF-4 (Bitumen Paint)",
+    "manufacturer": "",
+    "last_test_year": 2023,
+    "last_test_rows": 1,
+    "last_above_limit": "unknown",
+    "last_above_count": 0,
+    "law_after_test": "no",
+    "strict_priority": false,
+    "above_later_limit": false,
+    "later_laws": [],
+    "test_sources": [
+      [
+        "philippines-2023",
+        "30",
+        "https://ipen.org/documents/lead-paint-country-based-studies#page=30"
+      ]
+    ]
+  },
+  {
+    "country": "Philippines",
+    "brand_key": "sinag paint aerosol",
+    "brand": "Sinag Paint Aerosol",
+    "manufacturer": "",
+    "last_test_year": 2023,
+    "last_test_rows": 2,
+    "last_above_limit": "yes",
+    "last_above_count": 2,
+    "law_after_test": "no",
+    "strict_priority": false,
+    "above_later_limit": false,
+    "later_laws": [],
+    "test_sources": [
+      [
+        "philippines-2023",
+        "30",
+        "https://ipen.org/documents/lead-paint-country-based-studies#page=30"
+      ]
+    ]
+  },
+  {
+    "country": "Philippines",
+    "brand_key": "sinag spray paint",
+    "brand": "Sinag Spray Paint",
+    "manufacturer": "",
+    "last_test_year": 2023,
+    "last_test_rows": 5,
+    "last_above_limit": "yes",
+    "last_above_count": 3,
+    "law_after_test": "no",
+    "strict_priority": false,
+    "above_later_limit": false,
+    "later_laws": [],
+    "test_sources": [
+      [
+        "philippines-2023",
+        "31",
+        "https://ipen.org/documents/lead-paint-country-based-studies#page=31"
+      ]
+    ]
+  },
+  {
+    "country": "Philippines",
+    "brand_key": "sphero",
+    "brand": "Sphero (Epoxy Enamel)",
+    "manufacturer": "",
+    "last_test_year": 2023,
+    "last_test_rows": 1,
+    "last_above_limit": "unknown",
+    "last_above_count": 0,
+    "law_after_test": "no",
+    "strict_priority": false,
+    "above_later_limit": false,
+    "later_laws": [],
+    "test_sources": [
+      [
+        "philippines-2023",
+        "30",
+        "https://ipen.org/documents/lead-paint-country-based-studies#page=30"
+      ]
+    ]
+  },
+  {
+    "country": "Philippines",
+    "brand_key": "techno",
+    "brand": "Techno",
+    "manufacturer": "",
+    "last_test_year": 2023,
+    "last_test_rows": 1,
+    "last_above_limit": "unknown",
+    "last_above_count": 0,
+    "law_after_test": "no",
+    "strict_priority": false,
+    "above_later_limit": false,
+    "later_laws": [],
+    "test_sources": [
+      [
+        "philippines-2023",
+        "29",
+        "https://ipen.org/documents/lead-paint-country-based-studies#page=29"
+      ]
+    ]
+  },
+  {
+    "country": "Philippines",
+    "brand_key": "tri safe",
+    "brand": "Tri-Safe (Quick Dry Enamel)",
+    "manufacturer": "",
+    "last_test_year": 2023,
+    "last_test_rows": 1,
+    "last_above_limit": "unknown",
+    "last_above_count": 0,
+    "law_after_test": "no",
+    "strict_priority": false,
+    "above_later_limit": false,
+    "later_laws": [],
+    "test_sources": [
+      [
+        "philippines-2023",
+        "29",
+        "https://ipen.org/documents/lead-paint-country-based-studies#page=29"
+      ]
+    ]
+  },
+  {
+    "country": "Philippines",
+    "brand_key": "tuflon",
+    "brand": "Tuflon (Enamel Primer Surfacer Red Oxide)",
+    "manufacturer": "",
+    "last_test_year": 2023,
+    "last_test_rows": 1,
+    "last_above_limit": "unknown",
+    "last_above_count": 0,
+    "law_after_test": "no",
+    "strict_priority": false,
+    "above_later_limit": false,
+    "later_laws": [],
+    "test_sources": [
+      [
+        "philippines-2023",
+        "29",
+        "https://ipen.org/documents/lead-paint-country-based-studies#page=29"
+      ]
+    ]
+  },
+  {
+    "country": "Philippines",
+    "brand_key": "unitek paint",
+    "brand": "Unitek Paint (Epoxy Primer)",
+    "manufacturer": "",
+    "last_test_year": 2023,
+    "last_test_rows": 2,
+    "last_above_limit": "yes",
+    "last_above_count": 1,
+    "law_after_test": "no",
+    "strict_priority": false,
+    "above_later_limit": false,
+    "later_laws": [],
+    "test_sources": [
+      [
+        "philippines-2023",
+        "28",
+        "https://ipen.org/documents/lead-paint-country-based-studies#page=28"
+      ],
+      [
+        "philippines-2023",
+        "30",
+        "https://ipen.org/documents/lead-paint-country-based-studies#page=30"
+      ]
+    ]
+  },
+  {
+    "country": "Philippines",
+    "brand_key": "welcoat",
+    "brand": "Welcoat (Quick Dry Enamel)",
+    "manufacturer": "",
+    "last_test_year": 2023,
+    "last_test_rows": 2,
+    "last_above_limit": "unknown",
+    "last_above_count": 0,
+    "law_after_test": "no",
+    "strict_priority": false,
+    "above_later_limit": false,
+    "later_laws": [],
+    "test_sources": [
+      [
+        "philippines-2023",
+        "29",
+        "https://ipen.org/documents/lead-paint-country-based-studies#page=29"
       ]
     ]
   }

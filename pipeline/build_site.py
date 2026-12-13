@@ -28,6 +28,11 @@ def link(text, url):
 
 
 def date_label(value):
+    if len(value) == 4:
+        return value
+    if len(value) == 7:
+        day = date.fromisoformat(value + "-01")
+        return f"{day:%B %Y}"
     day = date.fromisoformat(value)
     return f"{day.day} {day:%B %Y}"
 

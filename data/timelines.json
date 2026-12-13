@@ -13,6 +13,24 @@
     },
     "studies": [
       {
+        "report_id": "india-2007",
+        "year": "2007",
+        "title": "Brush With Toxics: An Investigation on Lead in Household Paints in India",
+        "first_purchase": "2006-11-23",
+        "last_purchase": "2006-12-11",
+        "reported_purchase": "23 November–11 December 2006",
+        "url": "https://toxicslink.org/wp-content/uploads/2022/08/Lead_in_Paints_Brush_with_toxics.pdf#page=30",
+        "period": "before",
+        "n": 31,
+        "benchmark_above": 26,
+        "benchmark_unknown": 0,
+        "legal_n": 0,
+        "legal_above": 0,
+        "legal_unknown": 0,
+        "unnamed_above": 0,
+        "brands": []
+      },
+      {
         "report_id": "india-cse-2009",
         "year": "2009",
         "title": "Lead in Paints",
@@ -49,6 +67,24 @@
         "brands": []
       },
       {
+        "report_id": "india-2013",
+        "year": "2013",
+        "title": "National Report: Lead in India’s Enamel Household Paints",
+        "first_purchase": "2012-11-01",
+        "last_purchase": "2013-05-31",
+        "reported_purchase": "2012-11-01",
+        "url": "https://toxicslink.org/wp-content/uploads/2022/08/Lead-in-Paint2013.pdf#page=42",
+        "period": "before",
+        "n": 250,
+        "benchmark_above": 224,
+        "benchmark_unknown": 0,
+        "legal_n": 0,
+        "legal_above": 0,
+        "legal_unknown": 0,
+        "unnamed_above": 0,
+        "brands": []
+      },
+      {
         "report_id": "india-2015",
         "year": "2015",
         "title": "Lead in Enamel Household Paints in India in 2015",
@@ -59,6 +95,24 @@
         "period": "before",
         "n": 101,
         "benchmark_above": 96,
+        "benchmark_unknown": 0,
+        "legal_n": 0,
+        "legal_above": 0,
+        "legal_unknown": 0,
+        "unnamed_above": 0,
+        "brands": []
+      },
+      {
+        "report_id": "india-2017",
+        "year": "2017",
+        "title": "Toxic Paints: A Research Report on Lead Content in Household and Decorative Paints",
+        "first_purchase": "",
+        "last_purchase": "2017-10-31",
+        "reported_purchase": "Before November 2017",
+        "url": "https://toxicslink.org/wp-content/uploads/2022/08/A-report-on-Lead-in-Paint2.pdf#page=13",
+        "period": "before",
+        "n": 15,
+        "benchmark_above": 11,
         "benchmark_unknown": 0,
         "legal_n": 0,
         "legal_above": 0,
@@ -289,7 +343,7 @@
           },
           {
             "name": "Home Care (Glossy)",
-            "key": "home care glossy",
+            "key": "home care",
             "samples": [
               {
                 "sample_id": "india-2018:TL-25",
@@ -324,7 +378,7 @@
                 "extraction_method": "pdf-text",
                 "source_url": "https://toxicslink.org/wp-content/uploads/2022/08/Lead%20in%20Paints%202018.pdf#page=24",
                 "law_status": "in force",
-                "brand_key": "home care glossy",
+                "brand_key": "home care",
                 "match_status": "name match; manufacturer not reported"
               }
             ]
@@ -667,7 +721,7 @@
           },
           {
             "name": "Sunnrite (Rainbow Paints)",
-            "key": "sunnrite rainbow paints",
+            "key": "sunnrite",
             "samples": [
               {
                 "sample_id": "india-2018:TL-27",
@@ -702,7 +756,7 @@
                 "extraction_method": "pdf-text",
                 "source_url": "https://toxicslink.org/wp-content/uploads/2022/08/Lead%20in%20Paints%202018.pdf#page=24",
                 "law_status": "in force",
-                "brand_key": "sunnrite rainbow paints",
+                "brand_key": "sunnrite",
                 "match_status": "name match; manufacturer not reported"
               }
             ]
@@ -792,6 +846,24 @@
             ]
           }
         ]
+      },
+      {
+        "report_id": "india-2019",
+        "year": "2019",
+        "title": "Study on Lead in Paints in India",
+        "first_purchase": "2019-07-01",
+        "last_purchase": "2019-09-30",
+        "reported_purchase": "July–September 2019",
+        "url": "https://toxicslink.org/wp-content/uploads/2026/05/Lead_in_Paints%20in%20India%202019-6.pdf#page=20",
+        "period": "after",
+        "n": 20,
+        "benchmark_above": 20,
+        "benchmark_unknown": 0,
+        "legal_n": 20,
+        "legal_above": 20,
+        "legal_unknown": 0,
+        "unnamed_above": 20,
+        "brands": []
       },
       {
         "report_id": "india-2020",
@@ -1010,7 +1082,7 @@
           },
           {
             "name": "Deelax",
-            "key": "deelax | prem paints indus tries",
+            "key": "deelax | prem paints industries",
             "samples": [
               {
                 "sample_id": "india-2020:TL-16",
@@ -1025,8 +1097,8 @@
                 "lab": "SPECTRO Analytical Labs, New Delhi",
                 "paint_type": "solvent-based home use",
                 "brand_raw": "Deelax",
-                "manufacturer_raw": "Prem Paints Indus tries",
-                "manufacturer_key": "prem paints indus tries",
+                "manufacturer_raw": "Prem Paints Industries",
+                "manufacturer_key": "prem paints industries",
                 "colour": "Bus Green",
                 "lead_ppm_raw": "19624",
                 "lead_ppm": "19624",
@@ -1045,7 +1117,7 @@
                 "extraction_method": "pdf-text",
                 "source_url": "https://toxicslink.org/wp-content/uploads/2022/08/How%20safe%20is%20your%20paint.pdf#page=14",
                 "law_status": "in force",
-                "brand_key": "deelax | prem paints indus tries",
+                "brand_key": "deelax | prem paints industries",
                 "match_status": "name and manufacturer"
               }
             ]
@@ -4748,6 +4820,24 @@
         "legal_above": 26,
         "legal_unknown": 1,
         "unnamed_above": 26,
+        "brands": []
+      },
+      {
+        "report_id": "sri-lanka-2021",
+        "year": "2021",
+        "title": "Lead Content of Paints in Sri Lanka",
+        "first_purchase": "2020-09-01",
+        "last_purchase": "2021-10-31",
+        "reported_purchase": "September 2020–October 2021",
+        "url": "https://ipen.org/sites/default/files/documents/2021_lead_report_cej_oki_joint_study.pdf#page=17",
+        "period": "after",
+        "n": 13,
+        "benchmark_above": 0,
+        "benchmark_unknown": 0,
+        "legal_n": 13,
+        "legal_above": 0,
+        "legal_unknown": 0,
+        "unnamed_above": 0,
         "brands": []
       }
     ]
