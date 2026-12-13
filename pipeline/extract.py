@@ -450,6 +450,35 @@ def sri_lanka_2021(document):
         )
 
 
+def philippines_2022_spray(document):
+    cols = (70, 108, 244, 326, 394, 520)
+    for page_num in range(13, 24):
+        page = document[page_num - 1]
+        min_y = 220 if page_num == 13 else 175
+        max_y = 515 if page_num == 23 else 745
+        words = [w for w in page.get_text("words") if min_y <= w[1] < max_y]
+        anchors = sorted(w[1] for w in words if 70 <= w[0] < 108 and w[4].isdecimal())
+        bounds = (
+            [max(min_y, anchors[0] - 25)]
+            + [(a + b) / 2 for a, b in zip(anchors, anchors[1:])]
+            + [min(anchors[-1] + 25, max_y)]
+        )
+        for top, bottom in zip(bounds, bounds[1:]):
+            row = []
+            for a, b in zip(cols, cols[1:]):
+                items = sorted(
+                    (w for w in words if top <= w[1] < bottom and a <= w[0] < b),
+                    key=lambda w: (round(w[1]), w[0]),
+                )
+                row.append(" ".join(w[4] for w in items))
+            rank, brand, _, colour, ppm = row
+            if rank.isdecimal():
+                yield record(
+                    page_num, row, f"S{int(rank):02d}", colour, ppm,
+                    country="Philippines", brand_raw=brand, paint_type="spray",
+                )
+
+
 PARSERS = {
     "global-2009": global_2009,
     "south-asia-2011": south_asia_2011,
@@ -467,6 +496,7 @@ PARSERS = {
     "bangladesh-2021": bangladesh_2021,
     "bangladesh-2015": bangladesh_2015,
     "sri-lanka-2021": sri_lanka_2021,
+    "philippines-2022-spray": philippines_2022_spray,
 }
 
 
