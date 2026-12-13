@@ -479,6 +479,52 @@ def philippines_2022_spray(document):
                 )
 
 
+def india_2013(document):
+    cols1 = (52, 95, 144, 187, 229, 261, 333, 379, 520)
+    cols2 = (52, 95, 145, 200, 260, 318, 378, 520)
+    context = {}
+    for page_num in range(32, 42):
+        page = document[page_num - 1]
+        words = [w for w in page.get_text("words") if 80 < w[1] < 598]
+        anchors = sorted(set(round(w[1], 1) for w in words if 52 <= w[0] < 95 and re.fullmatch(r"IND-\d+", w[4])))
+        for top, bottom in zip(anchors, anchors[1:] + [min(anchors[-1] + 18, 598)]):
+            row = []
+            for a, b in zip(cols1, cols1[1:]):
+                items = sorted(
+                    (w for w in words if top - 2 <= w[1] < bottom - 2 and a <= w[0] < b),
+                    key=lambda w: (round(w[1]), w[0]),
+                )
+                row.append(" ".join(w[4] for w in items))
+            code = row[0].strip()
+            if re.fullmatch(r"IND-\d+", code):
+                mfg = "" if row[5].strip() in {"-", "NA", ""} else row[5].strip()
+                purchase = "" if row[6].strip() in {"-", "NA", ""} else row[6].strip()
+                context[code] = (page_num, row, mfg, purchase)
+    for page_num in range(42, 51):
+        page = document[page_num - 1]
+        max_y = 336 if page_num == 50 else 598
+        words = [w for w in page.get_text("words") if 80 < w[1] < max_y]
+        anchors = sorted(set(round(w[1], 1) for w in words if 52 <= w[0] < 95 and re.fullmatch(r"IND-\d+", w[4])))
+        for top, bottom in zip(anchors, anchors[1:] + [min(anchors[-1] + 18, max_y)]):
+            row = []
+            for a, b in zip(cols2, cols2[1:]):
+                items = sorted(
+                    (w for w in words if top - 2 <= w[1] < bottom - 2 and a <= w[0] < b),
+                    key=lambda w: (round(w[1]), w[0]),
+                )
+                row.append(" ".join(w[4] for w in items))
+            code, brand, colour, ppm, _, _, claim = row
+            if re.fullmatch(r"IND-\d+", code):
+                ctx_page, ctx_row, mfg, purchase = context.pop(code)
+                yield record(
+                    page_num, row, code, colour, ppm, country="India", brand_raw=brand,
+                    manufacture_raw=mfg, purchase_raw=purchase, label_claim=claim,
+                    context_page=ctx_page, context_cells=json.dumps(ctx_row, ensure_ascii=False),
+                )
+    if context:
+        raise ValueError(f"Unmatched purchase records: {context.keys()}")
+
+
 PARSERS = {
     "global-2009": global_2009,
     "south-asia-2011": south_asia_2011,
@@ -497,6 +543,7 @@ PARSERS = {
     "bangladesh-2015": bangladesh_2015,
     "sri-lanka-2021": sri_lanka_2021,
     "philippines-2022-spray": philippines_2022_spray,
+    "india-2013": india_2013,
 }
 
 
