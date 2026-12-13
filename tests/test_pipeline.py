@@ -1,7 +1,7 @@
 from collections import Counter
 from decimal import Decimal
 
-from pipeline.analyze import apply_laws, label_vs_lab, retest_radar
+from pipeline.analyze import apply_laws, label_vs_lab, retest_radar, timeline_data
 from pipeline.common import DATA, read_csv
 from pipeline.normalize import exceeds, measurement, normalize
 from pipeline.validate import validate
@@ -52,14 +52,34 @@ def test_purchase_time_comparisons_respect_effective_dates_and_stock_window():
 def test_label_comparison_requires_an_affirmative_claim_and_a_binding_limit():
     samples = apply_laws(normalize(), read_csv(DATA / "laws.csv"))
     results = {row["sample_id"]: row for row in label_vs_lab(samples)}
-    assert len(results) == 18
+    assert len(results) == 17
     assert results["india-2025:IND-417"]["test_year"] == "2023"
     assert results["nepal-spray-2021:NPL1"]["label_source_url"].endswith("#page=22")
     assert results["philippines-2023:PH-36"]["lead_ppm"] == "78000"
     assert results["philippines-2023:PH-37"]["label_claim"] == "No Pb"
     assert results["bangladesh-2021:BGD-339"]["lead_ppm"] == "22000"
+    assert "india-2019:TL-06" in results
+    assert "india-2019:TL-19" not in results
     assert "nepal-2021:NPL50" not in results
     assert "kenya-2017:KEN-35" not in results
+
+
+def test_lab_duplicates_stay_visible_but_excluded_from_totals_and_timelines():
+    laws = read_csv(DATA / "laws.csv")
+    samples = apply_laws(normalize(), laws)
+    in19 = [row for row in samples if row["report_id"] == "india-2019"]
+    dups = [row for row in in19 if row["lab_duplicate"] == "true"]
+    assert len(in19) == 20 and len(dups) == 3
+    assert {row["sample_id"]: row["duplicate_of"] for row in dups} == {
+        "india-2019:TL-18": "india-2019:TL-09",
+        "india-2019:TL-19": "india-2019:TL-06",
+        "india-2019:TL-20": "india-2019:TL-11",
+    }
+    india = next(c for c in timeline_data(samples, laws) if c["country"] == "India")
+    study_2019 = next(s for s in india["studies"] if s["report_id"] == "india-2019")
+    assert (study_2019["n"], study_2019["benchmark_above"], study_2019["legal_n"], study_2019["legal_above"]) == (17, 17, 17, 17)
+    audited = {row["report_id"]: row for row in validate(samples)}
+    assert audited["india-2019"]["extracted_n"] == 17
 
 
 def test_radar_ranks_latest_binding_exceedances_and_pre_law_brands():

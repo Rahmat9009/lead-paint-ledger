@@ -30,8 +30,11 @@ function update() {
   const start = page * pageSize;
   const visible = new Set(matches.slice(start, start + pageSize));
   for (const row of rows) row.hidden = !visible.has(row);
+  const physical = matches.filter(({dataset}) => dataset.duplicate !== "true").length;
+  const duplicates = matches.length - physical;
+  const dupNote = duplicates ? ` (+ ${duplicates} lab duplicate${duplicates === 1 ? "" : "s"})` : "";
   count.textContent = matches.length
-    ? `${matches.length} matching samples · showing ${start + 1}–${start + visible.size}`
+    ? `${physical} matching samples${dupNote} · showing ${start + 1}–${start + visible.size}`
     : "No samples match these filters.";
   previous.disabled = page === 0;
   next.disabled = start + pageSize >= matches.length;

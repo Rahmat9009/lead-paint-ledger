@@ -12,7 +12,7 @@ SAMPLE_FIELDS = (
     "sample_id report_id country study_year purchase_period purchase_start purchase_end city ngo lab "
     "paint_type brand_raw brand_key manufacturer_raw manufacturer_key colour lead_ppm_raw lead_ppm censored "
     "censor_limit_ppm label_claim label_source_url test_year manufacture_raw limit_in_force_ppm above_limit above_90 above_600 above_10000 "
-    "source_page extraction_method source_url law_status match_status"
+    "source_page extraction_method source_url law_status match_status lab_duplicate duplicate_of"
 ).split()
 
 
@@ -155,6 +155,9 @@ def normalize():
                 test_year = "2023"
             elif row["report_id"] == "india-cse-2009" and row["purchase_raw"] != "May 2009":
                 test_year = "2008"
+            dup_match = re.search(r"repeat\s+of\s+([A-Z]+)\s*-\s*(\d+)", row.get("source_cells", ""), re.I)
+            lab_duplicate = "true" if dup_match else "false"
+            duplicate_of = f"{row['report_id']}:{dup_match.group(1).upper()}-{dup_match.group(2)}" if dup_match else ""
             samples.append({
                 "sample_id": row["report_id"] + ":" + sample_code,
                 "report_id": row["report_id"], "country": row["country"], "study_year": report["year"],
@@ -172,6 +175,7 @@ def normalize():
                 "source_page": row["source_page"], "extraction_method": row["extraction_method"],
                 "source_url": report["url"] + "#page=" + row["source_page"], "law_status": "",
                 "brand_key": label, "match_status": "",
+                "lab_duplicate": lab_duplicate, "duplicate_of": duplicate_of,
             })
     for sample in samples:
         label = sample["brand_key"]

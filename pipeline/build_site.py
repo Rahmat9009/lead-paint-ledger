@@ -105,13 +105,17 @@ def sample_table(samples, outcome_heading="Lead at purchase", *, search=False, b
         if search:
             data = " " + " ".join(f'data-{key}="{esc(s[field])}"' for key, field in (
                 ("brand", "brand_raw"), ("manufacturer", "manufacturer_raw"), ("country", "country"),
-                ("year", "study_year"),
+                ("year", "study_year"), ("duplicate", "lab_duplicate"),
             ))
+        dup_note = ""
+        if s.get("lab_duplicate") == "true":
+            ref = s.get("duplicate_of", "").partition(":")[2]
+            dup_note = f'<span class="sub">lab duplicate{f" of {esc(ref)}" if ref else ""}</span>'
         body.append(f"""<tr{data}>
 <td><strong>{label}</strong>
 <span class="sub">{esc(s["manufacturer_raw"])}</span>
 {f'<span class="sub">{esc(s["match_status"])}</span>' if s["match_status"] == "possible match – needs review" else ""}</td>
-<td>One sample · {esc(s["colour"] or "colour unreported")}<span class="sub">{esc(s["paint_type"])}</span></td>
+<td>One sample · {esc(s["colour"] or "colour unreported")}<span class="sub">{esc(s["paint_type"])}</span>{dup_note}</td>
 <td>{esc(place)}<span class="sub">{esc(s["purchase_period"])} · {esc(s["study_year"])} study</span></td>
 <td>{esc(s["ngo"])}<span class="sub">Lab: {esc(s["lab"] or "unreported")}</span></td>
 <td class="numeric">{esc(measured)}<span class="sub">{esc(status)}</span></td>
@@ -280,11 +284,13 @@ def build_search(samples):
     expected = set()
     for key, rows in groups.items():
         display = rows[0]["brand_raw"]
-        count = len(rows)
+        count = sum(s.get("lab_duplicate") != "true" for s in rows)
+        dup_count = len(rows) - count
+        dup_text = f" (plus {dup_count} lab duplicate{'s' if dup_count != 1 else ''})" if dup_count else ""
         content = f"""<section class="wrap section">
 <p>{link("← Search all samples", "../search.html")}</p>
 <div class="section-heading"><h1 class="page-title">{esc(display)}</h1>
-<p>{count} dated sample{"s" if count != 1 else ""}. The table includes results above and at or below documented limits, where applicable.</p></div>
+<p>{count} dated sample{"s" if count != 1 else ""}{dup_text}. The table includes results above and at or below documented limits, where applicable.</p></div>
 <p class="notice">{NOTICE}</p>
 {sample_table(rows, brand_links=False)}
 <p class="sub">Companies may have reformulated since these samples were bought.</p>
@@ -298,6 +304,9 @@ def build_search(samples):
             obsolete.unlink()
     countries = options(sorted({s["country"] for s in samples}), "All countries")
     years = options(sorted({s["study_year"] for s in samples}, reverse=True), "All study years")
+    physical_total = sum(s.get("lab_duplicate") != "true" for s in samples)
+    dup_total = len(samples) - physical_total
+    count_label = f"{physical_total} samples" + (f" (+ {dup_total} lab duplicates)" if dup_total else "")
     content = f"""<section class="wrap section">
 <div class="section-heading"><h1 class="page-title">Search paint samples</h1>
 <p>Browse dated samples from the original NGO lab reports.</p></div>
@@ -309,7 +318,7 @@ def build_search(samples):
 <label>Study year<select id="year" name="year">{years}</select></label>
 <button type="reset">Clear filters</button>
 </form>
-<div class="results-bar"><p id="result-count" aria-live="polite">{len(samples)} samples</p>
+<div class="results-bar"><p id="result-count" aria-live="polite">{count_label}</p>
 <div><a href="samples.csv" download>Download CSV</a> <a href="samples.json" download>Download JSON</a></div></div>
 {sample_table(samples, search=True)}
 <div class="pager" id="pager" hidden><button type="button" id="previous">Previous</button><button type="button" id="next">Next</button></div>

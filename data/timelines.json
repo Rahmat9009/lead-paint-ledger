@@ -246,7 +246,9 @@
                 "source_url": "https://toxicslink.org/wp-content/uploads/2022/08/Lead%20in%20Paints%202018.pdf#page=24",
                 "law_status": "in force",
                 "brand_key": "british paint",
-                "match_status": "name match; manufacturer not reported"
+                "match_status": "name match; manufacturer not reported",
+                "lab_duplicate": "false",
+                "duplicate_of": ""
               },
               {
                 "sample_id": "india-2018:TL-21",
@@ -282,7 +284,9 @@
                 "source_url": "https://toxicslink.org/wp-content/uploads/2022/08/Lead%20in%20Paints%202018.pdf#page=24",
                 "law_status": "in force",
                 "brand_key": "british paint",
-                "match_status": "name match; manufacturer not reported"
+                "match_status": "name match; manufacturer not reported",
+                "lab_duplicate": "false",
+                "duplicate_of": ""
               }
             ]
           },
@@ -324,7 +328,9 @@
                 "source_url": "https://toxicslink.org/wp-content/uploads/2022/08/Lead%20in%20Paints%202018.pdf#page=24",
                 "law_status": "in force",
                 "brand_key": "colour plus | creative paints",
-                "match_status": "name match; manufacturer not reported"
+                "match_status": "name match; manufacturer not reported",
+                "lab_duplicate": "false",
+                "duplicate_of": ""
               }
             ]
           },
@@ -366,7 +372,9 @@
                 "source_url": "https://toxicslink.org/wp-content/uploads/2022/08/Lead%20in%20Paints%202018.pdf#page=24",
                 "law_status": "in force",
                 "brand_key": "flora",
-                "match_status": "name match; manufacturer not reported"
+                "match_status": "name match; manufacturer not reported",
+                "lab_duplicate": "false",
+                "duplicate_of": ""
               }
             ]
           },
@@ -408,7 +416,9 @@
                 "source_url": "https://toxicslink.org/wp-content/uploads/2022/08/Lead%20in%20Paints%202018.pdf#page=24",
                 "law_status": "in force",
                 "brand_key": "glaxy",
-                "match_status": "name match; manufacturer not reported"
+                "match_status": "name match; manufacturer not reported",
+                "lab_duplicate": "false",
+                "duplicate_of": ""
               }
             ]
           },
@@ -450,7 +460,9 @@
                 "source_url": "https://toxicslink.org/wp-content/uploads/2022/08/Lead%20in%20Paints%202018.pdf#page=24",
                 "law_status": "in force",
                 "brand_key": "home care",
-                "match_status": "name match; manufacturer not reported"
+                "match_status": "name match; manufacturer not reported",
+                "lab_duplicate": "false",
+                "duplicate_of": ""
               }
             ]
           },
@@ -492,7 +504,9 @@
                 "source_url": "https://toxicslink.org/wp-content/uploads/2022/08/Lead%20in%20Paints%202018.pdf#page=24",
                 "law_status": "in force",
                 "brand_key": "johnson",
-                "match_status": "name match; manufacturer not reported"
+                "match_status": "name match; manufacturer not reported",
+                "lab_duplicate": "false",
+                "duplicate_of": ""
               }
             ]
           },
@@ -534,7 +548,9 @@
                 "source_url": "https://toxicslink.org/wp-content/uploads/2022/08/Lead%20in%20Paints%202018.pdf#page=24",
                 "law_status": "in force",
                 "brand_key": "laxmi",
-                "match_status": "name match; manufacturer not reported"
+                "match_status": "name match; manufacturer not reported",
+                "lab_duplicate": "false",
+                "duplicate_of": ""
               }
             ]
           },
@@ -576,7 +592,9 @@
                 "source_url": "https://toxicslink.org/wp-content/uploads/2022/08/Lead%20in%20Paints%202018.pdf#page=24",
                 "law_status": "in force",
                 "brand_key": "micolite",
-                "match_status": "name match; manufacturer not reported"
+                "match_status": "name match; manufacturer not reported",
+                "lab_duplicate": "false",
+                "duplicate_of": ""
               }
             ]
           },
@@ -618,7 +636,9 @@
                 "source_url": "https://toxicslink.org/wp-content/uploads/2022/08/Lead%20in%20Paints%202018.pdf#page=24",
                 "law_status": "in force",
                 "brand_key": "new reliance | navjyoti paints industries",
-                "match_status": "name match; manufacturer not reported"
+                "match_status": "name match; manufacturer not reported",
+                "lab_duplicate": "false",
+                "duplicate_of": ""
               }
             ]
           },
@@ -660,7 +680,9 @@
                 "source_url": "https://toxicslink.org/wp-content/uploads/2022/08/Lead%20in%20Paints%202018.pdf#page=24",
                 "law_status": "in force",
                 "brand_key": "poinolac",
-                "match_status": "name match; manufacturer not reported"
+                "match_status": "name match; manufacturer not reported",
+                "lab_duplicate": "false",
+                "duplicate_of": ""
               }
             ]
           },
@@ -702,7 +724,9 @@
                 "source_url": "https://toxicslink.org/wp-content/uploads/2022/08/Lead%20in%20Paints%202018.pdf#page=24",
                 "law_status": "in force",
                 "brand_key": "prolite",
-                "match_status": "name match; manufacturer not reported"
+                "match_status": "name match; manufacturer not reported",
+                "lab_duplicate": "false",
+                "duplicate_of": ""
               }
             ]
           },
@@ -744,7 +768,9 @@
                 "source_url": "https://toxicslink.org/wp-content/uploads/2022/08/Lead%20in%20Paints%202018.pdf#page=24",
                 "law_status": "in force",
                 "brand_key": "spark | unverified | india-2018",
-                "match_status": "possible match – needs review"
+                "match_status": "possible match – needs review",
+                "lab_duplicate": "false",
+                "duplicate_of": ""
               }
             ]
           },
@@ -786,7 +812,9 @@
                 "source_url": "https://toxicslink.org/wp-content/uploads/2022/08/Lead%20in%20Paints%202018.pdf#page=24",
                 "law_status": "in force",
                 "brand_key": "sun gold | vasco paints and chemicals",
-                "match_status": "name match; manufacturer not reported"
+                "match_status": "name match; manufacturer not reported",
+                "lab_duplicate": "false",
+                "duplicate_of": ""
               }
             ]
           },
@@ -828,7 +856,9 @@
                 "source_url": "https://toxicslink.org/wp-content/uploads/2022/08/Lead%20in%20Paints%202018.pdf#page=24",
                 "law_status": "in force",
                 "brand_key": "sunnrite",
-                "match_status": "name match; manufacturer not reported"
+                "match_status": "name match; manufacturer not reported",
+                "lab_duplicate": "false",
+                "duplicate_of": ""
               }
             ]
           },
@@ -870,7 +900,9 @@
                 "source_url": "https://toxicslink.org/wp-content/uploads/2022/08/Lead%20in%20Paints%202018.pdf#page=24",
                 "law_status": "in force",
                 "brand_key": "super deluxe",
-                "match_status": "name match; manufacturer not reported"
+                "match_status": "name match; manufacturer not reported",
+                "lab_duplicate": "false",
+                "duplicate_of": ""
               }
             ]
           },
@@ -912,7 +944,9 @@
                 "source_url": "https://toxicslink.org/wp-content/uploads/2022/08/Lead%20in%20Paints%202018.pdf#page=24",
                 "law_status": "in force",
                 "brand_key": "york",
-                "match_status": "name match; manufacturer not reported"
+                "match_status": "name match; manufacturer not reported",
+                "lab_duplicate": "false",
+                "duplicate_of": ""
               }
             ]
           }
@@ -927,13 +961,13 @@
         "reported_purchase": "July–September 2019",
         "url": "https://toxicslink.org/wp-content/uploads/2026/05/Lead_in_Paints%20in%20India%202019-6.pdf#page=20",
         "period": "after",
-        "n": 20,
-        "benchmark_above": 20,
+        "n": 17,
+        "benchmark_above": 17,
         "benchmark_unknown": 0,
-        "legal_n": 20,
-        "legal_above": 20,
+        "legal_n": 17,
+        "legal_above": 17,
         "legal_unknown": 0,
-        "unnamed_above": 20,
+        "unnamed_above": 17,
         "brands": []
       },
       {
@@ -991,7 +1025,9 @@
                 "source_url": "https://toxicslink.org/wp-content/uploads/2022/08/How%20safe%20is%20your%20paint.pdf#page=13",
                 "law_status": "in force",
                 "brand_key": "ajooba | zar metamorphose combine gram dunda 492015",
-                "match_status": "name and manufacturer"
+                "match_status": "name and manufacturer",
+                "lab_duplicate": "false",
+                "duplicate_of": ""
               },
               {
                 "sample_id": "india-2020:TL-9",
@@ -1027,7 +1063,9 @@
                 "source_url": "https://toxicslink.org/wp-content/uploads/2022/08/How%20safe%20is%20your%20paint.pdf#page=13",
                 "law_status": "in force",
                 "brand_key": "ajooba | zar metamorphose combine gram dunda 492015",
-                "match_status": "name and manufacturer"
+                "match_status": "name and manufacturer",
+                "lab_duplicate": "false",
+                "duplicate_of": ""
               }
             ]
           },
@@ -1069,7 +1107,9 @@
                 "source_url": "https://toxicslink.org/wp-content/uploads/2022/08/How%20safe%20is%20your%20paint.pdf#page=15",
                 "law_status": "in force",
                 "brand_key": "alpha synthetic enamel | sri senthil paints",
-                "match_status": "name and manufacturer"
+                "match_status": "name and manufacturer",
+                "lab_duplicate": "false",
+                "duplicate_of": ""
               },
               {
                 "sample_id": "india-2020:TL-27",
@@ -1105,7 +1145,9 @@
                 "source_url": "https://toxicslink.org/wp-content/uploads/2022/08/How%20safe%20is%20your%20paint.pdf#page=15",
                 "law_status": "in force",
                 "brand_key": "alpha synthetic enamel | sri senthil paints",
-                "match_status": "name and manufacturer"
+                "match_status": "name and manufacturer",
+                "lab_duplicate": "false",
+                "duplicate_of": ""
               }
             ]
           },
@@ -1147,7 +1189,9 @@
                 "source_url": "https://toxicslink.org/wp-content/uploads/2022/08/How%20safe%20is%20your%20paint.pdf#page=13",
                 "law_status": "in force",
                 "brand_key": "capro prime | capri paints 109",
-                "match_status": "name and manufacturer"
+                "match_status": "name and manufacturer",
+                "lab_duplicate": "false",
+                "duplicate_of": ""
               }
             ]
           },
@@ -1189,7 +1233,9 @@
                 "source_url": "https://toxicslink.org/wp-content/uploads/2022/08/How%20safe%20is%20your%20paint.pdf#page=14",
                 "law_status": "in force",
                 "brand_key": "deelax | prem paints industries",
-                "match_status": "name and manufacturer"
+                "match_status": "name and manufacturer",
+                "lab_duplicate": "false",
+                "duplicate_of": ""
               }
             ]
           },
@@ -1231,7 +1277,9 @@
                 "source_url": "https://toxicslink.org/wp-content/uploads/2022/08/How%20safe%20is%20your%20paint.pdf#page=14",
                 "law_status": "in force",
                 "brand_key": "galaxy | venus paints",
-                "match_status": "name and manufacturer"
+                "match_status": "name and manufacturer",
+                "lab_duplicate": "false",
+                "duplicate_of": ""
               }
             ]
           },
@@ -1273,7 +1321,9 @@
                 "source_url": "https://toxicslink.org/wp-content/uploads/2022/08/How%20safe%20is%20your%20paint.pdf#page=14",
                 "law_status": "in force",
                 "brand_key": "golden coin | silver bawa coatings",
-                "match_status": "name and manufacturer"
+                "match_status": "name and manufacturer",
+                "lab_duplicate": "false",
+                "duplicate_of": ""
               }
             ]
           },
@@ -1315,7 +1365,9 @@
                 "source_url": "https://toxicslink.org/wp-content/uploads/2022/08/How%20safe%20is%20your%20paint.pdf#page=14",
                 "law_status": "in force",
                 "brand_key": "kamolite | kamdhenu",
-                "match_status": "name and manufacturer"
+                "match_status": "name and manufacturer",
+                "lab_duplicate": "false",
+                "duplicate_of": ""
               },
               {
                 "sample_id": "india-2020:TL-22",
@@ -1351,7 +1403,9 @@
                 "source_url": "https://toxicslink.org/wp-content/uploads/2022/08/How%20safe%20is%20your%20paint.pdf#page=14",
                 "law_status": "in force",
                 "brand_key": "kamolite | kamdhenu",
-                "match_status": "name and manufacturer"
+                "match_status": "name and manufacturer",
+                "lab_duplicate": "false",
+                "duplicate_of": ""
               }
             ]
           },
@@ -1393,7 +1447,9 @@
                 "source_url": "https://toxicslink.org/wp-content/uploads/2022/08/How%20safe%20is%20your%20paint.pdf#page=14",
                 "law_status": "in force",
                 "brand_key": "modi | modiimpex panchawala jaipur",
-                "match_status": "name and manufacturer"
+                "match_status": "name and manufacturer",
+                "lab_duplicate": "false",
+                "duplicate_of": ""
               }
             ]
           },
@@ -1435,7 +1491,9 @@
                 "source_url": "https://toxicslink.org/wp-content/uploads/2022/08/How%20safe%20is%20your%20paint.pdf#page=14",
                 "law_status": "in force",
                 "brand_key": "new reliance | navjyoti paints industries",
-                "match_status": "name and manufacturer"
+                "match_status": "name and manufacturer",
+                "lab_duplicate": "false",
+                "duplicate_of": ""
               }
             ]
           },
@@ -1477,7 +1535,9 @@
                 "source_url": "https://toxicslink.org/wp-content/uploads/2022/08/How%20safe%20is%20your%20paint.pdf#page=13",
                 "law_status": "in force",
                 "brand_key": "nixon | universal coating",
-                "match_status": "name and manufacturer"
+                "match_status": "name and manufacturer",
+                "lab_duplicate": "false",
+                "duplicate_of": ""
               }
             ]
           },
@@ -1519,7 +1579,9 @@
                 "source_url": "https://toxicslink.org/wp-content/uploads/2022/08/How%20safe%20is%20your%20paint.pdf#page=14",
                 "law_status": "in force",
                 "brand_key": "parachute | venus paints",
-                "match_status": "name and manufacturer"
+                "match_status": "name and manufacturer",
+                "lab_duplicate": "false",
+                "duplicate_of": ""
               }
             ]
           },
@@ -1561,7 +1623,9 @@
                 "source_url": "https://toxicslink.org/wp-content/uploads/2022/08/How%20safe%20is%20your%20paint.pdf#page=15",
                 "law_status": "in force",
                 "brand_key": "port city | agsar paints p",
-                "match_status": "name and manufacturer"
+                "match_status": "name and manufacturer",
+                "lab_duplicate": "false",
+                "duplicate_of": ""
               }
             ]
           },
@@ -1603,7 +1667,9 @@
                 "source_url": "https://toxicslink.org/wp-content/uploads/2022/08/How%20safe%20is%20your%20paint.pdf#page=15",
                 "law_status": "in force",
                 "brand_key": "spark | kumar paints india pvt lts",
-                "match_status": "possible match – needs review"
+                "match_status": "possible match – needs review",
+                "lab_duplicate": "false",
+                "duplicate_of": ""
               }
             ]
           },
@@ -1645,7 +1711,9 @@
                 "source_url": "https://toxicslink.org/wp-content/uploads/2022/08/How%20safe%20is%20your%20paint.pdf#page=15",
                 "law_status": "in force",
                 "brand_key": "sunlight | united paints and chemicals industries",
-                "match_status": "possible match – needs review"
+                "match_status": "possible match – needs review",
+                "lab_duplicate": "false",
+                "duplicate_of": ""
               }
             ]
           },
@@ -1687,7 +1755,9 @@
                 "source_url": "https://toxicslink.org/wp-content/uploads/2022/08/How%20safe%20is%20your%20paint.pdf#page=15",
                 "law_status": "in force",
                 "brand_key": "usha super synthetic enamel | usha paints",
-                "match_status": "name and manufacturer"
+                "match_status": "name and manufacturer",
+                "lab_duplicate": "false",
+                "duplicate_of": ""
               }
             ]
           },
@@ -1729,7 +1799,9 @@
                 "source_url": "https://toxicslink.org/wp-content/uploads/2022/08/How%20safe%20is%20your%20paint.pdf#page=15",
                 "law_status": "in force",
                 "brand_key": "venlac super synthetic enamel | pee veekay industries sf 159 5a 5b",
-                "match_status": "possible match – needs review"
+                "match_status": "possible match – needs review",
+                "lab_duplicate": "false",
+                "duplicate_of": ""
               }
             ]
           },
@@ -1771,7 +1843,9 @@
                 "source_url": "https://toxicslink.org/wp-content/uploads/2022/08/How%20safe%20is%20your%20paint.pdf#page=15",
                 "law_status": "in force",
                 "brand_key": "venlac super synthetic enamel | pee veekayindustries sf 159 5a 5b",
-                "match_status": "possible match – needs review"
+                "match_status": "possible match – needs review",
+                "lab_duplicate": "false",
+                "duplicate_of": ""
               }
             ]
           }
@@ -1832,7 +1906,9 @@
                 "source_url": "https://toxicslink.org/wp-content/uploads/2025/06/Lead%20in%20Paint%20-%20May%202025%20%281%29.pdf#page=32",
                 "law_status": "in force",
                 "brand_key": "angel",
-                "match_status": "name match; manufacturer not reported"
+                "match_status": "name match; manufacturer not reported",
+                "lab_duplicate": "false",
+                "duplicate_of": ""
               },
               {
                 "sample_id": "india-2025:IND-448",
@@ -1868,7 +1944,9 @@
                 "source_url": "https://toxicslink.org/wp-content/uploads/2025/06/Lead%20in%20Paint%20-%20May%202025%20%281%29.pdf#page=34",
                 "law_status": "in force",
                 "brand_key": "angel",
-                "match_status": "name match; manufacturer not reported"
+                "match_status": "name match; manufacturer not reported",
+                "lab_duplicate": "false",
+                "duplicate_of": ""
               }
             ]
           },
@@ -1910,7 +1988,9 @@
                 "source_url": "https://toxicslink.org/wp-content/uploads/2025/06/Lead%20in%20Paint%20-%20May%202025%20%281%29.pdf#page=32",
                 "law_status": "in force",
                 "brand_key": "apnalike | star chemical",
-                "match_status": "name and manufacturer"
+                "match_status": "name and manufacturer",
+                "lab_duplicate": "false",
+                "duplicate_of": ""
               }
             ]
           },
@@ -1952,7 +2032,9 @@
                 "source_url": "https://toxicslink.org/wp-content/uploads/2025/06/Lead%20in%20Paint%20-%20May%202025%20%281%29.pdf#page=33",
                 "law_status": "in force",
                 "brand_key": "bcc paints | carlo paints and chemicals",
-                "match_status": "name and manufacturer"
+                "match_status": "name and manufacturer",
+                "lab_duplicate": "false",
+                "duplicate_of": ""
               },
               {
                 "sample_id": "india-2025:IND-440",
@@ -1988,7 +2070,9 @@
                 "source_url": "https://toxicslink.org/wp-content/uploads/2025/06/Lead%20in%20Paint%20-%20May%202025%20%281%29.pdf#page=33",
                 "law_status": "in force",
                 "brand_key": "bcc paints | carlo paints and chemicals",
-                "match_status": "name and manufacturer"
+                "match_status": "name and manufacturer",
+                "lab_duplicate": "false",
+                "duplicate_of": ""
               }
             ]
           },
@@ -2030,7 +2114,9 @@
                 "source_url": "https://toxicslink.org/wp-content/uploads/2025/06/Lead%20in%20Paint%20-%20May%202025%20%281%29.pdf#page=34",
                 "law_status": "in force",
                 "brand_key": "bugle",
-                "match_status": "name match; manufacturer not reported"
+                "match_status": "name match; manufacturer not reported",
+                "lab_duplicate": "false",
+                "duplicate_of": ""
               }
             ]
           },
@@ -2072,7 +2158,9 @@
                 "source_url": "https://toxicslink.org/wp-content/uploads/2025/06/Lead%20in%20Paint%20-%20May%202025%20%281%29.pdf#page=32",
                 "law_status": "in force",
                 "brand_key": "classic",
-                "match_status": "name match; manufacturer not reported"
+                "match_status": "name match; manufacturer not reported",
+                "lab_duplicate": "false",
+                "duplicate_of": ""
               }
             ]
           },
@@ -2114,7 +2202,9 @@
                 "source_url": "https://toxicslink.org/wp-content/uploads/2025/06/Lead%20in%20Paint%20-%20May%202025%20%281%29.pdf#page=33",
                 "law_status": "in force",
                 "brand_key": "cosmo | jaina paints and chemicals industries",
-                "match_status": "name and manufacturer"
+                "match_status": "name and manufacturer",
+                "lab_duplicate": "false",
+                "duplicate_of": ""
               }
             ]
           },
@@ -2156,7 +2246,9 @@
                 "source_url": "https://toxicslink.org/wp-content/uploads/2025/06/Lead%20in%20Paint%20-%20May%202025%20%281%29.pdf#page=34",
                 "law_status": "in force",
                 "brand_key": "cosmolac",
-                "match_status": "name match; manufacturer not reported"
+                "match_status": "name match; manufacturer not reported",
+                "lab_duplicate": "false",
+                "duplicate_of": ""
               }
             ]
           },
@@ -2198,7 +2290,9 @@
                 "source_url": "https://toxicslink.org/wp-content/uploads/2025/06/Lead%20in%20Paint%20-%20May%202025%20%281%29.pdf#page=33",
                 "law_status": "in force",
                 "brand_key": "delxo",
-                "match_status": "name match; manufacturer not reported"
+                "match_status": "name match; manufacturer not reported",
+                "lab_duplicate": "false",
+                "duplicate_of": ""
               }
             ]
           },
@@ -2240,7 +2334,9 @@
                 "source_url": "https://toxicslink.org/wp-content/uploads/2025/06/Lead%20in%20Paint%20-%20May%202025%20%281%29.pdf#page=32",
                 "law_status": "in force",
                 "brand_key": "dutchstag",
-                "match_status": "name match; manufacturer not reported"
+                "match_status": "name match; manufacturer not reported",
+                "lab_duplicate": "false",
+                "duplicate_of": ""
               },
               {
                 "sample_id": "india-2025:IND-420",
@@ -2276,7 +2372,9 @@
                 "source_url": "https://toxicslink.org/wp-content/uploads/2025/06/Lead%20in%20Paint%20-%20May%202025%20%281%29.pdf#page=32",
                 "law_status": "in force",
                 "brand_key": "dutchstag",
-                "match_status": "name match; manufacturer not reported"
+                "match_status": "name match; manufacturer not reported",
+                "lab_duplicate": "false",
+                "duplicate_of": ""
               }
             ]
           },
@@ -2318,7 +2416,9 @@
                 "source_url": "https://toxicslink.org/wp-content/uploads/2025/06/Lead%20in%20Paint%20-%20May%202025%20%281%29.pdf#page=34",
                 "law_status": "in force",
                 "brand_key": "falguni",
-                "match_status": "name match; manufacturer not reported"
+                "match_status": "name match; manufacturer not reported",
+                "lab_duplicate": "false",
+                "duplicate_of": ""
               },
               {
                 "sample_id": "india-2025:IND-451",
@@ -2354,7 +2454,9 @@
                 "source_url": "https://toxicslink.org/wp-content/uploads/2025/06/Lead%20in%20Paint%20-%20May%202025%20%281%29.pdf#page=34",
                 "law_status": "in force",
                 "brand_key": "falguni",
-                "match_status": "name match; manufacturer not reported"
+                "match_status": "name match; manufacturer not reported",
+                "lab_duplicate": "false",
+                "duplicate_of": ""
               }
             ]
           },
@@ -2396,7 +2498,9 @@
                 "source_url": "https://toxicslink.org/wp-content/uploads/2025/06/Lead%20in%20Paint%20-%20May%202025%20%281%29.pdf#page=32",
                 "law_status": "in force",
                 "brand_key": "fine lac | mercury agency",
-                "match_status": "name and manufacturer"
+                "match_status": "name and manufacturer",
+                "lab_duplicate": "false",
+                "duplicate_of": ""
               }
             ]
           },
@@ -2438,7 +2542,9 @@
                 "source_url": "https://toxicslink.org/wp-content/uploads/2025/06/Lead%20in%20Paint%20-%20May%202025%20%281%29.pdf#page=33",
                 "law_status": "in force",
                 "brand_key": "glaxci | glaxci paints",
-                "match_status": "name and manufacturer"
+                "match_status": "name and manufacturer",
+                "lab_duplicate": "false",
+                "duplicate_of": ""
               }
             ]
           },
@@ -2480,7 +2586,9 @@
                 "source_url": "https://toxicslink.org/wp-content/uploads/2025/06/Lead%20in%20Paint%20-%20May%202025%20%281%29.pdf#page=31",
                 "law_status": "in force",
                 "brand_key": "hi fy",
-                "match_status": "name match; manufacturer not reported"
+                "match_status": "name match; manufacturer not reported",
+                "lab_duplicate": "false",
+                "duplicate_of": ""
               },
               {
                 "sample_id": "india-2025:IND-408",
@@ -2516,7 +2624,9 @@
                 "source_url": "https://toxicslink.org/wp-content/uploads/2025/06/Lead%20in%20Paint%20-%20May%202025%20%281%29.pdf#page=31",
                 "law_status": "in force",
                 "brand_key": "hi fy",
-                "match_status": "name match; manufacturer not reported"
+                "match_status": "name match; manufacturer not reported",
+                "lab_duplicate": "false",
+                "duplicate_of": ""
               }
             ]
           },
@@ -2558,7 +2668,9 @@
                 "source_url": "https://toxicslink.org/wp-content/uploads/2025/06/Lead%20in%20Paint%20-%20May%202025%20%281%29.pdf#page=34",
                 "law_status": "in force",
                 "brand_key": "johnson",
-                "match_status": "name match; manufacturer not reported"
+                "match_status": "name match; manufacturer not reported",
+                "lab_duplicate": "false",
+                "duplicate_of": ""
               }
             ]
           },
@@ -2600,7 +2712,9 @@
                 "source_url": "https://toxicslink.org/wp-content/uploads/2025/06/Lead%20in%20Paint%20-%20May%202025%20%281%29.pdf#page=33",
                 "law_status": "in force",
                 "brand_key": "jumbo",
-                "match_status": "name match; manufacturer not reported"
+                "match_status": "name match; manufacturer not reported",
+                "lab_duplicate": "false",
+                "duplicate_of": ""
               },
               {
                 "sample_id": "india-2025:IND-433",
@@ -2636,7 +2750,9 @@
                 "source_url": "https://toxicslink.org/wp-content/uploads/2025/06/Lead%20in%20Paint%20-%20May%202025%20%281%29.pdf#page=33",
                 "law_status": "in force",
                 "brand_key": "jumbo",
-                "match_status": "name match; manufacturer not reported"
+                "match_status": "name match; manufacturer not reported",
+                "lab_duplicate": "false",
+                "duplicate_of": ""
               }
             ]
           },
@@ -2678,7 +2794,9 @@
                 "source_url": "https://toxicslink.org/wp-content/uploads/2025/06/Lead%20in%20Paint%20-%20May%202025%20%281%29.pdf#page=32",
                 "law_status": "in force",
                 "brand_key": "lion",
-                "match_status": "name match; manufacturer not reported"
+                "match_status": "name match; manufacturer not reported",
+                "lab_duplicate": "false",
+                "duplicate_of": ""
               }
             ]
           },
@@ -2720,7 +2838,9 @@
                 "source_url": "https://toxicslink.org/wp-content/uploads/2025/06/Lead%20in%20Paint%20-%20May%202025%20%281%29.pdf#page=32",
                 "law_status": "in force",
                 "brand_key": "maxben",
-                "match_status": "name match; manufacturer not reported"
+                "match_status": "name match; manufacturer not reported",
+                "lab_duplicate": "false",
+                "duplicate_of": ""
               }
             ]
           },
@@ -2762,7 +2882,9 @@
                 "source_url": "https://toxicslink.org/wp-content/uploads/2025/06/Lead%20in%20Paint%20-%20May%202025%20%281%29.pdf#page=31",
                 "law_status": "in force",
                 "brand_key": "national",
-                "match_status": "name match; manufacturer not reported"
+                "match_status": "name match; manufacturer not reported",
+                "lab_duplicate": "false",
+                "duplicate_of": ""
               },
               {
                 "sample_id": "india-2025:IND-405",
@@ -2798,7 +2920,9 @@
                 "source_url": "https://toxicslink.org/wp-content/uploads/2025/06/Lead%20in%20Paint%20-%20May%202025%20%281%29.pdf#page=31",
                 "law_status": "in force",
                 "brand_key": "national",
-                "match_status": "name match; manufacturer not reported"
+                "match_status": "name match; manufacturer not reported",
+                "lab_duplicate": "false",
+                "duplicate_of": ""
               }
             ]
           },
@@ -2840,7 +2964,9 @@
                 "source_url": "https://toxicslink.org/wp-content/uploads/2025/06/Lead%20in%20Paint%20-%20May%202025%20%281%29.pdf#page=34",
                 "law_status": "in force",
                 "brand_key": "new prime",
-                "match_status": "name match; manufacturer not reported"
+                "match_status": "name match; manufacturer not reported",
+                "lab_duplicate": "false",
+                "duplicate_of": ""
               }
             ]
           },
@@ -2882,7 +3008,9 @@
                 "source_url": "https://toxicslink.org/wp-content/uploads/2025/06/Lead%20in%20Paint%20-%20May%202025%20%281%29.pdf#page=32",
                 "law_status": "in force",
                 "brand_key": "opel paints | opel paints",
-                "match_status": "name and manufacturer"
+                "match_status": "name and manufacturer",
+                "lab_duplicate": "false",
+                "duplicate_of": ""
               }
             ]
           },
@@ -2924,7 +3052,9 @@
                 "source_url": "https://toxicslink.org/wp-content/uploads/2025/06/Lead%20in%20Paint%20-%20May%202025%20%281%29.pdf#page=33",
                 "law_status": "in force",
                 "brand_key": "pan | rounak paint works",
-                "match_status": "name and manufacturer"
+                "match_status": "name and manufacturer",
+                "lab_duplicate": "false",
+                "duplicate_of": ""
               }
             ]
           },
@@ -2966,7 +3096,9 @@
                 "source_url": "https://toxicslink.org/wp-content/uploads/2025/06/Lead%20in%20Paint%20-%20May%202025%20%281%29.pdf#page=32",
                 "law_status": "in force",
                 "brand_key": "parachute | venus paints",
-                "match_status": "name match; manufacturer not reported"
+                "match_status": "name match; manufacturer not reported",
+                "lab_duplicate": "false",
+                "duplicate_of": ""
               }
             ]
           },
@@ -3008,7 +3140,9 @@
                 "source_url": "https://toxicslink.org/wp-content/uploads/2025/06/Lead%20in%20Paint%20-%20May%202025%20%281%29.pdf#page=33",
                 "law_status": "in force",
                 "brand_key": "pionolac",
-                "match_status": "name match; manufacturer not reported"
+                "match_status": "name match; manufacturer not reported",
+                "lab_duplicate": "false",
+                "duplicate_of": ""
               },
               {
                 "sample_id": "india-2025:IND-428",
@@ -3044,7 +3178,9 @@
                 "source_url": "https://toxicslink.org/wp-content/uploads/2025/06/Lead%20in%20Paint%20-%20May%202025%20%281%29.pdf#page=33",
                 "law_status": "in force",
                 "brand_key": "pionolac",
-                "match_status": "name match; manufacturer not reported"
+                "match_status": "name match; manufacturer not reported",
+                "lab_duplicate": "false",
+                "duplicate_of": ""
               }
             ]
           },
@@ -3086,7 +3222,9 @@
                 "source_url": "https://toxicslink.org/wp-content/uploads/2025/06/Lead%20in%20Paint%20-%20May%202025%20%281%29.pdf#page=33",
                 "law_status": "in force",
                 "brand_key": "primco",
-                "match_status": "name match; manufacturer not reported"
+                "match_status": "name match; manufacturer not reported",
+                "lab_duplicate": "false",
+                "duplicate_of": ""
               }
             ]
           },
@@ -3128,7 +3266,9 @@
                 "source_url": "https://toxicslink.org/wp-content/uploads/2025/06/Lead%20in%20Paint%20-%20May%202025%20%281%29.pdf#page=32",
                 "law_status": "in force",
                 "brand_key": "quality",
-                "match_status": "name match; manufacturer not reported"
+                "match_status": "name match; manufacturer not reported",
+                "lab_duplicate": "false",
+                "duplicate_of": ""
               }
             ]
           },
@@ -3170,7 +3310,9 @@
                 "source_url": "https://toxicslink.org/wp-content/uploads/2025/06/Lead%20in%20Paint%20-%20May%202025%20%281%29.pdf#page=34",
                 "law_status": "in force",
                 "brand_key": "rayband s",
-                "match_status": "name match; manufacturer not reported"
+                "match_status": "name match; manufacturer not reported",
+                "lab_duplicate": "false",
+                "duplicate_of": ""
               }
             ]
           },
@@ -3212,7 +3354,9 @@
                 "source_url": "https://toxicslink.org/wp-content/uploads/2025/06/Lead%20in%20Paint%20-%20May%202025%20%281%29.pdf#page=34",
                 "law_status": "in force",
                 "brand_key": "reliable coats",
-                "match_status": "name match; manufacturer not reported"
+                "match_status": "name match; manufacturer not reported",
+                "lab_duplicate": "false",
+                "duplicate_of": ""
               }
             ]
           },
@@ -3254,7 +3398,9 @@
                 "source_url": "https://toxicslink.org/wp-content/uploads/2025/06/Lead%20in%20Paint%20-%20May%202025%20%281%29.pdf#page=31",
                 "law_status": "in force",
                 "brand_key": "roslac",
-                "match_status": "name match; manufacturer not reported"
+                "match_status": "name match; manufacturer not reported",
+                "lab_duplicate": "false",
+                "duplicate_of": ""
               },
               {
                 "sample_id": "india-2025:IND-403",
@@ -3290,7 +3436,9 @@
                 "source_url": "https://toxicslink.org/wp-content/uploads/2025/06/Lead%20in%20Paint%20-%20May%202025%20%281%29.pdf#page=31",
                 "law_status": "in force",
                 "brand_key": "roslac",
-                "match_status": "name match; manufacturer not reported"
+                "match_status": "name match; manufacturer not reported",
+                "lab_duplicate": "false",
+                "duplicate_of": ""
               }
             ]
           },
@@ -3332,7 +3480,9 @@
                 "source_url": "https://toxicslink.org/wp-content/uploads/2025/06/Lead%20in%20Paint%20-%20May%202025%20%281%29.pdf#page=33",
                 "law_status": "in force",
                 "brand_key": "spark | kumar paints india",
-                "match_status": "possible match – needs review"
+                "match_status": "possible match – needs review",
+                "lab_duplicate": "false",
+                "duplicate_of": ""
               }
             ]
           },
@@ -3374,7 +3524,9 @@
                 "source_url": "https://toxicslink.org/wp-content/uploads/2025/06/Lead%20in%20Paint%20-%20May%202025%20%281%29.pdf#page=32",
                 "law_status": "in force",
                 "brand_key": "sun gold | vasco paints and chemicals",
-                "match_status": "name and manufacturer"
+                "match_status": "name and manufacturer",
+                "lab_duplicate": "false",
+                "duplicate_of": ""
               },
               {
                 "sample_id": "india-2025:IND-418",
@@ -3410,7 +3562,9 @@
                 "source_url": "https://toxicslink.org/wp-content/uploads/2025/06/Lead%20in%20Paint%20-%20May%202025%20%281%29.pdf#page=32",
                 "law_status": "in force",
                 "brand_key": "sun gold | vasco paints and chemicals",
-                "match_status": "name and manufacturer"
+                "match_status": "name and manufacturer",
+                "lab_duplicate": "false",
+                "duplicate_of": ""
               }
             ]
           },
@@ -3452,7 +3606,9 @@
                 "source_url": "https://toxicslink.org/wp-content/uploads/2025/06/Lead%20in%20Paint%20-%20May%202025%20%281%29.pdf#page=34",
                 "law_status": "in force",
                 "brand_key": "vencoat",
-                "match_status": "name match; manufacturer not reported"
+                "match_status": "name match; manufacturer not reported",
+                "lab_duplicate": "false",
+                "duplicate_of": ""
               }
             ]
           },
@@ -3494,7 +3650,9 @@
                 "source_url": "https://toxicslink.org/wp-content/uploads/2025/06/Lead%20in%20Paint%20-%20May%202025%20%281%29.pdf#page=33",
                 "law_status": "in force",
                 "brand_key": "york",
-                "match_status": "name match; manufacturer not reported"
+                "match_status": "name match; manufacturer not reported",
+                "lab_duplicate": "false",
+                "duplicate_of": ""
               },
               {
                 "sample_id": "india-2025:IND-426",
@@ -3530,7 +3688,9 @@
                 "source_url": "https://toxicslink.org/wp-content/uploads/2025/06/Lead%20in%20Paint%20-%20May%202025%20%281%29.pdf#page=33",
                 "law_status": "in force",
                 "brand_key": "york",
-                "match_status": "name match; manufacturer not reported"
+                "match_status": "name match; manufacturer not reported",
+                "lab_duplicate": "false",
+                "duplicate_of": ""
               }
             ]
           }
@@ -3643,7 +3803,9 @@
                 "source_url": "https://cephed.org.np/wp-content/uploads/2021/10/Compliance-Monitoring-of-Lead-Paint-Standard-in-Nepal-Print-FIle-NEW-FILE.pdf#page=44",
                 "law_status": "in force",
                 "brand_key": "always | jasmine paints",
-                "match_status": "possible match – needs review"
+                "match_status": "possible match – needs review",
+                "lab_duplicate": "false",
+                "duplicate_of": ""
               }
             ]
           },
@@ -3685,7 +3847,9 @@
                 "source_url": "https://cephed.org.np/wp-content/uploads/2021/10/Compliance-Monitoring-of-Lead-Paint-Standard-in-Nepal-Print-FIle-NEW-FILE.pdf#page=46",
                 "law_status": "in force",
                 "brand_key": "apcolac | ashoka paint and chemical industries",
-                "match_status": "name and manufacturer"
+                "match_status": "name and manufacturer",
+                "lab_duplicate": "false",
+                "duplicate_of": ""
               }
             ]
           },
@@ -3727,7 +3891,9 @@
                 "source_url": "https://cephed.org.np/wp-content/uploads/2021/10/Compliance-Monitoring-of-Lead-Paint-Standard-in-Nepal-Print-FIle-NEW-FILE.pdf#page=45",
                 "law_status": "in force",
                 "brand_key": "apollo gp | apollo paints",
-                "match_status": "name and manufacturer"
+                "match_status": "name and manufacturer",
+                "lab_duplicate": "false",
+                "duplicate_of": ""
               }
             ]
           },
@@ -3769,7 +3935,9 @@
                 "source_url": "https://cephed.org.np/wp-content/uploads/2021/10/Compliance-Monitoring-of-Lead-Paint-Standard-in-Nepal-Print-FIle-NEW-FILE.pdf#page=44",
                 "law_status": "in force",
                 "brand_key": "b eden | biraj paints",
-                "match_status": "name and manufacturer"
+                "match_status": "name and manufacturer",
+                "lab_duplicate": "false",
+                "duplicate_of": ""
               }
             ]
           },
@@ -3811,7 +3979,9 @@
                 "source_url": "https://cephed.org.np/wp-content/uploads/2021/10/Compliance-Monitoring-of-Lead-Paint-Standard-in-Nepal-Print-FIle-NEW-FILE.pdf#page=42",
                 "law_status": "in force",
                 "brand_key": "baba | baba paints",
-                "match_status": "name and manufacturer"
+                "match_status": "name and manufacturer",
+                "lab_duplicate": "false",
+                "duplicate_of": ""
               }
             ]
           },
@@ -3853,7 +4023,9 @@
                 "source_url": "https://cephed.org.np/wp-content/uploads/2021/10/Compliance-Monitoring-of-Lead-Paint-Standard-in-Nepal-Print-FIle-NEW-FILE.pdf#page=43",
                 "law_status": "in force",
                 "brand_key": "brolac | berger jenson and nicholson nepal",
-                "match_status": "name and manufacturer"
+                "match_status": "name and manufacturer",
+                "lab_duplicate": "false",
+                "duplicate_of": ""
               }
             ]
           },
@@ -3895,7 +4067,9 @@
                 "source_url": "https://cephed.org.np/wp-content/uploads/2021/10/Compliance-Monitoring-of-Lead-Paint-Standard-in-Nepal-Print-FIle-NEW-FILE.pdf#page=45",
                 "law_status": "in force",
                 "brand_key": "canvas | ashirbad paints",
-                "match_status": "name and manufacturer"
+                "match_status": "name and manufacturer",
+                "lab_duplicate": "false",
+                "duplicate_of": ""
               }
             ]
           },
@@ -3937,7 +4111,9 @@
                 "source_url": "https://cephed.org.np/wp-content/uploads/2021/10/Compliance-Monitoring-of-Lead-Paint-Standard-in-Nepal-Print-FIle-NEW-FILE.pdf#page=42",
                 "law_status": "in force",
                 "brand_key": "cheery | american paints",
-                "match_status": "name and manufacturer"
+                "match_status": "name and manufacturer",
+                "lab_duplicate": "false",
+                "duplicate_of": ""
               }
             ]
           },
@@ -3979,7 +4155,9 @@
                 "source_url": "https://cephed.org.np/wp-content/uploads/2021/10/Compliance-Monitoring-of-Lead-Paint-Standard-in-Nepal-Print-FIle-NEW-FILE.pdf#page=43",
                 "law_status": "in force",
                 "brand_key": "dalmia | dalmia paints and chemicals industries",
-                "match_status": "name and manufacturer"
+                "match_status": "name and manufacturer",
+                "lab_duplicate": "false",
+                "duplicate_of": ""
               }
             ]
           },
@@ -4021,7 +4199,9 @@
                 "source_url": "https://cephed.org.np/wp-content/uploads/2021/10/Compliance-Monitoring-of-Lead-Paint-Standard-in-Nepal-Print-FIle-NEW-FILE.pdf#page=42",
                 "law_status": "in force",
                 "brand_key": "danfe | pashupati paints",
-                "match_status": "name and manufacturer"
+                "match_status": "name and manufacturer",
+                "lab_duplicate": "false",
+                "duplicate_of": ""
               }
             ]
           },
@@ -4063,7 +4243,9 @@
                 "source_url": "https://cephed.org.np/wp-content/uploads/2021/10/Compliance-Monitoring-of-Lead-Paint-Standard-in-Nepal-Print-FIle-NEW-FILE.pdf#page=45",
                 "law_status": "in force",
                 "brand_key": "jureli | everest color",
-                "match_status": "name and manufacturer"
+                "match_status": "name and manufacturer",
+                "lab_duplicate": "false",
+                "duplicate_of": ""
               }
             ]
           },
@@ -4105,7 +4287,9 @@
                 "source_url": "https://cephed.org.np/wp-content/uploads/2021/10/Compliance-Monitoring-of-Lead-Paint-Standard-in-Nepal-Print-FIle-NEW-FILE.pdf#page=46",
                 "law_status": "in force",
                 "brand_key": "mayur | aratee paints udhyog",
-                "match_status": "name and manufacturer"
+                "match_status": "name and manufacturer",
+                "lab_duplicate": "false",
+                "duplicate_of": ""
               },
               {
                 "sample_id": "nepal-2021:NPL62",
@@ -4141,7 +4325,9 @@
                 "source_url": "https://cephed.org.np/wp-content/uploads/2021/10/Compliance-Monitoring-of-Lead-Paint-Standard-in-Nepal-Print-FIle-NEW-FILE.pdf#page=46",
                 "law_status": "in force",
                 "brand_key": "mayur | aratee paints udhyog",
-                "match_status": "name and manufacturer"
+                "match_status": "name and manufacturer",
+                "lab_duplicate": "false",
+                "duplicate_of": ""
               }
             ]
           },
@@ -4183,7 +4369,9 @@
                 "source_url": "https://cephed.org.np/wp-content/uploads/2021/10/Compliance-Monitoring-of-Lead-Paint-Standard-in-Nepal-Print-FIle-NEW-FILE.pdf#page=44",
                 "law_status": "in force",
                 "brand_key": "quitelite | jasmine paints",
-                "match_status": "name and manufacturer"
+                "match_status": "name and manufacturer",
+                "lab_duplicate": "false",
+                "duplicate_of": ""
               }
             ]
           },
@@ -4225,7 +4413,9 @@
                 "source_url": "https://cephed.org.np/wp-content/uploads/2021/10/Compliance-Monitoring-of-Lead-Paint-Standard-in-Nepal-Print-FIle-NEW-FILE.pdf#page=44",
                 "law_status": "in force",
                 "brand_key": "rainbow | jenish paints and chemicals",
-                "match_status": "name and manufacturer"
+                "match_status": "name and manufacturer",
+                "lab_duplicate": "false",
+                "duplicate_of": ""
               }
             ]
           },
@@ -4267,7 +4457,9 @@
                 "source_url": "https://cephed.org.np/wp-content/uploads/2021/10/Compliance-Monitoring-of-Lead-Paint-Standard-in-Nepal-Print-FIle-NEW-FILE.pdf#page=43",
                 "law_status": "in force",
                 "brand_key": "renew | tara paints and chemical industry",
-                "match_status": "name and manufacturer"
+                "match_status": "name and manufacturer",
+                "lab_duplicate": "false",
+                "duplicate_of": ""
               },
               {
                 "sample_id": "nepal-2021:NPL5",
@@ -4303,7 +4495,9 @@
                 "source_url": "https://cephed.org.np/wp-content/uploads/2021/10/Compliance-Monitoring-of-Lead-Paint-Standard-in-Nepal-Print-FIle-NEW-FILE.pdf#page=43",
                 "law_status": "in force",
                 "brand_key": "renew | tara paints and chemical industry",
-                "match_status": "name and manufacturer"
+                "match_status": "name and manufacturer",
+                "lab_duplicate": "false",
+                "duplicate_of": ""
               },
               {
                 "sample_id": "nepal-2021:NPL6",
@@ -4339,7 +4533,9 @@
                 "source_url": "https://cephed.org.np/wp-content/uploads/2021/10/Compliance-Monitoring-of-Lead-Paint-Standard-in-Nepal-Print-FIle-NEW-FILE.pdf#page=43",
                 "law_status": "in force",
                 "brand_key": "renew | tara paints and chemical industry",
-                "match_status": "name and manufacturer"
+                "match_status": "name and manufacturer",
+                "lab_duplicate": "false",
+                "duplicate_of": ""
               }
             ]
           },
@@ -4381,7 +4577,9 @@
                 "source_url": "https://cephed.org.np/wp-content/uploads/2021/10/Compliance-Monitoring-of-Lead-Paint-Standard-in-Nepal-Print-FIle-NEW-FILE.pdf#page=44",
                 "law_status": "in force",
                 "brand_key": "ruby | tirupati paints",
-                "match_status": "name and manufacturer"
+                "match_status": "name and manufacturer",
+                "lab_duplicate": "false",
+                "duplicate_of": ""
               }
             ]
           },
@@ -4423,7 +4621,9 @@
                 "source_url": "https://cephed.org.np/wp-content/uploads/2021/10/Compliance-Monitoring-of-Lead-Paint-Standard-in-Nepal-Print-FIle-NEW-FILE.pdf#page=45",
                 "law_status": "in force",
                 "brand_key": "sarvottam | sarvottam paint industries",
-                "match_status": "name and manufacturer"
+                "match_status": "name and manufacturer",
+                "lab_duplicate": "false",
+                "duplicate_of": ""
               }
             ]
           },
@@ -4465,7 +4665,9 @@
                 "source_url": "https://cephed.org.np/wp-content/uploads/2021/10/Compliance-Monitoring-of-Lead-Paint-Standard-in-Nepal-Print-FIle-NEW-FILE.pdf#page=43",
                 "law_status": "in force",
                 "brand_key": "smart | manjari paints",
-                "match_status": "possible match – needs review"
+                "match_status": "possible match – needs review",
+                "lab_duplicate": "false",
+                "duplicate_of": ""
               },
               {
                 "sample_id": "nepal-2021:NPL2",
@@ -4501,7 +4703,9 @@
                 "source_url": "https://cephed.org.np/wp-content/uploads/2021/10/Compliance-Monitoring-of-Lead-Paint-Standard-in-Nepal-Print-FIle-NEW-FILE.pdf#page=43",
                 "law_status": "in force",
                 "brand_key": "smart | manjari paints",
-                "match_status": "possible match – needs review"
+                "match_status": "possible match – needs review",
+                "lab_duplicate": "false",
+                "duplicate_of": ""
               }
             ]
           },
@@ -4543,7 +4747,9 @@
                 "source_url": "https://cephed.org.np/wp-content/uploads/2021/10/Compliance-Monitoring-of-Lead-Paint-Standard-in-Nepal-Print-FIle-NEW-FILE.pdf#page=43",
                 "law_status": "in force",
                 "brand_key": "smart | manjiro paints",
-                "match_status": "possible match – needs review"
+                "match_status": "possible match – needs review",
+                "lab_duplicate": "false",
+                "duplicate_of": ""
               }
             ]
           },
@@ -4585,7 +4791,9 @@
                 "source_url": "https://cephed.org.np/wp-content/uploads/2021/10/Compliance-Monitoring-of-Lead-Paint-Standard-in-Nepal-Print-FIle-NEW-FILE.pdf#page=44",
                 "law_status": "in force",
                 "brand_key": "starlite | nepal paint industries",
-                "match_status": "name and manufacturer"
+                "match_status": "name and manufacturer",
+                "lab_duplicate": "false",
+                "duplicate_of": ""
               }
             ]
           },
@@ -4627,7 +4835,9 @@
                 "source_url": "https://cephed.org.np/wp-content/uploads/2021/10/Compliance-Monitoring-of-Lead-Paint-Standard-in-Nepal-Print-FIle-NEW-FILE.pdf#page=43",
                 "law_status": "in force",
                 "brand_key": "sunlight | himal home care",
-                "match_status": "possible match – needs review"
+                "match_status": "possible match – needs review",
+                "lab_duplicate": "false",
+                "duplicate_of": ""
               }
             ]
           },
@@ -4669,7 +4879,9 @@
                 "source_url": "https://cephed.org.np/wp-content/uploads/2021/10/Compliance-Monitoring-of-Lead-Paint-Standard-in-Nepal-Print-FIle-NEW-FILE.pdf#page=43",
                 "law_status": "in force",
                 "brand_key": "tara gold | tara paints and chemical industries",
-                "match_status": "name and manufacturer"
+                "match_status": "name and manufacturer",
+                "lab_duplicate": "false",
+                "duplicate_of": ""
               }
             ]
           },
@@ -4711,7 +4923,9 @@
                 "source_url": "https://cephed.org.np/wp-content/uploads/2021/10/Compliance-Monitoring-of-Lead-Paint-Standard-in-Nepal-Print-FIle-NEW-FILE.pdf#page=45",
                 "law_status": "in force",
                 "brand_key": "tata | tata paints and chemicals industries",
-                "match_status": "name and manufacturer"
+                "match_status": "name and manufacturer",
+                "lab_duplicate": "false",
+                "duplicate_of": ""
               }
             ]
           },
@@ -4753,7 +4967,9 @@
                 "source_url": "https://cephed.org.np/wp-content/uploads/2021/10/Compliance-Monitoring-of-Lead-Paint-Standard-in-Nepal-Print-FIle-NEW-FILE.pdf#page=43",
                 "law_status": "in force",
                 "brand_key": "timex | jain paints and chemicals",
-                "match_status": "name and manufacturer"
+                "match_status": "name and manufacturer",
+                "lab_duplicate": "false",
+                "duplicate_of": ""
               }
             ]
           },
@@ -4795,7 +5011,9 @@
                 "source_url": "https://cephed.org.np/wp-content/uploads/2021/10/Compliance-Monitoring-of-Lead-Paint-Standard-in-Nepal-Print-FIle-NEW-FILE.pdf#page=43",
                 "law_status": "in force",
                 "brand_key": "tractor | asian paints nepal",
-                "match_status": "name and manufacturer"
+                "match_status": "name and manufacturer",
+                "lab_duplicate": "false",
+                "duplicate_of": ""
               }
             ]
           },
@@ -4837,7 +5055,9 @@
                 "source_url": "https://cephed.org.np/wp-content/uploads/2021/10/Compliance-Monitoring-of-Lead-Paint-Standard-in-Nepal-Print-FIle-NEW-FILE.pdf#page=44",
                 "law_status": "in force",
                 "brand_key": "yeti | yeti paints nepal",
-                "match_status": "name and manufacturer"
+                "match_status": "name and manufacturer",
+                "lab_duplicate": "false",
+                "duplicate_of": ""
               }
             ]
           }
@@ -4914,7 +5134,9 @@
                 "source_url": "https://ipen.org/sites/default/files/documents/philippines_ecowaste_compliance_monitoring_paint_report_october_2023-2_0.pdf#page=29",
                 "law_status": "in force",
                 "brand_key": "rigid",
-                "match_status": "name match; manufacturer not reported"
+                "match_status": "name match; manufacturer not reported",
+                "lab_duplicate": "false",
+                "duplicate_of": ""
               }
             ]
           },
@@ -4956,7 +5178,9 @@
                 "source_url": "https://ipen.org/sites/default/files/documents/philippines_ecowaste_compliance_monitoring_paint_report_october_2023-2_0.pdf#page=30",
                 "law_status": "in force",
                 "brand_key": "unitek paint",
-                "match_status": "name match; manufacturer not reported"
+                "match_status": "name match; manufacturer not reported",
+                "lab_duplicate": "false",
+                "duplicate_of": ""
               }
             ]
           }

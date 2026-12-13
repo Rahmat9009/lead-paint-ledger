@@ -16,7 +16,8 @@ def close_percent(value, reference):
 def validate(samples):
     by_report = defaultdict(list)
     for sample in samples:
-        by_report[sample["report_id"]].append(sample)
+        if sample.get("lab_duplicate") != "true":
+            by_report[sample["report_id"]].append(sample)
     outputs = []
     for row in read_csv(DATA / "validation_reference.csv"):
         cohort = by_report[row["report_id"]]

@@ -58,6 +58,11 @@ def apply_laws(samples, laws):
     return samples
 
 
+def physical_samples(samples):
+    """Return physical paint samples, excluding repeated lab duplicate measurements."""
+    return [sample for sample in samples if sample.get("lab_duplicate") != "true"]
+
+
 def timeline_data(samples, laws):
     sources = {row["report_id"]: row for row in read_csv(DATA / "source_manifest.csv")}
     selected = ("Bangladesh", "India", "Nepal", "Philippines", "Sri Lanka")
@@ -84,7 +89,7 @@ def timeline_data(samples, laws):
         if not law:
             continue
         reports = defaultdict(list)
-        for sample in samples:
+        for sample in physical_samples(samples):
             if sample["country"] == country and sample["paint_type"] == HOUSEHOLD:
                 reports[sample["report_id"]].append(sample)
         studies = []
@@ -125,7 +130,7 @@ def timeline_data(samples, laws):
 def cross_country_data(samples):
     """Group verified measurements by paint type and compatible identity."""
     hits = defaultdict(list)
-    for sample in samples:
+    for sample in physical_samples(samples):
         if sample["above_90"] != "true":
             continue
         paint = sample["paint_type"]
@@ -153,7 +158,7 @@ def cross_country_data(samples):
 def label_vs_lab(samples):
     claims = re.compile(r"\b(?:(?:lead|pb)[\s-]+free|no[\s-]+(?:added[\s-]+)?(?:lead|pb)|(?:lead|pb)[\s-]+safe)\b", re.I)
     return sorted(
-        (sample for sample in samples
+        (sample for sample in physical_samples(samples)
          if sample["above_limit"] == "true" and sample["lead_ppm"] and claims.search(sample["label_claim"])),
         key=lambda sample: (sample["country"], sample["test_year"], sample["sample_id"]),
     )
@@ -165,7 +170,7 @@ def retest_radar(samples, laws):
     for law in laws:
         if law["effective_date"] not in {"", "UNVERIFIED"}:
             by_scope[law["country"], law["scope"]].append(law)
-    for sample in samples:
+    for sample in physical_samples(samples):
         if sample["brand_key"]:
             by_brand[sample["country"], sample["brand_key"]].append(sample)
     result = []
