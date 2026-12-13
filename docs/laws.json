@@ -1,0 +1,179 @@
+{
+  "Bangladesh": [
+    {
+      "country": "Bangladesh",
+      "limit_ppm": "90",
+      "scope": "solvent-based home use",
+      "adopted_date": "2018-07-04",
+      "effective_date": "2018-09",
+      "source_url": "https://www.dpp.gov.bd/upload_file/gazettes/26670_89189.pdf",
+      "source_page": "3",
+      "transition_end": "",
+      "date": "September 2018"
+    },
+    {
+      "country": "Bangladesh",
+      "limit_ppm": "90",
+      "scope": "water-based",
+      "adopted_date": "2018-07-04",
+      "effective_date": "2018-09",
+      "source_url": "https://www.dpp.gov.bd/upload_file/gazettes/26670_89189.pdf",
+      "source_page": "3",
+      "transition_end": "",
+      "date": "September 2018"
+    }
+  ],
+  "India": [
+    {
+      "country": "India",
+      "limit_ppm": "90",
+      "scope": "solvent-based home use",
+      "adopted_date": "2016-11-01",
+      "effective_date": "2017-11-02",
+      "source_url": "https://eparlib.sansad.in/bitstream/123456789/992365/1/AU2604.pdf",
+      "source_page": "2-3",
+      "transition_end": "2019-11-02",
+      "date": "2 November 2017"
+    },
+    {
+      "country": "India",
+      "limit_ppm": "90",
+      "scope": "spray",
+      "adopted_date": "2016-11-01",
+      "effective_date": "2017-11-02",
+      "source_url": "https://eparlib.sansad.in/bitstream/123456789/992365/1/AU2604.pdf",
+      "source_page": "2-3",
+      "transition_end": "2019-11-02",
+      "date": "2 November 2017"
+    }
+  ],
+  "Kenya": [
+    {
+      "country": "Kenya",
+      "limit_ppm": "90",
+      "scope": "solvent-based home use",
+      "adopted_date": "2018-01-26",
+      "effective_date": "2018",
+      "source_url": "https://parliament.go.ke/sites/default/files/2020-11/Hansard%20-%20Wednesday%2C%204th%20November%2C%202020.pdf",
+      "source_page": "13",
+      "transition_end": "",
+      "date": "2018"
+    }
+  ],
+  "Nepal": [
+    {
+      "country": "Nepal",
+      "limit_ppm": "90",
+      "scope": "solvent-based home use",
+      "adopted_date": "2014-12-22",
+      "effective_date": "2015-06-20",
+      "source_url": "https://cephed.org.np/wp-content/uploads/2021/10/Compliance-Monitoring-of-Lead-Paint-Standard-in-Nepal-Print-FIle-NEW-FILE.pdf",
+      "source_page": "10",
+      "transition_end": "",
+      "date": "20 June 2015"
+    },
+    {
+      "country": "Nepal",
+      "limit_ppm": "90",
+      "scope": "spray",
+      "adopted_date": "2014-12-22",
+      "effective_date": "2015-06-20",
+      "source_url": "https://cephed.org.np/wp-content/uploads/2021/10/Study-of-Lead-in-Spray-Paints-Nepal-PRINT-File-NEW-file.pdf",
+      "source_page": "15",
+      "transition_end": "",
+      "date": "20 June 2015"
+    }
+  ],
+  "Philippines": [
+    {
+      "country": "Philippines",
+      "limit_ppm": "90",
+      "scope": "solvent-based home use",
+      "adopted_date": "2013-12-23",
+      "effective_date": "2017-01-01",
+      "source_url": "https://air.emb.gov.ph/wp-content/uploads/2025/01/NSOBER-2016-2021-fin-1-1.pdf",
+      "source_page": "192",
+      "transition_end": "",
+      "date": "1 January 2017"
+    },
+    {
+      "country": "Philippines",
+      "limit_ppm": "90",
+      "scope": "industrial",
+      "adopted_date": "2013-12-23",
+      "effective_date": "2020-01-01",
+      "source_url": "https://ipen.org/sites/default/files/documents/philippines_ecowaste_compliance_monitoring_paint_report_october_2023-2_0.pdf",
+      "source_page": "13",
+      "transition_end": "",
+      "date": "1 January 2020"
+    },
+    {
+      "country": "Philippines",
+      "limit_ppm": "90",
+      "scope": "anticorrosive",
+      "adopted_date": "2013-12-23",
+      "effective_date": "2020-01-01",
+      "source_url": "https://ipen.org/sites/default/files/documents/philippines_ecowaste_compliance_monitoring_paint_report_october_2023-2_0.pdf",
+      "source_page": "13",
+      "transition_end": "",
+      "date": "1 January 2020"
+    },
+    {
+      "country": "Philippines",
+      "limit_ppm": "90",
+      "scope": "spray",
+      "adopted_date": "2013-12-23",
+      "effective_date": "2020-01-01",
+      "source_url": "https://ipen.org/sites/default/files/documents/philippines_ecowaste_compliance_monitoring_paint_report_october_2023-2_0.pdf",
+      "source_page": "13",
+      "transition_end": "",
+      "date": "1 January 2020"
+    }
+  ],
+  "Sri Lanka": [
+    {
+      "country": "Sri Lanka",
+      "limit_ppm": "600",
+      "scope": "solvent-based home use",
+      "adopted_date": "2011-09-30",
+      "effective_date": "2013-01-01",
+      "source_url": "https://news.ejustice.lk/wp-content/uploads/2021/09/National-Report-Lead-in-New-Enamel-Household-Paints-in-Sri-Lanka-2015.pdf",
+      "source_page": "9",
+      "transition_end": "",
+      "date": "1 January 2013"
+    },
+    {
+      "country": "Sri Lanka",
+      "limit_ppm": "600",
+      "scope": "enamel",
+      "adopted_date": "2011-09-30",
+      "effective_date": "2013-01-01",
+      "source_url": "https://ipen.org/sites/default/files/documents/2021_lead_report_cej_oki_joint_study_0.pdf",
+      "source_page": "15",
+      "transition_end": "",
+      "date": "1 January 2013"
+    },
+    {
+      "country": "Sri Lanka",
+      "limit_ppm": "90",
+      "scope": "water-based",
+      "adopted_date": "2011-09-30",
+      "effective_date": "2013-01-01",
+      "source_url": "https://news.ejustice.lk/wp-content/uploads/2021/09/National-Report-Lead-in-New-Enamel-Household-Paints-in-Sri-Lanka-2015.pdf",
+      "source_page": "9",
+      "transition_end": "",
+      "date": "1 January 2013"
+    },
+    {
+      "country": "Sri Lanka",
+      "limit_ppm": "600",
+      "scope": "floor paint",
+      "adopted_date": "2011-09-30",
+      "effective_date": "2013-01-01",
+      "source_url": "https://ipen.org/sites/default/files/documents/2021_lead_report_cej_oki_joint_study_0.pdf",
+      "source_page": "15",
+      "transition_end": "",
+      "date": "1 January 2013"
+    }
+  ]
+}
