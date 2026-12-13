@@ -12,7 +12,9 @@ SAMPLE_FIELDS = (
     "sample_id report_id country study_year purchase_raw purchase_period purchase_start purchase_end city ngo lab "
     "paint_type paint_type_raw brand_raw brand_key manufacturer_raw manufacturer_key colour lead_ppm_raw lead_ppm censored "
     "censor_limit_ppm label_claim label_source_url test_year manufacture_raw manufacture_date date_note limit_in_force_ppm report_stated_limit_ppm above_limit above_90 above_600 above_10000 "
-    "source_page extraction_method source_url law_status match_status lab_duplicate duplicate_of"
+    "source_page extraction_method source_url law_status match_status lab_duplicate duplicate_of "
+    "brand_status label_raw label_status claim_verdict verified_test_year year_basis batch_raw coverage "
+    "law_name law_source_url law_effective_date"
 ).split()
 
 
@@ -36,6 +38,33 @@ def manufacturer_key(value):
     key = name_key(name)
     key = re.sub(r"(?:\s+(?:pvt|private|co|company|ltd|limited|inc))+$", "", key)
     return MANUFACTURER_ALIASES.get(key, key)
+
+
+def numeric_verdict(claim, value, bound, raw=""):
+    """Compare mass fractions only. A strict claim excludes equality."""
+    match = re.search(r"(less than|below|<|does not exceed|≤)\s*(\d+)\s*(ppm|mg/kg)\b", claim, re.I)
+    if not match:
+        return "Inconclusive" if re.search(r"\d+\s*mg\b", claim, re.I) else ""
+    limit = Decimal(match[2])
+    strict = match[1].lower() not in {"does not exceed", "≤"}
+    if value:
+        measured = Decimal(value)
+        over = measured > limit or (strict and measured == limit)
+        return "Exceeds stated limit" if over else "Within stated limit"
+    if bound and (Decimal(bound) < limit or
+                  (Decimal(bound) == limit and (not strict or raw.strip().startswith("<")))):
+        return "Within stated limit"
+    return "Inconclusive"
+
+
+def label_status(raw, claim):
+    if claim:
+        return "Claim reported" if re.search(r"\b(lead|pb)\b", claim, re.I) else "Other label information"
+    if raw.casefold() in {"no", "no.", "none", "lead-related label: n"}:
+        return "No lead claim recorded by study"
+    if raw.casefold() == "yes":
+        return "Label present, wording unreported"
+    return "Label data unavailable"
 
 
 def measurement(raw, default=""):
@@ -187,7 +216,7 @@ def normalize():
             else:
                 stripped_brand = re.sub(r"\s+\([^)]*\)$", "", brand)
                 label = name_key(stripped_brand)
-            mkey = manufacturer_key(maker)
+            mkey = "" if maker == "N/A" else manufacturer_key(maker)
             start, end = study["purchase_start"], study["purchase_end"]
             purchase = exact_purchase_date(row["purchase_raw"])
             period = study["purchase_period"]
@@ -238,7 +267,22 @@ def normalize():
                     paint_type_raw = "anti-corrosive (Kenya PDF p. 20)"
                 elif sample_code in {"KEN-37", "KEN-38"}:
                     paint_type_raw = "one of KEN-37/KEN-38 is the Sadolin anti-corrosive paint (<60 ppm, Kenya PDF p. 20; table omits colour)"
+            verified = row["report_id"] in {"india-2025", "philippines-2023", "india-cse-2009"}
+            coverage = {
+                "bangladesh-2025": "Only the 68 above 90 ppm were listed out of 161 tested. The other 93 are aggregate only.",
+                "philippines-2022-spray": "Only 85 lab confirmations above 90 ppm are listed from 100 XRF screenings.",
+                "indonesia-2021": "Table 10 covers 101 solvent-based samples out of 120 paints tested.",
+            }.get(row["report_id"], "")
             samples.append({
+                "brand_status": "named" if label else ("anonymized" if brand else "undisclosed"),
+                "label_raw": clean(row["label_claim"]),
+                "label_status": label_status(clean(row["label_claim"]), claim),
+                "claim_verdict": numeric_verdict(claim, value, bound, raw_value),
+                "verified_test_year": test_year if verified else "",
+                "year_basis": "test" if verified else "study",
+                "batch_raw": row.get("batch_raw", ""),
+                "coverage": coverage,
+                "law_name": "", "law_source_url": "", "law_effective_date": "",
                 "sample_id": row["report_id"] + ":" + sample_code,
                 "report_id": row["report_id"], "country": row["country"], "study_year": report["year"],
                 "purchase_raw": clean(row["purchase_raw"]),

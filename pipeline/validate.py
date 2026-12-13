@@ -38,6 +38,12 @@ def validate(samples):
             "% above 90": not close_percent(percent, row["report_percent_above_90"]) if row["report_percent_above_90"] else False,
             "max": maximum != Decimal(row["report_max_ppm"]) if row["report_max_ppm"] else False,
         }
+        partial = row["report_id"] == "bangladesh-2025"
+        if partial:
+            # No individual values for the remaining 93, even at higher thresholds.
+            comparisons["n"] = len(cohort) != int(row["report_above_90"])
+            comparisons["% above 90"] = not close_percent(
+                Decimal(100 * above) / int(row["report_n"]), row["report_percent_above_90"])
         mismatches = ", ".join(field for field, differs in comparisons.items() if differs)
         ipen_fields = (
             row["ipen_n"],
@@ -47,6 +53,8 @@ def validate(samples):
             row["ipen_max_ppm"],
         )
         ipen_status = "not in Oct 2024 DB"
+        if row["report_id"] == "indonesia-2021":
+            ipen_status = "not independently compared (subset)"
         if all(ipen_fields):
             ipen_diffs = [
                 label for label, differs in (
@@ -61,11 +69,11 @@ def validate(samples):
         outputs.append(dict(row, extracted_n=len(cohort), extracted_above_90=above,
                             extracted_measured_below_90=measured_below,
                             extracted_censored_below_90=censored_below,
-                            extracted_percent_above_90=f"{percent:.2f}",
+                            extracted_percent_above_90="" if partial else f"{percent:.2f}",
                             extracted_above_600=above_600,
-                            extracted_percent_above_600=f"{percent_600:.2f}",
+                            extracted_percent_above_600="" if partial else f"{percent_600:.2f}",
                             extracted_above_10000=above_10000,
-                            extracted_percent_above_10000=f"{percent_10000:.2f}",
+                            extracted_percent_above_10000="" if partial else f"{percent_10000:.2f}",
                             extracted_unknown_at_90=unknown,
                             extracted_max_ppm=maximum, report_check=mismatches or "matches available fields",
                             ipen_check=ipen_status))

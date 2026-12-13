@@ -46,8 +46,11 @@ def apply_laws(samples, laws):
         by_scope[law["country"], law["scope"]].append(law)
     for sample in samples:
         status, limit = "unverified", ""
+        sample.update(law_name="", law_source_url="", law_effective_date="")
         for law in by_scope[sample["country"], sample["paint_type"]]:
             status, limit = law_at_purchase(sample, law)
+            sample.update(law_name=law["law_name"], law_effective_date=law["effective_date"],
+                          law_source_url=law["source_url"] + "#page=" + law["source_page"].split("-")[0])
             if status != "before":
                 break
         sample["law_status"] = status
@@ -71,6 +74,11 @@ def apply_laws(samples, laws):
 def physical_samples(samples):
     """Return physical paint samples, excluding repeated lab duplicate measurements."""
     return [sample for sample in samples if sample.get("lab_duplicate") != "true"]
+
+
+def eligible_for_comparison(samples):
+    # ESDO lists only high results. Include the rows in search and evidence, never rankings.
+    return [s for s in physical_samples(samples) if s["report_id"] != "bangladesh-2025"]
 
 
 def timeline_data(samples, laws):
@@ -105,7 +113,7 @@ def timeline_data(samples, laws):
             continue
         reports = defaultdict(list)
         allowed_types = {HOUSEHOLD, "enamel"} if country == "Sri Lanka" else {HOUSEHOLD}
-        for sample in physical_samples(samples):
+        for sample in eligible_for_comparison(samples):
             if sample["country"] == country and sample["paint_type"] in allowed_types:
                 reports[sample["report_id"]].append(sample)
         studies = []
@@ -155,7 +163,7 @@ def cross_country_data(samples):
     """Group verified measurements by paint type and compatible identity."""
     confirmed = defaultdict(list)
     by_label = defaultdict(list)
-    for sample in physical_samples(samples):
+    for sample in eligible_for_comparison(samples):
         if sample["above_90"] != "true":
             continue
         paint = sample["paint_type"]
@@ -198,6 +206,8 @@ def cross_country_data(samples):
 
 
 def claim_basis(sample):
+    if sample["report_id"] == "india-2018":
+        return "report description"
     if sample["report_id"] in {"nepal-2021", "nepal-spray-2021"}:
         return "report-coded answer"
     return "quoted can wording"
@@ -210,6 +220,15 @@ def label_vs_lab(samples):
          if sample["above_limit"] == "true" and sample["lead_ppm"] and claims.search(sample["label_claim"])),
         key=lambda sample: (sample["country"], sample["test_year"], sample["sample_id"]),
     )
+
+
+def label_comparisons(samples):
+    """Keep the existing qualitative index and add numeric outcomes regardless of law."""
+    selected = {s["sample_id"]: s for s in label_vs_lab(samples)}
+    for s in physical_samples(samples):
+        if s["claim_verdict"] or (s["report_id"] == "indonesia-2021" and s["label_claim"]):
+            selected[s["sample_id"]] = dict(s, claim_basis=claim_basis(s))
+    return sorted(selected.values(), key=lambda s: (s["country"], s["test_year"], s["sample_id"]))
 
 
 _VARIANT_GENERIC = {
@@ -265,7 +284,7 @@ def retest_radar(samples, laws):
     for law in laws:
         if law["effective_date"] not in {"", "UNVERIFIED"}:
             by_scope[law["country"], law["scope"]].append(law)
-    for sample in physical_samples(samples):
+    for sample in eligible_for_comparison(samples):
         if sample["brand_key"]:
             by_brand[sample["country"], sample["brand_key"]].append(sample)
     result = []
@@ -306,6 +325,8 @@ def retest_radar(samples, laws):
         result.append({
             "country": country, "brand_key": brand_key, "brand": last[0]["brand_raw"],
             "manufacturer": last[0]["manufacturer_raw"],
+            "year_basis": "test" if all(s["verified_test_year"] for s in last) else "study",
+            "law_sources": sorted({(s["law_name"], s["law_source_url"]) for s in applicable}),
             "last_test_year": year, "last_test_rows": len(last), "last_above_limit": legal_result,
             "last_above_count": len(above), "law_after_test": after_status,
             "follow_up_candidate": bool(above),
@@ -324,6 +345,8 @@ def retest_radar(samples, laws):
 def main():
     laws = read_csv(DATA / "laws.csv")
     samples = apply_laws(normalize(), laws)
+    from pipeline.histories import save_histories
+    save_histories(samples)
     save_samples(samples)
     (DATA / "timelines.json").write_text(
         json.dumps(timeline_data(samples, laws), ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
@@ -332,9 +355,10 @@ def main():
         json.dumps(cross_country_data(samples), ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
     )
     fields = ["sample_id", "brand_raw", "country", "test_year", "label_claim", "claim_basis", "lead_ppm",
-              "limit_in_force_ppm", "source_page", "source_url", "label_source_url"]
+              "limit_in_force_ppm", "source_page", "source_url", "label_source_url", "lead_ppm_raw",
+              "claim_verdict", "year_basis", "study_year", "law_name", "law_source_url", "above_limit"]
     write_csv(DATA / "label_vs_lab.csv", fields,
-              ({field: sample[field] for field in fields} for sample in label_vs_lab(samples)))
+              ({field: sample[field] for field in fields} for sample in label_comparisons(samples)))
     (DATA / "retest_radar.json").write_text(
         json.dumps(retest_radar(samples, laws), ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
     )
