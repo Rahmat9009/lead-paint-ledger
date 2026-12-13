@@ -314,6 +314,31 @@ def philippines_2023(document):
         raise ValueError(f"Unmatched purchase records: {context.keys()}")
 
 
+def bangladesh_2021(document):
+    paint_types = {"D": HOUSEHOLD, "A": "anticorrosive", "I": "industrial"}
+    columns = (35, 73, 115, 140, 175, 226, 271, 320, 380)
+    for page_num in (29, 30, 31):
+        page = document[page_num - 1]
+        words = [w for w in page.get_text("words") if w[1] < 575]
+        anchors = sorted(w[1] for w in words if w[0] < 73 and re.fullmatch(r"BGD-\d+", w[4]))
+        for top, bottom in zip(anchors, anchors[1:] + [575]):
+            row = []
+            for a, b in zip(columns, columns[1:]):
+                items = sorted(
+                    (w for w in words if top - 1.5 <= w[1] < bottom - 1.5 and a <= w[0] < b),
+                    key=lambda w: (round(w[1]), w[0]),
+                )
+                row.append(" ".join(w[4] for w in items))
+            code, brand, ptype, colour, mfg, _, claim, ppm = row
+            if re.fullmatch(r"BGD-\d+", code):
+                yield record(
+                    page_num, row, code, colour, ppm, country="Bangladesh", brand_raw=brand,
+                    city="Dhaka", paint_type=paint_types[ptype],
+                    manufacture_raw="" if mfg == "Not Given" else mfg,
+                    label_claim=claim,
+                )
+
+
 PARSERS = {
     "global-2009": global_2009,
     "south-asia-2011": south_asia_2011,
@@ -328,6 +353,7 @@ PARSERS = {
     "nepal-2010": nepal_2010,
     "india-cse-2009": india_cse_2009,
     "philippines-2023": philippines_2023,
+    "bangladesh-2021": bangladesh_2021,
 }
 
 

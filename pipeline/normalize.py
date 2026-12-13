@@ -17,7 +17,7 @@ SAMPLE_FIELDS = (
 
 
 def clean(value):
-    return " ".join(value.replace("\u00ad", "").split())
+    return " ".join(re.sub(r"\u00ad\s*", "", value).split())
 
 
 def name_key(value):
@@ -95,9 +95,12 @@ def label_evidence(report, code, raw, sample_page, context_page):
     elif report == "india-2018" and code in {"TL-23", "TL-25"}:
         claim, page = "below 90 ppm", "23"
     elif quoted := re.search(r'["“]([^"”]+)["”]', claim):
-        # Preserve any qualifier outside quotes like "(unlicensed)"
+        prefix = claim[:quoted.start()].strip()
         suffix = claim[quoted.end():].strip()
-        claim = f"{quoted.group(1)} {suffix}".strip() if suffix else quoted.group(1)
+        if prefix and re.search(r"lead|pb", prefix, re.I):
+            claim = claim.replace("“", '"').replace("”", '"')
+        else:
+            claim = f"{quoted.group(1)} {suffix}".strip() if suffix else quoted.group(1)
     elif claim.casefold() in {"yes", "no", "no.", "none", "n/a", "not mentioned", "ns mark", "not given", "-", "—"} or re.fullmatch(r"[-–—]+", claim):
         claim = ""
     return claim, page
