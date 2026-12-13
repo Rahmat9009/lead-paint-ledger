@@ -33,10 +33,16 @@ def validate(samples):
         }
         mismatches = ", ".join(field for field, differs in comparisons.items() if differs)
         ipen_fields = (row["ipen_n"], row["ipen_percent_above_90"], row["ipen_max_ppm"])
-        ipen_status = "UNVERIFIED"
+        ipen_status = "not in Oct 2024 DB"
         if all(ipen_fields):
-            ipen_status = "matches" if (len(cohort) == int(ipen_fields[0])
-                and close_percent(percent, ipen_fields[1]) and maximum == Decimal(ipen_fields[2])) else "differs"
+            ipen_diffs = [
+                label for label, differs in (
+                    ("n", len(cohort) != int(ipen_fields[0])),
+                    ("% above 90", not close_percent(percent, ipen_fields[1])),
+                    ("max", maximum != Decimal(ipen_fields[2])),
+                ) if differs
+            ]
+            ipen_status = f"differs ({', '.join(ipen_diffs)})" if ipen_diffs else "matches"
         outputs.append(dict(row, extracted_n=len(cohort), extracted_above_90=above,
                             extracted_percent_above_90=f"{percent:.2f}", extracted_unknown_at_90=unknown,
                             extracted_max_ppm=maximum, report_check=mismatches or "matches available fields",
