@@ -23,8 +23,12 @@ def validate(samples):
         cohort = by_report[row["report_id"]]
         measured = [Decimal(s["lead_ppm"]) for s in cohort if s["lead_ppm"]]
         above = sum(s["above_90"] == "true" for s in cohort)
+        above_600 = sum(s["above_600"] == "true" for s in cohort)
+        above_10000 = sum(s["above_10000"] == "true" for s in cohort)
         unknown = sum(s["above_90"] == "unknown" for s in cohort)
         percent = Decimal(100 * above) / len(cohort)
+        percent_600 = Decimal(100 * above_600) / len(cohort)
+        percent_10000 = Decimal(100 * above_10000) / len(cohort)
         maximum = max(measured, default=None)
         comparisons = {
             "n": len(cohort) != int(row["report_n"]) if row["report_n"] else False,
@@ -33,19 +37,32 @@ def validate(samples):
             "max": maximum != Decimal(row["report_max_ppm"]) if row["report_max_ppm"] else False,
         }
         mismatches = ", ".join(field for field, differs in comparisons.items() if differs)
-        ipen_fields = (row["ipen_n"], row["ipen_percent_above_90"], row["ipen_max_ppm"])
+        ipen_fields = (
+            row["ipen_n"],
+            row["ipen_percent_above_90"],
+            row["ipen_percent_above_600"],
+            row["ipen_percent_above_10000"],
+            row["ipen_max_ppm"],
+        )
         ipen_status = "not in Oct 2024 DB"
         if all(ipen_fields):
             ipen_diffs = [
                 label for label, differs in (
                     ("n", len(cohort) != int(ipen_fields[0])),
                     ("% above 90", not close_percent(percent, ipen_fields[1])),
-                    ("max", maximum != Decimal(ipen_fields[2])),
+                    ("% above 600", not close_percent(percent_600, ipen_fields[2])),
+                    ("% above 10,000", not close_percent(percent_10000, ipen_fields[3])),
+                    ("max", maximum != Decimal(ipen_fields[4])),
                 ) if differs
             ]
             ipen_status = f"differs ({', '.join(ipen_diffs)})" if ipen_diffs else "matches"
         outputs.append(dict(row, extracted_n=len(cohort), extracted_above_90=above,
-                            extracted_percent_above_90=f"{percent:.2f}", extracted_unknown_at_90=unknown,
+                            extracted_percent_above_90=f"{percent:.2f}",
+                            extracted_above_600=above_600,
+                            extracted_percent_above_600=f"{percent_600:.2f}",
+                            extracted_above_10000=above_10000,
+                            extracted_percent_above_10000=f"{percent_10000:.2f}",
+                            extracted_unknown_at_90=unknown,
                             extracted_max_ppm=maximum, report_check=mismatches or "matches available fields",
                             ipen_check=ipen_status))
     return outputs

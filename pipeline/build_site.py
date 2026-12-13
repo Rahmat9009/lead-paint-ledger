@@ -196,11 +196,15 @@ def validation_table(rows, sources):
             reported_above += " · " + r["report_percent_above_90"] + "%"
         ipen = r["ipen_check"]
         if r["ipen_n"]:
-            ipen += f' · {r["ipen_n"]} samples · {r["ipen_percent_above_90"]}% above 90 · {ppm(r["ipen_max_ppm"])} max (p. {r["ipen_page"]})'
+            ipen += (
+                f' · {r["ipen_n"]} samples · {r["ipen_percent_above_90"]}% >90'
+                f' · {r["ipen_percent_above_600"]}% >600 · {r["ipen_percent_above_10000"]}% >10,000'
+                f' · {ppm(r["ipen_max_ppm"])} max (p. {r["ipen_page"]})'
+            )
         body.append(f"""<tr>
 <td>{report_link}<span class="sub">{esc(source["year"])} · {esc(r["scope"])}</span></td>
 <td>{esc(r["extracted_n"])} samples · {esc(r["extracted_above_90"])} above 90 ppm
-<span class="sub">{esc(r["extracted_percent_above_90"])}% · {ppm(r["extracted_max_ppm"])} max</span>
+<span class="sub">{esc(r["extracted_percent_above_90"])}% >90 · {esc(r["extracted_percent_above_600"])}% >600 · {esc(r["extracted_percent_above_10000"])}% >10,000 · {ppm(r["extracted_max_ppm"])} max</span>
 {f'<span class="sub">{esc(r["extracted_unknown_at_90"])} unknown at 90 ppm</span>' if int(r["extracted_unknown_at_90"]) else ""}</td>
 <td>{esc(r["report_n"])} samples · {esc(reported_above)} above 90 ppm<span class="sub">{ppm(r["report_max_ppm"])} max</span></td>
 <td>{esc(r["report_check"])}</td><td>{esc(ipen)}</td></tr>""")
@@ -247,7 +251,7 @@ def home(timelines, validation, sources, matches):
 {cross_country_section(matches)}
 <section class="wrap section" id="validation" aria-labelledby="validation-title">
 <div class="section-heading"><h2 id="validation-title">Validation</h2>
-<p>Compare extracted sample counts, results strictly above 90 ppm, and maximums with the published reports and IPEN’s October 2024 country-studies database (which lists one latest study per country).</p></div>
+<p>Compare extracted sample counts, shares strictly above 90 ppm, 600 ppm, and 10,000 ppm, and maximums with the published reports and IPEN’s October 2024 country-studies database (which lists one latest study per country).</p></div>
 {audit}
 <p class="sub">{link("See the source pages and discrepancies", "https://github.com/Rahmat9009/lead-paint-ledger/blob/main/VERIFY.md")}</p>
 </section>

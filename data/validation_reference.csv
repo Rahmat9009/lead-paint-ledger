@@ -1,22 +1,22 @@
-report_id,scope,report_n,report_above_90,report_percent_above_90,report_max_ppm,report_pages,ipen_n,ipen_percent_above_90,ipen_max_ppm,ipen_page
-global-2009,Sri Lanka chapter,33,15,45.4,137325,13-14,,,,
-south-asia-2011,All three countries,27,17,63,212700,15 and 31-33,,,,
-india-2015,All,101,96,,127000,6 and 29-33,,,,
-india-2018,All,32,28,,199345,22-24,,,,
-india-2020,All,32,29,90,186062,12 and 17,32,91,186000,2
-nepal-2021,All,62,30,48,22850.17,10-11 and 25,,,,
-sri-lanka-2015,All,56,32,57,44000,10 and 19,,,,
-kenya-2017,All,51,35,69,160000,18 and 21,51,69,160000,2
-india-2025,All,51,46,90,250000,21,,,,
-nepal-spray-2021,All,21,7,33,15618.62,19-22,,,,
-nepal-2010,All paint types,24,,,73966.44,16 and 19-21,,,,
-india-cse-2009,Both sampling rounds,33,,,310721,14-16 and 27,,,,
-philippines-2023,All paint types,46,20,43,98000,5 and 17-18,46,43,98000,2
-bangladesh-2021,All paint types,63,20,32,190000,7 and 21,63,32,190000,1
-bangladesh-2015,All,56,43,77,85000,7 and 21-22,,,,
-sri-lanka-2021,All oil-based paints,37,5,14,700,4 and 11,37,14,700,3
-philippines-2022-spray,85 SGS-confirmed >90 ppm samples (of 100 XRF-screened),85,85,,212000,4-5 and 13-23,,,,
-india-2013,All,250,224,90,160000,10 and 24,,,,
-india-2019,17 physical samples (3 lab duplicates kept visible and excluded from totals),17,17,100,109289,16 and 20,,,,
-india-2017,All,15,11,,74200,12-13,,,,
-india-2007,All (38 plastic + 31 enamel),69,,,140000,19 and 22-30,,,,
+report_id,scope,report_n,report_above_90,report_percent_above_90,report_max_ppm,report_pages,ipen_n,ipen_percent_above_90,ipen_percent_above_600,ipen_percent_above_10000,ipen_max_ppm,ipen_page
+global-2009,Sri Lanka chapter,33,15,45.4,137325,13-14,,,,,,
+south-asia-2011,All three countries,27,17,63,212700,15 and 31-33,,,,,,
+india-2015,All,101,96,,127000,6 and 29-33,,,,,,
+india-2018,All,32,28,,199345,22-24,,,,,,
+india-2020,All,32,29,90,186062,12 and 17,32,91,78,46,186000,2
+nepal-2021,All,62,30,48,22850.17,10-11 and 25,,,,,,
+sri-lanka-2015,All,56,32,57,44000,10 and 19,,,,,,
+kenya-2017,All,51,35,69,160000,18 and 21,51,69,55,33,160000,2
+india-2025,All,51,46,90,250000,21,,,,,,
+nepal-spray-2021,All,21,7,33,15618.62,19-22,,,,,,
+nepal-2010,All paint types,24,,,73966.44,16 and 19-21,,,,,,
+india-cse-2009,Both sampling rounds,33,,,310721,14-16 and 27,,,,,,
+philippines-2023,All paint types,46,20,43,98000,5 and 17-18,46,43,41,30,98000,2
+bangladesh-2021,All paint types,63,20,32,190000,7 and 21,63,32,25,10,190000,1
+bangladesh-2015,All,56,43,77,85000,7 and 21-22,,,,,,
+sri-lanka-2021,All oil-based paints,37,5,14,700,4 and 11,37,14,3,0,700,3
+philippines-2022-spray,85 SGS-confirmed >90 ppm samples (of 100 XRF-screened),85,85,,212000,4-5 and 13-23,,,,,,
+india-2013,All,250,224,90,160000,10 and 24,,,,,,
+india-2019,17 physical samples (3 lab duplicates kept visible and excluded from totals),17,17,100,109289,16 and 20,,,,,,
+india-2017,All,15,11,,74200,12-13,,,,,,
+india-2007,All (38 plastic + 31 enamel),69,,,140000,19 and 22-30,,,,,,

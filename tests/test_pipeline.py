@@ -37,6 +37,13 @@ def test_exactly_90_does_not_count_in_report_audit():
     assert audited["south-asia-2011"]["report_above_90"] == "17"
     assert audited["south-asia-2011"]["extracted_above_90"] == 16
     assert Decimal(audited["nepal-2021"]["extracted_max_ppm"]) == Decimal("22850.17")
+    assert audited["bangladesh-2021"]["ipen_check"] == "matches"
+    assert audited["philippines-2023"]["ipen_check"] == "matches"
+    assert audited["sri-lanka-2021"]["ipen_check"] == "matches"
+    assert audited["india-2020"]["extracted_above_10000"] == 19
+    assert audited["india-2020"]["ipen_percent_above_10000"] == "46"
+    assert audited["india-2020"]["ipen_check"] == "differs (% above 10,000, max)"
+    assert audited["kenya-2017"]["ipen_check"] == "differs (% above 90)"
 
 
 def test_purchase_time_comparisons_respect_effective_dates_and_stock_window():

@@ -1,22 +1,22 @@
-report_id,scope,report_n,report_above_90,report_percent_above_90,report_max_ppm,report_pages,ipen_n,ipen_percent_above_90,ipen_max_ppm,ipen_page,extracted_n,extracted_above_90,extracted_percent_above_90,extracted_unknown_at_90,extracted_max_ppm,report_check,ipen_check
-global-2009,Sri Lanka chapter,33,15,45.4,137325,13-14,,,,,33,15,45.45,0,137325,% above 90,not in Oct 2024 DB
-south-asia-2011,All three countries,27,17,63,212700,15 and 31-33,,,,,27,16,59.26,0,212700,"above 90, % above 90",not in Oct 2024 DB
-india-2015,All,101,96,,127000,6 and 29-33,,,,,101,96,95.05,0,127000,matches available fields,not in Oct 2024 DB
-india-2018,All,32,28,,199345,22-24,,,,,32,28,87.50,0,199345,matches available fields,not in Oct 2024 DB
-india-2020,All,32,29,90,186062,12 and 17,32,91,186000,2,32,29,90.62,0,186062,% above 90,differs (max)
-nepal-2021,All,62,30,48,22850.17,10-11 and 25,,,,,62,30,48.39,0,22850.17,matches available fields,not in Oct 2024 DB
-sri-lanka-2015,All,56,32,57,44000,10 and 19,,,,,56,32,57.14,1,44000,matches available fields,not in Oct 2024 DB
-kenya-2017,All,51,35,69,160000,18 and 21,51,69,160000,2,51,34,66.67,1,160000,"above 90, % above 90",differs (% above 90)
-india-2025,All,51,46,90,250000,21,,,,,51,46,90.20,5,250000,matches available fields,not in Oct 2024 DB
-nepal-spray-2021,All,21,7,33,15618.62,19-22,,,,,21,7,33.33,0,15618.62,matches available fields,not in Oct 2024 DB
-nepal-2010,All paint types,24,,,73966.44,16 and 19-21,,,,,24,12,50.00,0,73966.44,matches available fields,not in Oct 2024 DB
-india-cse-2009,Both sampling rounds,33,,,310721,14-16 and 27,,,,,33,23,69.70,2,310721,matches available fields,not in Oct 2024 DB
-philippines-2023,All paint types,46,20,43,98000,5 and 17-18,46,43,98000,2,46,20,43.48,26,98000,matches available fields,matches
-bangladesh-2021,All paint types,63,20,32,190000,7 and 21,63,32,190000,1,63,20,31.75,0,190000,matches available fields,matches
-bangladesh-2015,All,56,43,77,85000,7 and 21-22,,,,,56,43,76.79,0,85000,matches available fields,not in Oct 2024 DB
-sri-lanka-2021,All oil-based paints,37,5,14,700,4 and 11,37,14,700,3,37,5,13.51,0,700,matches available fields,matches
-philippines-2022-spray,85 SGS-confirmed >90 ppm samples (of 100 XRF-screened),85,85,,212000,4-5 and 13-23,,,,,85,85,100.00,0,212000,matches available fields,not in Oct 2024 DB
-india-2013,All,250,224,90,160000,10 and 24,,,,,250,224,89.60,0,160000,matches available fields,not in Oct 2024 DB
-india-2019,17 physical samples (3 lab duplicates kept visible and excluded from totals),17,17,100,109289,16 and 20,,,,,17,17,100.00,0,109289,matches available fields,not in Oct 2024 DB
-india-2017,All,15,11,,74200,12-13,,,,,15,11,73.33,0,74200,matches available fields,not in Oct 2024 DB
-india-2007,All (38 plastic + 31 enamel),69,,,140000,19 and 22-30,,,,,69,27,39.13,0,140000,matches available fields,not in Oct 2024 DB
+report_id,scope,report_n,report_above_90,report_percent_above_90,report_max_ppm,report_pages,ipen_n,ipen_percent_above_90,ipen_percent_above_600,ipen_percent_above_10000,ipen_max_ppm,ipen_page,extracted_n,extracted_above_90,extracted_percent_above_90,extracted_above_600,extracted_percent_above_600,extracted_above_10000,extracted_percent_above_10000,extracted_unknown_at_90,extracted_max_ppm,report_check,ipen_check
+global-2009,Sri Lanka chapter,33,15,45.4,137325,13-14,,,,,,,33,15,45.45,15,45.45,8,24.24,0,137325,% above 90,not in Oct 2024 DB
+south-asia-2011,All three countries,27,17,63,212700,15 and 31-33,,,,,,,27,16,59.26,12,44.44,11,40.74,0,212700,"above 90, % above 90",not in Oct 2024 DB
+india-2015,All,101,96,,127000,6 and 29-33,,,,,,,101,96,95.05,89,88.12,46,45.54,0,127000,matches available fields,not in Oct 2024 DB
+india-2018,All,32,28,,199345,22-24,,,,,,,32,28,87.50,26,81.25,20,62.50,0,199345,matches available fields,not in Oct 2024 DB
+india-2020,All,32,29,90,186062,12 and 17,32,91,78,46,186000,2,32,29,90.62,25,78.12,19,59.38,0,186062,% above 90,"differs (% above 10,000, max)"
+nepal-2021,All,62,30,48,22850.17,10-11 and 25,,,,,,,62,30,48.39,20,32.26,7,11.29,0,22850.17,matches available fields,not in Oct 2024 DB
+sri-lanka-2015,All,56,32,57,44000,10 and 19,,,,,,,56,32,57.14,26,46.43,12,21.43,1,44000,matches available fields,not in Oct 2024 DB
+kenya-2017,All,51,35,69,160000,18 and 21,51,69,55,33,160000,2,51,34,66.67,28,54.90,17,33.33,1,160000,"above 90, % above 90",differs (% above 90)
+india-2025,All,51,46,90,250000,21,,,,,,,51,46,90.20,46,90.20,37,72.55,5,250000,matches available fields,not in Oct 2024 DB
+nepal-spray-2021,All,21,7,33,15618.62,19-22,,,,,,,21,7,33.33,7,33.33,2,9.52,0,15618.62,matches available fields,not in Oct 2024 DB
+nepal-2010,All paint types,24,,,73966.44,16 and 19-21,,,,,,,24,12,50.00,11,45.83,2,8.33,0,73966.44,matches available fields,not in Oct 2024 DB
+india-cse-2009,Both sampling rounds,33,,,310721,14-16 and 27,,,,,,,33,23,69.70,23,69.70,19,57.58,2,310721,matches available fields,not in Oct 2024 DB
+philippines-2023,All paint types,46,20,43,98000,5 and 17-18,46,43,41,30,98000,2,46,20,43.48,19,41.30,14,30.43,26,98000,matches available fields,matches
+bangladesh-2021,All paint types,63,20,32,190000,7 and 21,63,32,25,10,190000,1,63,20,31.75,16,25.40,6,9.52,0,190000,matches available fields,matches
+bangladesh-2015,All,56,43,77,85000,7 and 21-22,,,,,,,56,43,76.79,36,64.29,19,33.93,0,85000,matches available fields,not in Oct 2024 DB
+sri-lanka-2021,All oil-based paints,37,5,14,700,4 and 11,37,14,3,0,700,3,37,5,13.51,1,2.70,0,0.00,0,700,matches available fields,matches
+philippines-2022-spray,85 SGS-confirmed >90 ppm samples (of 100 XRF-screened),85,85,,212000,4-5 and 13-23,,,,,,,85,85,100.00,83,97.65,69,81.18,0,212000,matches available fields,not in Oct 2024 DB
+india-2013,All,250,224,90,160000,10 and 24,,,,,,,250,224,89.60,207,82.80,111,44.40,0,160000,matches available fields,not in Oct 2024 DB
+india-2019,17 physical samples (3 lab duplicates kept visible and excluded from totals),17,17,100,109289,16 and 20,,,,,,,17,17,100.00,15,88.24,13,76.47,0,109289,matches available fields,not in Oct 2024 DB
+india-2017,All,15,11,,74200,12-13,,,,,,,15,11,73.33,9,60.00,6,40.00,0,74200,matches available fields,not in Oct 2024 DB
+india-2007,All (38 plastic + 31 enamel),69,,,140000,19 and 22-30,,,,,,,69,27,39.13,26,37.68,14,20.29,0,140000,matches available fields,not in Oct 2024 DB
