@@ -178,3 +178,69 @@ def test_radar_ranks_latest_binding_exceedances_and_pre_law_brands():
     assert bosny["last_above_count"] == 1
     bd = next(row for row in rows if row["country"] == "Bangladesh" and row["brand"] == "Alfa")
     assert bd["last_test_year"] == 2015 and bd["above_90_before_law"] and not bd["overdue_retest"]
+
+
+def test_search_clear_filters_restores_all_rows():
+    import shutil
+    import subprocess
+    from pathlib import Path
+
+    search_js = Path("docs/search.js").read_text(encoding="utf-8")
+    assert "setTimeout(update, 0)" in search_js
+    node = shutil.which("node")
+    if not node:
+        return
+    harness = r"""
+const fs = require("fs");
+const vm = require("vm");
+const code = fs.readFileSync("docs/search.js", "utf8");
+const makeField = () => ({ value: "" });
+const fields = { brand: makeField(), manufacturer: makeField(), country: makeField(), year: makeField() };
+const listeners = {};
+const form = {
+  elements: { namedItem: (name) => fields[name] },
+  addEventListener: (type, fn) => { (listeners[type] ||= []).push(fn); },
+  reset() {
+    for (const fn of listeners.reset || []) fn({ preventDefault() {} });
+    // Mirror browser behavior: form values clear after the reset event handler returns (before macrotasks).
+    for (const f of Object.values(fields)) f.value = "";
+  },
+};
+const rows = [
+  { dataset: { brand: "Alpha", manufacturer: "Acme", country: "India", year: "2020", duplicate: "false" }, hidden: false },
+  { dataset: { brand: "Beta", manufacturer: "BCo", country: "Nepal", year: "2021", duplicate: "false" }, hidden: false },
+];
+const count = { textContent: "" };
+const pager = { hidden: true };
+const previous = { disabled: true, addEventListener() {} };
+const next = { disabled: true, addEventListener() {} };
+const ctx = {
+  document: {
+    getElementById: (id) => ({ filters: form, "result-count": count, pager, previous, next })[id],
+    querySelectorAll: () => rows,
+  },
+  location: { search: "" },
+  URLSearchParams,
+  setTimeout,
+  queueMicrotask,
+};
+vm.runInNewContext(code, ctx);
+if (rows.filter((r) => !r.hidden).length !== 2) throw new Error("Initial rows not shown");
+fields.brand.value = "zzzz-no-match";
+for (const fn of listeners.input || []) fn();
+if (rows.filter((r) => !r.hidden).length !== 0) throw new Error("Zero-match query did not hide rows");
+if (count.textContent !== "No samples match these filters.") throw new Error("Unexpected count: " + count.textContent);
+form.reset();
+setTimeout(() => {
+  if (rows.filter((r) => !r.hidden).length !== 2) {
+    console.error("Rows not restored after reset:", rows.map((r) => r.hidden), count.textContent);
+    process.exit(1);
+  }
+  if (!count.textContent.startsWith("2 matching samples")) {
+    console.error("Count not restored:", count.textContent);
+    process.exit(1);
+  }
+}, 20);
+"""
+    cp = subprocess.run([node, "-e", harness], capture_output=True, text=True, check=False)
+    assert cp.returncode == 0, cp.stderr + cp.stdout

@@ -48,7 +48,7 @@ form.addEventListener("input", () => {
 });
 form.addEventListener("reset", () => {
   page = 0;
-  queueMicrotask(update);
+  setTimeout(update, 0);
 });
 previous.addEventListener("click", () => {
   page -= 1;
