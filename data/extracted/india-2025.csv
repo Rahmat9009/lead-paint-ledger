@@ -1,0 +1,152 @@
+report_id,country,sample_code,source_page,brand_raw,manufacturer_raw,colour,lead_ppm_raw,city,paint_type,purchase_raw,manufacture_raw,label_claim,extraction_method,source_cells,context_page,context_cells
+india-2025,India,IND-401,31,"ezyCR8 (enamel
+spray paint)",,yellow,< 200,,spray,"05-04-
+2023",Aug. 2021,"Yes. “lead content
+does not exceed 90
+ppm”",pdf-text,"[""IND-401"", ""ezyCR8 (enamel\nspray paint)"", ""yellow"", ""< 200"", ""Mumbai"", ""India"", ""Yes. “lead content\ndoes not exceed 90\nppm”""]",28,"[""IND-401"", ""ezyCR8\n(enamel spray\npaint)"", ""yellow"", ""0.2"", ""146"", ""Aug. 2021"", ""AD10"", ""05-04-\n2023"", ""No""]"
+india-2025,India,IND-402,31,"Roslac (enamel
+decorative)",,yellow,"18,000",,solvent-based home use,"11-04-
+2023",Jul. 2022,No,pdf-text,"[""IND-402"", ""Roslac (enamel\ndecorative)"", ""yellow"", ""18,000"", ""Nagpur"", ""India"", ""No""]",28,"[""IND-402"", ""Roslac (enamel\ndecorative)"", ""yellow"", ""0.5"", ""130"", ""Jul. 2022"", ""No"", ""11-04-\n2023"", ""No""]"
+india-2025,India,IND-403,31,"Roslac (enamel
+decorative)",,red,"9,500",,solvent-based home use,"11-04-
+2023",Jul. 2022,No,pdf-text,"[""IND-403"", ""Roslac (enamel\ndecorative)"", ""red"", ""9,500"", ""Nagpur"", ""India"", ""No""]",28,"[""IND-403"", ""Roslac (enamel\ndecorative)"", ""red"", ""0.5"", ""130"", ""Jul. 2022"", ""No"", ""11-04-\n2023"", ""No""]"
+india-2025,India,IND-404,31,"National (enamel
+decorative)",,yellow,"34,000",,solvent-based home use,"11-04-
+2023",Dec. 2021,No,pdf-text,"[""IND-404"", ""National (enamel\ndecorative)"", ""yellow"", ""34,000"", ""Nagpur"", ""India"", ""No""]",28,"[""IND-404"", ""National\n(enamel\ndecorative)"", ""yellow"", ""1"", ""230"", ""Dec. 2021"", ""No"", ""11-04-\n2023"", ""No""]"
+india-2025,India,IND-405,31,"National (enamel
+decorative)",,red,"21,000",,solvent-based home use,"11-04-
+2023",Jan. 2022,No,pdf-text,"[""IND-405"", ""National (enamel\ndecorative)"", ""red"", ""21,000"", ""Nagpur"", ""India"", ""No""]",28,"[""IND-405"", ""National\n(enamel\ndecorative)"", ""red"", ""0.5"", ""130"", ""Jan. 2022"", ""No"", ""11-04-\n2023"", ""No""]"
+india-2025,India,IND-406,31,"HI-FY (enamel
+decorative)",,yellow,"25,000",,solvent-based home use,"14-02-
+2023",Aug. 2021,No,pdf-text,"[""IND-406"", ""HI-FY (enamel\ndecorative)"", ""yellow"", ""25,000"", ""Haryana"", ""India"", ""No""]",28,"[""IND-406"", ""HI-FY (enamel\ndecorative)"", ""yellow"", ""0.05"", ""40"", ""Aug. 2021"", ""No"", ""14-02-\n2023"", ""No""]"
+india-2025,India,IND-407,31,"Mark (enamel
+decorative)",,yellow,< 200,,solvent-based home use,"18-02-
+2023",Dec. 2021,No,pdf-text,"[""IND-407"", ""Mark (enamel\ndecorative)"", ""yellow"", ""< 200"", ""Indore"", ""India"", ""No""]",28,"[""IND-407"", ""Mark (Enamel\ndecorative)"", ""yellow"", ""0.2"", ""85"", ""Dec. 2021"", ""D.12.30"", ""18-02-\n2023"", ""No""]"
+india-2025,India,IND-408,31,"HI-FY (enamel
+decorative)",,red,"11,000",,solvent-based home use,"14-02-
+2023",Sep. 2021,No,pdf-text,"[""IND-408"", ""HI-FY (enamel\ndecorative)"", ""red"", ""11,000"", ""Haryana"", ""India"", ""No""]",28,"[""IND-408"", ""HI-FY (Enamel\ndecorative)"", ""red"", ""0.05"", ""40"", ""Sep. 2021"", ""No"", ""14-02-\n2023"", ""No""]"
+india-2025,India,IND-409,32,"Classic (enamel
+decorative)",,yellow,"52,000",,solvent-based home use,"17-02-
+2023",Aug. 2021,No,pdf-text,"[""IND-409"", ""Classic (enamel\ndecorative)"", ""yellow"", ""52,000"", ""Delhi"", ""India"", ""No""]",28,"[""IND-409"", ""Classic\n(Enamel\ndecorative)"", ""yellow"", ""0.05"", ""25"", ""Aug. 2021"", ""No"", ""17-02-\n2023"", ""No""]"
+india-2025,India,IND-410,32,"Parachute
+(enamel
+decorative)",,red,"3,700",,solvent-based home use,"17-02-
+2023",Nov. 2020,No,pdf-text,"[""IND-410"", ""Parachute\n(enamel\ndecorative)"", ""red"", ""3,700"", ""Jaipur"", ""India"", ""No""]",28,"[""IND-410"", ""Parachute\n(enamel\ndecorative)"", ""red"", ""0.05"", ""50"", ""Nov. 2020"", ""No"", ""17-02-\n2023"", ""No""]"
+india-2025,India,IND-411,32,"Apnalike (enamel
+decorative)",Star Chemical Company,yellow,"62,000",,solvent-based home use,"21-02-
+2023",Jun. 2021,No,pdf-text,"[""IND-411"", ""Apnalike (enamel\ndecorative)"", ""yellow"", ""62,000"", ""Nagpur"", ""India"", ""No""]",28,"[""IND-411"", ""Apnalike\n(enamel\ndecorative)"", ""yellow"", ""0.05"", ""20"", ""Jun. 2021"", ""No"", ""21-02-\n2023"", ""No""]"
+india-2025,India,IND-412,32,"Angel (enamel
+decorative)",,yellow,"41,000",,solvent-based home use,"21-02-
+2023",Oct. 2021,No,pdf-text,"[""IND-412"", ""Angel (enamel\ndecorative)"", ""yellow"", ""41,000"", ""Indore"", ""India"", ""No""]",28,"[""IND-412"", ""Angel (enamel\ndecorative)"", ""yellow"", ""0.05"", ""26"", ""Oct. 2021"", ""FH1504"", ""21-02-\n2023"", ""No""]"
+india-2025,India,IND-413,32,"Quality (enamel
+decorative)",,red,"2,600",,solvent-based home use,"21-02-
+2023",Sep. 2021,No,pdf-text,"[""IND-413"", ""Quality (enamel\ndecorative)"", ""red"", ""2,600"", ""Nagpur"", ""India"", ""No""]",28,"[""IND-413"", ""Quality (enamel\ndecorative)"", ""red"", ""0.05"", ""25"", ""Sep. 2021"", ""No"", ""21-02-\n2023"", ""No""]"
+india-2025,India,IND-414,32,"Lion (enamel
+decorative)",,red,"4,400",,solvent-based home use,"18-02-
+2023",Oct. 2021,No,pdf-text,"[""IND-414"", ""Lion (enamel\ndecorative)"", ""red"", ""4,400"", ""Kolkata"", ""India"", ""No""]",28,"[""IND-414"", ""Lion (enamel\ndecorative)"", ""red"", ""0.1"", ""82"", ""Oct. 2021"", ""No"", ""18-02-\n2023"", ""No""]"
+india-2025,India,IND-415,32,"Rustoleum
+(enamel spray
+paint)",,yellow,< 100,,spray,"17-04-
+2023",Jun. 2019,No,pdf-text,"[""IND-415"", ""Rustoleum\n(enamel spray\npaint)"", ""yellow"", ""< 100"", ""US"", ""US"", ""No""]",28,"[""IND-415"", ""Rustoleum\n(enamel spray\npaint)"", ""yellow"", ""312 g"", ""440"", ""Jun. 2019"", ""No"", ""17-04-\n2023"", ""Rustoleum.\ncom""]"
+india-2025,India,IND-416,32,"BANNA (spray
+paint)",Banna Aerosol,yellow,"74,000",,spray,"17-04-
+2023",Apr. 2023,No,pdf-text,"[""IND-416"", ""BANNA (spray\npaint)"", ""yellow"", ""74,000"", ""Bangalore"", ""India"", ""No""]",28,"[""IND-416"", ""BANNA (spray\npaint)"", ""yellow"", ""0.44"", ""408"", ""Apr. 2023"", ""251"", ""17-04-\n2023"", ""Bannasprays.\ncom""]"
+india-2025,India,IND-417,32,"Sun Gold
+(enamel
+decorative)",Vasco Paints & Chemicals,yellow,"81,000",,solvent-based home use,"28-04-
+2023",Jan. 2023,Yes. “lead free paints”,pdf-text,"[""IND-417"", ""Sun Gold\n(enamel\ndecorative)"", ""yellow"", ""81,000"", ""Delhi"", ""India"", ""Yes. “lead free paints”""]",29,"[""IND-417"", ""Sun Gold\n(enamel\ndecorative)"", ""yellow"", ""1"", ""220"", ""Jan. 2023"", ""1.2E+08"", ""28-04-\n2023"", ""No""]"
+india-2025,India,IND-418,32,"Sun Gold
+(enamel
+decorative)",Vasco Paints & Chemicals,red,"26,000",,solvent-based home use,"28-04-
+2023",Jan. 2023,Yes. “lead free paints”,pdf-text,"[""IND-418"", ""Sun Gold\n(enamel\ndecorative)"", ""red"", ""26,000"", ""Delhi"", ""India"", ""Yes. “lead free paints”""]",29,"[""IND-418"", ""Sun Gold\n(enamel\ndecorative)"", ""red"", ""1"", ""220"", ""Jan. 2023"", ""1.2E+08"", ""28-04-\n2023"", ""No""]"
+india-2025,India,IND-419,32,"Dutchstag
+(enamel
+decorative)",,yellow,"47,000",,solvent-based home use,"27-04-
+2023",04/01/2023,No,pdf-text,"[""IND-419"", ""Dutchstag\n(enamel\ndecorative)"", ""yellow"", ""47,000"", ""Ghaziabad"", ""India"", ""No""]",29,"[""IND-419"", ""Dutchstag\n(enamel\ndecorative)"", ""yellow"", ""1"", ""375"", ""04/01/2023"", ""230412"", ""27-04-\n2023"", ""No""]"
+india-2025,India,IND-420,32,"Dutchstag
+(enamel
+decorative)",,yellow,"12,000",,solvent-based home use,"27-04-
+2023",04/01/2023,No,pdf-text,"[""IND-420"", ""Dutchstag\n(enamel\ndecorative)"", ""yellow"", ""12,000"", ""Ghaziabad"", ""India"", ""No""]",29,"[""IND-420"", ""Dutchstag\n(enamel\ndecorative)"", ""yellow"", ""1"", ""375"", ""04/01/2023"", ""230412"", ""27-04-\n2023"", ""No""]"
+india-2025,India,IND-421,32,"Opel Paints
+(enamel
+decorative)",Opel Paints,yellow,"120,000",,solvent-based home use,"07-04-
+2023",Oct. 2022,No,pdf-text,"[""IND-421"", ""Opel Paints\n(enamel\ndecorative)"", ""yellow"", ""120,000"", ""Coimbtore"", ""India"", ""No""]",29,"[""IND-421"", ""Opel Paints\n(enamel\ndecorative)"", ""yellow"", ""0.5"", """", ""Oct. 2022"", ""No"", ""07-04-\n2023"", ""No""]"
+india-2025,India,IND-422,32,"Emerald (enamel
+decorative)",,white,< 200,,solvent-based home use,,Sep. 2022,no,pdf-text,"[""IND-422"", ""Emerald (enamel\ndecorative)"", ""white"", ""< 200"", ""Bangalore"", ""India"", ""no""]",29,"[""IND-422"", ""Emerald\n(enamel\ndecorative)"", ""white"", ""0.1"", ""70"", ""Sep. 2022"", ""No"", """", ""No""]"
+india-2025,India,IND-423,32,"Fine Lac (enamel
+decorative)",Mercury Agency,yellow,"56,000",,solvent-based home use,,Apr. 2022,No,pdf-text,"[""IND-423"", ""Fine Lac (enamel\ndecorative)"", ""yellow"", ""56,000"", ""Shivakasi"", ""India"", ""No""]",29,"[""IND-423"", ""Fine lac\n(enamel\ndecorative)"", ""yellow"", ""0.05"", ""35"", ""Apr. 2022"", ""No"", """", ""No""]"
+india-2025,India,IND-424,32,"Maxben (enamel
+decorative)",,yellow,"47,000",,solvent-based home use,,Nov. 2022,no,pdf-text,"[""IND-424"", ""Maxben (enamel\ndecorative)"", ""yellow"", ""47,000"", ""Shivakasi"", ""India"", ""no""]",29,"[""IND-424"", ""Maxben\n(enamel\ndecorative)"", ""yellow"", ""0.05"", ""48"", ""Nov. 2022"", ""No"", """", ""No""]"
+india-2025,India,IND-425,33,"York (enamel
+decorative)",,yellow,"1,900",,solvent-based home use,"02-05-
+2023",Feb. 2023,no,pdf-text,"[""IND-425"", ""York (enamel\ndecorative)"", ""yellow"", ""1,900"", ""Kalkaji"", ""India"", ""no""]",29,"[""IND-425"", ""York (enamel\ndecorative)"", ""yellow"", ""0.1"", ""50"", ""Feb. 2023"", ""No"", ""02-05-\n2023"", ""rdpaints.com""]"
+india-2025,India,IND-426,33,"York (enamel
+decorative)",,red,"11,000",,solvent-based home use,,Feb. 2023,No,pdf-text,"[""IND-426"", ""York (enamel\ndecorative)"", ""red"", ""11,000"", ""Kalkaji"", ""India"", ""No""]",29,"[""IND-426"", ""York (enamel\ndecorative)"", ""red"", ""0.1"", ""50"", ""Feb. 2023"", ""No"", """", """"]"
+india-2025,India,IND-427,33,"Pionolac
+(enamel
+decorative)",,yellow,"32,000",,solvent-based home use,,Jan. 2023,no,pdf-text,"[""IND-427"", ""Pionolac\n(enamel\ndecorative)"", ""yellow"", ""32,000"", ""Mandoli, Delhi"", ""India"", ""no""]",29,"[""IND-427"", ""Pionolac\n(enamel\ndecorative)"", ""yellow"", ""0.2"", ""65"", ""Jan. 2023"", ""No"", """", ""No""]"
+india-2025,India,IND-428,33,"Pionolac
+(enamel
+decorative)",,red,"6,300",,solvent-based home use,,Mar. 2022,No,pdf-text,"[""IND-428"", ""Pionolac\n(enamel\ndecorative)"", ""red"", ""6,300"", ""Mandoli, Delhi"", ""India"", ""No""]",29,"[""IND-428"", ""Pionolac\n(enamel\ndecorative)"", ""red"", ""0.2"", ""65"", ""Mar. 2022"", ""No"", """", ""No""]"
+india-2025,India,IND-430,33,"Abro spray
+paints",,yellow,"43,000",,spray,"04-05-
+2023",Feb. 2023,No,pdf-text,"[""IND-430"", ""Abro spray\npaints"", ""yellow"", ""43,000"", ""South Bend"", ""US"", ""No""]",30,"[""IND-430"", ""Abro (spray\npaint)"", ""yellow"", ""0.4"", ""245"", ""Feb. 2023"", ""SUN23001"", ""04-05-\n2023"", ""abro.com""]"
+india-2025,India,IND-431,33,"Shalimar
+(enamel
+decorative)",,yellow,< 200,,solvent-based home use,,Jan. 2021,"Yes. “lead content
+does not exceed 90
+ppm”",pdf-text,"[""IND-431"", ""Shalimar\n(enamel\ndecorative)"", ""yellow"", ""< 200"", ""Gurugram"", ""India"", ""Yes. “lead content\ndoes not exceed 90\nppm”""]",30,"[""IND-431"", ""Shalimar\n(enamel\ndecorative)"", ""yellow"", ""1"", ""300"", ""Jan. 2021"", ""3.21E+09"", """", ""shalimar\npaints.com""]"
+india-2025,India,IND-432,33,"Jumbo (enamel
+decorative)",,red,"47,000",,solvent-based home use,,Oct. 2022,No,pdf-text,"[""IND-432"", ""Jumbo (enamel\ndecorative)"", ""red"", ""47,000"", ""Delhi"", ""India"", ""No""]",30,"[""IND-432"", ""Jumbo\n(enamel\ndecorative)"", ""red"", ""0.2"", ""75"", ""Oct. 2022"", ""No"", """", ""No""]"
+india-2025,India,IND-433,33,"Jumbo (enamel
+decorative)",,yellow,"44,000",,solvent-based home use,,Jun. 2022,No,pdf-text,"[""IND-433"", ""Jumbo (enamel\ndecorative)"", ""yellow"", ""44,000"", ""Delhi"", ""India"", ""No""]",30,"[""IND-433"", ""Jumbo\n(enamel\ndecorative)"", ""yellow"", ""0.2"", ""75"", ""Jun. 2022"", ""No"", """", ""No""]"
+india-2025,India,IND-434,33,"Spark (enamel
+decorative)",Kumar Paints India Pvt. Ltd.,yellow,"53,000",,solvent-based home use,,No,No,pdf-text,"[""IND-434"", ""Spark (enamel\ndecorative)"", ""yellow"", ""53,000"", ""Ghaziabad"", ""India"", ""No""]",30,"[""IND-434"", ""Spark (enamel\ndecorative)"", ""yellow"", ""1"", ""230"", ""No"", ""No"", """", ""No""]"
+india-2025,India,IND-435,33,"Sun Mask
+(enamel spray
+paints)",,yellow,"32,000",,spray,,No,no,pdf-text,"[""IND-435"", ""Sun Mask\n(enamel spray\npaints)"", ""yellow"", ""32,000"", ""No"", ""India"", ""no""]",30,"[""IND-435"", ""Sun Mask\n(enamel spray\npaints)"", ""yellow"", ""0.45"", ""130"", ""No"", ""No"", """", ""No""]"
+india-2025,India,IND-436,33,"Primco (enamel
+decorative)",,yellow,"47,000",,solvent-based home use,,Mar. 2023,No,pdf-text,"[""IND-436"", ""Primco (enamel\ndecorative)"", ""yellow"", ""47,000"", ""Ghaziabad"", ""India"", ""No""]",30,"[""IND-436"", ""Primco\n(enamel\ndecorative)"", ""yellow"", ""1"", ""300"", ""Mar. 2023"", ""2303017"", """", ""No""]"
+india-2025,India,IND-437,33,"Cosmo (enamel
+decorative)",Jaina Paints & Chemicals Industries,yellow,"250,000",,solvent-based home use,,Oct. 2021,No,pdf-text,"[""IND-437"", ""Cosmo (enamel\ndecorative)"", ""yellow"", ""250,000"", ""Sonipat"", ""India"", ""No""]",30,"[""IND-437"", ""Cosmo\n(enamel\ndecorative)"", ""yellow"", ""0.5"", ""120"", ""Oct. 2021"", ""No"", """", ""No""]"
+india-2025,India,IND-438,33,"Delxo (enamel
+decorative)",,red,"19,000",,solvent-based home use,,Dec. 2020,no,pdf-text,"[""IND-438"", ""Delxo (enamel\ndecorative)"", ""red"", ""19,000"", ""Ghaziabad"", ""India"", ""no""]",30,"[""IND-438"", ""Delxo (enamel\ndecorative)"", ""red"", ""0.5"", ""120"", ""Dec. 2020"", ""No"", """", ""nandinipaints.\ncom""]"
+india-2025,India,IND-439,33,"BCC Paints
+(enamel
+decorative)",Carlo Paints & Chemicals Pvt. Ltd.,red,"66,000",,solvent-based home use,,Mar. 2020,No,pdf-text,"[""IND-439"", ""BCC Paints\n(enamel\ndecorative)"", ""red"", ""66,000"", ""Delhi"", ""India"", ""No""]",30,"[""IND-439"", ""BCC Paints\n(enamel\ndecorative)"", ""red"", ""0.1"", ""40"", ""Mar. 2020"", ""No"", """", ""No""]"
+india-2025,India,IND-440,33,"BCC Paints
+(enamel
+decorative)",Carlo Paints & Chemicals Pvt. Ltd.,yellow,"64,000",,solvent-based home use,,Mar. 2020,No,pdf-text,"[""IND-440"", ""BCC Paints\n(enamel\ndecorative)"", ""yellow"", ""64,000"", ""Delhi"", ""India"", ""No""]",30,"[""IND-440"", ""BCC Paints\n(enamel\ndecorative)"", ""yellow"", ""0.1"", ""40"", ""Mar. 2020"", ""No"", """", ""No""]"
+india-2025,India,IND-441,33,"Glaxci (enamel
+decorative)",Glaxci Paints Pvt. Ltd.,yellow,"73,000",,solvent-based home use,,2021,No,pdf-text,"[""IND-441"", ""Glaxci (enamel\ndecorative)"", ""yellow"", ""73,000"", ""Sonipat"", ""India"", ""No""]",30,"[""IND-441"", ""Glaxci (enamel\ndecorative)"", ""yellow"", ""0.05"", ""30"", ""2021"", ""No"", """", ""No""]"
+india-2025,India,IND-442,33,"Pan (enamel
+decorative)",Rounak Paint Works,yellow,"53,000",,solvent-based home use,"01-05-
+2023",Aug. 2022,No,pdf-text,"[""IND-442"", ""Pan (enamel\ndecorative)"", ""yellow"", ""53,000"", ""Indore"", ""India"", ""No""]",30,"[""IND-442"", ""Pan (enamel\ndecorative)"", ""yellow"", ""0.1"", ""50"", ""Aug. 2022"", ""No"", ""01-05-\n2023"", ""rounakpaints.\ncom""]"
+india-2025,India,IND-443,34,"Cosmolac
+(enamel
+decorative)",,red,"10,000",,solvent-based home use,,Apr. 2022,No,pdf-text,"[""IND-443"", ""Cosmolac\n(enamel\ndecorative)"", ""red"", ""10,000"", ""Indore"", ""India"", ""No""]",30,"[""IND-443"", ""Cosmolac\n(enamel\ndecorative)"", ""red"", ""0.1"", ""40"", ""Apr. 2022"", ""CL001"", """", ""cosmix.com""]"
+india-2025,India,IND-444,34,"Bugle (enamel
+decorative)",,yellow,"28,000",,solvent-based home use,,Aug. 2022,No,pdf-text,"[""IND-444"", ""Bugle (enamel\ndecorative)"", ""yellow"", ""28,000"", ""Indore"", ""India"", ""No""]",30,"[""IND-444"", ""Bugle (enamel\ndecorative)"", ""yellow"", ""0.5"", ""100"", ""Aug. 2022"", ""No"", """", ""No""]"
+india-2025,India,IND-445,34,"Rayband’s
+(enamel
+decorative)",,red,"10,000",,solvent-based home use,,Apr. 2023,No,pdf-text,"[""IND-445"", ""Rayband’s\n(enamel\ndecorative)"", ""red"", ""10,000"", ""Indore"", ""India"", ""No""]",30,"[""IND-445"", ""Rayband’s\n(enamel\ndecorative)"", ""red"", ""0.5"", ""140"", ""Apr. 2023"", ""No"", """", ""rayband\npaints.com""]"
+india-2025,India,IND-446,34,"Reliable Coats
+(enamel
+decorative)",,red,"7,900",,solvent-based home use,6//5/2023,May 2022,No,pdf-text,"[""IND-446"", ""Reliable Coats\n(enamel\ndecorative)"", ""red"", ""7,900"", ""Indore"", ""India"", ""No""]",30,"[""IND-446"", ""Reliable Coats\n(enamel\ndecorative)"", ""red"", ""0.5"", ""160"", ""May 2022"", ""No"", ""6//5/2023"", ""reliablecoats.\ncom""]"
+india-2025,India,IND-447,34,"Vencoat (enamel
+decorative)",,yellow,"23,000",,solvent-based home use,6//5/2023,Feb. 2023,No,pdf-text,"[""IND-447"", ""Vencoat (enamel\ndecorative)"", ""yellow"", ""23,000"", ""Indore"", ""India"", ""No""]",31,"[""IND-447"", ""Vencoat\n(enamel\ndecorative)"", ""yellow"", ""0.5"", ""120"", ""Feb. 2023"", ""11VC0229"", ""6//5/2023"", ""No""]"
+india-2025,India,IND-448,34,"Angel (enamel
+decorative)",,yellow,"27,000",,solvent-based home use,"05-05-
+2023",Aug. 2022,No,pdf-text,"[""IND-448"", ""Angel (enamel\ndecorative)"", ""yellow"", ""27,000"", ""Indore"", ""India"", ""No""]",31,"[""IND-448"", ""Angel (enamel\ndecorative)"", ""yellow"", ""0.5"", ""130"", ""Aug. 2022"", ""1506"", ""05-05-\n2023"", ""No""]"
+india-2025,India,IND-449,34,"New Prime
+(enamel
+decorative)",,yellow,"30,000",,solvent-based home use,"05-05-
+2023",Nov. 2022,No,pdf-text,"[""IND-449"", ""New Prime\n(enamel\ndecorative)"", ""yellow"", ""30,000"", ""Indore"", ""India"", ""No""]",31,"[""IND-449"", ""New Prime\n(enamel\ndecorative)"", ""yellow"", ""0.1"", ""40"", ""Nov. 2022"", ""No"", ""05-05-\n2023"", ""decorapaints.\ncom""]"
+india-2025,India,IND-450,34,"Falguni (enamel
+decorative)",,yellow,"29,000",,solvent-based home use,"04-05-
+2023",Apr. 2023,No,pdf-text,"[""IND-450"", ""Falguni (enamel\ndecorative)"", ""yellow"", ""29,000"", ""Kolkata"", ""India"", ""No""]",31,"[""IND-450"", ""Falguni\n(enamel\ndecorative)"", ""yellow"", ""1"", ""590"", ""Apr. 2023"", ""Not\nreadable"", ""04-05-\n2023"", ""falgunipaints.\ncom""]"
+india-2025,India,IND-451,34,"Falguni (enamel
+decorative)",,red,"40,000",,solvent-based home use,,Sep. 2022,No,pdf-text,"[""IND-451"", ""Falguni (enamel\ndecorative)"", ""red"", ""40,000"", ""Kolkata"", ""India"", ""No""]",31,"[""IND-451"", ""Falguni\n(enamel\ndecorative)"", ""red"", ""1"", ""475"", ""Sep. 2022"", ""281"", """", """"]"
+india-2025,India,IND-452,34,"Johnson
+(enamel
+decorative)",,yellow,"22,000",,solvent-based home use,,Aug. 2022,No,pdf-text,"[""IND-452"", ""Johnson\n(enamel\ndecorative)"", ""yellow"", ""22,000"", ""Alwar"", ""India"", ""No""]",31,"[""IND-452"", ""Johnson\n(enamel\ndecorative)"", ""yellow"", ""1"", ""650"", ""Aug. 2022"", ""16"", """", ""No""]"

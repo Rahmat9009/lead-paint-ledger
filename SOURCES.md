@@ -13,3 +13,4 @@ Page numbers are physical PDF pages. The original PDFs are local in \`sources/\`
 | nepal-2021.pdf | 48 | \`80c61b635ecffdd3f956dfb6a9161b2c5430dd66a061694ada27b895e261df96\` | [PDF](https://cephed.org.np/wp-content/uploads/2021/10/Compliance-Monitoring-of-Lead-Paint-Standard-in-Nepal-Print-FIle-NEW-FILE.pdf) |
 | bangladesh-2022.pdf | 29 | \`34395a8bdb73d6a1712f3da4155a66081316a761e3e34a33eadec056c7ebef82\` | [PDF](https://esdo.org/wp-content/uploads/2023/03/Lead-in-Paint-Paper-Reviewed.pdf) |
 | kenya-2017.pdf | 36 | `7b8b7e474ff83f668a762b1927f4207b485d041f36586d06a13b3f854a357e0a` | [PDF](https://cejadkenya.org/sites/default/files/2025-09/cejad-lead-paint-kenya-v1_4-en.pdf) |
+| india-2025.pdf | 40 | `bf9f54eb81daa992e7c36434d9d75dd852454ecd451f9994776210b215bfe0b3` | [PDF](https://toxicslink.org/wp-content/uploads/2025/06/Lead%20in%20Paint%20-%20May%202025%20%281%29.pdf) |
