@@ -250,7 +250,7 @@
         "brands": [
           {
             "name": "British Paint",
-            "key": "british paint",
+            "key": "british paint | unverified | india-2018",
             "samples": [
               {
                 "sample_id": "india-2018:TL-20",
@@ -288,8 +288,8 @@
                 "extraction_method": "pdf-text",
                 "source_url": "https://toxicslink.org/wp-content/uploads/2022/08/Lead%20in%20Paints%202018.pdf#page=24",
                 "law_status": "in force",
-                "brand_key": "british paint",
-                "match_status": "name match; manufacturer not reported",
+                "brand_key": "british paint | unverified | india-2018",
+                "match_status": "possible match — not confirmed",
                 "lab_duplicate": "false",
                 "duplicate_of": ""
               },
@@ -329,8 +329,8 @@
                 "extraction_method": "pdf-text",
                 "source_url": "https://toxicslink.org/wp-content/uploads/2022/08/Lead%20in%20Paints%202018.pdf#page=24",
                 "law_status": "in force",
-                "brand_key": "british paint",
-                "match_status": "name match; manufacturer not reported",
+                "brand_key": "british paint | unverified | india-2018",
+                "match_status": "possible match — not confirmed",
                 "lab_duplicate": "false",
                 "duplicate_of": ""
               }
@@ -338,7 +338,7 @@
           },
           {
             "name": "Colour Plus",
-            "key": "colour plus | creative paints",
+            "key": "colour plus | unverified | india-2018",
             "samples": [
               {
                 "sample_id": "india-2018:TL-15",
@@ -376,8 +376,8 @@
                 "extraction_method": "pdf-text",
                 "source_url": "https://toxicslink.org/wp-content/uploads/2022/08/Lead%20in%20Paints%202018.pdf#page=24",
                 "law_status": "in force",
-                "brand_key": "colour plus | creative paints",
-                "match_status": "name match; manufacturer not reported",
+                "brand_key": "colour plus | unverified | india-2018",
+                "match_status": "possible match — not confirmed",
                 "lab_duplicate": "false",
                 "duplicate_of": ""
               }
@@ -385,7 +385,7 @@
           },
           {
             "name": "Flora",
-            "key": "flora",
+            "key": "flora | unverified | india-2018",
             "samples": [
               {
                 "sample_id": "india-2018:TL-17",
@@ -423,8 +423,8 @@
                 "extraction_method": "pdf-text",
                 "source_url": "https://toxicslink.org/wp-content/uploads/2022/08/Lead%20in%20Paints%202018.pdf#page=24",
                 "law_status": "in force",
-                "brand_key": "flora",
-                "match_status": "name match; manufacturer not reported",
+                "brand_key": "flora | unverified | india-2018",
+                "match_status": "possible match — not confirmed",
                 "lab_duplicate": "false",
                 "duplicate_of": ""
               }
@@ -432,7 +432,7 @@
           },
           {
             "name": "Glaxy",
-            "key": "glaxy",
+            "key": "glaxy | unverified | india-2018",
             "samples": [
               {
                 "sample_id": "india-2018:TL-04",
@@ -470,8 +470,8 @@
                 "extraction_method": "pdf-text",
                 "source_url": "https://toxicslink.org/wp-content/uploads/2022/08/Lead%20in%20Paints%202018.pdf#page=24",
                 "law_status": "in force",
-                "brand_key": "glaxy",
-                "match_status": "name match; manufacturer not reported",
+                "brand_key": "glaxy | unverified | india-2018",
+                "match_status": "manufacturer not reported",
                 "lab_duplicate": "false",
                 "duplicate_of": ""
               }
@@ -479,7 +479,7 @@
           },
           {
             "name": "Home Care (Glossy)",
-            "key": "home care",
+            "key": "home care | unverified | india-2018",
             "samples": [
               {
                 "sample_id": "india-2018:TL-25",
@@ -517,8 +517,8 @@
                 "extraction_method": "pdf-text",
                 "source_url": "https://toxicslink.org/wp-content/uploads/2022/08/Lead%20in%20Paints%202018.pdf#page=24",
                 "law_status": "in force",
-                "brand_key": "home care",
-                "match_status": "name match; manufacturer not reported",
+                "brand_key": "home care | unverified | india-2018",
+                "match_status": "manufacturer not reported",
                 "lab_duplicate": "false",
                 "duplicate_of": ""
               }
@@ -526,7 +526,7 @@
           },
           {
             "name": "Johnson",
-            "key": "johnson",
+            "key": "johnson | unverified | india-2018",
             "samples": [
               {
                 "sample_id": "india-2018:TL-07",
@@ -564,8 +564,8 @@
                 "extraction_method": "pdf-text",
                 "source_url": "https://toxicslink.org/wp-content/uploads/2022/08/Lead%20in%20Paints%202018.pdf#page=24",
                 "law_status": "in force",
-                "brand_key": "johnson",
-                "match_status": "name match; manufacturer not reported",
+                "brand_key": "johnson | unverified | india-2018",
+                "match_status": "possible match — not confirmed",
                 "lab_duplicate": "false",
                 "duplicate_of": ""
               }
@@ -573,7 +573,7 @@
           },
           {
             "name": "Laxmi",
-            "key": "laxmi",
+            "key": "laxmi | unverified | india-2018",
             "samples": [
               {
                 "sample_id": "india-2018:TL-14",
@@ -611,8 +611,8 @@
                 "extraction_method": "pdf-text",
                 "source_url": "https://toxicslink.org/wp-content/uploads/2022/08/Lead%20in%20Paints%202018.pdf#page=24",
                 "law_status": "in force",
-                "brand_key": "laxmi",
-                "match_status": "name match; manufacturer not reported",
+                "brand_key": "laxmi | unverified | india-2018",
+                "match_status": "manufacturer not reported",
                 "lab_duplicate": "false",
                 "duplicate_of": ""
               }
@@ -620,7 +620,7 @@
           },
           {
             "name": "Micolite",
-            "key": "micolite",
+            "key": "micolite | unverified | india-2018",
             "samples": [
               {
                 "sample_id": "india-2018:TL-31",
@@ -658,8 +658,8 @@
                 "extraction_method": "pdf-text",
                 "source_url": "https://toxicslink.org/wp-content/uploads/2022/08/Lead%20in%20Paints%202018.pdf#page=24",
                 "law_status": "in force",
-                "brand_key": "micolite",
-                "match_status": "name match; manufacturer not reported",
+                "brand_key": "micolite | unverified | india-2018",
+                "match_status": "manufacturer not reported",
                 "lab_duplicate": "false",
                 "duplicate_of": ""
               }
@@ -667,7 +667,7 @@
           },
           {
             "name": "New Reliance",
-            "key": "new reliance | navjyoti paints industries",
+            "key": "new reliance | unverified | india-2018",
             "samples": [
               {
                 "sample_id": "india-2018:TL-02",
@@ -705,8 +705,8 @@
                 "extraction_method": "pdf-text",
                 "source_url": "https://toxicslink.org/wp-content/uploads/2022/08/Lead%20in%20Paints%202018.pdf#page=24",
                 "law_status": "in force",
-                "brand_key": "new reliance | navjyoti paints industries",
-                "match_status": "name match; manufacturer not reported",
+                "brand_key": "new reliance | unverified | india-2018",
+                "match_status": "possible match — not confirmed",
                 "lab_duplicate": "false",
                 "duplicate_of": ""
               }
@@ -714,7 +714,7 @@
           },
           {
             "name": "Poinolac",
-            "key": "poinolac",
+            "key": "poinolac | unverified | india-2018",
             "samples": [
               {
                 "sample_id": "india-2018:TL-32",
@@ -752,8 +752,8 @@
                 "extraction_method": "pdf-text",
                 "source_url": "https://toxicslink.org/wp-content/uploads/2022/08/Lead%20in%20Paints%202018.pdf#page=24",
                 "law_status": "in force",
-                "brand_key": "poinolac",
-                "match_status": "name match; manufacturer not reported",
+                "brand_key": "poinolac | unverified | india-2018",
+                "match_status": "manufacturer not reported",
                 "lab_duplicate": "false",
                 "duplicate_of": ""
               }
@@ -761,7 +761,7 @@
           },
           {
             "name": "Prolite",
-            "key": "prolite",
+            "key": "prolite | unverified | india-2018",
             "samples": [
               {
                 "sample_id": "india-2018:TL-13",
@@ -799,8 +799,8 @@
                 "extraction_method": "pdf-text",
                 "source_url": "https://toxicslink.org/wp-content/uploads/2022/08/Lead%20in%20Paints%202018.pdf#page=24",
                 "law_status": "in force",
-                "brand_key": "prolite",
-                "match_status": "name match; manufacturer not reported",
+                "brand_key": "prolite | unverified | india-2018",
+                "match_status": "possible match — not confirmed",
                 "lab_duplicate": "false",
                 "duplicate_of": ""
               }
@@ -847,7 +847,7 @@
                 "source_url": "https://toxicslink.org/wp-content/uploads/2022/08/Lead%20in%20Paints%202018.pdf#page=24",
                 "law_status": "in force",
                 "brand_key": "spark | unverified | india-2018",
-                "match_status": "possible match – needs review",
+                "match_status": "possible match — not confirmed",
                 "lab_duplicate": "false",
                 "duplicate_of": ""
               }
@@ -855,7 +855,7 @@
           },
           {
             "name": "Sun Gold",
-            "key": "sun gold | vasco paints and chemicals",
+            "key": "sun gold | unverified | india-2018",
             "samples": [
               {
                 "sample_id": "india-2018:TL-23",
@@ -893,8 +893,8 @@
                 "extraction_method": "pdf-text",
                 "source_url": "https://toxicslink.org/wp-content/uploads/2022/08/Lead%20in%20Paints%202018.pdf#page=24",
                 "law_status": "in force",
-                "brand_key": "sun gold | vasco paints and chemicals",
-                "match_status": "name match; manufacturer not reported",
+                "brand_key": "sun gold | unverified | india-2018",
+                "match_status": "possible match — not confirmed",
                 "lab_duplicate": "false",
                 "duplicate_of": ""
               }
@@ -902,7 +902,7 @@
           },
           {
             "name": "Sunnrite (Rainbow Paints)",
-            "key": "sunnrite",
+            "key": "sunnrite | unverified | india-2018",
             "samples": [
               {
                 "sample_id": "india-2018:TL-27",
@@ -940,8 +940,8 @@
                 "extraction_method": "pdf-text",
                 "source_url": "https://toxicslink.org/wp-content/uploads/2022/08/Lead%20in%20Paints%202018.pdf#page=24",
                 "law_status": "in force",
-                "brand_key": "sunnrite",
-                "match_status": "name match; manufacturer not reported",
+                "brand_key": "sunnrite | unverified | india-2018",
+                "match_status": "manufacturer not reported",
                 "lab_duplicate": "false",
                 "duplicate_of": ""
               }
@@ -949,7 +949,7 @@
           },
           {
             "name": "Super Deluxe",
-            "key": "super deluxe",
+            "key": "super deluxe | unverified | india-2018",
             "samples": [
               {
                 "sample_id": "india-2018:TL-18",
@@ -987,8 +987,8 @@
                 "extraction_method": "pdf-text",
                 "source_url": "https://toxicslink.org/wp-content/uploads/2022/08/Lead%20in%20Paints%202018.pdf#page=24",
                 "law_status": "in force",
-                "brand_key": "super deluxe",
-                "match_status": "name match; manufacturer not reported",
+                "brand_key": "super deluxe | unverified | india-2018",
+                "match_status": "manufacturer not reported",
                 "lab_duplicate": "false",
                 "duplicate_of": ""
               }
@@ -996,7 +996,7 @@
           },
           {
             "name": "York",
-            "key": "york",
+            "key": "york | unverified | india-2018",
             "samples": [
               {
                 "sample_id": "india-2018:TL-12",
@@ -1034,8 +1034,8 @@
                 "extraction_method": "pdf-text",
                 "source_url": "https://toxicslink.org/wp-content/uploads/2022/08/Lead%20in%20Paints%202018.pdf#page=24",
                 "law_status": "in force",
-                "brand_key": "york",
-                "match_status": "name match; manufacturer not reported",
+                "brand_key": "york | unverified | india-2018",
+                "match_status": "possible match — not confirmed",
                 "lab_duplicate": "false",
                 "duplicate_of": ""
               }
@@ -1814,7 +1814,7 @@
                 "source_url": "https://toxicslink.org/wp-content/uploads/2022/08/How%20safe%20is%20your%20paint.pdf#page=15",
                 "law_status": "in force",
                 "brand_key": "spark | kumar paints india pvt lts",
-                "match_status": "possible match – needs review",
+                "match_status": "name and manufacturer",
                 "lab_duplicate": "false",
                 "duplicate_of": ""
               }
@@ -1861,7 +1861,7 @@
                 "source_url": "https://toxicslink.org/wp-content/uploads/2022/08/How%20safe%20is%20your%20paint.pdf#page=15",
                 "law_status": "in force",
                 "brand_key": "sunlight | united paints and chemicals industries",
-                "match_status": "possible match – needs review",
+                "match_status": "name and manufacturer",
                 "lab_duplicate": "false",
                 "duplicate_of": ""
               }
@@ -1955,7 +1955,7 @@
                 "source_url": "https://toxicslink.org/wp-content/uploads/2022/08/How%20safe%20is%20your%20paint.pdf#page=15",
                 "law_status": "in force",
                 "brand_key": "venlac super synthetic enamel | pee veekay industries sf 159 5a 5b",
-                "match_status": "possible match – needs review",
+                "match_status": "name and manufacturer",
                 "lab_duplicate": "false",
                 "duplicate_of": ""
               }
@@ -2002,7 +2002,7 @@
                 "source_url": "https://toxicslink.org/wp-content/uploads/2022/08/How%20safe%20is%20your%20paint.pdf#page=15",
                 "law_status": "in force",
                 "brand_key": "venlac super synthetic enamel | pee veekayindustries sf 159 5a 5b",
-                "match_status": "possible match – needs review",
+                "match_status": "name and manufacturer",
                 "lab_duplicate": "false",
                 "duplicate_of": ""
               }
@@ -2033,7 +2033,7 @@
         "brands": [
           {
             "name": "Angel (enamel decorative)",
-            "key": "angel",
+            "key": "angel | unverified | india-2025",
             "samples": [
               {
                 "sample_id": "india-2025:IND-412",
@@ -2071,8 +2071,8 @@
                 "extraction_method": "pdf-text",
                 "source_url": "https://toxicslink.org/wp-content/uploads/2025/06/Lead%20in%20Paint%20-%20May%202025%20%281%29.pdf#page=32",
                 "law_status": "in force",
-                "brand_key": "angel",
-                "match_status": "name match; manufacturer not reported",
+                "brand_key": "angel | unverified | india-2025",
+                "match_status": "manufacturer not reported",
                 "lab_duplicate": "false",
                 "duplicate_of": ""
               },
@@ -2112,8 +2112,8 @@
                 "extraction_method": "pdf-text",
                 "source_url": "https://toxicslink.org/wp-content/uploads/2025/06/Lead%20in%20Paint%20-%20May%202025%20%281%29.pdf#page=34",
                 "law_status": "in force",
-                "brand_key": "angel",
-                "match_status": "name match; manufacturer not reported",
+                "brand_key": "angel | unverified | india-2025",
+                "match_status": "manufacturer not reported",
                 "lab_duplicate": "false",
                 "duplicate_of": ""
               }
@@ -2256,7 +2256,7 @@
           },
           {
             "name": "Bugle (enamel decorative)",
-            "key": "bugle",
+            "key": "bugle | unverified | india-2025",
             "samples": [
               {
                 "sample_id": "india-2025:IND-444",
@@ -2294,8 +2294,8 @@
                 "extraction_method": "pdf-text",
                 "source_url": "https://toxicslink.org/wp-content/uploads/2025/06/Lead%20in%20Paint%20-%20May%202025%20%281%29.pdf#page=34",
                 "law_status": "in force",
-                "brand_key": "bugle",
-                "match_status": "name match; manufacturer not reported",
+                "brand_key": "bugle | unverified | india-2025",
+                "match_status": "manufacturer not reported",
                 "lab_duplicate": "false",
                 "duplicate_of": ""
               }
@@ -2303,7 +2303,7 @@
           },
           {
             "name": "Classic (enamel decorative)",
-            "key": "classic",
+            "key": "classic | unverified | india-2025",
             "samples": [
               {
                 "sample_id": "india-2025:IND-409",
@@ -2341,8 +2341,8 @@
                 "extraction_method": "pdf-text",
                 "source_url": "https://toxicslink.org/wp-content/uploads/2025/06/Lead%20in%20Paint%20-%20May%202025%20%281%29.pdf#page=32",
                 "law_status": "in force",
-                "brand_key": "classic",
-                "match_status": "name match; manufacturer not reported",
+                "brand_key": "classic | unverified | india-2025",
+                "match_status": "possible match — not confirmed",
                 "lab_duplicate": "false",
                 "duplicate_of": ""
               }
@@ -2397,7 +2397,7 @@
           },
           {
             "name": "Cosmolac (enamel decorative)",
-            "key": "cosmolac",
+            "key": "cosmolac | unverified | india-2025",
             "samples": [
               {
                 "sample_id": "india-2025:IND-443",
@@ -2435,8 +2435,8 @@
                 "extraction_method": "pdf-text",
                 "source_url": "https://toxicslink.org/wp-content/uploads/2025/06/Lead%20in%20Paint%20-%20May%202025%20%281%29.pdf#page=34",
                 "law_status": "in force",
-                "brand_key": "cosmolac",
-                "match_status": "name match; manufacturer not reported",
+                "brand_key": "cosmolac | unverified | india-2025",
+                "match_status": "manufacturer not reported",
                 "lab_duplicate": "false",
                 "duplicate_of": ""
               }
@@ -2444,7 +2444,7 @@
           },
           {
             "name": "Delxo (enamel decorative)",
-            "key": "delxo",
+            "key": "delxo | unverified | india-2025",
             "samples": [
               {
                 "sample_id": "india-2025:IND-438",
@@ -2482,8 +2482,8 @@
                 "extraction_method": "pdf-text",
                 "source_url": "https://toxicslink.org/wp-content/uploads/2025/06/Lead%20in%20Paint%20-%20May%202025%20%281%29.pdf#page=33",
                 "law_status": "in force",
-                "brand_key": "delxo",
-                "match_status": "name match; manufacturer not reported",
+                "brand_key": "delxo | unverified | india-2025",
+                "match_status": "manufacturer not reported",
                 "lab_duplicate": "false",
                 "duplicate_of": ""
               }
@@ -2491,7 +2491,7 @@
           },
           {
             "name": "Dutchstag (enamel decorative)",
-            "key": "dutchstag",
+            "key": "dutchstag | unverified | india-2025",
             "samples": [
               {
                 "sample_id": "india-2025:IND-419",
@@ -2529,8 +2529,8 @@
                 "extraction_method": "pdf-text",
                 "source_url": "https://toxicslink.org/wp-content/uploads/2025/06/Lead%20in%20Paint%20-%20May%202025%20%281%29.pdf#page=32",
                 "law_status": "in force",
-                "brand_key": "dutchstag",
-                "match_status": "name match; manufacturer not reported",
+                "brand_key": "dutchstag | unverified | india-2025",
+                "match_status": "manufacturer not reported",
                 "lab_duplicate": "false",
                 "duplicate_of": ""
               },
@@ -2570,8 +2570,8 @@
                 "extraction_method": "pdf-text",
                 "source_url": "https://toxicslink.org/wp-content/uploads/2025/06/Lead%20in%20Paint%20-%20May%202025%20%281%29.pdf#page=32",
                 "law_status": "in force",
-                "brand_key": "dutchstag",
-                "match_status": "name match; manufacturer not reported",
+                "brand_key": "dutchstag | unverified | india-2025",
+                "match_status": "manufacturer not reported",
                 "lab_duplicate": "false",
                 "duplicate_of": ""
               }
@@ -2579,7 +2579,7 @@
           },
           {
             "name": "Falguni (enamel decorative)",
-            "key": "falguni",
+            "key": "falguni | unverified | india-2025",
             "samples": [
               {
                 "sample_id": "india-2025:IND-450",
@@ -2617,8 +2617,8 @@
                 "extraction_method": "pdf-text",
                 "source_url": "https://toxicslink.org/wp-content/uploads/2025/06/Lead%20in%20Paint%20-%20May%202025%20%281%29.pdf#page=34",
                 "law_status": "in force",
-                "brand_key": "falguni",
-                "match_status": "name match; manufacturer not reported",
+                "brand_key": "falguni | unverified | india-2025",
+                "match_status": "manufacturer not reported",
                 "lab_duplicate": "false",
                 "duplicate_of": ""
               },
@@ -2658,8 +2658,8 @@
                 "extraction_method": "pdf-text",
                 "source_url": "https://toxicslink.org/wp-content/uploads/2025/06/Lead%20in%20Paint%20-%20May%202025%20%281%29.pdf#page=34",
                 "law_status": "in force",
-                "brand_key": "falguni",
-                "match_status": "name match; manufacturer not reported",
+                "brand_key": "falguni | unverified | india-2025",
+                "match_status": "manufacturer not reported",
                 "lab_duplicate": "false",
                 "duplicate_of": ""
               }
@@ -2761,7 +2761,7 @@
           },
           {
             "name": "HI-FY (enamel decorative)",
-            "key": "hi fy",
+            "key": "hi fy | unverified | india-2025",
             "samples": [
               {
                 "sample_id": "india-2025:IND-406",
@@ -2799,8 +2799,8 @@
                 "extraction_method": "pdf-text",
                 "source_url": "https://toxicslink.org/wp-content/uploads/2025/06/Lead%20in%20Paint%20-%20May%202025%20%281%29.pdf#page=31",
                 "law_status": "in force",
-                "brand_key": "hi fy",
-                "match_status": "name match; manufacturer not reported",
+                "brand_key": "hi fy | unverified | india-2025",
+                "match_status": "manufacturer not reported",
                 "lab_duplicate": "false",
                 "duplicate_of": ""
               },
@@ -2840,8 +2840,8 @@
                 "extraction_method": "pdf-text",
                 "source_url": "https://toxicslink.org/wp-content/uploads/2025/06/Lead%20in%20Paint%20-%20May%202025%20%281%29.pdf#page=31",
                 "law_status": "in force",
-                "brand_key": "hi fy",
-                "match_status": "name match; manufacturer not reported",
+                "brand_key": "hi fy | unverified | india-2025",
+                "match_status": "manufacturer not reported",
                 "lab_duplicate": "false",
                 "duplicate_of": ""
               }
@@ -2849,7 +2849,7 @@
           },
           {
             "name": "Johnson (enamel decorative)",
-            "key": "johnson",
+            "key": "johnson | unverified | india-2025",
             "samples": [
               {
                 "sample_id": "india-2025:IND-452",
@@ -2887,8 +2887,8 @@
                 "extraction_method": "pdf-text",
                 "source_url": "https://toxicslink.org/wp-content/uploads/2025/06/Lead%20in%20Paint%20-%20May%202025%20%281%29.pdf#page=34",
                 "law_status": "in force",
-                "brand_key": "johnson",
-                "match_status": "name match; manufacturer not reported",
+                "brand_key": "johnson | unverified | india-2025",
+                "match_status": "possible match — not confirmed",
                 "lab_duplicate": "false",
                 "duplicate_of": ""
               }
@@ -2896,7 +2896,7 @@
           },
           {
             "name": "Jumbo (enamel decorative)",
-            "key": "jumbo",
+            "key": "jumbo | unverified | india-2025",
             "samples": [
               {
                 "sample_id": "india-2025:IND-432",
@@ -2934,8 +2934,8 @@
                 "extraction_method": "pdf-text",
                 "source_url": "https://toxicslink.org/wp-content/uploads/2025/06/Lead%20in%20Paint%20-%20May%202025%20%281%29.pdf#page=33",
                 "law_status": "in force",
-                "brand_key": "jumbo",
-                "match_status": "name match; manufacturer not reported",
+                "brand_key": "jumbo | unverified | india-2025",
+                "match_status": "manufacturer not reported",
                 "lab_duplicate": "false",
                 "duplicate_of": ""
               },
@@ -2975,8 +2975,8 @@
                 "extraction_method": "pdf-text",
                 "source_url": "https://toxicslink.org/wp-content/uploads/2025/06/Lead%20in%20Paint%20-%20May%202025%20%281%29.pdf#page=33",
                 "law_status": "in force",
-                "brand_key": "jumbo",
-                "match_status": "name match; manufacturer not reported",
+                "brand_key": "jumbo | unverified | india-2025",
+                "match_status": "manufacturer not reported",
                 "lab_duplicate": "false",
                 "duplicate_of": ""
               }
@@ -2984,7 +2984,7 @@
           },
           {
             "name": "Lion (enamel decorative)",
-            "key": "lion",
+            "key": "lion | unverified | india-2025",
             "samples": [
               {
                 "sample_id": "india-2025:IND-414",
@@ -3022,8 +3022,8 @@
                 "extraction_method": "pdf-text",
                 "source_url": "https://toxicslink.org/wp-content/uploads/2025/06/Lead%20in%20Paint%20-%20May%202025%20%281%29.pdf#page=32",
                 "law_status": "in force",
-                "brand_key": "lion",
-                "match_status": "name match; manufacturer not reported",
+                "brand_key": "lion | unverified | india-2025",
+                "match_status": "possible match — not confirmed",
                 "lab_duplicate": "false",
                 "duplicate_of": ""
               }
@@ -3031,7 +3031,7 @@
           },
           {
             "name": "Maxben (enamel decorative)",
-            "key": "maxben",
+            "key": "maxben | unverified | india-2025",
             "samples": [
               {
                 "sample_id": "india-2025:IND-424",
@@ -3069,8 +3069,8 @@
                 "extraction_method": "pdf-text",
                 "source_url": "https://toxicslink.org/wp-content/uploads/2025/06/Lead%20in%20Paint%20-%20May%202025%20%281%29.pdf#page=32",
                 "law_status": "in force",
-                "brand_key": "maxben",
-                "match_status": "name match; manufacturer not reported",
+                "brand_key": "maxben | unverified | india-2025",
+                "match_status": "manufacturer not reported",
                 "lab_duplicate": "false",
                 "duplicate_of": ""
               }
@@ -3078,7 +3078,7 @@
           },
           {
             "name": "National (enamel decorative)",
-            "key": "national",
+            "key": "national | unverified | india-2025",
             "samples": [
               {
                 "sample_id": "india-2025:IND-404",
@@ -3116,8 +3116,8 @@
                 "extraction_method": "pdf-text",
                 "source_url": "https://toxicslink.org/wp-content/uploads/2025/06/Lead%20in%20Paint%20-%20May%202025%20%281%29.pdf#page=31",
                 "law_status": "in force",
-                "brand_key": "national",
-                "match_status": "name match; manufacturer not reported",
+                "brand_key": "national | unverified | india-2025",
+                "match_status": "possible match — not confirmed",
                 "lab_duplicate": "false",
                 "duplicate_of": ""
               },
@@ -3157,8 +3157,8 @@
                 "extraction_method": "pdf-text",
                 "source_url": "https://toxicslink.org/wp-content/uploads/2025/06/Lead%20in%20Paint%20-%20May%202025%20%281%29.pdf#page=31",
                 "law_status": "in force",
-                "brand_key": "national",
-                "match_status": "name match; manufacturer not reported",
+                "brand_key": "national | unverified | india-2025",
+                "match_status": "possible match — not confirmed",
                 "lab_duplicate": "false",
                 "duplicate_of": ""
               }
@@ -3166,7 +3166,7 @@
           },
           {
             "name": "New Prime (enamel decorative)",
-            "key": "new prime",
+            "key": "new prime | unverified | india-2025",
             "samples": [
               {
                 "sample_id": "india-2025:IND-449",
@@ -3204,8 +3204,8 @@
                 "extraction_method": "pdf-text",
                 "source_url": "https://toxicslink.org/wp-content/uploads/2025/06/Lead%20in%20Paint%20-%20May%202025%20%281%29.pdf#page=34",
                 "law_status": "in force",
-                "brand_key": "new prime",
-                "match_status": "name match; manufacturer not reported",
+                "brand_key": "new prime | unverified | india-2025",
+                "match_status": "manufacturer not reported",
                 "lab_duplicate": "false",
                 "duplicate_of": ""
               }
@@ -3307,7 +3307,7 @@
           },
           {
             "name": "Parachute (enamel decorative)",
-            "key": "parachute | venus paints",
+            "key": "parachute | unverified | india-2025",
             "samples": [
               {
                 "sample_id": "india-2025:IND-410",
@@ -3345,8 +3345,8 @@
                 "extraction_method": "pdf-text",
                 "source_url": "https://toxicslink.org/wp-content/uploads/2025/06/Lead%20in%20Paint%20-%20May%202025%20%281%29.pdf#page=32",
                 "law_status": "in force",
-                "brand_key": "parachute | venus paints",
-                "match_status": "name match; manufacturer not reported",
+                "brand_key": "parachute | unverified | india-2025",
+                "match_status": "possible match — not confirmed",
                 "lab_duplicate": "false",
                 "duplicate_of": ""
               }
@@ -3354,7 +3354,7 @@
           },
           {
             "name": "Pionolac (enamel decorative)",
-            "key": "pionolac",
+            "key": "pionolac | unverified | india-2025",
             "samples": [
               {
                 "sample_id": "india-2025:IND-427",
@@ -3392,8 +3392,8 @@
                 "extraction_method": "pdf-text",
                 "source_url": "https://toxicslink.org/wp-content/uploads/2025/06/Lead%20in%20Paint%20-%20May%202025%20%281%29.pdf#page=33",
                 "law_status": "in force",
-                "brand_key": "pionolac",
-                "match_status": "name match; manufacturer not reported",
+                "brand_key": "pionolac | unverified | india-2025",
+                "match_status": "manufacturer not reported",
                 "lab_duplicate": "false",
                 "duplicate_of": ""
               },
@@ -3433,8 +3433,8 @@
                 "extraction_method": "pdf-text",
                 "source_url": "https://toxicslink.org/wp-content/uploads/2025/06/Lead%20in%20Paint%20-%20May%202025%20%281%29.pdf#page=33",
                 "law_status": "in force",
-                "brand_key": "pionolac",
-                "match_status": "name match; manufacturer not reported",
+                "brand_key": "pionolac | unverified | india-2025",
+                "match_status": "manufacturer not reported",
                 "lab_duplicate": "false",
                 "duplicate_of": ""
               }
@@ -3442,7 +3442,7 @@
           },
           {
             "name": "Primco (enamel decorative)",
-            "key": "primco",
+            "key": "primco | unverified | india-2025",
             "samples": [
               {
                 "sample_id": "india-2025:IND-436",
@@ -3480,8 +3480,8 @@
                 "extraction_method": "pdf-text",
                 "source_url": "https://toxicslink.org/wp-content/uploads/2025/06/Lead%20in%20Paint%20-%20May%202025%20%281%29.pdf#page=33",
                 "law_status": "in force",
-                "brand_key": "primco",
-                "match_status": "name match; manufacturer not reported",
+                "brand_key": "primco | unverified | india-2025",
+                "match_status": "manufacturer not reported",
                 "lab_duplicate": "false",
                 "duplicate_of": ""
               }
@@ -3489,7 +3489,7 @@
           },
           {
             "name": "Quality (enamel decorative)",
-            "key": "quality",
+            "key": "quality | unverified | india-2025",
             "samples": [
               {
                 "sample_id": "india-2025:IND-413",
@@ -3527,8 +3527,8 @@
                 "extraction_method": "pdf-text",
                 "source_url": "https://toxicslink.org/wp-content/uploads/2025/06/Lead%20in%20Paint%20-%20May%202025%20%281%29.pdf#page=32",
                 "law_status": "in force",
-                "brand_key": "quality",
-                "match_status": "name match; manufacturer not reported",
+                "brand_key": "quality | unverified | india-2025",
+                "match_status": "manufacturer not reported",
                 "lab_duplicate": "false",
                 "duplicate_of": ""
               }
@@ -3536,7 +3536,7 @@
           },
           {
             "name": "Rayband’s (enamel decorative)",
-            "key": "rayband s",
+            "key": "rayband s | unverified | india-2025",
             "samples": [
               {
                 "sample_id": "india-2025:IND-445",
@@ -3574,8 +3574,8 @@
                 "extraction_method": "pdf-text",
                 "source_url": "https://toxicslink.org/wp-content/uploads/2025/06/Lead%20in%20Paint%20-%20May%202025%20%281%29.pdf#page=34",
                 "law_status": "in force",
-                "brand_key": "rayband s",
-                "match_status": "name match; manufacturer not reported",
+                "brand_key": "rayband s | unverified | india-2025",
+                "match_status": "manufacturer not reported",
                 "lab_duplicate": "false",
                 "duplicate_of": ""
               }
@@ -3583,7 +3583,7 @@
           },
           {
             "name": "Reliable Coats (enamel decorative)",
-            "key": "reliable coats",
+            "key": "reliable coats | unverified | india-2025",
             "samples": [
               {
                 "sample_id": "india-2025:IND-446",
@@ -3621,8 +3621,8 @@
                 "extraction_method": "pdf-text",
                 "source_url": "https://toxicslink.org/wp-content/uploads/2025/06/Lead%20in%20Paint%20-%20May%202025%20%281%29.pdf#page=34",
                 "law_status": "in force",
-                "brand_key": "reliable coats",
-                "match_status": "name match; manufacturer not reported",
+                "brand_key": "reliable coats | unverified | india-2025",
+                "match_status": "manufacturer not reported",
                 "lab_duplicate": "false",
                 "duplicate_of": ""
               }
@@ -3630,7 +3630,7 @@
           },
           {
             "name": "Roslac (enamel decorative)",
-            "key": "roslac",
+            "key": "roslac | unverified | india-2025",
             "samples": [
               {
                 "sample_id": "india-2025:IND-402",
@@ -3668,8 +3668,8 @@
                 "extraction_method": "pdf-text",
                 "source_url": "https://toxicslink.org/wp-content/uploads/2025/06/Lead%20in%20Paint%20-%20May%202025%20%281%29.pdf#page=31",
                 "law_status": "in force",
-                "brand_key": "roslac",
-                "match_status": "name match; manufacturer not reported",
+                "brand_key": "roslac | unverified | india-2025",
+                "match_status": "manufacturer not reported",
                 "lab_duplicate": "false",
                 "duplicate_of": ""
               },
@@ -3709,8 +3709,8 @@
                 "extraction_method": "pdf-text",
                 "source_url": "https://toxicslink.org/wp-content/uploads/2025/06/Lead%20in%20Paint%20-%20May%202025%20%281%29.pdf#page=31",
                 "law_status": "in force",
-                "brand_key": "roslac",
-                "match_status": "name match; manufacturer not reported",
+                "brand_key": "roslac | unverified | india-2025",
+                "match_status": "manufacturer not reported",
                 "lab_duplicate": "false",
                 "duplicate_of": ""
               }
@@ -3757,7 +3757,7 @@
                 "source_url": "https://toxicslink.org/wp-content/uploads/2025/06/Lead%20in%20Paint%20-%20May%202025%20%281%29.pdf#page=33",
                 "law_status": "in force",
                 "brand_key": "spark | kumar paints india",
-                "match_status": "possible match – needs review",
+                "match_status": "name and manufacturer",
                 "lab_duplicate": "false",
                 "duplicate_of": ""
               }
@@ -3853,7 +3853,7 @@
           },
           {
             "name": "Vencoat (enamel decorative)",
-            "key": "vencoat",
+            "key": "vencoat | unverified | india-2025",
             "samples": [
               {
                 "sample_id": "india-2025:IND-447",
@@ -3891,8 +3891,8 @@
                 "extraction_method": "pdf-text",
                 "source_url": "https://toxicslink.org/wp-content/uploads/2025/06/Lead%20in%20Paint%20-%20May%202025%20%281%29.pdf#page=34",
                 "law_status": "in force",
-                "brand_key": "vencoat",
-                "match_status": "name match; manufacturer not reported",
+                "brand_key": "vencoat | unverified | india-2025",
+                "match_status": "manufacturer not reported",
                 "lab_duplicate": "false",
                 "duplicate_of": ""
               }
@@ -3900,7 +3900,7 @@
           },
           {
             "name": "York (enamel decorative)",
-            "key": "york",
+            "key": "york | unverified | india-2025",
             "samples": [
               {
                 "sample_id": "india-2025:IND-425",
@@ -3938,8 +3938,8 @@
                 "extraction_method": "pdf-text",
                 "source_url": "https://toxicslink.org/wp-content/uploads/2025/06/Lead%20in%20Paint%20-%20May%202025%20%281%29.pdf#page=33",
                 "law_status": "in force",
-                "brand_key": "york",
-                "match_status": "name match; manufacturer not reported",
+                "brand_key": "york | unverified | india-2025",
+                "match_status": "possible match — not confirmed",
                 "lab_duplicate": "false",
                 "duplicate_of": ""
               },
@@ -3979,8 +3979,8 @@
                 "extraction_method": "pdf-text",
                 "source_url": "https://toxicslink.org/wp-content/uploads/2025/06/Lead%20in%20Paint%20-%20May%202025%20%281%29.pdf#page=33",
                 "law_status": "in force",
-                "brand_key": "york",
-                "match_status": "name match; manufacturer not reported",
+                "brand_key": "york | unverified | india-2025",
+                "match_status": "possible match — not confirmed",
                 "lab_duplicate": "false",
                 "duplicate_of": ""
               }
@@ -4110,7 +4110,7 @@
                 "source_url": "https://cephed.org.np/wp-content/uploads/2021/10/Compliance-Monitoring-of-Lead-Paint-Standard-in-Nepal-Print-FIle-NEW-FILE.pdf#page=44",
                 "law_status": "in force",
                 "brand_key": "always | jasmine paints",
-                "match_status": "possible match – needs review",
+                "match_status": "name and manufacturer",
                 "lab_duplicate": "false",
                 "duplicate_of": ""
               }
@@ -5032,7 +5032,7 @@
                 "source_url": "https://cephed.org.np/wp-content/uploads/2021/10/Compliance-Monitoring-of-Lead-Paint-Standard-in-Nepal-Print-FIle-NEW-FILE.pdf#page=43",
                 "law_status": "in force",
                 "brand_key": "smart | manjari paints",
-                "match_status": "possible match – needs review",
+                "match_status": "name and manufacturer",
                 "lab_duplicate": "false",
                 "duplicate_of": ""
               },
@@ -5073,7 +5073,7 @@
                 "source_url": "https://cephed.org.np/wp-content/uploads/2021/10/Compliance-Monitoring-of-Lead-Paint-Standard-in-Nepal-Print-FIle-NEW-FILE.pdf#page=43",
                 "law_status": "in force",
                 "brand_key": "smart | manjari paints",
-                "match_status": "possible match – needs review",
+                "match_status": "name and manufacturer",
                 "lab_duplicate": "false",
                 "duplicate_of": ""
               }
@@ -5120,7 +5120,7 @@
                 "source_url": "https://cephed.org.np/wp-content/uploads/2021/10/Compliance-Monitoring-of-Lead-Paint-Standard-in-Nepal-Print-FIle-NEW-FILE.pdf#page=43",
                 "law_status": "in force",
                 "brand_key": "smart | manjiro paints",
-                "match_status": "possible match – needs review",
+                "match_status": "name and manufacturer",
                 "lab_duplicate": "false",
                 "duplicate_of": ""
               }
@@ -5214,7 +5214,7 @@
                 "source_url": "https://cephed.org.np/wp-content/uploads/2021/10/Compliance-Monitoring-of-Lead-Paint-Standard-in-Nepal-Print-FIle-NEW-FILE.pdf#page=43",
                 "law_status": "in force",
                 "brand_key": "sunlight | himal home care",
-                "match_status": "possible match – needs review",
+                "match_status": "name and manufacturer",
                 "lab_duplicate": "false",
                 "duplicate_of": ""
               }
@@ -5496,7 +5496,7 @@
         "brands": [
           {
             "name": "Rigid (Quick Dry Enamel)",
-            "key": "rigid",
+            "key": "rigid | unverified | philippines-2023",
             "samples": [
               {
                 "sample_id": "philippines-2023:PH-16",
@@ -5534,8 +5534,8 @@
                 "extraction_method": "pdf-text",
                 "source_url": "https://ipen.org/sites/default/files/documents/philippines_ecowaste_compliance_monitoring_paint_report_october_2023-2_0.pdf#page=29",
                 "law_status": "in force",
-                "brand_key": "rigid",
-                "match_status": "name match; manufacturer not reported",
+                "brand_key": "rigid | unverified | philippines-2023",
+                "match_status": "manufacturer not reported",
                 "lab_duplicate": "false",
                 "duplicate_of": ""
               }
@@ -5543,7 +5543,7 @@
           },
           {
             "name": "Unitek Paint (Quick Dry Enamel)",
-            "key": "unitek paint",
+            "key": "unitek paint | unverified | philippines-2023",
             "samples": [
               {
                 "sample_id": "philippines-2023:PH-29",
@@ -5581,8 +5581,8 @@
                 "extraction_method": "pdf-text",
                 "source_url": "https://ipen.org/sites/default/files/documents/philippines_ecowaste_compliance_monitoring_paint_report_october_2023-2_0.pdf#page=30",
                 "law_status": "in force",
-                "brand_key": "unitek paint",
-                "match_status": "name match; manufacturer not reported",
+                "brand_key": "unitek paint | unverified | philippines-2023",
+                "match_status": "manufacturer not reported",
                 "lab_duplicate": "false",
                 "duplicate_of": ""
               }

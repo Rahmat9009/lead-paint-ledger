@@ -244,3 +244,25 @@ setTimeout(() => {
 """
     cp = subprocess.run([node, "-e", harness], capture_output=True, text=True, check=False)
     assert cp.returncode == 0, cp.stderr + cp.stdout
+
+
+def test_brand_identity_only_merges_confirmed_name_and_manufacturer():
+    samples = normalize()
+    kenya_galaxy = [s for s in samples if s["report_id"] == "kenya-2017" and s["brand_raw"] == "Galaxy"]
+    assert kenya_galaxy
+    assert all(s["brand_key"] == "galaxy | unverified | kenya-2017" for s in kenya_galaxy)
+    assert all("venus" not in s["brand_key"] for s in kenya_galaxy)
+    assert all(s["match_status"] == "possible match — not confirmed" for s in kenya_galaxy)
+    india20_galaxy = [s for s in samples if s["report_id"] == "india-2020" and s["brand_raw"] == "Galaxy"]
+    assert india20_galaxy and all(s["brand_key"] == "galaxy | venus paints" for s in india20_galaxy)
+    for brand_name in ("Glory", "Galaxy", "Brolac", "Ujala"):
+        rows = [s for s in samples if s["brand_key"].partition(" | ")[0] == brand_name.lower()]
+        by_key = {s["brand_key"] for s in rows}
+        assert len(by_key) >= 2, (brand_name, by_key)
+        for key in by_key:
+            subset = [s for s in rows if s["brand_key"] == key]
+            if " | unverified | " in key:
+                assert len({s["report_id"] for s in subset}) == 1
+    # Confirmed same name + same manufacturer merges across reports
+    nerolac_knp = [s for s in samples if s["brand_key"] == "nerolac | kansai nerolac paints"]
+    assert {s["country"] for s in nerolac_knp} == {"India", "Nepal"}

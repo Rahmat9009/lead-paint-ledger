@@ -150,28 +150,46 @@ def timeline_data(samples, laws):
 
 def cross_country_data(samples):
     """Group verified measurements by paint type and compatible identity."""
-    hits = defaultdict(list)
+    confirmed = defaultdict(list)
+    by_label = defaultdict(list)
     for sample in physical_samples(samples):
         if sample["above_90"] != "true":
             continue
         paint = sample["paint_type"]
         brand = sample["brand_key"]
         manufacturer = sample["manufacturer_key"]
-        if brand and " | unverified | " not in brand:
-            hits["Brand", brand, paint].append(sample)
+        if brand:
+            label = brand.partition(" | ")[0]
+            by_label[label, paint].append(sample)
+            if " | unverified | " not in brand:
+                confirmed["Brand", brand, paint].append(sample)
         if manufacturer:
-            hits["Manufacturer", manufacturer, paint].append(sample)
+            confirmed["Manufacturer", manufacturer, paint].append(sample)
     results = []
-    for (kind, key, paint), matches in hits.items():
+    confirmed_labels = set()
+    for (kind, key, paint), matches in confirmed.items():
         countries = sorted({row["country"] for row in matches})
         if len(countries) < 2:
             continue
-        match_status = "Manufacturer identified in every sample"
-        if kind == "Brand" and any(not row["manufacturer_key"] for row in matches):
-            match_status = "Possible match – manufacturer undisclosed in some samples"
+        if kind == "Brand":
+            confirmed_labels.add((key.partition(" | ")[0], paint))
         display = matches[0]["brand_raw"] if kind == "Brand" else key.title()
-        results.append({"name": display, "kind": kind, "paint_type": paint, "countries": countries,
-                        "match_status": match_status, "samples": matches})
+        results.append({
+            "name": display, "kind": kind, "paint_type": paint, "countries": countries,
+            "match_status": "Manufacturer identified in every sample", "samples": matches,
+        })
+    for (label, paint), matches in by_label.items():
+        if (label, paint) in confirmed_labels:
+            continue
+        countries = sorted({row["country"] for row in matches})
+        if len(countries) < 2:
+            continue
+        if not any(not row["manufacturer_key"] for row in matches):
+            continue
+        results.append({
+            "name": matches[0]["brand_raw"], "kind": "Brand", "paint_type": paint, "countries": countries,
+            "match_status": "Possible match — not confirmed (separate country/report pages)", "samples": matches,
+        })
     return sorted(results, key=lambda row: (row["match_status"].startswith("Possible"),
                                             -len(row["countries"]), row["name"].casefold()))
 

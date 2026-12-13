@@ -1,7 +1,7 @@
 [
   {
     "country": "India",
-    "brand_key": "british paint",
+    "brand_key": "british paint | unverified | india-2018",
     "brand": "British Paint",
     "manufacturer": "",
     "last_test_year": 2018,
@@ -23,7 +23,29 @@
   },
   {
     "country": "India",
-    "brand_key": "flora",
+    "brand_key": "colour plus | unverified | india-2018",
+    "brand": "Colour Plus",
+    "manufacturer": "",
+    "last_test_year": 2018,
+    "last_test_rows": 1,
+    "last_above_limit": "yes",
+    "last_above_count": 1,
+    "law_after_test": "no",
+    "overdue_retest": true,
+    "above_90_before_law": false,
+    "above_later_limit": false,
+    "later_laws": [],
+    "test_sources": [
+      [
+        "india-2018",
+        "24",
+        "https://toxicslink.org/wp-content/uploads/2022/08/Lead%20in%20Paints%202018.pdf#page=24"
+      ]
+    ]
+  },
+  {
+    "country": "India",
+    "brand_key": "flora | unverified | india-2018",
     "brand": "Flora",
     "manufacturer": "",
     "last_test_year": 2018,
@@ -45,7 +67,7 @@
   },
   {
     "country": "India",
-    "brand_key": "glaxy",
+    "brand_key": "glaxy | unverified | india-2018",
     "brand": "Glaxy",
     "manufacturer": "",
     "last_test_year": 2018,
@@ -67,7 +89,7 @@
   },
   {
     "country": "India",
-    "brand_key": "home care",
+    "brand_key": "home care | unverified | india-2018",
     "brand": "Home Care (Glossy)",
     "manufacturer": "",
     "last_test_year": 2018,
@@ -89,7 +111,29 @@
   },
   {
     "country": "India",
-    "brand_key": "laxmi",
+    "brand_key": "johnson | unverified | india-2018",
+    "brand": "Johnson",
+    "manufacturer": "",
+    "last_test_year": 2018,
+    "last_test_rows": 1,
+    "last_above_limit": "yes",
+    "last_above_count": 1,
+    "law_after_test": "no",
+    "overdue_retest": true,
+    "above_90_before_law": false,
+    "above_later_limit": false,
+    "later_laws": [],
+    "test_sources": [
+      [
+        "india-2018",
+        "24",
+        "https://toxicslink.org/wp-content/uploads/2022/08/Lead%20in%20Paints%202018.pdf#page=24"
+      ]
+    ]
+  },
+  {
+    "country": "India",
+    "brand_key": "laxmi | unverified | india-2018",
     "brand": "Laxmi",
     "manufacturer": "",
     "last_test_year": 2018,
@@ -111,7 +155,7 @@
   },
   {
     "country": "India",
-    "brand_key": "micolite",
+    "brand_key": "micolite | unverified | india-2018",
     "brand": "Micolite",
     "manufacturer": "",
     "last_test_year": 2018,
@@ -133,7 +177,29 @@
   },
   {
     "country": "India",
-    "brand_key": "poinolac",
+    "brand_key": "new reliance | unverified | india-2018",
+    "brand": "New Reliance",
+    "manufacturer": "",
+    "last_test_year": 2018,
+    "last_test_rows": 1,
+    "last_above_limit": "yes",
+    "last_above_count": 1,
+    "law_after_test": "no",
+    "overdue_retest": true,
+    "above_90_before_law": false,
+    "above_later_limit": false,
+    "later_laws": [],
+    "test_sources": [
+      [
+        "india-2018",
+        "24",
+        "https://toxicslink.org/wp-content/uploads/2022/08/Lead%20in%20Paints%202018.pdf#page=24"
+      ]
+    ]
+  },
+  {
+    "country": "India",
+    "brand_key": "poinolac | unverified | india-2018",
     "brand": "Poinolac",
     "manufacturer": "",
     "last_test_year": 2018,
@@ -155,7 +221,7 @@
   },
   {
     "country": "India",
-    "brand_key": "prolite",
+    "brand_key": "prolite | unverified | india-2018",
     "brand": "Prolite",
     "manufacturer": "",
     "last_test_year": 2018,
@@ -199,7 +265,29 @@
   },
   {
     "country": "India",
-    "brand_key": "sunnrite",
+    "brand_key": "sun gold | unverified | india-2018",
+    "brand": "Sun Gold",
+    "manufacturer": "",
+    "last_test_year": 2018,
+    "last_test_rows": 1,
+    "last_above_limit": "yes",
+    "last_above_count": 1,
+    "law_after_test": "no",
+    "overdue_retest": true,
+    "above_90_before_law": false,
+    "above_later_limit": false,
+    "later_laws": [],
+    "test_sources": [
+      [
+        "india-2018",
+        "24",
+        "https://toxicslink.org/wp-content/uploads/2022/08/Lead%20in%20Paints%202018.pdf#page=24"
+      ]
+    ]
+  },
+  {
+    "country": "India",
+    "brand_key": "sunnrite | unverified | india-2018",
     "brand": "Sunnrite (Rainbow Paints)",
     "manufacturer": "",
     "last_test_year": 2018,
@@ -221,8 +309,30 @@
   },
   {
     "country": "India",
-    "brand_key": "super deluxe",
+    "brand_key": "super deluxe | unverified | india-2018",
     "brand": "Super Deluxe",
+    "manufacturer": "",
+    "last_test_year": 2018,
+    "last_test_rows": 1,
+    "last_above_limit": "yes",
+    "last_above_count": 1,
+    "law_after_test": "no",
+    "overdue_retest": true,
+    "above_90_before_law": false,
+    "above_later_limit": false,
+    "later_laws": [],
+    "test_sources": [
+      [
+        "india-2018",
+        "24",
+        "https://toxicslink.org/wp-content/uploads/2022/08/Lead%20in%20Paints%202018.pdf#page=24"
+      ]
+    ]
+  },
+  {
+    "country": "India",
+    "brand_key": "york | unverified | india-2018",
+    "brand": "York",
     "manufacturer": "",
     "last_test_year": 2018,
     "last_test_rows": 1,
@@ -458,6 +568,28 @@
         "india-2020",
         "13",
         "https://toxicslink.org/wp-content/uploads/2022/08/How%20safe%20is%20your%20paint.pdf#page=13"
+      ]
+    ]
+  },
+  {
+    "country": "India",
+    "brand_key": "parachute | venus paints",
+    "brand": "Parachute",
+    "manufacturer": "Venus Paints, F-804, Road No, 13-N, VKI Area, Jaipur",
+    "last_test_year": 2020,
+    "last_test_rows": 1,
+    "last_above_limit": "yes",
+    "last_above_count": 1,
+    "law_after_test": "no",
+    "overdue_retest": true,
+    "above_90_before_law": false,
+    "above_later_limit": false,
+    "later_laws": [],
+    "test_sources": [
+      [
+        "india-2020",
+        "14",
+        "https://toxicslink.org/wp-content/uploads/2022/08/How%20safe%20is%20your%20paint.pdf#page=14"
       ]
     ]
   },
@@ -1270,7 +1402,7 @@
   },
   {
     "country": "Philippines",
-    "brand_key": "anton",
+    "brand_key": "anton | unverified | philippines-2022-spray",
     "brand": "Anton",
     "manufacturer": "",
     "last_test_year": 2022,
@@ -1292,7 +1424,7 @@
   },
   {
     "country": "Philippines",
-    "brand_key": "automatic",
+    "brand_key": "automatic | unverified | philippines-2022-spray",
     "brand": "Automatic",
     "manufacturer": "",
     "last_test_year": 2022,
@@ -1319,7 +1451,7 @@
   },
   {
     "country": "Philippines",
-    "brand_key": "best drive extreme one",
+    "brand_key": "best drive extreme one | unverified | philippines-2022-spray",
     "brand": "Best Drive Extreme One",
     "manufacturer": "",
     "last_test_year": 2022,
@@ -1341,7 +1473,7 @@
   },
   {
     "country": "Philippines",
-    "brand_key": "colorz",
+    "brand_key": "colorz | unverified | philippines-2022-spray",
     "brand": "Colorz",
     "manufacturer": "",
     "last_test_year": 2022,
@@ -1368,7 +1500,7 @@
   },
   {
     "country": "Philippines",
-    "brand_key": "colorz chisai",
+    "brand_key": "colorz chisai | unverified | philippines-2022-spray",
     "brand": "Colorz Chisai",
     "manufacturer": "",
     "last_test_year": 2022,
@@ -1390,7 +1522,7 @@
   },
   {
     "country": "Philippines",
-    "brand_key": "f1",
+    "brand_key": "f1 | unverified | philippines-2022-spray",
     "brand": "F1",
     "manufacturer": "",
     "last_test_year": 2022,
@@ -1412,7 +1544,7 @@
   },
   {
     "country": "Philippines",
-    "brand_key": "haifei",
+    "brand_key": "haifei | unverified | philippines-2022-spray",
     "brand": "Haifei",
     "manufacturer": "",
     "last_test_year": 2022,
@@ -1439,7 +1571,7 @@
   },
   {
     "country": "Philippines",
-    "brand_key": "howar",
+    "brand_key": "howar | unverified | philippines-2022-spray",
     "brand": "Howar",
     "manufacturer": "",
     "last_test_year": 2022,
@@ -1461,7 +1593,7 @@
   },
   {
     "country": "Philippines",
-    "brand_key": "king sfon",
+    "brand_key": "king sfon | unverified | philippines-2022-spray",
     "brand": "King Sfon",
     "manufacturer": "",
     "last_test_year": 2022,
@@ -1488,7 +1620,7 @@
   },
   {
     "country": "Philippines",
-    "brand_key": "koby",
+    "brand_key": "koby | unverified | philippines-2022-spray",
     "brand": "Koby",
     "manufacturer": "",
     "last_test_year": 2022,
@@ -1510,7 +1642,7 @@
   },
   {
     "country": "Philippines",
-    "brand_key": "korona",
+    "brand_key": "korona | unverified | philippines-2022-spray",
     "brand": "Korona",
     "manufacturer": "",
     "last_test_year": 2022,
@@ -1532,7 +1664,7 @@
   },
   {
     "country": "Philippines",
-    "brand_key": "meng qi bo shi qi pai zidong penqi",
+    "brand_key": "meng qi bo shi qi pai zidong penqi | unverified | philippines-2022-spray",
     "brand": "Meng Qi Bo Shi Qi Pai Zidong Penqi",
     "manufacturer": "",
     "last_test_year": 2022,
@@ -1554,7 +1686,7 @@
   },
   {
     "country": "Philippines",
-    "brand_key": "mkt",
+    "brand_key": "mkt | unverified | philippines-2022-spray",
     "brand": "MKT",
     "manufacturer": "",
     "last_test_year": 2022,
@@ -1576,7 +1708,7 @@
   },
   {
     "country": "Philippines",
-    "brand_key": "mr d i y",
+    "brand_key": "mr d i y | unverified | philippines-2022-spray",
     "brand": "MR. D.I.Y.",
     "manufacturer": "",
     "last_test_year": 2022,
@@ -1598,7 +1730,7 @@
   },
   {
     "country": "Philippines",
-    "brand_key": "one take",
+    "brand_key": "one take | unverified | philippines-2022-spray",
     "brand": "One Take",
     "manufacturer": "",
     "last_test_year": 2022,
@@ -1620,7 +1752,7 @@
   },
   {
     "country": "Philippines",
-    "brand_key": "rstar",
+    "brand_key": "rstar | unverified | philippines-2022-spray",
     "brand": "RStar",
     "manufacturer": "",
     "last_test_year": 2022,
@@ -1642,7 +1774,7 @@
   },
   {
     "country": "Philippines",
-    "brand_key": "sanvo",
+    "brand_key": "sanvo | unverified | philippines-2022-spray",
     "brand": "Sanvo",
     "manufacturer": "",
     "last_test_year": 2022,
@@ -1664,7 +1796,7 @@
   },
   {
     "country": "Philippines",
-    "brand_key": "silvestre",
+    "brand_key": "silvestre | unverified | philippines-2022-spray",
     "brand": "Silvestre",
     "manufacturer": "",
     "last_test_year": 2022,
@@ -1686,7 +1818,7 @@
   },
   {
     "country": "Philippines",
-    "brand_key": "sinag",
+    "brand_key": "sinag | unverified | philippines-2022-spray",
     "brand": "Sinag",
     "manufacturer": "",
     "last_test_year": 2022,
@@ -1713,7 +1845,7 @@
   },
   {
     "country": "Philippines",
-    "brand_key": "standard",
+    "brand_key": "standard | unverified | philippines-2022-spray",
     "brand": "Standard",
     "manufacturer": "",
     "last_test_year": 2022,
@@ -1735,7 +1867,7 @@
   },
   {
     "country": "Philippines",
-    "brand_key": "super 7",
+    "brand_key": "super 7 | unverified | philippines-2022-spray",
     "brand": "Super 7",
     "manufacturer": "",
     "last_test_year": 2022,
@@ -1757,7 +1889,7 @@
   },
   {
     "country": "Philippines",
-    "brand_key": "tacoma",
+    "brand_key": "tacoma | unverified | philippines-2022-spray",
     "brand": "Tacoma (old variant)",
     "manufacturer": "",
     "last_test_year": 2022,
@@ -1779,7 +1911,7 @@
   },
   {
     "country": "Philippines",
-    "brand_key": "veslee",
+    "brand_key": "veslee | unverified | philippines-2022-spray",
     "brand": "Veslee",
     "manufacturer": "",
     "last_test_year": 2022,
@@ -1801,7 +1933,7 @@
   },
   {
     "country": "Philippines",
-    "brand_key": "yandy",
+    "brand_key": "yandy | unverified | philippines-2022-spray",
     "brand": "Yandy",
     "manufacturer": "",
     "last_test_year": 2022,
@@ -1828,7 +1960,7 @@
   },
   {
     "country": "Philippines",
-    "brand_key": "yao dong bang",
+    "brand_key": "yao dong bang | unverified | philippines-2022-spray",
     "brand": "Yao Dong Bang",
     "manufacturer": "",
     "last_test_year": 2022,
@@ -1850,7 +1982,7 @@
   },
   {
     "country": "India",
-    "brand_key": "abro spray paints",
+    "brand_key": "abro spray paints | unverified | india-2025",
     "brand": "Abro spray paints",
     "manufacturer": "",
     "last_test_year": 2023,
@@ -1872,7 +2004,7 @@
   },
   {
     "country": "India",
-    "brand_key": "angel",
+    "brand_key": "angel | unverified | india-2025",
     "brand": "Angel (enamel decorative)",
     "manufacturer": "",
     "last_test_year": 2023,
@@ -1965,7 +2097,7 @@
   },
   {
     "country": "India",
-    "brand_key": "bugle",
+    "brand_key": "bugle | unverified | india-2025",
     "brand": "Bugle (enamel decorative)",
     "manufacturer": "",
     "last_test_year": 2023,
@@ -1987,7 +2119,7 @@
   },
   {
     "country": "India",
-    "brand_key": "classic",
+    "brand_key": "classic | unverified | india-2025",
     "brand": "Classic (enamel decorative)",
     "manufacturer": "",
     "last_test_year": 2023,
@@ -2031,7 +2163,7 @@
   },
   {
     "country": "India",
-    "brand_key": "cosmolac",
+    "brand_key": "cosmolac | unverified | india-2025",
     "brand": "Cosmolac (enamel decorative)",
     "manufacturer": "",
     "last_test_year": 2023,
@@ -2053,7 +2185,7 @@
   },
   {
     "country": "India",
-    "brand_key": "delxo",
+    "brand_key": "delxo | unverified | india-2025",
     "brand": "Delxo (enamel decorative)",
     "manufacturer": "",
     "last_test_year": 2023,
@@ -2075,7 +2207,7 @@
   },
   {
     "country": "India",
-    "brand_key": "dutchstag",
+    "brand_key": "dutchstag | unverified | india-2025",
     "brand": "Dutchstag (enamel decorative)",
     "manufacturer": "",
     "last_test_year": 2023,
@@ -2097,7 +2229,7 @@
   },
   {
     "country": "India",
-    "brand_key": "falguni",
+    "brand_key": "falguni | unverified | india-2025",
     "brand": "Falguni (enamel decorative)",
     "manufacturer": "",
     "last_test_year": 2023,
@@ -2163,7 +2295,7 @@
   },
   {
     "country": "India",
-    "brand_key": "hi fy",
+    "brand_key": "hi fy | unverified | india-2025",
     "brand": "HI-FY (enamel decorative)",
     "manufacturer": "",
     "last_test_year": 2023,
@@ -2185,7 +2317,7 @@
   },
   {
     "country": "India",
-    "brand_key": "johnson",
+    "brand_key": "johnson | unverified | india-2025",
     "brand": "Johnson (enamel decorative)",
     "manufacturer": "",
     "last_test_year": 2023,
@@ -2207,7 +2339,7 @@
   },
   {
     "country": "India",
-    "brand_key": "jumbo",
+    "brand_key": "jumbo | unverified | india-2025",
     "brand": "Jumbo (enamel decorative)",
     "manufacturer": "",
     "last_test_year": 2023,
@@ -2229,7 +2361,7 @@
   },
   {
     "country": "India",
-    "brand_key": "lion",
+    "brand_key": "lion | unverified | india-2025",
     "brand": "Lion (enamel decorative)",
     "manufacturer": "",
     "last_test_year": 2023,
@@ -2251,7 +2383,7 @@
   },
   {
     "country": "India",
-    "brand_key": "maxben",
+    "brand_key": "maxben | unverified | india-2025",
     "brand": "Maxben (enamel decorative)",
     "manufacturer": "",
     "last_test_year": 2023,
@@ -2273,7 +2405,7 @@
   },
   {
     "country": "India",
-    "brand_key": "national",
+    "brand_key": "national | unverified | india-2025",
     "brand": "National (enamel decorative)",
     "manufacturer": "",
     "last_test_year": 2023,
@@ -2295,7 +2427,7 @@
   },
   {
     "country": "India",
-    "brand_key": "new prime",
+    "brand_key": "new prime | unverified | india-2025",
     "brand": "New Prime (enamel decorative)",
     "manufacturer": "",
     "last_test_year": 2023,
@@ -2361,7 +2493,7 @@
   },
   {
     "country": "India",
-    "brand_key": "parachute | venus paints",
+    "brand_key": "parachute | unverified | india-2025",
     "brand": "Parachute (enamel decorative)",
     "manufacturer": "",
     "last_test_year": 2023,
@@ -2383,7 +2515,7 @@
   },
   {
     "country": "India",
-    "brand_key": "pionolac",
+    "brand_key": "pionolac | unverified | india-2025",
     "brand": "Pionolac (enamel decorative)",
     "manufacturer": "",
     "last_test_year": 2023,
@@ -2405,7 +2537,7 @@
   },
   {
     "country": "India",
-    "brand_key": "primco",
+    "brand_key": "primco | unverified | india-2025",
     "brand": "Primco (enamel decorative)",
     "manufacturer": "",
     "last_test_year": 2023,
@@ -2427,7 +2559,7 @@
   },
   {
     "country": "India",
-    "brand_key": "quality",
+    "brand_key": "quality | unverified | india-2025",
     "brand": "Quality (enamel decorative)",
     "manufacturer": "",
     "last_test_year": 2023,
@@ -2449,7 +2581,7 @@
   },
   {
     "country": "India",
-    "brand_key": "rayband s",
+    "brand_key": "rayband s | unverified | india-2025",
     "brand": "Rayband’s (enamel decorative)",
     "manufacturer": "",
     "last_test_year": 2023,
@@ -2471,7 +2603,7 @@
   },
   {
     "country": "India",
-    "brand_key": "reliable coats",
+    "brand_key": "reliable coats | unverified | india-2025",
     "brand": "Reliable Coats (enamel decorative)",
     "manufacturer": "",
     "last_test_year": 2023,
@@ -2493,7 +2625,7 @@
   },
   {
     "country": "India",
-    "brand_key": "roslac",
+    "brand_key": "roslac | unverified | india-2025",
     "brand": "Roslac (enamel decorative)",
     "manufacturer": "",
     "last_test_year": 2023,
@@ -2559,7 +2691,7 @@
   },
   {
     "country": "India",
-    "brand_key": "sun mask",
+    "brand_key": "sun mask | unverified | india-2025",
     "brand": "Sun Mask (enamel spray paints)",
     "manufacturer": "",
     "last_test_year": 2023,
@@ -2581,7 +2713,7 @@
   },
   {
     "country": "India",
-    "brand_key": "vencoat",
+    "brand_key": "vencoat | unverified | india-2025",
     "brand": "Vencoat (enamel decorative)",
     "manufacturer": "",
     "last_test_year": 2023,
@@ -2603,7 +2735,7 @@
   },
   {
     "country": "India",
-    "brand_key": "york",
+    "brand_key": "york | unverified | india-2025",
     "brand": "York (enamel decorative)",
     "manufacturer": "",
     "last_test_year": 2023,
@@ -2625,7 +2757,7 @@
   },
   {
     "country": "Philippines",
-    "brand_key": "boston spray paint",
+    "brand_key": "boston spray paint | unverified | philippines-2023",
     "brand": "Boston Spray Paint",
     "manufacturer": "",
     "last_test_year": 2023,
@@ -2647,7 +2779,7 @@
   },
   {
     "country": "Philippines",
-    "brand_key": "getsun spray paint aerosol lacquer",
+    "brand_key": "getsun spray paint aerosol lacquer | unverified | philippines-2023",
     "brand": "Getsun Spray Paint Aerosol Lacquer",
     "manufacturer": "",
     "last_test_year": 2023,
@@ -2669,7 +2801,7 @@
   },
   {
     "country": "Philippines",
-    "brand_key": "gold",
+    "brand_key": "gold | unverified | philippines-2023",
     "brand": "Gold (Urethane Paint)",
     "manufacturer": "",
     "last_test_year": 2023,
@@ -2691,7 +2823,7 @@
   },
   {
     "country": "Philippines",
-    "brand_key": "gold primera",
+    "brand_key": "gold primera | unverified | philippines-2023",
     "brand": "Gold Primera (Automotive Acrylic)",
     "manufacturer": "",
     "last_test_year": 2023,
@@ -2713,7 +2845,7 @@
   },
   {
     "country": "Philippines",
-    "brand_key": "gold ultima",
+    "brand_key": "gold ultima | unverified | philippines-2023",
     "brand": "Gold Ultima (Automotive Enamel)",
     "manufacturer": "",
     "last_test_year": 2023,
@@ -2735,7 +2867,7 @@
   },
   {
     "country": "Philippines",
-    "brand_key": "king sfon aerosol spray",
+    "brand_key": "king sfon aerosol spray | unverified | philippines-2023",
     "brand": "King Sfon Aerosol Spray",
     "manufacturer": "",
     "last_test_year": 2023,
@@ -2757,7 +2889,7 @@
   },
   {
     "country": "Philippines",
-    "brand_key": "one take whale fall",
+    "brand_key": "one take whale fall | unverified | philippines-2023",
     "brand": "One Take Whale Fall (Aerosol)",
     "manufacturer": "",
     "last_test_year": 2023,
@@ -2779,7 +2911,7 @@
   },
   {
     "country": "Philippines",
-    "brand_key": "rigid",
+    "brand_key": "rigid | unverified | philippines-2023",
     "brand": "Rigid (Reflectorized Traffic Paint)",
     "manufacturer": "",
     "last_test_year": 2023,
@@ -2801,7 +2933,7 @@
   },
   {
     "country": "Philippines",
-    "brand_key": "sinag paint aerosol",
+    "brand_key": "sinag paint aerosol | unverified | philippines-2023",
     "brand": "Sinag Paint Aerosol",
     "manufacturer": "",
     "last_test_year": 2023,
@@ -2823,7 +2955,7 @@
   },
   {
     "country": "Philippines",
-    "brand_key": "sinag spray paint",
+    "brand_key": "sinag spray paint | unverified | philippines-2023",
     "brand": "Sinag Spray Paint",
     "manufacturer": "",
     "last_test_year": 2023,
@@ -2845,7 +2977,7 @@
   },
   {
     "country": "Philippines",
-    "brand_key": "unitek paint",
+    "brand_key": "unitek paint | unverified | philippines-2023",
     "brand": "Unitek Paint (Epoxy Primer)",
     "manufacturer": "",
     "last_test_year": 2023,
@@ -3022,7 +3154,74 @@
   },
   {
     "country": "Sri Lanka",
-    "brand_key": "robbialac",
+    "brand_key": "berlux | unverified | global-2009",
+    "brand": "Berlux",
+    "manufacturer": "",
+    "last_test_year": 2009,
+    "last_test_rows": 2,
+    "last_above_limit": "no binding limit at purchase",
+    "last_above_count": 0,
+    "law_after_test": "yes",
+    "overdue_retest": false,
+    "above_90_before_law": true,
+    "above_later_limit": true,
+    "later_laws": [
+      {
+        "effective_date": "2013-01-01",
+        "limit_ppm": "600",
+        "scope": "solvent-based home use",
+        "source_url": "https://news.ejustice.lk/wp-content/uploads/2021/09/National-Report-Lead-in-New-Enamel-Household-Paints-in-Sri-Lanka-2015.pdf",
+        "source_page": "9"
+      }
+    ],
+    "test_sources": [
+      [
+        "global-2009",
+        "14",
+        "https://toxicslink.org/wp-content/uploads/2022/08/Lead_in_PaintsReport_Global_Report_mail.pdf#page=14"
+      ]
+    ]
+  },
+  {
+    "country": "Sri Lanka",
+    "brand_key": "nippolac | unverified | global-2009",
+    "brand": "Nippolac",
+    "manufacturer": "",
+    "last_test_year": 2009,
+    "last_test_rows": 11,
+    "last_above_limit": "unknown",
+    "last_above_count": 0,
+    "law_after_test": "yes",
+    "overdue_retest": false,
+    "above_90_before_law": true,
+    "above_later_limit": true,
+    "later_laws": [
+      {
+        "effective_date": "2013-01-01",
+        "limit_ppm": "600",
+        "scope": "solvent-based home use",
+        "source_url": "https://news.ejustice.lk/wp-content/uploads/2021/09/National-Report-Lead-in-New-Enamel-Household-Paints-in-Sri-Lanka-2015.pdf",
+        "source_page": "9"
+      },
+      {
+        "effective_date": "2013-01-01",
+        "limit_ppm": "90",
+        "scope": "water-based",
+        "source_url": "https://news.ejustice.lk/wp-content/uploads/2021/09/National-Report-Lead-in-New-Enamel-Household-Paints-in-Sri-Lanka-2015.pdf",
+        "source_page": "9"
+      }
+    ],
+    "test_sources": [
+      [
+        "global-2009",
+        "14",
+        "https://toxicslink.org/wp-content/uploads/2022/08/Lead_in_PaintsReport_Global_Report_mail.pdf#page=14"
+      ]
+    ]
+  },
+  {
+    "country": "Sri Lanka",
+    "brand_key": "robbialac | unverified | global-2009",
     "brand": "Robbialac",
     "manufacturer": "",
     "last_test_year": 2009,
@@ -3584,7 +3783,7 @@
   },
   {
     "country": "India",
-    "brand_key": "3apples",
+    "brand_key": "3apples | unverified | india-2013",
     "brand": "3apples",
     "manufacturer": "",
     "last_test_year": 2013,
@@ -3614,7 +3813,7 @@
   },
   {
     "country": "India",
-    "brand_key": "ajanta",
+    "brand_key": "ajanta | unverified | india-2013",
     "brand": "Ajanta",
     "manufacturer": "",
     "last_test_year": 2013,
@@ -3644,7 +3843,7 @@
   },
   {
     "country": "India",
-    "brand_key": "amul",
+    "brand_key": "amul | unverified | india-2013",
     "brand": "Amul",
     "manufacturer": "",
     "last_test_year": 2013,
@@ -3674,7 +3873,7 @@
   },
   {
     "country": "India",
-    "brand_key": "armour",
+    "brand_key": "armour | unverified | india-2013",
     "brand": "Armour",
     "manufacturer": "",
     "last_test_year": 2013,
@@ -3704,7 +3903,7 @@
   },
   {
     "country": "India",
-    "brand_key": "ascolit",
+    "brand_key": "ascolit | unverified | india-2013",
     "brand": "Ascolit",
     "manufacturer": "",
     "last_test_year": 2013,
@@ -3734,7 +3933,7 @@
   },
   {
     "country": "India",
-    "brand_key": "asha lite",
+    "brand_key": "asha lite | unverified | india-2013",
     "brand": "Asha Lite",
     "manufacturer": "",
     "last_test_year": 2013,
@@ -3764,7 +3963,7 @@
   },
   {
     "country": "India",
-    "brand_key": "asia coat",
+    "brand_key": "asia coat | unverified | india-2013",
     "brand": "Asia Coat",
     "manufacturer": "",
     "last_test_year": 2013,
@@ -3794,7 +3993,7 @@
   },
   {
     "country": "India",
-    "brand_key": "asons premium",
+    "brand_key": "asons premium | unverified | india-2013",
     "brand": "Asons Premium",
     "manufacturer": "",
     "last_test_year": 2013,
@@ -3824,7 +4023,7 @@
   },
   {
     "country": "India",
-    "brand_key": "autolite",
+    "brand_key": "autolite | unverified | india-2013",
     "brand": "Autolite",
     "manufacturer": "",
     "last_test_year": 2013,
@@ -3854,7 +4053,7 @@
   },
   {
     "country": "India",
-    "brand_key": "balaji",
+    "brand_key": "balaji | unverified | india-2013",
     "brand": "Balaji",
     "manufacturer": "",
     "last_test_year": 2013,
@@ -3884,7 +4083,7 @@
   },
   {
     "country": "India",
-    "brand_key": "bittu gold",
+    "brand_key": "bittu gold | unverified | india-2013",
     "brand": "Bittu Gold",
     "manufacturer": "",
     "last_test_year": 2013,
@@ -3919,7 +4118,7 @@
   },
   {
     "country": "India",
-    "brand_key": "bpl gold",
+    "brand_key": "bpl gold | unverified | india-2013",
     "brand": "BPL Gold",
     "manufacturer": "",
     "last_test_year": 2013,
@@ -3949,7 +4148,7 @@
   },
   {
     "country": "India",
-    "brand_key": "briston",
+    "brand_key": "briston | unverified | india-2013",
     "brand": "Briston",
     "manufacturer": "",
     "last_test_year": 2013,
@@ -3979,7 +4178,7 @@
   },
   {
     "country": "India",
-    "brand_key": "brolac | berger jenson and nicholson nepal",
+    "brand_key": "brolac | unverified | india-2013",
     "brand": "Brolac",
     "manufacturer": "",
     "last_test_year": 2013,
@@ -4009,7 +4208,7 @@
   },
   {
     "country": "India",
-    "brand_key": "champion",
+    "brand_key": "champion | unverified | india-2013",
     "brand": "Champion",
     "manufacturer": "",
     "last_test_year": 2013,
@@ -4039,7 +4238,7 @@
   },
   {
     "country": "India",
-    "brand_key": "cona",
+    "brand_key": "cona | unverified | india-2013",
     "brand": "Cona",
     "manufacturer": "",
     "last_test_year": 2013,
@@ -4069,7 +4268,7 @@
   },
   {
     "country": "India",
-    "brand_key": "daffodil",
+    "brand_key": "daffodil | unverified | india-2013",
     "brand": "Daffodil",
     "manufacturer": "",
     "last_test_year": 2013,
@@ -4099,7 +4298,7 @@
   },
   {
     "country": "India",
-    "brand_key": "deb",
+    "brand_key": "deb | unverified | india-2013",
     "brand": "Deb",
     "manufacturer": "",
     "last_test_year": 2013,
@@ -4134,7 +4333,7 @@
   },
   {
     "country": "India",
-    "brand_key": "decco",
+    "brand_key": "decco | unverified | india-2013",
     "brand": "Decco",
     "manufacturer": "",
     "last_test_year": 2013,
@@ -4164,7 +4363,7 @@
   },
   {
     "country": "India",
-    "brand_key": "decolite",
+    "brand_key": "decolite | unverified | india-2013",
     "brand": "Decolite",
     "manufacturer": "",
     "last_test_year": 2013,
@@ -4194,7 +4393,7 @@
   },
   {
     "country": "India",
-    "brand_key": "decor",
+    "brand_key": "decor | unverified | india-2013",
     "brand": "Decor",
     "manufacturer": "",
     "last_test_year": 2013,
@@ -4224,7 +4423,7 @@
   },
   {
     "country": "India",
-    "brand_key": "decotite",
+    "brand_key": "decotite | unverified | india-2013",
     "brand": "Decotite",
     "manufacturer": "",
     "last_test_year": 2013,
@@ -4254,7 +4453,7 @@
   },
   {
     "country": "India",
-    "brand_key": "deepali",
+    "brand_key": "deepali | unverified | india-2013",
     "brand": "Deepali",
     "manufacturer": "",
     "last_test_year": 2013,
@@ -4289,7 +4488,7 @@
   },
   {
     "country": "India",
-    "brand_key": "delux",
+    "brand_key": "delux | unverified | india-2013",
     "brand": "Delux",
     "manufacturer": "",
     "last_test_year": 2013,
@@ -4319,7 +4518,7 @@
   },
   {
     "country": "India",
-    "brand_key": "deluxe",
+    "brand_key": "deluxe | unverified | india-2013",
     "brand": "Deluxe",
     "manufacturer": "",
     "last_test_year": 2013,
@@ -4354,7 +4553,7 @@
   },
   {
     "country": "India",
-    "brand_key": "dimond",
+    "brand_key": "dimond | unverified | india-2013",
     "brand": "Dimond",
     "manufacturer": "",
     "last_test_year": 2013,
@@ -4384,7 +4583,7 @@
   },
   {
     "country": "India",
-    "brand_key": "double power",
+    "brand_key": "double power | unverified | india-2013",
     "brand": "Double Power",
     "manufacturer": "",
     "last_test_year": 2013,
@@ -4414,7 +4613,7 @@
   },
   {
     "country": "India",
-    "brand_key": "dumux",
+    "brand_key": "dumux | unverified | india-2013",
     "brand": "Dumux",
     "manufacturer": "",
     "last_test_year": 2013,
@@ -4444,7 +4643,7 @@
   },
   {
     "country": "India",
-    "brand_key": "durable",
+    "brand_key": "durable | unverified | india-2013",
     "brand": "Durable",
     "manufacturer": "",
     "last_test_year": 2013,
@@ -4474,7 +4673,7 @@
   },
   {
     "country": "India",
-    "brand_key": "durocoat",
+    "brand_key": "durocoat | unverified | india-2013",
     "brand": "Durocoat",
     "manufacturer": "",
     "last_test_year": 2013,
@@ -4504,7 +4703,7 @@
   },
   {
     "country": "India",
-    "brand_key": "dutch stag",
+    "brand_key": "dutch stag | unverified | india-2013",
     "brand": "Dutch Stag",
     "manufacturer": "",
     "last_test_year": 2013,
@@ -4534,7 +4733,7 @@
   },
   {
     "country": "India",
-    "brand_key": "eagle",
+    "brand_key": "eagle | unverified | india-2013",
     "brand": "Eagle",
     "manufacturer": "",
     "last_test_year": 2013,
@@ -4564,7 +4763,37 @@
   },
   {
     "country": "India",
-    "brand_key": "eurosyn",
+    "brand_key": "emerald | unverified | india-2013",
+    "brand": "Emerald",
+    "manufacturer": "",
+    "last_test_year": 2013,
+    "last_test_rows": 2,
+    "last_above_limit": "no binding limit at purchase",
+    "last_above_count": 0,
+    "law_after_test": "yes",
+    "overdue_retest": false,
+    "above_90_before_law": true,
+    "above_later_limit": true,
+    "later_laws": [
+      {
+        "effective_date": "2017-11-02",
+        "limit_ppm": "90",
+        "scope": "solvent-based home use",
+        "source_url": "https://eparlib.sansad.in/bitstream/123456789/992365/1/AU2604.pdf",
+        "source_page": "2-3"
+      }
+    ],
+    "test_sources": [
+      [
+        "india-2013",
+        "49",
+        "https://toxicslink.org/wp-content/uploads/2022/08/Lead-in-Paint2013.pdf#page=49"
+      ]
+    ]
+  },
+  {
+    "country": "India",
+    "brand_key": "eurosyn | unverified | india-2013",
     "brand": "Eurosyn",
     "manufacturer": "",
     "last_test_year": 2013,
@@ -4594,7 +4823,7 @@
   },
   {
     "country": "India",
-    "brand_key": "fine touch",
+    "brand_key": "fine touch | unverified | india-2013",
     "brand": "Fine Touch",
     "manufacturer": "",
     "last_test_year": 2013,
@@ -4624,7 +4853,72 @@
   },
   {
     "country": "India",
-    "brand_key": "galleria premium",
+    "brand_key": "flora | unverified | india-2013",
+    "brand": "Flora",
+    "manufacturer": "",
+    "last_test_year": 2013,
+    "last_test_rows": 4,
+    "last_above_limit": "no binding limit at purchase",
+    "last_above_count": 0,
+    "law_after_test": "yes",
+    "overdue_retest": false,
+    "above_90_before_law": true,
+    "above_later_limit": true,
+    "later_laws": [
+      {
+        "effective_date": "2017-11-02",
+        "limit_ppm": "90",
+        "scope": "solvent-based home use",
+        "source_url": "https://eparlib.sansad.in/bitstream/123456789/992365/1/AU2604.pdf",
+        "source_page": "2-3"
+      }
+    ],
+    "test_sources": [
+      [
+        "india-2013",
+        "47",
+        "https://toxicslink.org/wp-content/uploads/2022/08/Lead-in-Paint2013.pdf#page=47"
+      ],
+      [
+        "india-2013",
+        "48",
+        "https://toxicslink.org/wp-content/uploads/2022/08/Lead-in-Paint2013.pdf#page=48"
+      ]
+    ]
+  },
+  {
+    "country": "India",
+    "brand_key": "galaxy | unverified | india-2013",
+    "brand": "Galaxy",
+    "manufacturer": "",
+    "last_test_year": 2013,
+    "last_test_rows": 1,
+    "last_above_limit": "no binding limit at purchase",
+    "last_above_count": 0,
+    "law_after_test": "yes",
+    "overdue_retest": false,
+    "above_90_before_law": true,
+    "above_later_limit": true,
+    "later_laws": [
+      {
+        "effective_date": "2017-11-02",
+        "limit_ppm": "90",
+        "scope": "solvent-based home use",
+        "source_url": "https://eparlib.sansad.in/bitstream/123456789/992365/1/AU2604.pdf",
+        "source_page": "2-3"
+      }
+    ],
+    "test_sources": [
+      [
+        "india-2013",
+        "44",
+        "https://toxicslink.org/wp-content/uploads/2022/08/Lead-in-Paint2013.pdf#page=44"
+      ]
+    ]
+  },
+  {
+    "country": "India",
+    "brand_key": "galleria premium | unverified | india-2013",
     "brand": "Galleria Premium",
     "manufacturer": "",
     "last_test_year": 2013,
@@ -4654,7 +4948,7 @@
   },
   {
     "country": "India",
-    "brand_key": "gayatri",
+    "brand_key": "gayatri | unverified | india-2013",
     "brand": "Gayatri",
     "manufacturer": "",
     "last_test_year": 2013,
@@ -4684,7 +4978,7 @@
   },
   {
     "country": "India",
-    "brand_key": "gem",
+    "brand_key": "gem | unverified | india-2013",
     "brand": "Gem",
     "manufacturer": "",
     "last_test_year": 2013,
@@ -4714,7 +5008,7 @@
   },
   {
     "country": "India",
-    "brand_key": "gem paints",
+    "brand_key": "gem paints | unverified | india-2013",
     "brand": "Gem paints",
     "manufacturer": "",
     "last_test_year": 2013,
@@ -4744,7 +5038,7 @@
   },
   {
     "country": "India",
-    "brand_key": "gemini",
+    "brand_key": "gemini | unverified | india-2013",
     "brand": "Gemini",
     "manufacturer": "",
     "last_test_year": 2013,
@@ -4774,7 +5068,7 @@
   },
   {
     "country": "India",
-    "brand_key": "glamour",
+    "brand_key": "glamour | unverified | india-2013",
     "brand": "Glamour",
     "manufacturer": "",
     "last_test_year": 2013,
@@ -4804,7 +5098,37 @@
   },
   {
     "country": "India",
-    "brand_key": "glaxo",
+    "brand_key": "glaxci | unverified | india-2013",
+    "brand": "Glaxci",
+    "manufacturer": "",
+    "last_test_year": 2013,
+    "last_test_rows": 2,
+    "last_above_limit": "no binding limit at purchase",
+    "last_above_count": 0,
+    "law_after_test": "yes",
+    "overdue_retest": false,
+    "above_90_before_law": true,
+    "above_later_limit": true,
+    "later_laws": [
+      {
+        "effective_date": "2017-11-02",
+        "limit_ppm": "90",
+        "scope": "solvent-based home use",
+        "source_url": "https://eparlib.sansad.in/bitstream/123456789/992365/1/AU2604.pdf",
+        "source_page": "2-3"
+      }
+    ],
+    "test_sources": [
+      [
+        "india-2013",
+        "43",
+        "https://toxicslink.org/wp-content/uploads/2022/08/Lead-in-Paint2013.pdf#page=43"
+      ]
+    ]
+  },
+  {
+    "country": "India",
+    "brand_key": "glaxo | unverified | india-2013",
     "brand": "Glaxo",
     "manufacturer": "",
     "last_test_year": 2013,
@@ -4834,7 +5158,7 @@
   },
   {
     "country": "India",
-    "brand_key": "glory",
+    "brand_key": "glory | unverified | india-2013",
     "brand": "Glory",
     "manufacturer": "",
     "last_test_year": 2013,
@@ -4864,7 +5188,7 @@
   },
   {
     "country": "India",
-    "brand_key": "glow",
+    "brand_key": "glow | unverified | india-2013",
     "brand": "Glow (Xtra)",
     "manufacturer": "",
     "last_test_year": 2013,
@@ -4894,7 +5218,7 @@
   },
   {
     "country": "India",
-    "brand_key": "goodluck",
+    "brand_key": "goodluck | unverified | india-2013",
     "brand": "Goodluck",
     "manufacturer": "",
     "last_test_year": 2013,
@@ -4924,7 +5248,7 @@
   },
   {
     "country": "India",
-    "brand_key": "goutam",
+    "brand_key": "goutam | unverified | india-2013",
     "brand": "Goutam",
     "manufacturer": "",
     "last_test_year": 2013,
@@ -4954,7 +5278,7 @@
   },
   {
     "country": "India",
-    "brand_key": "gp",
+    "brand_key": "gp | unverified | india-2013",
     "brand": "GP",
     "manufacturer": "",
     "last_test_year": 2013,
@@ -4984,7 +5308,7 @@
   },
   {
     "country": "India",
-    "brand_key": "harmony",
+    "brand_key": "harmony | unverified | india-2013",
     "brand": "Harmony",
     "manufacturer": "",
     "last_test_year": 2013,
@@ -5014,7 +5338,7 @@
   },
   {
     "country": "India",
-    "brand_key": "hen s paints",
+    "brand_key": "hen s paints | unverified | india-2013",
     "brand": "Hen’s Paints",
     "manufacturer": "",
     "last_test_year": 2013,
@@ -5044,7 +5368,7 @@
   },
   {
     "country": "India",
-    "brand_key": "hero synthtic",
+    "brand_key": "hero synthtic | unverified | india-2013",
     "brand": "Hero Synthtic",
     "manufacturer": "",
     "last_test_year": 2013,
@@ -5074,7 +5398,7 @@
   },
   {
     "country": "India",
-    "brand_key": "hindlux",
+    "brand_key": "hindlux | unverified | india-2013",
     "brand": "Hindlux",
     "manufacturer": "",
     "last_test_year": 2013,
@@ -5104,7 +5428,7 @@
   },
   {
     "country": "India",
-    "brand_key": "inside",
+    "brand_key": "inside | unverified | india-2013",
     "brand": "Inside",
     "manufacturer": "",
     "last_test_year": 2013,
@@ -5134,7 +5458,7 @@
   },
   {
     "country": "India",
-    "brand_key": "jacko",
+    "brand_key": "jacko | unverified | india-2013",
     "brand": "Jacko",
     "manufacturer": "",
     "last_test_year": 2013,
@@ -5164,7 +5488,7 @@
   },
   {
     "country": "India",
-    "brand_key": "jai coat",
+    "brand_key": "jai coat | unverified | india-2013",
     "brand": "Jai Coat",
     "manufacturer": "",
     "last_test_year": 2013,
@@ -5194,7 +5518,7 @@
   },
   {
     "country": "India",
-    "brand_key": "jay",
+    "brand_key": "jay | unverified | india-2013",
     "brand": "Jay",
     "manufacturer": "",
     "last_test_year": 2013,
@@ -5224,7 +5548,7 @@
   },
   {
     "country": "India",
-    "brand_key": "jaycolite",
+    "brand_key": "jaycolite | unverified | india-2013",
     "brand": "Jaycolite",
     "manufacturer": "",
     "last_test_year": 2013,
@@ -5254,7 +5578,7 @@
   },
   {
     "country": "India",
-    "brand_key": "jecolite",
+    "brand_key": "jecolite | unverified | india-2013",
     "brand": "Jecolite",
     "manufacturer": "",
     "last_test_year": 2013,
@@ -5284,7 +5608,7 @@
   },
   {
     "country": "India",
-    "brand_key": "jet plus premium",
+    "brand_key": "jet plus premium | unverified | india-2013",
     "brand": "Jet Plus Premium",
     "manufacturer": "",
     "last_test_year": 2013,
@@ -5314,7 +5638,7 @@
   },
   {
     "country": "India",
-    "brand_key": "jpc s",
+    "brand_key": "jpc s | unverified | india-2013",
     "brand": "JPC S",
     "manufacturer": "",
     "last_test_year": 2013,
@@ -5344,7 +5668,7 @@
   },
   {
     "country": "India",
-    "brand_key": "jycolite",
+    "brand_key": "jycolite | unverified | india-2013",
     "brand": "Jycolite",
     "manufacturer": "",
     "last_test_year": 2013,
@@ -5374,7 +5698,7 @@
   },
   {
     "country": "India",
-    "brand_key": "karam",
+    "brand_key": "karam | unverified | india-2013",
     "brand": "Karam",
     "manufacturer": "",
     "last_test_year": 2013,
@@ -5404,7 +5728,7 @@
   },
   {
     "country": "India",
-    "brand_key": "kingcolac",
+    "brand_key": "kingcolac | unverified | india-2013",
     "brand": "Kingcolac",
     "manufacturer": "",
     "last_test_year": 2013,
@@ -5434,7 +5758,7 @@
   },
   {
     "country": "India",
-    "brand_key": "kiran",
+    "brand_key": "kiran | unverified | india-2013",
     "brand": "Kiran",
     "manufacturer": "",
     "last_test_year": 2013,
@@ -5469,7 +5793,7 @@
   },
   {
     "country": "India",
-    "brand_key": "kohinoor",
+    "brand_key": "kohinoor | unverified | india-2013",
     "brand": "Kohinoor",
     "manufacturer": "",
     "last_test_year": 2013,
@@ -5499,7 +5823,7 @@
   },
   {
     "country": "India",
-    "brand_key": "krishna",
+    "brand_key": "krishna | unverified | india-2013",
     "brand": "Krishna",
     "manufacturer": "",
     "last_test_year": 2013,
@@ -5529,7 +5853,7 @@
   },
   {
     "country": "India",
-    "brand_key": "kushal",
+    "brand_key": "kushal | unverified | india-2013",
     "brand": "Kushal",
     "manufacturer": "",
     "last_test_year": 2013,
@@ -5559,7 +5883,7 @@
   },
   {
     "country": "India",
-    "brand_key": "lakshay",
+    "brand_key": "lakshay | unverified | india-2013",
     "brand": "Lakshay",
     "manufacturer": "",
     "last_test_year": 2013,
@@ -5589,7 +5913,7 @@
   },
   {
     "country": "India",
-    "brand_key": "lakshmi",
+    "brand_key": "lakshmi | unverified | india-2013",
     "brand": "Lakshmi",
     "manufacturer": "",
     "last_test_year": 2013,
@@ -5624,7 +5948,37 @@
   },
   {
     "country": "India",
-    "brand_key": "magicoat",
+    "brand_key": "lion | unverified | india-2013",
+    "brand": "Lion",
+    "manufacturer": "",
+    "last_test_year": 2013,
+    "last_test_rows": 2,
+    "last_above_limit": "no binding limit at purchase",
+    "last_above_count": 0,
+    "law_after_test": "yes",
+    "overdue_retest": false,
+    "above_90_before_law": true,
+    "above_later_limit": true,
+    "later_laws": [
+      {
+        "effective_date": "2017-11-02",
+        "limit_ppm": "90",
+        "scope": "solvent-based home use",
+        "source_url": "https://eparlib.sansad.in/bitstream/123456789/992365/1/AU2604.pdf",
+        "source_page": "2-3"
+      }
+    ],
+    "test_sources": [
+      [
+        "india-2013",
+        "46",
+        "https://toxicslink.org/wp-content/uploads/2022/08/Lead-in-Paint2013.pdf#page=46"
+      ]
+    ]
+  },
+  {
+    "country": "India",
+    "brand_key": "magicoat | unverified | india-2013",
     "brand": "Magicoat",
     "manufacturer": "",
     "last_test_year": 2013,
@@ -5654,7 +6008,7 @@
   },
   {
     "country": "India",
-    "brand_key": "marino",
+    "brand_key": "marino | unverified | india-2013",
     "brand": "Marino",
     "manufacturer": "",
     "last_test_year": 2013,
@@ -5684,7 +6038,7 @@
   },
   {
     "country": "India",
-    "brand_key": "maruti",
+    "brand_key": "maruti | unverified | india-2013",
     "brand": "Maruti",
     "manufacturer": "",
     "last_test_year": 2013,
@@ -5714,7 +6068,7 @@
   },
   {
     "country": "India",
-    "brand_key": "maruti delux",
+    "brand_key": "maruti delux | unverified | india-2013",
     "brand": "Maruti Delux",
     "manufacturer": "",
     "last_test_year": 2013,
@@ -5744,7 +6098,7 @@
   },
   {
     "country": "India",
-    "brand_key": "max",
+    "brand_key": "max | unverified | india-2013",
     "brand": "Max",
     "manufacturer": "",
     "last_test_year": 2013,
@@ -5774,7 +6128,7 @@
   },
   {
     "country": "India",
-    "brand_key": "maxicoat",
+    "brand_key": "maxicoat | unverified | india-2013",
     "brand": "Maxicoat",
     "manufacturer": "",
     "last_test_year": 2013,
@@ -5804,7 +6158,7 @@
   },
   {
     "country": "India",
-    "brand_key": "mb",
+    "brand_key": "mb | unverified | india-2013",
     "brand": "MB",
     "manufacturer": "",
     "last_test_year": 2013,
@@ -5834,7 +6188,37 @@
   },
   {
     "country": "India",
-    "brand_key": "mox",
+    "brand_key": "milan | unverified | india-2013",
+    "brand": "Milan",
+    "manufacturer": "",
+    "last_test_year": 2013,
+    "last_test_rows": 2,
+    "last_above_limit": "no binding limit at purchase",
+    "last_above_count": 0,
+    "law_after_test": "yes",
+    "overdue_retest": false,
+    "above_90_before_law": true,
+    "above_later_limit": true,
+    "later_laws": [
+      {
+        "effective_date": "2017-11-02",
+        "limit_ppm": "90",
+        "scope": "solvent-based home use",
+        "source_url": "https://eparlib.sansad.in/bitstream/123456789/992365/1/AU2604.pdf",
+        "source_page": "2-3"
+      }
+    ],
+    "test_sources": [
+      [
+        "india-2013",
+        "47",
+        "https://toxicslink.org/wp-content/uploads/2022/08/Lead-in-Paint2013.pdf#page=47"
+      ]
+    ]
+  },
+  {
+    "country": "India",
+    "brand_key": "mox | unverified | india-2013",
     "brand": "Mox",
     "manufacturer": "",
     "last_test_year": 2013,
@@ -5864,7 +6248,37 @@
   },
   {
     "country": "India",
-    "brand_key": "new wilson",
+    "brand_key": "national | unverified | india-2013",
+    "brand": "National",
+    "manufacturer": "",
+    "last_test_year": 2013,
+    "last_test_rows": 2,
+    "last_above_limit": "no binding limit at purchase",
+    "last_above_count": 0,
+    "law_after_test": "yes",
+    "overdue_retest": false,
+    "above_90_before_law": true,
+    "above_later_limit": true,
+    "later_laws": [
+      {
+        "effective_date": "2017-11-02",
+        "limit_ppm": "90",
+        "scope": "solvent-based home use",
+        "source_url": "https://eparlib.sansad.in/bitstream/123456789/992365/1/AU2604.pdf",
+        "source_page": "2-3"
+      }
+    ],
+    "test_sources": [
+      [
+        "india-2013",
+        "43",
+        "https://toxicslink.org/wp-content/uploads/2022/08/Lead-in-Paint2013.pdf#page=43"
+      ]
+    ]
+  },
+  {
+    "country": "India",
+    "brand_key": "new wilson | unverified | india-2013",
     "brand": "New Wilson",
     "manufacturer": "",
     "last_test_year": 2013,
@@ -5894,7 +6308,7 @@
   },
   {
     "country": "India",
-    "brand_key": "nine 9 pemium",
+    "brand_key": "nine 9 pemium | unverified | india-2013",
     "brand": "Nine 9 pemium",
     "manufacturer": "",
     "last_test_year": 2013,
@@ -5924,7 +6338,7 @@
   },
   {
     "country": "India",
-    "brand_key": "novinil",
+    "brand_key": "novinil | unverified | india-2013",
     "brand": "Novinil",
     "manufacturer": "",
     "last_test_year": 2013,
@@ -5954,7 +6368,7 @@
   },
   {
     "country": "India",
-    "brand_key": "oscar plus",
+    "brand_key": "oscar plus | unverified | india-2013",
     "brand": "Oscar Plus",
     "manufacturer": "",
     "last_test_year": 2013,
@@ -5984,7 +6398,7 @@
   },
   {
     "country": "India",
-    "brand_key": "painter s choice",
+    "brand_key": "painter s choice | unverified | india-2013",
     "brand": "Painter’s Choice",
     "manufacturer": "",
     "last_test_year": 2013,
@@ -6014,7 +6428,7 @@
   },
   {
     "country": "India",
-    "brand_key": "palrecha",
+    "brand_key": "palrecha | unverified | india-2013",
     "brand": "Palrecha",
     "manufacturer": "",
     "last_test_year": 2013,
@@ -6044,7 +6458,7 @@
   },
   {
     "country": "India",
-    "brand_key": "peacolac",
+    "brand_key": "peacolac | unverified | india-2013",
     "brand": "Peacolac",
     "manufacturer": "",
     "last_test_year": 2013,
@@ -6074,7 +6488,7 @@
   },
   {
     "country": "India",
-    "brand_key": "phinex",
+    "brand_key": "phinex | unverified | india-2013",
     "brand": "Phinex",
     "manufacturer": "",
     "last_test_year": 2013,
@@ -6104,7 +6518,7 @@
   },
   {
     "country": "India",
-    "brand_key": "platinium",
+    "brand_key": "platinium | unverified | india-2013",
     "brand": "Platinium",
     "manufacturer": "",
     "last_test_year": 2013,
@@ -6134,7 +6548,7 @@
   },
   {
     "country": "India",
-    "brand_key": "premier | premier",
+    "brand_key": "premier | unverified | india-2013",
     "brand": "Premier",
     "manufacturer": "",
     "last_test_year": 2013,
@@ -6169,7 +6583,7 @@
   },
   {
     "country": "India",
-    "brand_key": "prime coat",
+    "brand_key": "prime coat | unverified | india-2013",
     "brand": "Prime Coat",
     "manufacturer": "",
     "last_test_year": 2013,
@@ -6199,7 +6613,37 @@
   },
   {
     "country": "India",
-    "brand_key": "rassi",
+    "brand_key": "prolite | unverified | india-2013",
+    "brand": "Prolite",
+    "manufacturer": "",
+    "last_test_year": 2013,
+    "last_test_rows": 1,
+    "last_above_limit": "no binding limit at purchase",
+    "last_above_count": 0,
+    "law_after_test": "yes",
+    "overdue_retest": false,
+    "above_90_before_law": true,
+    "above_later_limit": true,
+    "later_laws": [
+      {
+        "effective_date": "2017-11-02",
+        "limit_ppm": "90",
+        "scope": "solvent-based home use",
+        "source_url": "https://eparlib.sansad.in/bitstream/123456789/992365/1/AU2604.pdf",
+        "source_page": "2-3"
+      }
+    ],
+    "test_sources": [
+      [
+        "india-2013",
+        "46",
+        "https://toxicslink.org/wp-content/uploads/2022/08/Lead-in-Paint2013.pdf#page=46"
+      ]
+    ]
+  },
+  {
+    "country": "India",
+    "brand_key": "rassi | unverified | india-2013",
     "brand": "Rassi",
     "manufacturer": "",
     "last_test_year": 2013,
@@ -6229,7 +6673,7 @@
   },
   {
     "country": "India",
-    "brand_key": "real utsav",
+    "brand_key": "real utsav | unverified | india-2013",
     "brand": "Real Utsav",
     "manufacturer": "",
     "last_test_year": 2013,
@@ -6259,7 +6703,7 @@
   },
   {
     "country": "India",
-    "brand_key": "rolac | lankem ceylon plc",
+    "brand_key": "rolac | unverified | india-2013",
     "brand": "Rolac",
     "manufacturer": "",
     "last_test_year": 2013,
@@ -6289,7 +6733,7 @@
   },
   {
     "country": "India",
-    "brand_key": "rose",
+    "brand_key": "rose | unverified | india-2013",
     "brand": "Rose",
     "manufacturer": "",
     "last_test_year": 2013,
@@ -6319,7 +6763,7 @@
   },
   {
     "country": "India",
-    "brand_key": "royal | royal paints lanka",
+    "brand_key": "royal | unverified | india-2013",
     "brand": "Royal",
     "manufacturer": "",
     "last_test_year": 2013,
@@ -6349,7 +6793,7 @@
   },
   {
     "country": "India",
-    "brand_key": "royal gold",
+    "brand_key": "royal gold | unverified | india-2013",
     "brand": "Royal Gold",
     "manufacturer": "",
     "last_test_year": 2013,
@@ -6379,7 +6823,7 @@
   },
   {
     "country": "India",
-    "brand_key": "shenlack",
+    "brand_key": "shenlack | unverified | india-2013",
     "brand": "Shenlack",
     "manufacturer": "",
     "last_test_year": 2013,
@@ -6409,7 +6853,7 @@
   },
   {
     "country": "India",
-    "brand_key": "shivam",
+    "brand_key": "shivam | unverified | india-2013",
     "brand": "Shivam",
     "manufacturer": "",
     "last_test_year": 2013,
@@ -6439,7 +6883,7 @@
   },
   {
     "country": "India",
-    "brand_key": "shreeji",
+    "brand_key": "shreeji | unverified | india-2013",
     "brand": "Shreeji",
     "manufacturer": "",
     "last_test_year": 2013,
@@ -6469,7 +6913,7 @@
   },
   {
     "country": "India",
-    "brand_key": "snowlac",
+    "brand_key": "snowlac | unverified | india-2013",
     "brand": "Snowlac",
     "manufacturer": "",
     "last_test_year": 2013,
@@ -6499,7 +6943,7 @@
   },
   {
     "country": "India",
-    "brand_key": "sonata",
+    "brand_key": "sonata | unverified | india-2013",
     "brand": "Sonata",
     "manufacturer": "",
     "last_test_year": 2013,
@@ -6529,7 +6973,7 @@
   },
   {
     "country": "India",
-    "brand_key": "sony coat",
+    "brand_key": "sony coat | unverified | india-2013",
     "brand": "Sony coat",
     "manufacturer": "",
     "last_test_year": 2013,
@@ -6559,7 +7003,7 @@
   },
   {
     "country": "India",
-    "brand_key": "spartan velox",
+    "brand_key": "spartan velox | unverified | india-2013",
     "brand": "Spartan Velox",
     "manufacturer": "",
     "last_test_year": 2013,
@@ -6589,7 +7033,7 @@
   },
   {
     "country": "India",
-    "brand_key": "sri balaji",
+    "brand_key": "sri balaji | unverified | india-2013",
     "brand": "Sri Balaji",
     "manufacturer": "",
     "last_test_year": 2013,
@@ -6619,7 +7063,7 @@
   },
   {
     "country": "India",
-    "brand_key": "star",
+    "brand_key": "star | unverified | india-2013",
     "brand": "Star",
     "manufacturer": "",
     "last_test_year": 2013,
@@ -6649,7 +7093,7 @@
   },
   {
     "country": "India",
-    "brand_key": "star lite",
+    "brand_key": "star lite | unverified | india-2013",
     "brand": "Star Lite",
     "manufacturer": "",
     "last_test_year": 2013,
@@ -6679,7 +7123,7 @@
   },
   {
     "country": "India",
-    "brand_key": "subh",
+    "brand_key": "subh | unverified | india-2013",
     "brand": "Subh",
     "manufacturer": "",
     "last_test_year": 2013,
@@ -6709,7 +7153,7 @@
   },
   {
     "country": "India",
-    "brand_key": "sun coat",
+    "brand_key": "sun coat | unverified | india-2013",
     "brand": "Sun coat",
     "manufacturer": "",
     "last_test_year": 2013,
@@ -6739,7 +7183,7 @@
   },
   {
     "country": "India",
-    "brand_key": "sunbrite",
+    "brand_key": "sunbrite | unverified | india-2013",
     "brand": "Sunbrite",
     "manufacturer": "",
     "last_test_year": 2013,
@@ -6769,7 +7213,7 @@
   },
   {
     "country": "India",
-    "brand_key": "sunlac",
+    "brand_key": "sunlac | unverified | india-2013",
     "brand": "Sunlac",
     "manufacturer": "",
     "last_test_year": 2013,
@@ -6799,7 +7243,7 @@
   },
   {
     "country": "India",
-    "brand_key": "sunrise",
+    "brand_key": "sunrise | unverified | india-2013",
     "brand": "Sunrise",
     "manufacturer": "",
     "last_test_year": 2013,
@@ -6829,7 +7273,7 @@
   },
   {
     "country": "India",
-    "brand_key": "sunshine",
+    "brand_key": "sunshine | unverified | india-2013",
     "brand": "Sunshine",
     "manufacturer": "",
     "last_test_year": 2013,
@@ -6859,7 +7303,7 @@
   },
   {
     "country": "India",
-    "brand_key": "super shine",
+    "brand_key": "super shine | unverified | india-2013",
     "brand": "Super Shine",
     "manufacturer": "",
     "last_test_year": 2013,
@@ -6889,7 +7333,7 @@
   },
   {
     "country": "India",
-    "brand_key": "swastik",
+    "brand_key": "swastik | unverified | india-2013",
     "brand": "Swastik",
     "manufacturer": "",
     "last_test_year": 2013,
@@ -6919,7 +7363,7 @@
   },
   {
     "country": "India",
-    "brand_key": "tirupati",
+    "brand_key": "tirupati | unverified | india-2013",
     "brand": "Tirupati",
     "manufacturer": "",
     "last_test_year": 2013,
@@ -6949,7 +7393,7 @@
   },
   {
     "country": "India",
-    "brand_key": "toplite",
+    "brand_key": "toplite | unverified | india-2013",
     "brand": "Toplite",
     "manufacturer": "",
     "last_test_year": 2013,
@@ -6979,7 +7423,7 @@
   },
   {
     "country": "India",
-    "brand_key": "triton",
+    "brand_key": "triton | unverified | india-2013",
     "brand": "Triton",
     "manufacturer": "",
     "last_test_year": 2013,
@@ -7009,7 +7453,7 @@
   },
   {
     "country": "India",
-    "brand_key": "ujala",
+    "brand_key": "ujala | unverified | india-2013",
     "brand": "Ujala",
     "manufacturer": "",
     "last_test_year": 2013,
@@ -7039,7 +7483,7 @@
   },
   {
     "country": "India",
-    "brand_key": "ultralite",
+    "brand_key": "ultralite | unverified | india-2013",
     "brand": "Ultralite",
     "manufacturer": "",
     "last_test_year": 2013,
@@ -7069,7 +7513,7 @@
   },
   {
     "country": "India",
-    "brand_key": "unik",
+    "brand_key": "unik | unverified | india-2013",
     "brand": "Unik",
     "manufacturer": "",
     "last_test_year": 2013,
@@ -7099,7 +7543,7 @@
   },
   {
     "country": "India",
-    "brand_key": "unilax",
+    "brand_key": "unilax | unverified | india-2013",
     "brand": "Unilax",
     "manufacturer": "",
     "last_test_year": 2013,
@@ -7129,7 +7573,7 @@
   },
   {
     "country": "India",
-    "brand_key": "universal",
+    "brand_key": "universal | unverified | india-2013",
     "brand": "Universal",
     "manufacturer": "",
     "last_test_year": 2013,
@@ -7159,7 +7603,7 @@
   },
   {
     "country": "India",
-    "brand_key": "unnati",
+    "brand_key": "unnati | unverified | india-2013",
     "brand": "Unnati",
     "manufacturer": "",
     "last_test_year": 2013,
@@ -7189,7 +7633,7 @@
   },
   {
     "country": "India",
-    "brand_key": "vaastava",
+    "brand_key": "vaastava | unverified | india-2013",
     "brand": "Vaastava",
     "manufacturer": "",
     "last_test_year": 2013,
@@ -7219,7 +7663,7 @@
   },
   {
     "country": "India",
-    "brand_key": "vasco",
+    "brand_key": "vasco | unverified | india-2013",
     "brand": "Vasco",
     "manufacturer": "",
     "last_test_year": 2013,
@@ -7249,7 +7693,7 @@
   },
   {
     "country": "India",
-    "brand_key": "vespa",
+    "brand_key": "vespa | unverified | india-2013",
     "brand": "Vespa",
     "manufacturer": "",
     "last_test_year": 2013,
@@ -7279,7 +7723,7 @@
   },
   {
     "country": "India",
-    "brand_key": "vibrant",
+    "brand_key": "vibrant | unverified | india-2013",
     "brand": "Vibrant",
     "manufacturer": "",
     "last_test_year": 2013,
@@ -7309,7 +7753,7 @@
   },
   {
     "country": "India",
-    "brand_key": "vitty",
+    "brand_key": "vitty | unverified | india-2013",
     "brand": "Vitty",
     "manufacturer": "",
     "last_test_year": 2013,
@@ -7339,7 +7783,7 @@
   },
   {
     "country": "India",
-    "brand_key": "walson",
+    "brand_key": "walson | unverified | india-2013",
     "brand": "Walson",
     "manufacturer": "",
     "last_test_year": 2013,
@@ -7369,7 +7813,7 @@
   },
   {
     "country": "India",
-    "brand_key": "western",
+    "brand_key": "western | unverified | india-2013",
     "brand": "Western",
     "manufacturer": "",
     "last_test_year": 2013,
@@ -7399,7 +7843,7 @@
   },
   {
     "country": "India",
-    "brand_key": "wonderman",
+    "brand_key": "wonderman | unverified | india-2013",
     "brand": "Wonderman",
     "manufacturer": "",
     "last_test_year": 2013,
@@ -7428,8 +7872,38 @@
     ]
   },
   {
+    "country": "India",
+    "brand_key": "york | unverified | india-2013",
+    "brand": "York",
+    "manufacturer": "",
+    "last_test_year": 2013,
+    "last_test_rows": 1,
+    "last_above_limit": "no binding limit at purchase",
+    "last_above_count": 0,
+    "law_after_test": "yes",
+    "overdue_retest": false,
+    "above_90_before_law": true,
+    "above_later_limit": true,
+    "later_laws": [
+      {
+        "effective_date": "2017-11-02",
+        "limit_ppm": "90",
+        "scope": "solvent-based home use",
+        "source_url": "https://eparlib.sansad.in/bitstream/123456789/992365/1/AU2604.pdf",
+        "source_page": "2-3"
+      }
+    ],
+    "test_sources": [
+      [
+        "india-2013",
+        "42",
+        "https://toxicslink.org/wp-content/uploads/2022/08/Lead-in-Paint2013.pdf#page=42"
+      ]
+    ]
+  },
+  {
     "country": "Bangladesh",
-    "brand_key": "al hossain",
+    "brand_key": "al hossain | unverified | bangladesh-2015",
     "brand": "Al Hossain",
     "manufacturer": "",
     "last_test_year": 2015,
@@ -7459,7 +7933,7 @@
   },
   {
     "country": "Bangladesh",
-    "brand_key": "alfa",
+    "brand_key": "alfa | unverified | bangladesh-2015",
     "brand": "Alfa",
     "manufacturer": "",
     "last_test_year": 2015,
@@ -7489,7 +7963,7 @@
   },
   {
     "country": "Bangladesh",
-    "brand_key": "anchor",
+    "brand_key": "anchor | unverified | bangladesh-2015",
     "brand": "Anchor",
     "manufacturer": "",
     "last_test_year": 2015,
@@ -7519,7 +7993,7 @@
   },
   {
     "country": "Bangladesh",
-    "brand_key": "aqua",
+    "brand_key": "aqua | unverified | bangladesh-2015",
     "brand": "Aqua",
     "manufacturer": "",
     "last_test_year": 2015,
@@ -7549,7 +8023,7 @@
   },
   {
     "country": "Bangladesh",
-    "brand_key": "deer",
+    "brand_key": "deer | unverified | bangladesh-2015",
     "brand": "Deer",
     "manufacturer": "",
     "last_test_year": 2015,
@@ -7579,7 +8053,7 @@
   },
   {
     "country": "Bangladesh",
-    "brand_key": "elite",
+    "brand_key": "elite | unverified | bangladesh-2015",
     "brand": "Elite",
     "manufacturer": "",
     "last_test_year": 2015,
@@ -7609,7 +8083,7 @@
   },
   {
     "country": "Bangladesh",
-    "brand_key": "eurolac",
+    "brand_key": "eurolac | unverified | bangladesh-2015",
     "brand": "Eurolac",
     "manufacturer": "",
     "last_test_year": 2015,
@@ -7639,7 +8113,7 @@
   },
   {
     "country": "Bangladesh",
-    "brand_key": "fmc",
+    "brand_key": "fmc | unverified | bangladesh-2015",
     "brand": "FMC",
     "manufacturer": "",
     "last_test_year": 2015,
@@ -7669,7 +8143,7 @@
   },
   {
     "country": "Bangladesh",
-    "brand_key": "german",
+    "brand_key": "german | unverified | bangladesh-2015",
     "brand": "German",
     "manufacturer": "",
     "last_test_year": 2015,
@@ -7699,7 +8173,7 @@
   },
   {
     "country": "Bangladesh",
-    "brand_key": "good luck",
+    "brand_key": "good luck | unverified | bangladesh-2015",
     "brand": "Good luck",
     "manufacturer": "",
     "last_test_year": 2015,
@@ -7729,7 +8203,7 @@
   },
   {
     "country": "Bangladesh",
-    "brand_key": "mayna",
+    "brand_key": "mayna | unverified | bangladesh-2015",
     "brand": "Mayna",
     "manufacturer": "",
     "last_test_year": 2015,
@@ -7759,7 +8233,7 @@
   },
   {
     "country": "Bangladesh",
-    "brand_key": "monilac",
+    "brand_key": "monilac | unverified | bangladesh-2015",
     "brand": "Monilac",
     "manufacturer": "",
     "last_test_year": 2015,
@@ -7789,7 +8263,7 @@
   },
   {
     "country": "Bangladesh",
-    "brand_key": "moon moon",
+    "brand_key": "moon moon | unverified | bangladesh-2015",
     "brand": "Moon moon",
     "manufacturer": "",
     "last_test_year": 2015,
@@ -7819,7 +8293,7 @@
   },
   {
     "country": "Bangladesh",
-    "brand_key": "moon star",
+    "brand_key": "moon star | unverified | bangladesh-2015",
     "brand": "Moon star",
     "manufacturer": "",
     "last_test_year": 2015,
@@ -7849,7 +8323,7 @@
   },
   {
     "country": "Bangladesh",
-    "brand_key": "pailac",
+    "brand_key": "pailac | unverified | bangladesh-2015",
     "brand": "Pailac",
     "manufacturer": "",
     "last_test_year": 2015,
@@ -7879,7 +8353,7 @@
   },
   {
     "country": "Bangladesh",
-    "brand_key": "paintex",
+    "brand_key": "paintex | unverified | bangladesh-2015",
     "brand": "Paintex",
     "manufacturer": "",
     "last_test_year": 2015,
@@ -7909,7 +8383,7 @@
   },
   {
     "country": "Bangladesh",
-    "brand_key": "paramex",
+    "brand_key": "paramex | unverified | bangladesh-2015",
     "brand": "Paramex",
     "manufacturer": "",
     "last_test_year": 2015,
@@ -7939,7 +8413,7 @@
   },
   {
     "country": "Bangladesh",
-    "brand_key": "raaz",
+    "brand_key": "raaz | unverified | bangladesh-2015",
     "brand": "Raaz",
     "manufacturer": "",
     "last_test_year": 2015,
@@ -7969,7 +8443,7 @@
   },
   {
     "country": "Bangladesh",
-    "brand_key": "rangs",
+    "brand_key": "rangs | unverified | bangladesh-2015",
     "brand": "Rangs",
     "manufacturer": "",
     "last_test_year": 2015,
@@ -7999,7 +8473,7 @@
   },
   {
     "country": "Bangladesh",
-    "brand_key": "rollic",
+    "brand_key": "rollic | unverified | bangladesh-2015",
     "brand": "Rollic",
     "manufacturer": "",
     "last_test_year": 2015,
@@ -8029,7 +8503,7 @@
   },
   {
     "country": "Bangladesh",
-    "brand_key": "romana",
+    "brand_key": "romana | unverified | bangladesh-2015",
     "brand": "Romana",
     "manufacturer": "",
     "last_test_year": 2015,
@@ -8059,7 +8533,7 @@
   },
   {
     "country": "Bangladesh",
-    "brand_key": "roxy",
+    "brand_key": "roxy | unverified | bangladesh-2015",
     "brand": "Roxy",
     "manufacturer": "",
     "last_test_year": 2015,
@@ -8089,7 +8563,7 @@
   },
   {
     "country": "Bangladesh",
-    "brand_key": "ujala",
+    "brand_key": "ujala | unverified | bangladesh-2015",
     "brand": "Ujala",
     "manufacturer": "",
     "last_test_year": 2015,
@@ -8119,7 +8593,7 @@
   },
   {
     "country": "Kenya",
-    "brand_key": "apex",
+    "brand_key": "apex | unverified | kenya-2017",
     "brand": "Apex",
     "manufacturer": "",
     "last_test_year": 2017,
@@ -8149,7 +8623,7 @@
   },
   {
     "country": "Kenya",
-    "brand_key": "basco value",
+    "brand_key": "basco value | unverified | kenya-2017",
     "brand": "Basco Value",
     "manufacturer": "",
     "last_test_year": 2017,
@@ -8179,7 +8653,7 @@
   },
   {
     "country": "Kenya",
-    "brand_key": "comet",
+    "brand_key": "comet | unverified | kenya-2017",
     "brand": "Comet",
     "manufacturer": "",
     "last_test_year": 2017,
@@ -8209,7 +8683,7 @@
   },
   {
     "country": "Kenya",
-    "brand_key": "crown",
+    "brand_key": "crown | unverified | kenya-2017",
     "brand": "Crown",
     "manufacturer": "",
     "last_test_year": 2017,
@@ -8239,7 +8713,7 @@
   },
   {
     "country": "Kenya",
-    "brand_key": "dura coat",
+    "brand_key": "dura coat | unverified | kenya-2017",
     "brand": "Dura Coat",
     "manufacturer": "",
     "last_test_year": 2017,
@@ -8269,7 +8743,7 @@
   },
   {
     "country": "Kenya",
-    "brand_key": "duron paints",
+    "brand_key": "duron paints | unverified | kenya-2017",
     "brand": "Duron Paints",
     "manufacturer": "",
     "last_test_year": 2017,
@@ -8299,7 +8773,7 @@
   },
   {
     "country": "Kenya",
-    "brand_key": "elmco paints",
+    "brand_key": "elmco paints | unverified | kenya-2017",
     "brand": "Elmco Paints",
     "manufacturer": "",
     "last_test_year": 2017,
@@ -8329,7 +8803,7 @@
   },
   {
     "country": "Kenya",
-    "brand_key": "fastchem paints",
+    "brand_key": "fastchem paints | unverified | kenya-2017",
     "brand": "Fastchem Paints",
     "manufacturer": "",
     "last_test_year": 2017,
@@ -8359,7 +8833,7 @@
   },
   {
     "country": "Kenya",
-    "brand_key": "galaxy | venus paints",
+    "brand_key": "galaxy | unverified | kenya-2017",
     "brand": "Galaxy",
     "manufacturer": "",
     "last_test_year": 2017,
@@ -8389,7 +8863,7 @@
   },
   {
     "country": "Kenya",
-    "brand_key": "glory",
+    "brand_key": "glory | unverified | kenya-2017",
     "brand": "Glory",
     "manufacturer": "",
     "last_test_year": 2017,
@@ -8419,7 +8893,7 @@
   },
   {
     "country": "Kenya",
-    "brand_key": "grand paints",
+    "brand_key": "grand paints | unverified | kenya-2017",
     "brand": "Grand Paints",
     "manufacturer": "",
     "last_test_year": 2017,
@@ -8449,7 +8923,7 @@
   },
   {
     "country": "Kenya",
-    "brand_key": "molar paints",
+    "brand_key": "molar paints | unverified | kenya-2017",
     "brand": "Molar Paints",
     "manufacturer": "",
     "last_test_year": 2017,
@@ -8479,7 +8953,7 @@
   },
   {
     "country": "Kenya",
-    "brand_key": "reliance extra",
+    "brand_key": "reliance extra | unverified | kenya-2017",
     "brand": "Reliance Extra",
     "manufacturer": "",
     "last_test_year": 2017,
@@ -8509,7 +8983,7 @@
   },
   {
     "country": "Kenya",
-    "brand_key": "sadolin",
+    "brand_key": "sadolin | unverified | kenya-2017",
     "brand": "Sadolin",
     "manufacturer": "",
     "last_test_year": 2017,
@@ -8539,7 +9013,7 @@
   },
   {
     "country": "Kenya",
-    "brand_key": "shamco",
+    "brand_key": "shamco | unverified | kenya-2017",
     "brand": "Shamco",
     "manufacturer": "",
     "last_test_year": 2017,
@@ -8569,7 +9043,7 @@
   },
   {
     "country": "Kenya",
-    "brand_key": "silvar shine",
+    "brand_key": "silvar shine | unverified | kenya-2017",
     "brand": "Silvar Shine",
     "manufacturer": "",
     "last_test_year": 2017,
@@ -8599,7 +9073,7 @@
   },
   {
     "country": "Kenya",
-    "brand_key": "solai paints",
+    "brand_key": "solai paints | unverified | kenya-2017",
     "brand": "Solai Paints",
     "manufacturer": "",
     "last_test_year": 2017,
@@ -8629,7 +9103,7 @@
   },
   {
     "country": "Kenya",
-    "brand_key": "united",
+    "brand_key": "united | unverified | kenya-2017",
     "brand": "United",
     "manufacturer": "",
     "last_test_year": 2017,
@@ -8659,7 +9133,7 @@
   },
   {
     "country": "Kenya",
-    "brand_key": "vision paints",
+    "brand_key": "vision paints | unverified | kenya-2017",
     "brand": "Vision Paints",
     "manufacturer": "",
     "last_test_year": 2017,
@@ -8749,7 +9223,7 @@
   },
   {
     "country": "Sri Lanka",
-    "brand_key": "ici",
+    "brand_key": "ici | unverified | global-2009",
     "brand": "ICI",
     "manufacturer": "",
     "last_test_year": 2009,
@@ -9061,7 +9535,7 @@
   },
   {
     "country": "India",
-    "brand_key": "aqua",
+    "brand_key": "aqua | unverified | india-2013",
     "brand": "Aqua",
     "manufacturer": "",
     "last_test_year": 2013,
@@ -9091,7 +9565,7 @@
   },
   {
     "country": "India",
-    "brand_key": "asian paint premium",
+    "brand_key": "asian paint premium | unverified | india-2013",
     "brand": "Asian Paint Premium",
     "manufacturer": "",
     "last_test_year": 2013,
@@ -9121,7 +9595,7 @@
   },
   {
     "country": "India",
-    "brand_key": "berger luxol",
+    "brand_key": "berger luxol | unverified | india-2013",
     "brand": "Berger Luxol",
     "manufacturer": "",
     "last_test_year": 2013,
@@ -9151,7 +9625,42 @@
   },
   {
     "country": "India",
-    "brand_key": "homecare premium",
+    "brand_key": "british paint | unverified | india-2013",
+    "brand": "British Paint",
+    "manufacturer": "",
+    "last_test_year": 2013,
+    "last_test_rows": 2,
+    "last_above_limit": "no binding limit at purchase",
+    "last_above_count": 0,
+    "law_after_test": "yes",
+    "overdue_retest": false,
+    "above_90_before_law": false,
+    "above_later_limit": false,
+    "later_laws": [
+      {
+        "effective_date": "2017-11-02",
+        "limit_ppm": "90",
+        "scope": "solvent-based home use",
+        "source_url": "https://eparlib.sansad.in/bitstream/123456789/992365/1/AU2604.pdf",
+        "source_page": "2-3"
+      }
+    ],
+    "test_sources": [
+      [
+        "india-2013",
+        "43",
+        "https://toxicslink.org/wp-content/uploads/2022/08/Lead-in-Paint2013.pdf#page=43"
+      ],
+      [
+        "india-2013",
+        "44",
+        "https://toxicslink.org/wp-content/uploads/2022/08/Lead-in-Paint2013.pdf#page=44"
+      ]
+    ]
+  },
+  {
+    "country": "India",
+    "brand_key": "homecare premium | unverified | india-2013",
     "brand": "Homecare Premium",
     "manufacturer": "",
     "last_test_year": 2013,
@@ -9181,7 +9690,7 @@
   },
   {
     "country": "India",
-    "brand_key": "ici dulux | ici india",
+    "brand_key": "ici dulux | unverified | india-2013",
     "brand": "ICI Dulux",
     "manufacturer": "",
     "last_test_year": 2013,
@@ -9211,7 +9720,7 @@
   },
   {
     "country": "India",
-    "brand_key": "kalpana",
+    "brand_key": "kalpana | unverified | india-2013",
     "brand": "Kalpana",
     "manufacturer": "",
     "last_test_year": 2013,
@@ -9241,7 +9750,7 @@
   },
   {
     "country": "India",
-    "brand_key": "libra",
+    "brand_key": "libra | unverified | india-2013",
     "brand": "Libra",
     "manufacturer": "",
     "last_test_year": 2013,
@@ -9301,7 +9810,7 @@
   },
   {
     "country": "India",
-    "brand_key": "rayol gold",
+    "brand_key": "rayol gold | unverified | india-2013",
     "brand": "Rayol Gold",
     "manufacturer": "",
     "last_test_year": 2013,
@@ -9330,8 +9839,38 @@
     ]
   },
   {
+    "country": "India",
+    "brand_key": "shalimar | unverified | india-2013",
+    "brand": "Shalimar",
+    "manufacturer": "",
+    "last_test_year": 2013,
+    "last_test_rows": 2,
+    "last_above_limit": "no binding limit at purchase",
+    "last_above_count": 0,
+    "law_after_test": "yes",
+    "overdue_retest": false,
+    "above_90_before_law": false,
+    "above_later_limit": false,
+    "later_laws": [
+      {
+        "effective_date": "2017-11-02",
+        "limit_ppm": "90",
+        "scope": "solvent-based home use",
+        "source_url": "https://eparlib.sansad.in/bitstream/123456789/992365/1/AU2604.pdf",
+        "source_page": "2-3"
+      }
+    ],
+    "test_sources": [
+      [
+        "india-2013",
+        "44",
+        "https://toxicslink.org/wp-content/uploads/2022/08/Lead-in-Paint2013.pdf#page=44"
+      ]
+    ]
+  },
+  {
     "country": "Bangladesh",
-    "brand_key": "jotun",
+    "brand_key": "jotun | unverified | bangladesh-2015",
     "brand": "Jotun",
     "manufacturer": "",
     "last_test_year": 2015,
@@ -9421,7 +9960,7 @@
   },
   {
     "country": "India",
-    "brand_key": "addison",
+    "brand_key": "addison | unverified | india-2018",
     "brand": "Addison",
     "manufacturer": "",
     "last_test_year": 2018,
@@ -9443,7 +9982,7 @@
   },
   {
     "country": "India",
-    "brand_key": "brightolac paints",
+    "brand_key": "brightolac paints | unverified | india-2018",
     "brand": "Brightolac Paints",
     "manufacturer": "",
     "last_test_year": 2018,
@@ -9465,7 +10004,7 @@
   },
   {
     "country": "India",
-    "brand_key": "casio",
+    "brand_key": "casio | unverified | india-2018",
     "brand": "Casio",
     "manufacturer": "",
     "last_test_year": 2018,
@@ -9487,7 +10026,29 @@
   },
   {
     "country": "India",
-    "brand_key": "home light",
+    "brand_key": "classic | unverified | india-2018",
+    "brand": "Classic",
+    "manufacturer": "",
+    "last_test_year": 2018,
+    "last_test_rows": 1,
+    "last_above_limit": "unknown",
+    "last_above_count": 0,
+    "law_after_test": "no",
+    "overdue_retest": false,
+    "above_90_before_law": false,
+    "above_later_limit": false,
+    "later_laws": [],
+    "test_sources": [
+      [
+        "india-2018",
+        "23",
+        "https://toxicslink.org/wp-content/uploads/2022/08/Lead%20in%20Paints%202018.pdf#page=23"
+      ]
+    ]
+  },
+  {
+    "country": "India",
+    "brand_key": "home light | unverified | india-2018",
     "brand": "Home Light (Marshal Paints)",
     "manufacturer": "",
     "last_test_year": 2018,
@@ -9509,7 +10070,7 @@
   },
   {
     "country": "India",
-    "brand_key": "indigo",
+    "brand_key": "indigo | unverified | india-2018",
     "brand": "Indigo",
     "manufacturer": "",
     "last_test_year": 2018,
@@ -9531,7 +10092,29 @@
   },
   {
     "country": "India",
-    "brand_key": "nandni paints",
+    "brand_key": "modi | unverified | india-2018",
+    "brand": "Modi",
+    "manufacturer": "",
+    "last_test_year": 2018,
+    "last_test_rows": 1,
+    "last_above_limit": "unknown",
+    "last_above_count": 0,
+    "law_after_test": "no",
+    "overdue_retest": false,
+    "above_90_before_law": false,
+    "above_later_limit": false,
+    "later_laws": [],
+    "test_sources": [
+      [
+        "india-2018",
+        "23",
+        "https://toxicslink.org/wp-content/uploads/2022/08/Lead%20in%20Paints%202018.pdf#page=23"
+      ]
+    ]
+  },
+  {
+    "country": "India",
+    "brand_key": "nandni paints | unverified | india-2018",
     "brand": "Nandni Paints",
     "manufacturer": "",
     "last_test_year": 2018,
@@ -9553,7 +10136,7 @@
   },
   {
     "country": "India",
-    "brand_key": "rexol",
+    "brand_key": "rexol | unverified | india-2018",
     "brand": "Rexol",
     "manufacturer": "",
     "last_test_year": 2018,
@@ -9575,7 +10158,7 @@
   },
   {
     "country": "India",
-    "brand_key": "samsons",
+    "brand_key": "samsons | unverified | india-2018",
     "brand": "Samsons",
     "manufacturer": "",
     "last_test_year": 2018,
@@ -9597,7 +10180,7 @@
   },
   {
     "country": "India",
-    "brand_key": "varlac premium satin enamel",
+    "brand_key": "varlac premium satin enamel | unverified | india-2018",
     "brand": "Varlac Premium Satin Enamel",
     "manufacturer": "",
     "last_test_year": 2018,
@@ -9619,7 +10202,7 @@
   },
   {
     "country": "India",
-    "brand_key": "wall maax crest",
+    "brand_key": "wall maax crest | unverified | india-2018",
     "brand": "Wall Maax Crest",
     "manufacturer": "",
     "last_test_year": 2018,
@@ -11015,7 +11598,7 @@
   },
   {
     "country": "India",
-    "brand_key": "emerald",
+    "brand_key": "emerald | unverified | india-2025",
     "brand": "Emerald (enamel decorative)",
     "manufacturer": "",
     "last_test_year": 2023,
@@ -11037,7 +11620,7 @@
   },
   {
     "country": "India",
-    "brand_key": "ezycr8",
+    "brand_key": "ezycr8 | unverified | india-2025",
     "brand": "ezyCR8 (enamel spray paint)",
     "manufacturer": "",
     "last_test_year": 2023,
@@ -11059,7 +11642,7 @@
   },
   {
     "country": "India",
-    "brand_key": "mark",
+    "brand_key": "mark | unverified | india-2025",
     "brand": "Mark (enamel decorative)",
     "manufacturer": "",
     "last_test_year": 2023,
@@ -11081,7 +11664,7 @@
   },
   {
     "country": "India",
-    "brand_key": "rustoleum",
+    "brand_key": "rustoleum | unverified | india-2025",
     "brand": "Rustoleum (enamel spray paint)",
     "manufacturer": "",
     "last_test_year": 2023,
@@ -11103,7 +11686,7 @@
   },
   {
     "country": "India",
-    "brand_key": "shalimar | shalimar paints",
+    "brand_key": "shalimar | unverified | india-2025",
     "brand": "Shalimar (enamel decorative)",
     "manufacturer": "",
     "last_test_year": 2023,
@@ -11125,7 +11708,7 @@
   },
   {
     "country": "Philippines",
-    "brand_key": "alpha chroma",
+    "brand_key": "alpha chroma | unverified | philippines-2023",
     "brand": "Alpha Chroma (Quick Dry Enamel)",
     "manufacturer": "",
     "last_test_year": 2023,
@@ -11147,7 +11730,7 @@
   },
   {
     "country": "Philippines",
-    "brand_key": "bronco",
+    "brand_key": "bronco | unverified | philippines-2023",
     "brand": "Bronco (Rubberized Floor Coating)",
     "manufacturer": "",
     "last_test_year": 2023,
@@ -11169,7 +11752,7 @@
   },
   {
     "country": "Philippines",
-    "brand_key": "challenger",
+    "brand_key": "challenger | unverified | philippines-2023",
     "brand": "Challenger (Quick Dry Enamel)",
     "manufacturer": "",
     "last_test_year": 2023,
@@ -11191,7 +11774,7 @@
   },
   {
     "country": "Philippines",
-    "brand_key": "coat saver solo",
+    "brand_key": "coat saver solo | unverified | philippines-2023",
     "brand": "Coat Saver Solo (Fast Dry Enamel)",
     "manufacturer": "",
     "last_test_year": 2023,
@@ -11213,7 +11796,7 @@
   },
   {
     "country": "Philippines",
-    "brand_key": "dallas",
+    "brand_key": "dallas | unverified | philippines-2023",
     "brand": "Dallas (Automotive Lacquer)",
     "manufacturer": "",
     "last_test_year": 2023,
@@ -11235,7 +11818,7 @@
   },
   {
     "country": "Philippines",
-    "brand_key": "destiny triple x",
+    "brand_key": "destiny triple x | unverified | philippines-2023",
     "brand": "Destiny Triple-X (Floor Coating Chlorinated Rubber Base)",
     "manufacturer": "",
     "last_test_year": 2023,
@@ -11257,7 +11840,7 @@
   },
   {
     "country": "Philippines",
-    "brand_key": "island paints",
+    "brand_key": "island paints | unverified | philippines-2023",
     "brand": "Island Paints (Red Lead Primer)",
     "manufacturer": "",
     "last_test_year": 2023,
@@ -11279,7 +11862,7 @@
   },
   {
     "country": "Philippines",
-    "brand_key": "megashield",
+    "brand_key": "megashield | unverified | philippines-2023",
     "brand": "Megashield (Epoxy Finish Marine)",
     "manufacturer": "",
     "last_test_year": 2023,
@@ -11301,7 +11884,7 @@
   },
   {
     "country": "Philippines",
-    "brand_key": "nova bull",
+    "brand_key": "nova bull | unverified | philippines-2023",
     "brand": "Nova Bull (Metal Primer Red Oxide)",
     "manufacturer": "",
     "last_test_year": 2023,
@@ -11323,7 +11906,7 @@
   },
   {
     "country": "Philippines",
-    "brand_key": "paintrite",
+    "brand_key": "paintrite | unverified | philippines-2023",
     "brand": "Paintrite (Traffic Paint)",
     "manufacturer": "",
     "last_test_year": 2023,
@@ -11345,7 +11928,7 @@
   },
   {
     "country": "Philippines",
-    "brand_key": "pioneer",
+    "brand_key": "pioneer | unverified | philippines-2023",
     "brand": "Pioneer (Marine Quick Dry Enamel)",
     "manufacturer": "",
     "last_test_year": 2023,
@@ -11367,7 +11950,7 @@
   },
   {
     "country": "Philippines",
-    "brand_key": "r m",
+    "brand_key": "r m | unverified | philippines-2023",
     "brand": "R-M (Epoxy Primer Red Iron Oxide)",
     "manufacturer": "",
     "last_test_year": 2023,
@@ -11394,7 +11977,7 @@
   },
   {
     "country": "Philippines",
-    "brand_key": "rhinecote",
+    "brand_key": "rhinecote | unverified | philippines-2023",
     "brand": "Rhinecote (Traffic Paint)",
     "manufacturer": "",
     "last_test_year": 2023,
@@ -11416,7 +11999,7 @@
   },
   {
     "country": "Philippines",
-    "brand_key": "shell flintkote pf 4",
+    "brand_key": "shell flintkote pf 4 | unverified | philippines-2023",
     "brand": "Shell Flintkote PF-4 (Bitumen Paint)",
     "manufacturer": "",
     "last_test_year": 2023,
@@ -11438,7 +12021,7 @@
   },
   {
     "country": "Philippines",
-    "brand_key": "sphero",
+    "brand_key": "sphero | unverified | philippines-2023",
     "brand": "Sphero (Epoxy Enamel)",
     "manufacturer": "",
     "last_test_year": 2023,
@@ -11460,7 +12043,7 @@
   },
   {
     "country": "Philippines",
-    "brand_key": "techno",
+    "brand_key": "techno | unverified | philippines-2023",
     "brand": "Techno",
     "manufacturer": "",
     "last_test_year": 2023,
@@ -11482,7 +12065,7 @@
   },
   {
     "country": "Philippines",
-    "brand_key": "tri safe",
+    "brand_key": "tri safe | unverified | philippines-2023",
     "brand": "Tri-Safe (Quick Dry Enamel)",
     "manufacturer": "",
     "last_test_year": 2023,
@@ -11504,7 +12087,7 @@
   },
   {
     "country": "Philippines",
-    "brand_key": "tuflon",
+    "brand_key": "tuflon | unverified | philippines-2023",
     "brand": "Tuflon (Enamel Primer Surfacer Red Oxide)",
     "manufacturer": "",
     "last_test_year": 2023,
@@ -11526,7 +12109,7 @@
   },
   {
     "country": "Philippines",
-    "brand_key": "welcoat",
+    "brand_key": "welcoat | unverified | philippines-2023",
     "brand": "Welcoat (Quick Dry Enamel)",
     "manufacturer": "",
     "last_test_year": 2023,

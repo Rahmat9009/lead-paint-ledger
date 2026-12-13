@@ -1,267 +1,272 @@
 brand_key,brand_raw,manufacturer_raw,manufacturer_key,match_status
-3apples,3apples,,,name match; manufacturer not reported
-abro spray paints,Abro spray paints,,,name match; manufacturer not reported
-addison,Addison,,,name match; manufacturer not reported
-ajanta,Ajanta,,,name match; manufacturer not reported
+3apples | unverified | india-2013,3apples,,,manufacturer not reported
+abro spray paints | unverified | india-2025,Abro spray paints,,,manufacturer not reported
+addison | unverified | india-2018,Addison,,,manufacturer not reported
+ajanta | unverified | india-2013,Ajanta,,,manufacturer not reported
 ajooba | zar metamorphose combine gram dunda 492015,Ajooba,Zar Metamorphose Combine Gram: Dunda- 492015,zar metamorphose combine gram dunda 492015,name and manufacturer
 akash paints | shubh paints and chemicals,Akash Paints,Shubh Paints and chemicals,shubh paints and chemicals,name and manufacturer
-al hossain,Al Hossain,,,name match; manufacturer not reported
-alfa,Alfa,,,name match; manufacturer not reported
-alpha chroma,Alpha Chroma (Chlorinated Rubber-Based Floor Coating),,,name match; manufacturer not reported
-alpha chroma,Alpha Chroma (Epoxy Metal Topcoat Enamel),,,name match; manufacturer not reported
-alpha chroma,Alpha Chroma (Quick Dry Enamel),,,name match; manufacturer not reported
+al hossain | unverified | bangladesh-2015,Al Hossain,,,manufacturer not reported
+alfa | unverified | bangladesh-2015,Alfa,,,manufacturer not reported
+alpha chroma | unverified | philippines-2023,Alpha Chroma (Chlorinated Rubber-Based Floor Coating),,,manufacturer not reported
+alpha chroma | unverified | philippines-2023,Alpha Chroma (Epoxy Metal Topcoat Enamel),,,manufacturer not reported
+alpha chroma | unverified | philippines-2023,Alpha Chroma (Quick Dry Enamel),,,manufacturer not reported
 alpha synthetic enamel | sri senthil paints,Alpha Synthetic Enamel,"Sri Senthil paints, 86, SidcoInustrial Estate, Vichoor, Manali, new town, Chennai",sri senthil paints,name and manufacturer
-always | jasmin paints p,Always,Jasmin Paints (P) Ltd,jasmin paints p,possible match – needs review
-always | jasmine paints,Always,"Jasmine Paints Pvt Ltd, Chitwan, Nepal",jasmine paints,possible match – needs review
-amul,Amul,,,name match; manufacturer not reported
-anchor,Anchor,,,name match; manufacturer not reported
-angel,Angel (enamel decorative),,,name match; manufacturer not reported
-anton,Anton,,,name match; manufacturer not reported
+always | jasmin paints p,Always,Jasmin Paints (P) Ltd,jasmin paints p,name and manufacturer
+always | jasmine paints,Always,"Jasmine Paints Pvt Ltd, Chitwan, Nepal",jasmine paints,name and manufacturer
+amul | unverified | india-2013,Amul,,,manufacturer not reported
+anchor | unverified | bangladesh-2015,Anchor,,,manufacturer not reported
+angel | unverified | india-2025,Angel (enamel decorative),,,manufacturer not reported
+anton | unverified | philippines-2022-spray,Anton,,,manufacturer not reported
 apcolac | ashoka paint and chemical industries,Apcolac,"Ashoka paint and chemical industries, Birgunj, Parsa, Nepal",ashoka paint and chemical industries,name and manufacturer
-apcolite | asian paints,Apcolite,"Asian Paints Ltd., 6A, Shantinagar, Santacruz (E) Mumbai - 400055",asian paints,possible match – needs review
-apcolite | asian paints india,Apcolite,"Asian Paints (India) Ltd., 6A, Shantinagar, Santacruz (E) Mumbai - 400055",asian paints india,possible match – needs review
-apex,Apex,,,name match; manufacturer not reported
+apcolite | asian paints,Apcolite,"Asian Paints Ltd., 6A, Shantinagar, Santacruz (E) Mumbai - 400055",asian paints,name and manufacturer
+apcolite | asian paints india,Apcolite,"Asian Paints (India) Ltd., 6A, Shantinagar, Santacruz (E) Mumbai - 400055",asian paints india,name and manufacturer
+apex | unverified | kenya-2017,Apex,,,manufacturer not reported
 apnalike | star chemical,Apnalike (enamel decorative),Star Chemical Company,star chemical,name and manufacturer
 apollo gp | apollo paints,Apollo GP,"Apollo Paints Pvt Ltd, Chitwan, Nepal",apollo paints,name and manufacturer
-aqua,Aqua,,,name match; manufacturer not reported
-armour,Armour,,,name match; manufacturer not reported
-ascolit,Ascolit,,,name match; manufacturer not reported
+aqua | unverified | bangladesh-2015,Aqua,,,possible match — not confirmed
+aqua | unverified | india-2013,Aqua,,,possible match — not confirmed
+armour | unverified | india-2013,Armour,,,manufacturer not reported
+ascolit | unverified | india-2013,Ascolit,,,manufacturer not reported
 ash | ash chem industries,ASH,ASH chem Industries,ash chem industries,name and manufacturer
-asha lite,Asha Lite,,,name match; manufacturer not reported
-asia coat,Asia Coat,,,name match; manufacturer not reported
-asian paint premium,Asian Paint Premium,,,name match; manufacturer not reported
+asha lite | unverified | india-2013,Asha Lite,,,manufacturer not reported
+asia coat | unverified | india-2013,Asia Coat,,,manufacturer not reported
+asian paint premium | unverified | india-2013,Asian Paint Premium,,,manufacturer not reported
 asian paints apcolite | asian paints bangladesh,"Asian Paints, Apcolite","Asian Paints (Bangladesh) Ltd. Plot No. 317-757, Bahadurpur, Gazipur District, Bangladesh.",asian paints bangladesh,name and manufacturer
-asian paints | asian paint nepal,Asian Paints,"Asian Paint Nepal Pvt Ltd., Hetauda Ind Dist, PO Box No. 37, Hetauda, Nepal",asian paint nepal,possible match – needs review
-asian paints | asian paints,Asian Paints,"Asian Paints Limited, 6A, Shantinagar, Santacruz (East), Mumbai – 400053",asian paints,possible match – needs review
-asian paints | asian paints lanka,Asian paints,ASIAN PAINTS (Lanka) LIMITED,asian paints lanka,possible match – needs review
-asian paints | asian paints nepal p,Asian Paints,Asian Paints Nepal P (LTD),asian paints nepal p,possible match – needs review
-asons premium,Asons Premium,,,name match; manufacturer not reported
-autolite,Autolite,,,name match; manufacturer not reported
-automatic,Automatic,,,name match; manufacturer not reported
+asian paints | asian paint nepal,Asian Paints,"Asian Paint Nepal Pvt Ltd., Hetauda Ind Dist, PO Box No. 37, Hetauda, Nepal",asian paint nepal,name and manufacturer
+asian paints | asian paints,Asian Paints,"Asian Paints Limited, 6A, Shantinagar, Santacruz (East), Mumbai – 400053",asian paints,name and manufacturer
+asian paints | asian paints lanka,Asian paints,ASIAN PAINTS (Lanka) LIMITED,asian paints lanka,name and manufacturer
+asian paints | asian paints nepal p,Asian Paints,Asian Paints Nepal P (LTD),asian paints nepal p,name and manufacturer
+asons premium | unverified | india-2013,Asons Premium,,,manufacturer not reported
+autolite | unverified | india-2013,Autolite,,,manufacturer not reported
+automatic | unverified | philippines-2022-spray,Automatic,,,manufacturer not reported
 b eden | biraj paints,B-Eden,"Biraj Paints Pvt Ltd., Chitwan, Nepal",biraj paints,name and manufacturer
 baba | baba paints,Baba,"Baba Paints Pvt. Ltd, Sonapur, Sunsari, Nepal",baba paints,name and manufacturer
-balaji,Balaji,,,name match; manufacturer not reported
+balaji | unverified | india-2013,Balaji,,,manufacturer not reported
 banna | banna aerosol,BANNA (spray paint),Banna Aerosol,banna aerosol,name and manufacturer
-basco value,Basco Value,,,name match; manufacturer not reported
+basco value | unverified | kenya-2017,Basco Value,,,manufacturer not reported
 bcc paints | carlo paints and chemicals,BCC Paints (enamel decorative),Carlo Paints & Chemicals Pvt. Ltd.,carlo paints and chemicals,name and manufacturer
 berger jenson and nicholson | berger jenson and nicholson nepal pvt ltd sia byansi tole bhaktapur,Berger Jenson & Nicholson,"Berger Jenson &Nicholson (Nepal) Pvt. Ltd. SIA Byansi Tole Bhaktapur, Nepal",berger jenson and nicholson nepal pvt ltd sia byansi tole bhaktapur,name and manufacturer
-berger luxol,Berger Luxol,,,name match; manufacturer not reported
+berger luxol | unverified | india-2013,Berger Luxol,,,manufacturer not reported
 berger robbialac | barger paints bangladesh limited berger house house 8,Berger Robbialac,"Barger Paints Bangladesh Limited Berger House House# 8, Road# 2, Sector# 3 Uttara Model Town Dhaka-1230, Bangladesh",barger paints bangladesh limited berger house house 8,name and manufacturer
-berger | berger jenson and nicholson,Berger,"Berger Jenson and Nicholson, Nepal (P) LTD",berger jenson and nicholson,possible match – needs review
-berger | berger paints india,Berger (Lewis),"Berger Paints India Ltd.,Berger House, 129 Park Street, Kolkata-700017",berger paints india,possible match – needs review
-berger | unverified | kenya-2017,Berger,,,possible match – needs review
+berger | berger jenson and nicholson,Berger,"Berger Jenson and Nicholson, Nepal (P) LTD",berger jenson and nicholson,name and manufacturer
+berger | berger paints india,Berger (Lewis),"Berger Paints India Ltd.,Berger House, 129 Park Street, Kolkata-700017",berger paints india,name and manufacturer
+berger | unverified | kenya-2017,Berger,,,possible match — not confirmed
 bergo | peacock enterprises,Bergo,Peacock Enterprises (pvt) Ltd,peacock enterprises,name and manufacturer
-berlux | berlux paints,Berlux,,,name match; manufacturer not reported
 berlux | berlux paints,Berlux,Berlux Paints (pvt) Ltd,berlux paints,name and manufacturer
-best drive extreme one,Best Drive Extreme One,,,name match; manufacturer not reported
-bittu gold,Bittu Gold,,,name match; manufacturer not reported
+berlux | unverified | global-2009,Berlux,,,possible match — not confirmed
+best drive extreme one | unverified | philippines-2022-spray,Best Drive Extreme One,,,manufacturer not reported
+bittu gold | unverified | india-2013,Bittu Gold,,,manufacturer not reported
 bosny | rj london chemical,Bosny,"RJ London Chemical , Thailand",rj london chemical,name and manufacturer
 bosny | rj london chemical,Bosny,"RJ London Chemical, Thailand",rj london chemical,name and manufacturer
-boston spray paint,Boston Spray Paint,,,name match; manufacturer not reported
-bpl gold,BPL Gold,,,name match; manufacturer not reported
-brightolac paints,Brightolac Paints,,,name match; manufacturer not reported
-briston,Briston,,,name match; manufacturer not reported
+boston spray paint | unverified | philippines-2023,Boston Spray Paint,,,manufacturer not reported
+bpl gold | unverified | india-2013,BPL Gold,,,manufacturer not reported
+brightolac paints | unverified | india-2018,Brightolac Paints,,,manufacturer not reported
+briston | unverified | india-2013,Briston,,,manufacturer not reported
 britex | industrial asphalts ceylon plc,Britex,Industrial Asphalts (Ceylon) PLC,industrial asphalts ceylon plc,name and manufacturer
-british paint,British Paint,,,name match; manufacturer not reported
-brolac | berger jenson and nicholson nepal,Brolac,,,name match; manufacturer not reported
+british paint | unverified | india-2013,British Paint,,,possible match — not confirmed
+british paint | unverified | india-2018,British Paint,,,possible match — not confirmed
 brolac | berger jenson and nicholson nepal,Brolac,"Berger Jenson and Nicholson (Nepal) Pvt Ltd, Byansi tole, Bhaktapur",berger jenson and nicholson nepal,name and manufacturer
-bronco,Bronco (Rubberized Floor Coating),,,name match; manufacturer not reported
-bugle,Bugle (enamel decorative),,,name match; manufacturer not reported
+brolac | unverified | india-2013,Brolac,,,possible match — not confirmed
+bronco | unverified | philippines-2023,Bronco (Rubberized Floor Coating),,,manufacturer not reported
+bugle | unverified | india-2025,Bugle (enamel decorative),,,manufacturer not reported
 canvas | ashirbad paints,Canvas,"Ashirbad Paints Private Limited, Nepalgunj Industrial Estate-13- Banke, Nepal",ashirbad paints,name and manufacturer
 capro prime | capri paints 109,Capro prime,"Capri paints 109, Sector- I, Indl Area, Govindpuri, Bhopal",capri paints 109,name and manufacturer
-casio,Casio,,,name match; manufacturer not reported
+casio | unverified | india-2018,Casio,,,manufacturer not reported
 causeway kenlux | causeway paints lanka,Causeway - Kenlux,Causeway Paints Lanka (pvt) Ltd,causeway paints lanka,name and manufacturer
 causeway | causeway paints lanka,Causeway,CAUSEWAY OAINTS LANKA (PVT)LTD,causeway paints lanka,name and manufacturer
-challenger,Challenger (Quick Dry Enamel),,,name match; manufacturer not reported
-champion,Champion,,,name match; manufacturer not reported
+challenger | unverified | philippines-2023,Challenger (Quick Dry Enamel),,,manufacturer not reported
+champion | unverified | india-2013,Champion,,,manufacturer not reported
 cheery | american paints,Cheery,"American Paints Pvt. Ltd, Bharatpur-5, Chitwan, Nepal",american paints,name and manufacturer
-classic,Classic,,,name match; manufacturer not reported
-classic,Classic (enamel decorative),,,name match; manufacturer not reported
-coat saver solo,Coat Saver Solo (Fast Dry Enamel),,,name match; manufacturer not reported
+classic | unverified | india-2018,Classic,,,possible match — not confirmed
+classic | unverified | india-2025,Classic (enamel decorative),,,possible match — not confirmed
+coat saver solo | unverified | philippines-2023,Coat Saver Solo (Fast Dry Enamel),,,manufacturer not reported
 color lite | mahalaxmi paints,Color lite,"Mahalaxmi paints, Bhaktapur",mahalaxmi paints,name and manufacturer
 colormax | lionx paints,Colormax,Lionx Paints,lionx paints,name and manufacturer
-colorz,Colorz,,,name match; manufacturer not reported
-colorz chisai,Colorz Chisai,,,name match; manufacturer not reported
-colour plus | creative paints,Colour Plus,,,name match; manufacturer not reported
+colorz chisai | unverified | philippines-2022-spray,Colorz Chisai,,,manufacturer not reported
+colorz | unverified | philippines-2022-spray,Colorz,,,manufacturer not reported
 colour plus | creative paints,Colour plus,"Creative Paints, 407/4, Khatipurs, Sukhliyagram, Link Road, Indore (MP)",creative paints,name and manufacturer
 colour plus | creative paints,Colour plus,"Creative paints,9/3, TulsyanBalaji Industrial Estate, Indore",creative paints,name and manufacturer
+colour plus | unverified | india-2018,Colour Plus,,,possible match — not confirmed
 colourlac | colourlac paints,Colourlac,Colourlac Paints,colourlac paints,name and manufacturer
-comet,Comet,,,name match; manufacturer not reported
-compac | compac industries,Compac,"COMPAC industries, Thailand",compac industries,possible match – needs review
-compac | taveepaibul,Compac,"Taveepaibul Co. Ltd, Thailand",taveepaibul,possible match – needs review
-cona,Cona,,,name match; manufacturer not reported
+comet | unverified | kenya-2017,Comet,,,manufacturer not reported
+compac | compac industries,Compac,"COMPAC industries, Thailand",compac industries,name and manufacturer
+compac | taveepaibul,Compac,"Taveepaibul Co. Ltd, Thailand",taveepaibul,name and manufacturer
+cona | unverified | india-2013,Cona,,,manufacturer not reported
 cosmo | jaina paints and chemicals industries,Cosmo (enamel decorative),Jaina Paints & Chemicals Industries,jaina paints and chemicals industries,name and manufacturer
-cosmolac,Cosmolac (enamel decorative),,,name match; manufacturer not reported
-crown,Crown,,,name match; manufacturer not reported
+cosmolac | unverified | india-2025,Cosmolac (enamel decorative),,,manufacturer not reported
+crown | unverified | kenya-2017,Crown,,,manufacturer not reported
 cube | cube,CUBE,CUBE,cube,name and manufacturer
 d l x | shivam industries,D.l.x.,"Shivam Industries, Khasra No. 87/23 Village Barwala, Delhi-110039",shivam industries,name and manufacturer
-daffodil,Daffodil,,,name match; manufacturer not reported
-dallas,Dallas (Automotive Lacquer),,,name match; manufacturer not reported
+daffodil | unverified | india-2013,Daffodil,,,manufacturer not reported
+dallas | unverified | philippines-2023,Dallas (Automotive Lacquer),,,manufacturer not reported
 dalmia | dalmia paints and chemicals industries,Dalmia,"Dalmia Paints and Chemicals industries, Birgunj, Nepal",dalmia paints and chemicals industries,name and manufacturer
 danfe | pashupati paints,Danfe,"Pashupati Paints Pvt. Ltd, Biratnagar",pashupati paints,name and manufacturer
-deb,Deb,,,name match; manufacturer not reported
-decco,Decco,,,name match; manufacturer not reported
-decolite,Decolite,,,name match; manufacturer not reported
-decor,Decor,,,name match; manufacturer not reported
-decotite,Decotite,,,name match; manufacturer not reported
+deb | unverified | india-2013,Deb,,,manufacturer not reported
+decco | unverified | india-2013,Decco,,,manufacturer not reported
+decolite | unverified | india-2013,Decolite,,,manufacturer not reported
+decor | unverified | india-2013,Decor,,,manufacturer not reported
+decotite | unverified | india-2013,Decotite,,,manufacturer not reported
 deelax | prem paints industries,Deelax,Prem Paints Industries,prem paints industries,name and manufacturer
-deepali,Deepali,,,name match; manufacturer not reported
-deer,Deer,,,name match; manufacturer not reported
+deepali | unverified | india-2013,Deepali,,,manufacturer not reported
+deer | unverified | bangladesh-2015,Deer,,,manufacturer not reported
 deltex | sarathchandra chemicals,Deltex,Sarathchandra Chemicals (pvt) Ltd,sarathchandra chemicals,name and manufacturer
-delux,Delux,,,name match; manufacturer not reported
-deluxe,Deluxe,,,name match; manufacturer not reported
-delxo,Delxo (enamel decorative),,,name match; manufacturer not reported
-destiny triple x,Destiny Triple-X (Floor Coating Chlorinated Rubber Base),,,name match; manufacturer not reported
-dimond,Dimond,,,name match; manufacturer not reported
-double power,Double Power,,,name match; manufacturer not reported
+delux | unverified | india-2013,Delux,,,manufacturer not reported
+deluxe | unverified | india-2013,Deluxe,,,manufacturer not reported
+delxo | unverified | india-2025,Delxo (enamel decorative),,,manufacturer not reported
+destiny triple x | unverified | philippines-2023,Destiny Triple-X (Floor Coating Chlorinated Rubber Base),,,manufacturer not reported
+dimond | unverified | india-2013,Dimond,,,manufacturer not reported
+double power | unverified | india-2013,Double Power,,,manufacturer not reported
 duco | paints and general industries,Duco,Paints & General Industries Limited,paints and general industries,name and manufacturer
-dulux | akzonobel india,Dulux,"AkzoNobel India Ltd, Kolkata, India",akzonobel india,possible match – needs review
-dulux | ici,Dulux,"ICI, DULUX, USA",ici,possible match – needs review
-dulux | ici india,Dulux,"ICI India Ltd, Geetanjali Apartment, Ist Floor, 86 Middleton Street, Kolkata -700071",ici india,possible match – needs review
-dulux | unverified | kenya-2017,Dulux,,,possible match – needs review
-dumux,Dumux,,,name match; manufacturer not reported
-dura coat,Dura Coat,,,name match; manufacturer not reported
-durable,Durable,,,name match; manufacturer not reported
-durocoat,Durocoat,,,name match; manufacturer not reported
-duron paints,Duron Paints,,,name match; manufacturer not reported
-dutch stag,Dutch Stag,,,name match; manufacturer not reported
-dutch stag,Dutch-Stag,,,name match; manufacturer not reported
-dutchstag,Dutchstag (enamel decorative),,,name match; manufacturer not reported
-eagle,Eagle,,,name match; manufacturer not reported
-elite,Elite,,,name match; manufacturer not reported
-elmco paints,Elmco Paints,,,name match; manufacturer not reported
-emerald,Emerald,,,name match; manufacturer not reported
-emerald,Emerald (enamel decorative),,,name match; manufacturer not reported
+dulux | akzonobel india,Dulux,"AkzoNobel India Ltd, Kolkata, India",akzonobel india,name and manufacturer
+dulux | ici,Dulux,"ICI, DULUX, USA",ici,name and manufacturer
+dulux | ici india,Dulux,"ICI India Ltd, Geetanjali Apartment, Ist Floor, 86 Middleton Street, Kolkata -700071",ici india,name and manufacturer
+dulux | unverified | kenya-2017,Dulux,,,possible match — not confirmed
+dumux | unverified | india-2013,Dumux,,,manufacturer not reported
+dura coat | unverified | kenya-2017,Dura Coat,,,manufacturer not reported
+durable | unverified | india-2013,Durable,,,manufacturer not reported
+durocoat | unverified | india-2013,Durocoat,,,manufacturer not reported
+duron paints | unverified | kenya-2017,Duron Paints,,,manufacturer not reported
+dutch stag | unverified | india-2013,Dutch Stag,,,manufacturer not reported
+dutch stag | unverified | india-2013,Dutch-Stag,,,manufacturer not reported
+dutchstag | unverified | india-2025,Dutchstag (enamel decorative),,,manufacturer not reported
+eagle | unverified | india-2013,Eagle,,,manufacturer not reported
+elite | unverified | bangladesh-2015,Elite,,,manufacturer not reported
+elmco paints | unverified | kenya-2017,Elmco Paints,,,manufacturer not reported
+emerald | unverified | india-2013,Emerald,,,possible match — not confirmed
+emerald | unverified | india-2025,Emerald (enamel decorative),,,possible match — not confirmed
 enico | enico chemical industries,Enico,Enico Chemical Industries (Pvt) Ltd,enico chemical industries,name and manufacturer
 euro | jagannath group of industries,Euro,"Jagannath group of industries Pvt Ltd, Bharatpur-16, Chitwan",jagannath group of industries,name and manufacturer
-eurolac,Eurolac,,,name match; manufacturer not reported
-eurosyn,Eurosyn,,,name match; manufacturer not reported
+eurolac | unverified | bangladesh-2015,Eurolac,,,manufacturer not reported
+eurosyn | unverified | india-2013,Eurosyn,,,manufacturer not reported
 evershine | lanka paint solutions,Evershine,Lanka Paint Solutions (Pvt) Ltd,lanka paint solutions,name and manufacturer
-ezycr8,ezyCR8 (enamel spray paint),,,name match; manufacturer not reported
-f1,F1,,,name match; manufacturer not reported
-falguni,Falguni (enamel decorative),,,name match; manufacturer not reported
+ezycr8 | unverified | india-2025,ezyCR8 (enamel spray paint),,,manufacturer not reported
+f1 | unverified | philippines-2022-spray,F1,,,manufacturer not reported
+falguni | unverified | india-2025,Falguni (enamel decorative),,,manufacturer not reported
 fashion | fashion paints pvt ltd hetauda,Fashion,"Fashion Paints Pvt Ltd. Hetauda, Makwanpur",fashion paints pvt ltd hetauda,name and manufacturer
-fastchem paints,Fastchem Paints,,,name match; manufacturer not reported
+fastchem paints | unverified | kenya-2017,Fastchem Paints,,,manufacturer not reported
 fine lac | mercury agency,Fine Lac (enamel decorative),Mercury Agency,mercury agency,name and manufacturer
-fine touch,Fine Touch,,,name match; manufacturer not reported
-flora,Flora,,,name match; manufacturer not reported
-fmc,FMC,,,name match; manufacturer not reported
-galaxy | venus paints,Galaxy,,,name match; manufacturer not reported
+fine touch | unverified | india-2013,Fine Touch,,,manufacturer not reported
+flora | unverified | india-2013,Flora,,,possible match — not confirmed
+flora | unverified | india-2018,Flora,,,possible match — not confirmed
+fmc | unverified | bangladesh-2015,FMC,,,manufacturer not reported
+galaxy | unverified | india-2013,Galaxy,,,possible match — not confirmed
+galaxy | unverified | kenya-2017,Galaxy,,,possible match — not confirmed
 galaxy | venus paints,Galaxy,"Venus Paints, F-804, Road No, 13-N, VKI Area, Jaipur",venus paints,name and manufacturer
-galleria premium,Galleria Premium,,,name match; manufacturer not reported
+galleria premium | unverified | india-2013,Galleria Premium,,,manufacturer not reported
 gauri | gaurishankar paints industries,Gauri,Gaurishankar Paints Industries,gaurishankar paints industries,name and manufacturer
-gayatri,Gayatri,,,name match; manufacturer not reported
-gem,Gem,,,name match; manufacturer not reported
+gayatri | unverified | india-2013,Gayatri,,,manufacturer not reported
 gem gold premium enamel | gem paints,Gem Gold Premium Enamel,"Gem Paints Private Limited, #417/418, 11 Cross, 4 Phase Peenya Industrial Area, Bengaluru, Karnataka 560058",gem paints,name and manufacturer
-gem paints,Gem paints,,,name match; manufacturer not reported
-gemini,Gemini,,,name match; manufacturer not reported
-german,German,,,name match; manufacturer not reported
-getsun spray paint aerosol lacquer,Getsun Spray Paint Aerosol Lacquer,,,name match; manufacturer not reported
-glamour,Glamour,,,name match; manufacturer not reported
-glaxci | glaxci paints,Glaxci,,,name match; manufacturer not reported
+gem paints | unverified | india-2013,Gem paints,,,manufacturer not reported
+gem | unverified | india-2013,Gem,,,manufacturer not reported
+gemini | unverified | india-2013,Gemini,,,manufacturer not reported
+german | unverified | bangladesh-2015,German,,,manufacturer not reported
+getsun spray paint aerosol lacquer | unverified | philippines-2023,Getsun Spray Paint Aerosol Lacquer,,,manufacturer not reported
+glamour | unverified | india-2013,Glamour,,,manufacturer not reported
 glaxci | glaxci paints,Glaxci (enamel decorative),Glaxci Paints Pvt. Ltd.,glaxci paints,name and manufacturer
-glaxo,Glaxo,,,name match; manufacturer not reported
-glaxy,Glaxy,,,name match; manufacturer not reported
-glory,Glory,,,name match; manufacturer not reported
-glow,Glow (Xtra),,,name match; manufacturer not reported
-gold,Gold (Urethane Paint),,,name match; manufacturer not reported
-gold primera,Gold Primera (Automotive Acrylic),,,name match; manufacturer not reported
-gold ultima,Gold Ultima (Automotive Enamel),,,name match; manufacturer not reported
-gold ultima,Gold Ultima (Epoxy Enamel),,,name match; manufacturer not reported
+glaxci | unverified | india-2013,Glaxci,,,possible match — not confirmed
+glaxo | unverified | india-2013,Glaxo,,,manufacturer not reported
+glaxy | unverified | india-2018,Glaxy,,,manufacturer not reported
+glory | unverified | india-2013,Glory,,,possible match — not confirmed
+glory | unverified | kenya-2017,Glory,,,possible match — not confirmed
+glow | unverified | india-2013,Glow (Xtra),,,manufacturer not reported
+gold primera | unverified | philippines-2023,Gold Primera (Automotive Acrylic),,,manufacturer not reported
+gold ultima | unverified | philippines-2023,Gold Ultima (Automotive Enamel),,,manufacturer not reported
+gold ultima | unverified | philippines-2023,Gold Ultima (Epoxy Enamel),,,manufacturer not reported
+gold | unverified | philippines-2023,Gold (Urethane Paint),,,manufacturer not reported
 golden coin | silver bawa coatings,Golden Coin,"Silver Bawa Coatings, Plot 1,Lane 14, Samaypur, Delhi-42",silver bawa coatings,name and manufacturer
 goldlac | knp japan,Goldlac,"KNP Japan Pvt. Ltd, Adarshanagar-13, Birgunj Nepal",knp japan,name and manufacturer
-good luck,Good luck,,,name match; manufacturer not reported
-goodluck,Goodluck,,,name match; manufacturer not reported
-goutam,Goutam,,,name match; manufacturer not reported
-gp,GP,,,name match; manufacturer not reported
-grand paints,Grand Paints,,,name match; manufacturer not reported
-haifei,Haifei,,,name match; manufacturer not reported
+good luck | unverified | bangladesh-2015,Good luck,,,manufacturer not reported
+goodluck | unverified | india-2013,Goodluck,,,manufacturer not reported
+goutam | unverified | india-2013,Goutam,,,manufacturer not reported
+gp | unverified | india-2013,GP,,,manufacturer not reported
+grand paints | unverified | kenya-2017,Grand Paints,,,manufacturer not reported
+haifei | unverified | philippines-2022-spray,Haifei,,,manufacturer not reported
 hailco | superchem chemicals,Hailco,Superchem Chemicals,superchem chemicals,name and manufacturer
-harmony,Harmony,,,name match; manufacturer not reported
-hen s paints,Hen’s Paints,,,name match; manufacturer not reported
-hero synthtic,Hero Synthtic,,,name match; manufacturer not reported
-hi fy,HI-FY (enamel decorative),,,name match; manufacturer not reported
-hindlux,Hindlux,,,name match; manufacturer not reported
-home care,Home Care (Glossy),,,name match; manufacturer not reported
-home light,Home Light (Marshal Paints),,,name match; manufacturer not reported
-homecare premium,Homecare Premium,,,name match; manufacturer not reported
-howar,Howar,,,name match; manufacturer not reported
-ici,ICI,,,name match; manufacturer not reported
-ici dulux | ici india,ICI Dulux,,,name match; manufacturer not reported
+harmony | unverified | india-2013,Harmony,,,manufacturer not reported
+hen s paints | unverified | india-2013,Hen’s Paints,,,manufacturer not reported
+hero synthtic | unverified | india-2013,Hero Synthtic,,,manufacturer not reported
+hi fy | unverified | india-2025,HI-FY (enamel decorative),,,manufacturer not reported
+hindlux | unverified | india-2013,Hindlux,,,manufacturer not reported
+home care | unverified | india-2018,Home Care (Glossy),,,manufacturer not reported
+home light | unverified | india-2018,Home Light (Marshal Paints),,,manufacturer not reported
+homecare premium | unverified | india-2013,Homecare Premium,,,manufacturer not reported
+howar | unverified | philippines-2022-spray,Howar,,,manufacturer not reported
 ici dulux | ici india,ICI Dulux,"ICI India Ltd., Infinity Tower A, 7th Floor, DLF Cyber City, Phase II, Gurgaon, Haryana, India",ici india,name and manufacturer
-indigo,Indigo,,,name match; manufacturer not reported
-inside,Inside,,,name match; manufacturer not reported
-island paints,Island Paints (Red Lead Primer),,,name match; manufacturer not reported
-jacko,Jacko,,,name match; manufacturer not reported
-jai coat,Jai Coat,,,name match; manufacturer not reported
-jay,Jay,,,name match; manufacturer not reported
-jaycolite,Jaycolite,,,name match; manufacturer not reported
-jecolite,Jecolite,,,name match; manufacturer not reported
-jet plus premium,Jet Plus Premium,,,name match; manufacturer not reported
-johnson,Johnson,,,name match; manufacturer not reported
-johnson,Johnson (enamel decorative),,,name match; manufacturer not reported
-jotun,Jotun,,,name match; manufacturer not reported
-jpc s,JPC S,,,name match; manufacturer not reported
-jumbo,Jumbo (enamel decorative),,,name match; manufacturer not reported
+ici dulux | unverified | india-2013,ICI Dulux,,,possible match — not confirmed
+ici | unverified | global-2009,ICI,,,manufacturer not reported
+indigo | unverified | india-2018,Indigo,,,manufacturer not reported
+inside | unverified | india-2013,Inside,,,manufacturer not reported
+island paints | unverified | philippines-2023,Island Paints (Red Lead Primer),,,manufacturer not reported
+jacko | unverified | india-2013,Jacko,,,manufacturer not reported
+jai coat | unverified | india-2013,Jai Coat,,,manufacturer not reported
+jay | unverified | india-2013,Jay,,,manufacturer not reported
+jaycolite | unverified | india-2013,Jaycolite,,,manufacturer not reported
+jecolite | unverified | india-2013,Jecolite,,,manufacturer not reported
+jet plus premium | unverified | india-2013,Jet Plus Premium,,,manufacturer not reported
+johnson | unverified | india-2018,Johnson,,,possible match — not confirmed
+johnson | unverified | india-2025,Johnson (enamel decorative),,,possible match — not confirmed
+jotun | unverified | bangladesh-2015,Jotun,,,manufacturer not reported
+jpc s | unverified | india-2013,JPC S,,,manufacturer not reported
+jumbo | unverified | india-2025,Jumbo (enamel decorative),,,manufacturer not reported
 jureli | everest color,Jureli,"Everest Color Pvt. Ltd, Chitwan, Nepal",everest color,name and manufacturer
-jycolite,Jycolite,,,name match; manufacturer not reported
-kalpana,Kalpana,,,name match; manufacturer not reported
+jycolite | unverified | india-2013,Jycolite,,,manufacturer not reported
+kalpana | unverified | india-2013,Kalpana,,,manufacturer not reported
 kamolite | kamdhenu,Kamolite,"Kamdhenu Limited, E-538 and 539 A, RIICO industrial area, Chopanki-301707, Dist. Alwar",kamdhenu,name and manufacturer
 kansai nerolac paints | kansai nerolac paints,Kansai Nerolac Paints,"Kansai Nerolac Paints Ltd., Ganpatrao kadam Marg, Lower Parel, Mumbai 400013",kansai nerolac paints,name and manufacturer
 kansai paint | kansai paints lanka,Kansai paint,Kansai paints Lanka (pvt) Ltd,kansai paints lanka,name and manufacturer
-karam,Karam,,,name match; manufacturer not reported
+karam | unverified | india-2013,Karam,,,manufacturer not reported
 kenlux | causeway paints lanka,Kenlux,Causeway Paints Lanka (Pvt) Ltd,causeway paints lanka,name and manufacturer
-king sfon,King Sfon,,,name match; manufacturer not reported
-king sfon aerosol spray,King Sfon Aerosol Spray,,,name match; manufacturer not reported
-kingcolac,Kingcolac,,,name match; manufacturer not reported
-kiran,Kiran,,,name match; manufacturer not reported
-koby,Koby,,,name match; manufacturer not reported
-kohinoor,Kohinoor,,,name match; manufacturer not reported
-korona,Korona,,,name match; manufacturer not reported
-krishna,Krishna,,,name match; manufacturer not reported
+king sfon aerosol spray | unverified | philippines-2023,King Sfon Aerosol Spray,,,manufacturer not reported
+king sfon | unverified | philippines-2022-spray,King Sfon,,,manufacturer not reported
+kingcolac | unverified | india-2013,Kingcolac,,,manufacturer not reported
+kiran | unverified | india-2013,Kiran,,,manufacturer not reported
+koby | unverified | philippines-2022-spray,Koby,,,manufacturer not reported
+kohinoor | unverified | india-2013,Kohinoor,,,manufacturer not reported
+korona | unverified | philippines-2022-spray,Korona,,,manufacturer not reported
+krishna | unverified | india-2013,Krishna,,,manufacturer not reported
 kristal | nandani paints,Kristal,Nandani Paints Pvt ltd,nandani paints,name and manufacturer
-kushal,Kushal,,,name match; manufacturer not reported
-lakshay,Lakshay,,,name match; manufacturer not reported
-lakshmi,Lakshmi,,,name match; manufacturer not reported
-laxmi,Laxmi,,,name match; manufacturer not reported
+kushal | unverified | india-2013,Kushal,,,manufacturer not reported
+lakshay | unverified | india-2013,Lakshay,,,manufacturer not reported
+lakshmi | unverified | india-2013,Lakshmi,,,manufacturer not reported
+laxmi | unverified | india-2018,Laxmi,,,manufacturer not reported
 lazer | nipon paints,Lazer,"NIPON Paints, China",nipon paints,name and manufacturer
 lazer | nipon paints,Lazer,"NIPON Paints, Thailand",nipon paints,name and manufacturer
-libra,Libra,,,name match; manufacturer not reported
-lion,Lion,,,name match; manufacturer not reported
-lion,Lion (enamel decorative),,,name match; manufacturer not reported
+libra | unverified | india-2013,Libra,,,manufacturer not reported
+lion | unverified | india-2013,Lion,,,possible match — not confirmed
+lion | unverified | india-2025,Lion (enamel decorative),,,possible match — not confirmed
 luxol | berger paints india,Luxol,"Berger Paints India Ltd, Berger House, 129, Park Street, Kolkata - 700017",berger paints india,name and manufacturer
-magicoat,Magicoat,,,name match; manufacturer not reported
+magicoat | unverified | india-2013,Magicoat,,,manufacturer not reported
 manglam | popular paints and chemicals,Manglam,"Popular Paints & Chemicals, Amanaka, Raipur",popular paints and chemicals,name and manufacturer
 marco | surya paints,Marco,"Surya Paints Pvt Ltd, Chitwan, Nepal",surya paints,name and manufacturer
-marino,Marino,,,name match; manufacturer not reported
-mark,Mark (enamel decorative),,,name match; manufacturer not reported
-maruti,Maruti,,,name match; manufacturer not reported
-maruti delux,Maruti Delux,,,name match; manufacturer not reported
-max,Max,,,name match; manufacturer not reported
-maxben,Maxben (enamel decorative),,,name match; manufacturer not reported
-maxicoat,Maxicoat,,,name match; manufacturer not reported
+marino | unverified | india-2013,Marino,,,manufacturer not reported
+mark | unverified | india-2025,Mark (enamel decorative),,,manufacturer not reported
+maruti delux | unverified | india-2013,Maruti Delux,,,manufacturer not reported
+maruti | unverified | india-2013,Maruti,,,manufacturer not reported
+max | unverified | india-2013,Max,,,manufacturer not reported
+maxben | unverified | india-2025,Maxben (enamel decorative),,,manufacturer not reported
+maxicoat | unverified | india-2013,Maxicoat,,,manufacturer not reported
 maya | indigo paints,Maya,"Indigo Paints Pvt Ltd, Tarkeshwor-9, Kathmandu, Nepal",indigo paints,name and manufacturer
-mayna,Mayna,,,name match; manufacturer not reported
+mayna | unverified | bangladesh-2015,Mayna,,,manufacturer not reported
 mayur | aratee paints udhyog,Mayur,"Aratee paints Udhyog Pvt.Ltd, Industrial Estate, Pokhara",aratee paints udhyog,name and manufacturer
 mayur | aratee paints udhyog,Mayur,"Aratee paints udhyog Pvt.Ltd, Industrial Estate, Pokhara",aratee paints udhyog,name and manufacturer
-mb,MB,,,name match; manufacturer not reported
-megashield,Megashield (Epoxy Finish Marine),,,name match; manufacturer not reported
-meng qi bo shi qi pai zidong penqi,Meng Qi Bo Shi Qi Pai Zidong Penqi,,,name match; manufacturer not reported
-micolite,Micolite,,,name match; manufacturer not reported
+mb | unverified | india-2013,MB,,,manufacturer not reported
+megashield | unverified | philippines-2023,Megashield (Epoxy Finish Marine),,,manufacturer not reported
+meng qi bo shi qi pai zidong penqi | unverified | philippines-2022-spray,Meng Qi Bo Shi Qi Pai Zidong Penqi,,,manufacturer not reported
+micolite | unverified | india-2018,Micolite,,,manufacturer not reported
 microglaze | universal paints industries,Microglaze,Universal Paints Industries (Pvt) Ltd,universal paints industries,name and manufacturer
 micron | macksons paints worldwide,Micron,Macksons paints Worldwide,macksons paints worldwide,name and manufacturer
-milan | pacific paints industries,Milan,,,name match; manufacturer not reported
 milan | pacific paints industries,Milan,"Pacific Paints Industries Plot No. 1914, Phase iv, GIDC Estate, VitthalUdyog agar-388121. Anand, Gujarat",pacific paints industries,name and manufacturer
+milan | unverified | india-2013,Milan,,,possible match — not confirmed
 mitsuko | macksons paints worldwide,Mitsuko,Macksons paints Worldwide,macksons paints worldwide,name and manufacturer
-mkt,MKT,,,name match; manufacturer not reported
-modi | modiimpex panchawala jaipur,Modi,,,name match; manufacturer not reported
+mkt | unverified | philippines-2022-spray,MKT,,,manufacturer not reported
 modi | modiimpex panchawala jaipur,Modi,ModiImpex Panchawala Jaipur,modiimpex panchawala jaipur,name and manufacturer
-molar paints,Molar Paints,,,name match; manufacturer not reported
-monilac,Monilac,,,name match; manufacturer not reported
-moon moon,Moon moon,,,name match; manufacturer not reported
-moon star,Moon star,,,name match; manufacturer not reported
-mox,Mox,,,name match; manufacturer not reported
-mr d i y,MR. D.I.Y.,,,name match; manufacturer not reported
+modi | unverified | india-2018,Modi,,,possible match — not confirmed
+molar paints | unverified | kenya-2017,Molar Paints,,,manufacturer not reported
+monilac | unverified | bangladesh-2015,Monilac,,,manufacturer not reported
+moon moon | unverified | bangladesh-2015,Moon moon,,,manufacturer not reported
+moon star | unverified | bangladesh-2015,Moon star,,,manufacturer not reported
+mox | unverified | india-2013,Mox,,,manufacturer not reported
+mr d i y | unverified | philippines-2022-spray,MR. D.I.Y.,,,manufacturer not reported
 mr ink | mr ink,Mr. Ink,"Mr Ink, India",mr ink,name and manufacturer
 mr ink | mr ink,Mr. Ink,"Mr. Ink, India",mr ink,name and manufacturer
 mr magic | anjali chem india,Mr Magic,Anjali chem India,anjali chem india,name and manufacturer
@@ -269,204 +274,207 @@ multico | mayura colour paint lanka,Multico,Mayura Colour Paint Lanka (pvt) Ltd,
 multilac | macksons paints lanka,Multilac,Macksons Paints Lanka (Pvt) Ltd,macksons paints lanka,name and manufacturer
 multilac | macksons paints lanka,Multilac,Macksons Paints Lanka (Pvt)Ltd,macksons paints lanka,name and manufacturer
 naas | national auto and spray udhog hetauda,NAAS,National Auto and Spray Udhog Hetauda,national auto and spray udhog hetauda,name and manufacturer
-nandni paints,Nandni Paints,,,name match; manufacturer not reported
-national,National,,,name match; manufacturer not reported
-national,National (enamel decorative),,,name match; manufacturer not reported
+nandni paints | unverified | india-2018,Nandni Paints,,,manufacturer not reported
+national | unverified | india-2013,National,,,possible match — not confirmed
+national | unverified | india-2025,National (enamel decorative),,,possible match — not confirmed
 nature | nature paints and chemical industries,Nature,Nature Paints & Chemical Industries,nature paints and chemical industries,name and manufacturer
 nepal shalimar | nepal shalimar paints p,Nepal Shalimar,Nepal Shalimar Paints (P) LTD,nepal shalimar paints p,name and manufacturer
 nepolite | pashupati paints,Nepolite,Pashupati Paints,pashupati paints,name and manufacturer
-nerolac | goodlass nerolac paints,Nerolac,"Goodlass Nerolac Paints Ltd, Ganpatrao Kadam Marg, Lower Parel, Mumbai - 400013",goodlass nerolac paints,possible match – needs review
-nerolac | kansai nerolac paints,Nerolac,"Kansai Nerolac Paints Limited, Mumbai",kansai nerolac paints,possible match – needs review
-nerolac | kansai nerolac paints,Nerolac,"Kansai Nerolac Paints Ltd, Ganpatrao Kadam Marg, Lower Parel, Mumbai - 400013",kansai nerolac paints,possible match – needs review
-nerolac | unverified | india-2013,Nerolac,,,possible match – needs review
-new prime,New Prime (enamel decorative),,,name match; manufacturer not reported
-new reliance | navjyoti paints industries,New Reliance,,,name match; manufacturer not reported
+nerolac | goodlass nerolac paints,Nerolac,"Goodlass Nerolac Paints Ltd, Ganpatrao Kadam Marg, Lower Parel, Mumbai - 400013",goodlass nerolac paints,name and manufacturer
+nerolac | kansai nerolac paints,Nerolac,"Kansai Nerolac Paints Limited, Mumbai",kansai nerolac paints,name and manufacturer
+nerolac | kansai nerolac paints,Nerolac,"Kansai Nerolac Paints Ltd, Ganpatrao Kadam Marg, Lower Parel, Mumbai - 400013",kansai nerolac paints,name and manufacturer
+nerolac | unverified | india-2013,Nerolac,,,possible match — not confirmed
+new prime | unverified | india-2025,New Prime (enamel decorative),,,manufacturer not reported
 new reliance | navjyoti paints industries,New Reliance,"Navjyoti Paints Industries,61/18, Block A AnandpurDham, Village Karala Delhi-110081",navjyoti paints industries,name and manufacturer
-new wilson,New Wilson,,,name match; manufacturer not reported
+new reliance | unverified | india-2018,New Reliance,,,possible match — not confirmed
+new wilson | unverified | india-2013,New Wilson,,,manufacturer not reported
 nimlac | nimro paint industries,Nimlac,Nimro Paint Industries (pvt) Ltd,nimro paint industries,name and manufacturer
-nine 9 pemium,Nine 9 pemium,,,name match; manufacturer not reported
-nippolac | nippon paint lanka,Nippolac,,,name match; manufacturer not reported
+nine 9 pemium | unverified | india-2013,Nine 9 pemium,,,manufacturer not reported
 nippolac | nippon paint lanka,Nippolac,NIPPON PAINT LANKA (PVT) LTD,nippon paint lanka,name and manufacturer
 nippolac | nippon paint lanka,Nippolac,Nippon Paint Lanka (Pvt) Ltd,nippon paint lanka,name and manufacturer
 nippolac | nippon paint lanka,Nippolac,Nippon paint Lanka (pvt) Ltd,nippon paint lanka,name and manufacturer
+nippolac | unverified | global-2009,Nippolac,,,possible match — not confirmed
 nixon | universal coating,Nixon,"Universal Coating, 8/3/1-A, Jawahar Nagar, Loni Road,Delhi-94",universal coating,name and manufacturer
-nova bull,Nova Bull (Metal Primer Red Oxide),,,name match; manufacturer not reported
-novinil,Novinil,,,name match; manufacturer not reported
-one take,One Take,,,name match; manufacturer not reported
-one take whale fall,One Take Whale Fall (Aerosol),,,name match; manufacturer not reported
+nova bull | unverified | philippines-2023,Nova Bull (Metal Primer Red Oxide),,,manufacturer not reported
+novinil | unverified | india-2013,Novinil,,,manufacturer not reported
+one take whale fall | unverified | philippines-2023,One Take Whale Fall (Aerosol),,,manufacturer not reported
+one take | unverified | philippines-2022-spray,One Take,,,manufacturer not reported
 opel paints | opel paints,Opel Paints (enamel decorative),Opel Paints,opel paints,name and manufacturer
-oscar plus,Oscar Plus,,,name match; manufacturer not reported
-pailac,Pailac,,,name match; manufacturer not reported
+oscar plus | unverified | india-2013,Oscar Plus,,,manufacturer not reported
+pailac | unverified | bangladesh-2015,Pailac,,,manufacturer not reported
 paint master | universal paints industries,Paint Master,Universal Paints Industries (Pvt) Ltd,universal paints industries,name and manufacturer
-painter s choice,Painter’s Choice,,,name match; manufacturer not reported
-paintex,Paintex,,,name match; manufacturer not reported
-paintrite,Paintrite (Traffic Paint),,,name match; manufacturer not reported
-palrecha,Palrecha,,,name match; manufacturer not reported
+painter s choice | unverified | india-2013,Painter’s Choice,,,manufacturer not reported
+paintex | unverified | bangladesh-2015,Paintex,,,manufacturer not reported
+paintrite | unverified | philippines-2023,Paintrite (Traffic Paint),,,manufacturer not reported
+palrecha | unverified | india-2013,Palrecha,,,manufacturer not reported
 pan | rounak paint works,Pan (enamel decorative),Rounak Paint Works,rounak paint works,name and manufacturer
+parachute | unverified | india-2025,Parachute (enamel decorative),,,possible match — not confirmed
 parachute | venus paints,Parachute,"Venus Paints, F-804, Road No, 13-N, VKI Area, Jaipur",venus paints,name and manufacturer
-parachute | venus paints,Parachute (enamel decorative),,,name match; manufacturer not reported
-paramex,Paramex,,,name match; manufacturer not reported
-peacolac,Peacolac,,,name match; manufacturer not reported
-phinex,Phinex,,,name match; manufacturer not reported
-pioneer,Pioneer (Marine Quick Dry Enamel),,,name match; manufacturer not reported
-pionolac,Pionolac (enamel decorative),,,name match; manufacturer not reported
-platinium,Platinium,,,name match; manufacturer not reported
-poinolac,Poinolac,,,name match; manufacturer not reported
+paramex | unverified | bangladesh-2015,Paramex,,,manufacturer not reported
+peacolac | unverified | india-2013,Peacolac,,,manufacturer not reported
+phinex | unverified | india-2013,Phinex,,,manufacturer not reported
+pioneer | unverified | philippines-2023,Pioneer (Marine Quick Dry Enamel),,,manufacturer not reported
+pionolac | unverified | india-2025,Pionolac (enamel decorative),,,manufacturer not reported
+platinium | unverified | india-2013,Platinium,,,manufacturer not reported
+poinolac | unverified | india-2018,Poinolac,,,manufacturer not reported
 port city | agsar paints p,Port City,"Agsar Paints (P) Ltd, 509, George Road, Tutricorn",agsar paints p,name and manufacturer
 premier | premier,PREMIER,"Premier, USA",premier,name and manufacturer
-premier | premier,Premier,,,name match; manufacturer not reported
+premier | unverified | india-2013,Premier,,,possible match — not confirmed
 premium | asian paints nepal,Premium,"Asian Paints Nepal Pvt Ltd, Hetauda, Nepal",asian paints nepal,name and manufacturer
 prestige | prestige color,Prestige,"Prestige color company Adm of.f 514, Fifth floor, Anand Building, 82/84, KaziSayed street, Maszid west, Mumbai- 400003",prestige color,name and manufacturer
-primco,Primco (enamel decorative),,,name match; manufacturer not reported
-prime coat,Prime Coat,,,name match; manufacturer not reported
-prolite,Prolite,,,name match; manufacturer not reported
+primco | unverified | india-2025,Primco (enamel decorative),,,manufacturer not reported
+prime coat | unverified | india-2013,Prime Coat,,,manufacturer not reported
+prolite | unverified | india-2013,Prolite,,,possible match — not confirmed
+prolite | unverified | india-2018,Prolite,,,possible match — not confirmed
 purelac | purelac coatings,Purelac,Purelac Coatings (Pvt) Ltd,purelac coatings,name and manufacturer
-quality,Quality (enamel decorative),,,name match; manufacturer not reported
+quality | unverified | india-2025,Quality (enamel decorative),,,manufacturer not reported
 quitelite | jasmine paints,Quitelite,"Jasmine Paints Pvt Ltd, Chitwan, Nepal",jasmine paints,name and manufacturer
-r m,R-M (Epoxy Enamel),,,name match; manufacturer not reported
-r m,R-M (Epoxy Primer Red Iron Oxide),,,name match; manufacturer not reported
-raaz,Raaz,,,name match; manufacturer not reported
+r m | unverified | philippines-2023,R-M (Epoxy Enamel),,,manufacturer not reported
+r m | unverified | philippines-2023,R-M (Epoxy Primer Red Iron Oxide),,,manufacturer not reported
+raaz | unverified | bangladesh-2015,Raaz,,,manufacturer not reported
 rainbow | jenish paints and chemicals,Rainbow,"Jenish Paints and chemicals, Kathmandu, Nepal",jenish paints and chemicals,name and manufacturer
-rangs,Rangs,,,name match; manufacturer not reported
-rassi,Rassi,,,name match; manufacturer not reported
+rangs | unverified | bangladesh-2015,Rangs,,,manufacturer not reported
+rassi | unverified | india-2013,Rassi,,,manufacturer not reported
 raunak | rico paints and chemical industries,Raunak,"Rico Paints and chemical Industries, Birgunj, Nepal",rico paints and chemical industries,name and manufacturer
-rayband s,Rayband’s (enamel decorative),,,name match; manufacturer not reported
-rayol gold,Rayol Gold,,,name match; manufacturer not reported
-real utsav,Real Utsav,,,name match; manufacturer not reported
+rayband s | unverified | india-2025,Rayband’s (enamel decorative),,,manufacturer not reported
+rayol gold | unverified | india-2013,Rayol Gold,,,manufacturer not reported
+real utsav | unverified | india-2013,Real Utsav,,,manufacturer not reported
 red belt | red belt paint,Red Belt,"Red Belt Paint Co. Ltd, USA",red belt paint,name and manufacturer
-reliable coats,Reliable Coats (enamel decorative),,,name match; manufacturer not reported
-reliance extra,Reliance Extra,,,name match; manufacturer not reported
+reliable coats | unverified | india-2025,Reliable Coats (enamel decorative),,,manufacturer not reported
+reliance extra | unverified | kenya-2017,Reliance Extra,,,manufacturer not reported
 renew | tara paints and chemical industry,Renew,"Tara Paints and chemical industry, Birgunj, Parsa, Nepal",tara paints and chemical industry,name and manufacturer
-rexol,Rexol,,,name match; manufacturer not reported
-rhinecote,Rhinecote (Traffic Paint),,,name match; manufacturer not reported
-rigid,Rigid (Epoxy Primer Zinc Chromate),,,name match; manufacturer not reported
-rigid,Rigid (Quick Dry Enamel),,,name match; manufacturer not reported
-rigid,Rigid (Reflectorized Traffic Paint),,,name match; manufacturer not reported
-robbialac,Robbialac,,,name match; manufacturer not reported
-rolac | lankem ceylon plc,Rolac,,,name match; manufacturer not reported
+rexol | unverified | india-2018,Rexol,,,manufacturer not reported
+rhinecote | unverified | philippines-2023,Rhinecote (Traffic Paint),,,manufacturer not reported
+rigid | unverified | philippines-2023,Rigid (Epoxy Primer Zinc Chromate),,,manufacturer not reported
+rigid | unverified | philippines-2023,Rigid (Quick Dry Enamel),,,manufacturer not reported
+rigid | unverified | philippines-2023,Rigid (Reflectorized Traffic Paint),,,manufacturer not reported
+robbialac | unverified | global-2009,Robbialac,,,manufacturer not reported
 rolac | lankem ceylon plc,Rolac,Lankem Ceylon PLC,lankem ceylon plc,name and manufacturer
-rollic,Rollic,,,name match; manufacturer not reported
-romana,Romana,,,name match; manufacturer not reported
-rose,Rose,,,name match; manufacturer not reported
-roslac,Roslac (enamel decorative),,,name match; manufacturer not reported
-roxy,Roxy,,,name match; manufacturer not reported
-royal gold,Royal Gold,,,name match; manufacturer not reported
+rolac | unverified | india-2013,Rolac,,,possible match — not confirmed
+rollic | unverified | bangladesh-2015,Rollic,,,manufacturer not reported
+romana | unverified | bangladesh-2015,Romana,,,manufacturer not reported
+rose | unverified | india-2013,Rose,,,manufacturer not reported
+roslac | unverified | india-2025,Roslac (enamel decorative),,,manufacturer not reported
+roxy | unverified | bangladesh-2015,Roxy,,,manufacturer not reported
+royal gold | unverified | india-2013,Royal Gold,,,manufacturer not reported
 royal paint | royal paints lanka,Royal paint,Royal paints Lanka (Pvt) Ltd,royal paints lanka,name and manufacturer
-royal | royal paints lanka,Royal,,,name match; manufacturer not reported
 royal | royal paints lanka,Royal,ROYAL PAINTS LANKA (PVT) LTD,royal paints lanka,name and manufacturer
-rstar,RStar,,,name match; manufacturer not reported
+royal | unverified | india-2013,Royal,,,possible match — not confirmed
+rstar | unverified | philippines-2022-spray,RStar,,,manufacturer not reported
 ruby | tirupati paints,Ruby,"Tirupati Paints Pvt Ltd, Ratna Nagar-1 Chitwan",tirupati paints,name and manufacturer
-rustoleum,Rustoleum (enamel spray paint),,,name match; manufacturer not reported
-sadolin,Sadolin,,,name match; manufacturer not reported
-samsons,Samsons,,,name match; manufacturer not reported
+rustoleum | unverified | india-2025,Rustoleum (enamel spray paint),,,manufacturer not reported
+sadolin | unverified | kenya-2017,Sadolin,,,manufacturer not reported
+samsons | unverified | india-2018,Samsons,,,manufacturer not reported
 sangri la | reliance paints industries,Sangri-La,"Reliance Paints Industries Pvt. Ltd, Jorpati, Kathmandu, Nepal",reliance paints industries,name and manufacturer
 sangrila | reliance paints industries,Sangrila,Reliance Paints Industries LTD,reliance paints industries,name and manufacturer
-sanvo,Sanvo,,,name match; manufacturer not reported
+sanvo | unverified | philippines-2022-spray,Sanvo,,,manufacturer not reported
 sarvottam | sarvottam paint industries,Sarvottam,"Sarvottam Paint Industries Pvt. Ltd, Attaria-04, Kailali, Nepal",sarvottam paint industries,name and manufacturer
 seimax | semax chemical industries,Seimax,Semax Chemical Industries,semax chemical industries,name and manufacturer
-shalimar | shalimar paints,Shalimar,,,name match; manufacturer not reported
 shalimar | shalimar paints,Shalimar,"Shalimar Paints Ltd, India",shalimar paints,name and manufacturer
-shalimar | shalimar paints,Shalimar (enamel decorative),,,name match; manufacturer not reported
-shamco,Shamco,,,name match; manufacturer not reported
-shell flintkote pf 4,Shell Flintkote PF-4 (Bitumen Paint),,,name match; manufacturer not reported
+shalimar | unverified | india-2013,Shalimar,,,possible match — not confirmed
+shalimar | unverified | india-2025,Shalimar (enamel decorative),,,possible match — not confirmed
+shamco | unverified | kenya-2017,Shamco,,,manufacturer not reported
+shell flintkote pf 4 | unverified | philippines-2023,Shell Flintkote PF-4 (Bitumen Paint),,,manufacturer not reported
 shell | r g,Shell,R.G.,r g,name and manufacturer
-shenlack,Shenlack,,,name match; manufacturer not reported
-shivam,Shivam,,,name match; manufacturer not reported
-shreeji,Shreeji,,,name match; manufacturer not reported
+shenlack | unverified | india-2013,Shenlack,,,manufacturer not reported
+shivam | unverified | india-2013,Shivam,,,manufacturer not reported
+shreeji | unverified | india-2013,Shreeji,,,manufacturer not reported
 shwallow | nepal paints industries p ltyd,Shwallow,Nepal Paints Industries (P) lTYD,nepal paints industries p ltyd,name and manufacturer
-silvar shine,Silvar Shine,,,name match; manufacturer not reported
+silvar shine | unverified | kenya-2017,Silvar Shine,,,manufacturer not reported
 silver star | silver star,Silver Star,Silver Star,silver star,name and manufacturer
-silvestre,Silvestre,,,name match; manufacturer not reported
-sinag,Sinag,,,name match; manufacturer not reported
-sinag,Sinag (old variant),,,name match; manufacturer not reported
-sinag paint aerosol,Sinag Paint Aerosol,,,name match; manufacturer not reported
-sinag spray paint,Sinag Spray Paint,,,name match; manufacturer not reported
-smart | manjari paints,SMART,"Manjari Paints, Ithari-12, Sunsari",manjari paints,possible match – needs review
-smart | manjiro paints,SMART,"Manjiro Paints, Ithari-12, Sunsari",manjiro paints,possible match – needs review
-snowlac,Snowlac,,,name match; manufacturer not reported
-solai paints,Solai Paints,,,name match; manufacturer not reported
-sonata,Sonata,,,name match; manufacturer not reported
-sony coat,Sony coat,,,name match; manufacturer not reported
-spark | kumar paints india,Spark (enamel decorative),Kumar Paints India Pvt. Ltd.,kumar paints india,possible match – needs review
-spark | kumar paints india pvt lts,Spark,"Kumar Paints (India) Pvt. Lts., S-10, B.S. Road, Industrial Area, Site No. 1, Ghaziabad (U.P.)",kumar paints india pvt lts,possible match – needs review
-spark | unverified | india-2018,Spark,,,possible match – needs review
-spartan velox,Spartan Velox,,,name match; manufacturer not reported
-sphero,Sphero (Epoxy Enamel),,,name match; manufacturer not reported
+silvestre | unverified | philippines-2022-spray,Silvestre,,,manufacturer not reported
+sinag paint aerosol | unverified | philippines-2023,Sinag Paint Aerosol,,,manufacturer not reported
+sinag spray paint | unverified | philippines-2023,Sinag Spray Paint,,,manufacturer not reported
+sinag | unverified | philippines-2022-spray,Sinag,,,manufacturer not reported
+sinag | unverified | philippines-2022-spray,Sinag (old variant),,,manufacturer not reported
+smart | manjari paints,SMART,"Manjari Paints, Ithari-12, Sunsari",manjari paints,name and manufacturer
+smart | manjiro paints,SMART,"Manjiro Paints, Ithari-12, Sunsari",manjiro paints,name and manufacturer
+snowlac | unverified | india-2013,Snowlac,,,manufacturer not reported
+solai paints | unverified | kenya-2017,Solai Paints,,,manufacturer not reported
+sonata | unverified | india-2013,Sonata,,,manufacturer not reported
+sony coat | unverified | india-2013,Sony coat,,,manufacturer not reported
+spark | kumar paints india,Spark (enamel decorative),Kumar Paints India Pvt. Ltd.,kumar paints india,name and manufacturer
+spark | kumar paints india pvt lts,Spark,"Kumar Paints (India) Pvt. Lts., S-10, B.S. Road, Industrial Area, Site No. 1, Ghaziabad (U.P.)",kumar paints india pvt lts,name and manufacturer
+spark | unverified | india-2018,Spark,,,possible match — not confirmed
+spartan velox | unverified | india-2013,Spartan Velox,,,manufacturer not reported
+sphero | unverified | philippines-2023,Sphero (Epoxy Enamel),,,manufacturer not reported
 spn marco | suryodaya paints nepal,SPN Marco,"Suryodaya Paints Nepal Pvt Ltd, Chitwan, Nepal",suryodaya paints nepal,name and manufacturer
-sri balaji,Sri Balaji,,,name match; manufacturer not reported
-standard,Standard,,,name match; manufacturer not reported
-star,Star,,,name match; manufacturer not reported
-star lite,Star Lite,,,name match; manufacturer not reported
+sri balaji | unverified | india-2013,Sri Balaji,,,manufacturer not reported
+standard | unverified | philippines-2022-spray,Standard,,,manufacturer not reported
+star lite | unverified | india-2013,Star Lite,,,manufacturer not reported
+star | unverified | india-2013,Star,,,manufacturer not reported
 starlite | nepal paint industries,Starlite,"Nepal Paint industries Pvt Ltd, Bhaktapur, Nepal",nepal paint industries,name and manufacturer
-subh,Subh,,,name match; manufacturer not reported
-sun coat,Sun coat,,,name match; manufacturer not reported
-sun gold | vasco paints and chemicals,Sun Gold,,,name match; manufacturer not reported
+subh | unverified | india-2013,Subh,,,manufacturer not reported
+sun coat | unverified | india-2013,Sun coat,,,manufacturer not reported
+sun gold | unverified | india-2018,Sun Gold,,,possible match — not confirmed
 sun gold | vasco paints and chemicals,Sun Gold (enamel decorative),Vasco Paints & Chemicals,vasco paints and chemicals,name and manufacturer
-sun mask,Sun Mask (enamel spray paints),,,name match; manufacturer not reported
-sunbrite,Sunbrite,,,name match; manufacturer not reported
-sunlac,Sunlac,,,name match; manufacturer not reported
-sunlight | himal home care,Sunlight,"Himal Home care, Biratnagar",himal home care,possible match – needs review
-sunlight | united paints and chemicals industries,Sunlight,"United Paints and Chemicals Industries, Plot No. 120/121, Industrial Estate, Sangli 416416",united paints and chemicals industries,possible match – needs review
-sunnrite,Sunnrite (Rainbow Paints),,,name match; manufacturer not reported
-sunrise,Sunrise,,,name match; manufacturer not reported
-sunshine,Sunshine,,,name match; manufacturer not reported
-super 7,Super 7,,,name match; manufacturer not reported
-super deluxe,Super Deluxe,,,name match; manufacturer not reported
+sun mask | unverified | india-2025,Sun Mask (enamel spray paints),,,manufacturer not reported
+sunbrite | unverified | india-2013,Sunbrite,,,manufacturer not reported
+sunlac | unverified | india-2013,Sunlac,,,manufacturer not reported
+sunlight | himal home care,Sunlight,"Himal Home care, Biratnagar",himal home care,name and manufacturer
+sunlight | united paints and chemicals industries,Sunlight,"United Paints and Chemicals Industries, Plot No. 120/121, Industrial Estate, Sangli 416416",united paints and chemicals industries,name and manufacturer
+sunnrite | unverified | india-2018,Sunnrite (Rainbow Paints),,,manufacturer not reported
+sunrise | unverified | india-2013,Sunrise,,,manufacturer not reported
+sunshine | unverified | india-2013,Sunshine,,,manufacturer not reported
+super 7 | unverified | philippines-2022-spray,Super 7,,,manufacturer not reported
+super deluxe | unverified | india-2018,Super Deluxe,,,manufacturer not reported
 super lac | rukmini chemical industries,Super Lac,Rukmini Chemical Industries,rukmini chemical industries,name and manufacturer
-super shine,Super Shine,,,name match; manufacturer not reported
+super shine | unverified | india-2013,Super Shine,,,manufacturer not reported
 super | ici dulux paints,Super,"ICI Dulux Paints, USA",ici dulux paints,name and manufacturer
 superlac | shalimar paints,Superlac,"Shalimar Paints Ltd, 13, Camac Street, Kolkata - 700017",shalimar paints,name and manufacturer
 superlac | shalimar paints,Superlac,"Shalimar Paints Ltd, 13, Camac street, Kolkata -",shalimar paints,name and manufacturer
 swallow | nepal paint industries,Swallow,"Nepal Paint industries Pvt Ltd, Bhaktapur, Nepal",nepal paint industries,name and manufacturer
-swastik,Swastik,,,name match; manufacturer not reported
+swastik | unverified | india-2013,Swastik,,,manufacturer not reported
 syncoat | eesdee paints ltd 203,Syncoat,"EESDEE paints Ltd 203, Navketan, CA Road, Chembur, Mumbai",eesdee paints ltd 203,name and manufacturer
 syntec gleam | surya paints and chemical industries,Syntec gleam,"Surya Paints and chemical industries Pvt Ltd, Hetauda, Nepal",surya paints and chemical industries,name and manufacturer
-tacoma,Tacoma (old variant),,,name match; manufacturer not reported
+tacoma | unverified | philippines-2022-spray,Tacoma (old variant),,,manufacturer not reported
 tanu | royal paint and chemicals jaipur,Tanu,Royal Paint and Chemicals Jaipur,royal paint and chemicals jaipur,name and manufacturer
 tara gold | tara paints and chemical industries,Tara gold,"Tara Paints & Chemical industries, Bara, Nepal",tara paints and chemical industries,name and manufacturer
 tata | tata paints and chemicals industries,Tata,"Tata Paints & Chemicals Industries Pvt Ltd, Chitwan, Nepal",tata paints and chemicals industries,name and manufacturer
-techno,Techno,,,name match; manufacturer not reported
+techno | unverified | philippines-2023,Techno,,,manufacturer not reported
 timex | jain paints and chemicals,Timex,"Jain Paints and Chemicals, Delhi, India",jain paints and chemicals,name and manufacturer
-tirupati,Tirupati,,,name match; manufacturer not reported
-toplite,Toplite,,,name match; manufacturer not reported
+tirupati | unverified | india-2013,Tirupati,,,manufacturer not reported
+toplite | unverified | india-2013,Toplite,,,manufacturer not reported
 touch wood | asian paints nepal p,Touch Wood,Asian Paints Nepal P (LTD),asian paints nepal p,name and manufacturer
 tractor asian | asian paints nepal p,Tractor Asian,Asian Paints Nepal P (LTD),asian paints nepal p,name and manufacturer
 tractor | asian paints nepal,Tractor,"Asian Paints Nepal Pvt Ltd, Hetauda, Nepal",asian paints nepal,name and manufacturer
-tri safe,Tri-Safe (Quick Dry Enamel),,,name match; manufacturer not reported
-triton,Triton,,,name match; manufacturer not reported
-tuflon,Tuflon (Enamel Primer Surfacer Red Oxide),,,name match; manufacturer not reported
-ujala,Ujala,,,name match; manufacturer not reported
-ultralite,Ultralite,,,name match; manufacturer not reported
+tri safe | unverified | philippines-2023,Tri-Safe (Quick Dry Enamel),,,manufacturer not reported
+triton | unverified | india-2013,Triton,,,manufacturer not reported
+tuflon | unverified | philippines-2023,Tuflon (Enamel Primer Surfacer Red Oxide),,,manufacturer not reported
+ujala | unverified | bangladesh-2015,Ujala,,,possible match — not confirmed
+ujala | unverified | india-2013,Ujala,,,possible match — not confirmed
+ultralite | unverified | india-2013,Ultralite,,,manufacturer not reported
 umbrella | berger jenson and nicholson nepal,Umbrella,"Berger Jenson and Nicholson (Nepal) Pvt Ltd, Byansi tole, Bhaktapur",berger jenson and nicholson nepal,name and manufacturer
-unik,Unik,,,name match; manufacturer not reported
-unilax,Unilax,,,name match; manufacturer not reported
-united,United,,,name match; manufacturer not reported
-unitek paint,Unitek Paint (Epoxy Primer),,,name match; manufacturer not reported
-unitek paint,Unitek Paint (Quick Dry Enamel),,,name match; manufacturer not reported
-universal,Universal,,,name match; manufacturer not reported
+unik | unverified | india-2013,Unik,,,manufacturer not reported
+unilax | unverified | india-2013,Unilax,,,manufacturer not reported
+united | unverified | kenya-2017,United,,,manufacturer not reported
+unitek paint | unverified | philippines-2023,Unitek Paint (Epoxy Primer),,,manufacturer not reported
+unitek paint | unverified | philippines-2023,Unitek Paint (Quick Dry Enamel),,,manufacturer not reported
 universal paints | universal paints industries,Universal paints,UNIVERSAL PAINTS INDUSTRIES (PVT) LTD,universal paints industries,name and manufacturer
-unnati,Unnati,,,name match; manufacturer not reported
+universal | unverified | india-2013,Universal,,,manufacturer not reported
+unnati | unverified | india-2013,Unnati,,,manufacturer not reported
 usha super synthetic enamel | usha paints,Usha super synthetic enamel,"Usha Paints, C-20-1, Sardar Estate, Ajwa Road, Vadodara-19",usha paints,name and manufacturer
-vaastava,Vaastava,,,name match; manufacturer not reported
-varlac premium satin enamel,Varlac Premium Satin Enamel,,,name match; manufacturer not reported
+vaastava | unverified | india-2013,Vaastava,,,manufacturer not reported
+varlac premium satin enamel | unverified | india-2018,Varlac Premium Satin Enamel,,,manufacturer not reported
 varnish | asian paints nepal p,Varnish,Asian Paints Nepal P (LTD),asian paints nepal p,name and manufacturer
-vasco,Vasco,,,name match; manufacturer not reported
-vencoat,Vencoat (enamel decorative),,,name match; manufacturer not reported
-venlac super synthetic enamel | pee veekay industries sf 159 5a 5b,Venlac Super synthetic enamel,"Pee veekay Industries SF 159/5A-5B, Meikalnaickenpatty, Thalamalaipatty (PO), ThotiyamTuluk, Trichy District, Pin- 621215",pee veekay industries sf 159 5a 5b,possible match – needs review
-venlac super synthetic enamel | pee veekayindustries sf 159 5a 5b,Venlac Super synthetic enamel,"Pee veekayIndustries SF 159/5A-5B, Meikalnaickenpatty, Thalamalaipatty (PO), ThotiyamTuluk, Trichy District, Pin- 621215",pee veekayindustries sf 159 5a 5b,possible match – needs review
-veslee,Veslee,,,name match; manufacturer not reported
-vespa,Vespa,,,name match; manufacturer not reported
-vibrant,Vibrant,,,name match; manufacturer not reported
-vision paints,Vision Paints,,,name match; manufacturer not reported
-vitty,Vitty,,,name match; manufacturer not reported
-wall maax crest,Wall Maax Crest,,,name match; manufacturer not reported
-walson,Walson,,,name match; manufacturer not reported
-welcoat,Welcoat (Quick Dry Enamel),,,name match; manufacturer not reported
-western,Western,,,name match; manufacturer not reported
-wonderman,Wonderman,,,name match; manufacturer not reported
-yandy,Yandy,,,name match; manufacturer not reported
-yao dong bang,Yao Dong Bang,,,name match; manufacturer not reported
+vasco | unverified | india-2013,Vasco,,,manufacturer not reported
+vencoat | unverified | india-2025,Vencoat (enamel decorative),,,manufacturer not reported
+venlac super synthetic enamel | pee veekay industries sf 159 5a 5b,Venlac Super synthetic enamel,"Pee veekay Industries SF 159/5A-5B, Meikalnaickenpatty, Thalamalaipatty (PO), ThotiyamTuluk, Trichy District, Pin- 621215",pee veekay industries sf 159 5a 5b,name and manufacturer
+venlac super synthetic enamel | pee veekayindustries sf 159 5a 5b,Venlac Super synthetic enamel,"Pee veekayIndustries SF 159/5A-5B, Meikalnaickenpatty, Thalamalaipatty (PO), ThotiyamTuluk, Trichy District, Pin- 621215",pee veekayindustries sf 159 5a 5b,name and manufacturer
+veslee | unverified | philippines-2022-spray,Veslee,,,manufacturer not reported
+vespa | unverified | india-2013,Vespa,,,manufacturer not reported
+vibrant | unverified | india-2013,Vibrant,,,manufacturer not reported
+vision paints | unverified | kenya-2017,Vision Paints,,,manufacturer not reported
+vitty | unverified | india-2013,Vitty,,,manufacturer not reported
+wall maax crest | unverified | india-2018,Wall Maax Crest,,,manufacturer not reported
+walson | unverified | india-2013,Walson,,,manufacturer not reported
+welcoat | unverified | philippines-2023,Welcoat (Quick Dry Enamel),,,manufacturer not reported
+western | unverified | india-2013,Western,,,manufacturer not reported
+wonderman | unverified | india-2013,Wonderman,,,manufacturer not reported
+yandy | unverified | philippines-2022-spray,Yandy,,,manufacturer not reported
+yao dong bang | unverified | philippines-2022-spray,Yao Dong Bang,,,manufacturer not reported
 yeti paints | yeti paints nepal,Yeti Paints,"Yeti Paints Nepal, (P) LTD",yeti paints nepal,name and manufacturer
 yeti | yeti paints nepal,Yeti,"Yeti Paints Nepal Pvt Ltd, Hetauda, Nepal",yeti paints nepal,name and manufacturer
-york,York,,,name match; manufacturer not reported
-york,York (enamel decorative),,,name match; manufacturer not reported
+york | unverified | india-2013,York,,,possible match — not confirmed
+york | unverified | india-2018,York,,,possible match — not confirmed
+york | unverified | india-2025,York (enamel decorative),,,possible match — not confirmed

@@ -163,7 +163,6 @@ def normalize():
     sources = {row["report_id"]: row for row in read_csv(DATA / "source_manifest.csv")}
     studies = {(row["report_id"], row["country"]): row for row in read_csv(DATA / "studies.csv")}
     samples = []
-    known = defaultdict(set)
     for path in sorted(EXTRACTED.glob("*.csv")):
         for row in read_csv(path):
             report = sources[row["report_id"]]
@@ -176,8 +175,6 @@ def normalize():
                 stripped_brand = re.sub(r"\s+\([^)]*\)$", "", brand)
                 label = name_key(stripped_brand)
             mkey = manufacturer_key(maker)
-            if label and mkey:
-                known[label].add(mkey)
             start, end = study["purchase_start"], study["purchase_end"]
             purchase = exact_purchase_date(row["purchase_raw"])
             period = study["purchase_period"]
@@ -237,23 +234,29 @@ def normalize():
                 "brand_key": label, "match_status": "",
                 "lab_duplicate": lab_duplicate, "duplicate_of": duplicate_of,
             })
+    by_label = defaultdict(set)
     for sample in samples:
         label = sample["brand_key"]
         if not label:
             continue
-        possible = known[label]
         maker = sample["manufacturer_key"]
-        if not maker and len(possible) > 1:
-            sample["brand_key"] = f"{label} | unverified | {sample['report_id']}"
-            sample["match_status"] = "possible match – needs review"
-        elif maker:
+        if maker:
             sample["brand_key"] = f"{label} | {maker}"
-            sample["match_status"] = "possible match – needs review" if len(possible) > 1 else "name and manufacturer"
-        elif len(possible) == 1:
-            sample["brand_key"] = f"{label} | {next(iter(possible))}"
-            sample["match_status"] = "name match; manufacturer not reported"
         else:
-            sample["match_status"] = "name match; manufacturer not reported"
+            sample["brand_key"] = f"{label} | unverified | {sample['report_id']}"
+        by_label[label].add(sample["brand_key"])
+    for sample in samples:
+        if not sample["brand_key"]:
+            continue
+        label = sample["brand_key"].partition(" | ")[0]
+        maker = sample["manufacturer_key"]
+        has_other = len(by_label[label]) > 1
+        if maker:
+            sample["match_status"] = "name and manufacturer"
+        elif has_other:
+            sample["match_status"] = "possible match — not confirmed"
+        else:
+            sample["match_status"] = "manufacturer not reported"
     return samples
 
 

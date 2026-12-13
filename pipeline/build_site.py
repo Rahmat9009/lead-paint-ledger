@@ -143,7 +143,7 @@ def sample_table(samples, outcome_heading="Lead at purchase", *, search=False, b
         body.append(f"""<tr{data}>
 <td><strong>{label}</strong>
 <span class="sub">{esc(s["manufacturer_raw"])}</span>
-{f'<span class="sub">{esc(s["match_status"])}</span>' if s["match_status"] == "possible match – needs review" else ""}</td>
+{f'<span class="sub">{esc(s["match_status"])}</span>' if s["match_status"].startswith("possible match") else ""}</td>
 <td>One sample · {esc(s["colour"] or "colour unreported")}<span class="sub">{esc(s["paint_type"])}</span>{dup_note}</td>
 <td>{esc(place)}<span class="sub">{esc(s["purchase_period"])} · {esc(s["study_year"])} study</span></td>
 <td>{esc(s["ngo"])}<span class="sub">Lab: {esc(s["lab"] or "unreported")}</span></td>
@@ -316,19 +316,48 @@ def options(values, first):
 
 def build_search(samples):
     groups = defaultdict(list)
+    by_label = defaultdict(list)
     for sample in samples:
         if sample["brand_key"]:
             groups[sample["brand_key"]].append(sample)
+    for key in sorted(groups):
+        by_label[key.partition(" | ")[0]].append(key)
     expected = set()
     for key, rows in groups.items():
         display = rows[0]["brand_raw"]
         count = sum(s.get("lab_duplicate") != "true" for s in rows)
         dup_count = len(rows) - count
         dup_text = f" (plus {dup_count} lab duplicate{'s' if dup_count != 1 else ''})" if dup_count else ""
+        countries_str = ", ".join(sorted({s["country"] for s in rows}))
+        years_str = ", ".join(sorted({s["study_year"] for s in rows}))
+        maker_str = rows[0]["manufacturer_raw"] or "Manufacturer not reported"
+        scope_line = (
+            f"{countries_str} · {years_str} · {maker_str}"
+            if " | unverified | " in key
+            else f"{maker_str} · {countries_str} · {years_str}"
+        )
+        label = key.partition(" | ")[0]
+        siblings = [other for other in by_label[label] if other != key]
+        sibling_note = ""
+        if siblings:
+            sib_links = []
+            for other in siblings:
+                orows = groups[other]
+                ocountry = ", ".join(sorted({s["country"] for s in orows}))
+                oyears = ", ".join(sorted({s["study_year"] for s in orows}))
+                omaker = orows[0]["manufacturer_raw"] or "manufacturer not reported"
+                sib_links.append(link(f"{orows[0]['brand_raw']} ({ocountry}, {oyears}, {omaker})", "../" + brand_path(other)))
+            sibling_note = (
+                '<p class="notice"><strong>Possible match — not confirmed:</strong> '
+                "Other records with the same brand name are kept on separate country/report pages because manufacturer identity is not confirmed across studies: "
+                + " · ".join(sib_links) + ".</p>"
+            )
         content = f"""<section class="wrap section">
 <p>{link("← Search all samples", "../search.html")}</p>
 <div class="section-heading"><h1 class="page-title">{esc(display)}</h1>
+<p class="sub">{esc(scope_line)}</p>
 <p>{count} dated sample{"s" if count != 1 else ""}{dup_text}. The table includes measured-above, measured-at-or-below, censored-below, and unresolved results relative to documented limits, where applicable.</p></div>
+{sibling_note}
 <p class="notice">{NOTICE}</p>
 {sample_table(rows, brand_links=False)}
 <p class="sub">Companies may have reformulated since these samples were bought.</p>

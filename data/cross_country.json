@@ -46,7 +46,7 @@
         "source_url": "https://cdn.cseindia.org/userfiles/lead_paints.pdf#page=27",
         "law_status": "before",
         "brand_key": "nerolac | kansai nerolac paints",
-        "match_status": "possible match – needs review",
+        "match_status": "name and manufacturer",
         "lab_duplicate": "false",
         "duplicate_of": ""
       },
@@ -87,7 +87,7 @@
         "source_url": "https://cdn.cseindia.org/userfiles/lead_paints.pdf#page=27",
         "law_status": "before",
         "brand_key": "nerolac | kansai nerolac paints",
-        "match_status": "possible match – needs review",
+        "match_status": "name and manufacturer",
         "lab_duplicate": "false",
         "duplicate_of": ""
       },
@@ -183,7 +183,7 @@
       "India",
       "Nepal"
     ],
-    "match_status": "Possible match – manufacturer undisclosed in some samples",
+    "match_status": "Possible match — not confirmed (separate country/report pages)",
     "samples": [
       {
         "sample_id": "india-2013:IND-471",
@@ -221,8 +221,8 @@
         "extraction_method": "pdf-text",
         "source_url": "https://toxicslink.org/wp-content/uploads/2022/08/Lead-in-Paint2013.pdf#page=45",
         "law_status": "before",
-        "brand_key": "brolac | berger jenson and nicholson nepal",
-        "match_status": "name match; manufacturer not reported",
+        "brand_key": "brolac | unverified | india-2013",
+        "match_status": "possible match — not confirmed",
         "lab_duplicate": "false",
         "duplicate_of": ""
       },
@@ -262,8 +262,8 @@
         "extraction_method": "pdf-text",
         "source_url": "https://toxicslink.org/wp-content/uploads/2022/08/Lead-in-Paint2013.pdf#page=45",
         "law_status": "before",
-        "brand_key": "brolac | berger jenson and nicholson nepal",
-        "match_status": "name match; manufacturer not reported",
+        "brand_key": "brolac | unverified | india-2013",
+        "match_status": "possible match — not confirmed",
         "lab_duplicate": "false",
         "duplicate_of": ""
       },
@@ -318,7 +318,7 @@
       "India",
       "Kenya"
     ],
-    "match_status": "Possible match – manufacturer undisclosed in some samples",
+    "match_status": "Possible match — not confirmed (separate country/report pages)",
     "samples": [
       {
         "sample_id": "india-2013:IND-460",
@@ -356,8 +356,8 @@
         "extraction_method": "pdf-text",
         "source_url": "https://toxicslink.org/wp-content/uploads/2022/08/Lead-in-Paint2013.pdf#page=44",
         "law_status": "before",
-        "brand_key": "galaxy | venus paints",
-        "match_status": "name match; manufacturer not reported",
+        "brand_key": "galaxy | unverified | india-2013",
+        "match_status": "possible match — not confirmed",
         "lab_duplicate": "false",
         "duplicate_of": ""
       },
@@ -438,8 +438,8 @@
         "extraction_method": "pdf-text",
         "source_url": "https://cejadkenya.org/sites/default/files/2025-09/cejad-lead-paint-kenya-v1_4-en.pdf#page=31",
         "law_status": "before",
-        "brand_key": "galaxy | venus paints",
-        "match_status": "name match; manufacturer not reported",
+        "brand_key": "galaxy | unverified | kenya-2017",
+        "match_status": "possible match — not confirmed",
         "lab_duplicate": "false",
         "duplicate_of": ""
       },
@@ -479,8 +479,8 @@
         "extraction_method": "pdf-text",
         "source_url": "https://cejadkenya.org/sites/default/files/2025-09/cejad-lead-paint-kenya-v1_4-en.pdf#page=31",
         "law_status": "before",
-        "brand_key": "galaxy | venus paints",
-        "match_status": "name match; manufacturer not reported",
+        "brand_key": "galaxy | unverified | kenya-2017",
+        "match_status": "possible match — not confirmed",
         "lab_duplicate": "false",
         "duplicate_of": ""
       }
@@ -494,7 +494,7 @@
       "India",
       "Kenya"
     ],
-    "match_status": "Possible match – manufacturer undisclosed in some samples",
+    "match_status": "Possible match — not confirmed (separate country/report pages)",
     "samples": [
       {
         "sample_id": "india-2013:IND-503",
@@ -532,8 +532,8 @@
         "extraction_method": "pdf-text",
         "source_url": "https://toxicslink.org/wp-content/uploads/2022/08/Lead-in-Paint2013.pdf#page=46",
         "law_status": "before",
-        "brand_key": "glory",
-        "match_status": "name match; manufacturer not reported",
+        "brand_key": "glory | unverified | india-2013",
+        "match_status": "possible match — not confirmed",
         "lab_duplicate": "false",
         "duplicate_of": ""
       },
@@ -573,8 +573,8 @@
         "extraction_method": "pdf-text",
         "source_url": "https://toxicslink.org/wp-content/uploads/2022/08/Lead-in-Paint2013.pdf#page=46",
         "law_status": "before",
-        "brand_key": "glory",
-        "match_status": "name match; manufacturer not reported",
+        "brand_key": "glory | unverified | india-2013",
+        "match_status": "possible match — not confirmed",
         "lab_duplicate": "false",
         "duplicate_of": ""
       },
@@ -614,8 +614,8 @@
         "extraction_method": "pdf-text",
         "source_url": "https://cejadkenya.org/sites/default/files/2025-09/cejad-lead-paint-kenya-v1_4-en.pdf#page=32",
         "law_status": "before",
-        "brand_key": "glory",
-        "match_status": "name match; manufacturer not reported",
+        "brand_key": "glory | unverified | kenya-2017",
+        "match_status": "possible match — not confirmed",
         "lab_duplicate": "false",
         "duplicate_of": ""
       }
@@ -629,7 +629,7 @@
       "Bangladesh",
       "India"
     ],
-    "match_status": "Possible match – manufacturer undisclosed in some samples",
+    "match_status": "Possible match — not confirmed (separate country/report pages)",
     "samples": [
       {
         "sample_id": "bangladesh-2015:BGD-233",
@@ -667,8 +667,8 @@
         "extraction_method": "pdf-text",
         "source_url": "https://ipen.org/wp-content/uploads/2026/03/bangladesh-2015leadpaint_0.pdf#page=29",
         "law_status": "before",
-        "brand_key": "ujala",
-        "match_status": "name match; manufacturer not reported",
+        "brand_key": "ujala | unverified | bangladesh-2015",
+        "match_status": "possible match — not confirmed",
         "lab_duplicate": "false",
         "duplicate_of": ""
       },
@@ -708,8 +708,8 @@
         "extraction_method": "pdf-text",
         "source_url": "https://toxicslink.org/wp-content/uploads/2022/08/Lead-in-Paint2013.pdf#page=46",
         "law_status": "before",
-        "brand_key": "ujala",
-        "match_status": "name match; manufacturer not reported",
+        "brand_key": "ujala | unverified | india-2013",
+        "match_status": "possible match — not confirmed",
         "lab_duplicate": "false",
         "duplicate_of": ""
       },
@@ -749,8 +749,8 @@
         "extraction_method": "pdf-text",
         "source_url": "https://toxicslink.org/wp-content/uploads/2022/08/Lead-in-Paint2013.pdf#page=46",
         "law_status": "before",
-        "brand_key": "ujala",
-        "match_status": "name match; manufacturer not reported",
+        "brand_key": "ujala | unverified | india-2013",
+        "match_status": "possible match — not confirmed",
         "lab_duplicate": "false",
         "duplicate_of": ""
       }
