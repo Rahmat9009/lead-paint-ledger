@@ -94,7 +94,8 @@ def timeline_data(samples, laws):
         ),
         "Sri Lanka": (
             "Gazette No. 1725/30 (effective 1 January 2013) sets 600 ppm for enamel and floor paints and 90 ppm for emulsion and toy paints. "
-            "In 2021, all 13 enamel and 4 floor paint samples were below 90 ppm; 5 of 20 non-enamel paints (lacquer and anticorrosive) exceeded 90 ppm (1 exceeded 600 ppm)."
+            "In 2021, all 13 enamel and 4 floor paint samples were below 90 ppm. "
+            "Five of the 20 samples of other paint types exceeded 90 ppm. All five were lacquers or anticorrosives, and one exceeded 600 ppm."
         ),
     }
     timelines = []
@@ -196,10 +197,16 @@ def cross_country_data(samples):
                                             -len(row["countries"]), row["name"].casefold()))
 
 
+def claim_basis(sample):
+    if sample["report_id"] in {"nepal-2021", "nepal-spray-2021"}:
+        return "report-coded answer"
+    return "quoted can wording"
+
+
 def label_vs_lab(samples):
     claims = re.compile(r"\b(?:(?:lead|pb)[\s-]+free|no[\s-]+(?:added[\s-]+)?(?:lead|pb)|(?:lead|pb)[\s-]+safe)\b", re.I)
     return sorted(
-        (sample for sample in physical_samples(samples)
+        (dict(sample, claim_basis=claim_basis(sample)) for sample in physical_samples(samples)
          if sample["above_limit"] == "true" and sample["lead_ppm"] and claims.search(sample["label_claim"])),
         key=lambda sample: (sample["country"], sample["test_year"], sample["sample_id"]),
     )
@@ -324,7 +331,7 @@ def main():
     (DATA / "cross_country.json").write_text(
         json.dumps(cross_country_data(samples), ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
     )
-    fields = ["sample_id", "brand_raw", "country", "test_year", "label_claim", "lead_ppm",
+    fields = ["sample_id", "brand_raw", "country", "test_year", "label_claim", "claim_basis", "lead_ppm",
               "limit_in_force_ppm", "source_page", "source_url", "label_source_url"]
     write_csv(DATA / "label_vs_lab.csv", fields,
               ({field: sample[field] for field in fields} for sample in label_vs_lab(samples)))

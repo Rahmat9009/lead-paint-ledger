@@ -84,6 +84,10 @@ def test_label_comparison_requires_an_affirmative_claim_and_a_binding_limit():
     samples = apply_laws(normalize(), read_csv(DATA / "laws.csv"))
     results = {row["sample_id"]: row for row in label_vs_lab(samples)}
     assert len(results) == 17
+    assert sum(r["claim_basis"] == "quoted can wording" for r in results.values()) == 11
+    assert sum(r["claim_basis"] == "report-coded answer" for r in results.values()) == 6
+    assert results["nepal-2021:NPL4"]["claim_basis"] == "report-coded answer"
+    assert results["philippines-2023:PH-36"]["claim_basis"] == "quoted can wording"
     assert results["india-2025:IND-417"]["test_year"] == "2023"
     assert results["nepal-spray-2021:NPL1"]["label_source_url"].endswith("#page=22")
     assert results["philippines-2023:PH-36"]["lead_ppm"] == "78000"

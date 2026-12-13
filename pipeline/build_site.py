@@ -406,19 +406,25 @@ def build_search(samples):
 
 def build_label_vs_lab(samples):
     matches = label_vs_lab(samples)
+    quoted_n = sum(s["claim_basis"] == "quoted can wording" for s in matches)
+    coded_n = len(matches) - quoted_n
     rows = []
     for s in matches:
         name = link(s["brand_raw"], brand_path(s["brand_key"])) if s["brand_key"] else "Brand undisclosed"
-        claim = link("“" + s["label_claim"] + "”", s["label_source_url"])
+        basis = s["claim_basis"]
+        if basis == "quoted can wording":
+            claim = link("“" + s["label_claim"] + "”", s["label_source_url"])
+        else:
+            claim = link(s["label_claim"], s["label_source_url"])
         place = ", ".join(filter(None, (s["city"], s["country"])))
-        sentence = f'This label claimed {claim}; one sample tested at {ppm(s["lead_ppm"])} in {s["test_year"]}.'
+        sentence = f'This label claimed {claim} ({esc(basis)}); one sample tested at {ppm(s["lead_ppm"])} in {s["test_year"]}.'
         rows.append(f"""<tr><td>{name}<span class="sub">{esc(s["manufacturer_raw"])}</span></td>
 <td>{sentence}<span class="sub">{esc(s["colour"])} · {esc(s["paint_type"])} · {esc(place)} · {esc(s["purchase_period"])}</span>
 <span class="sub">{esc(s["ngo"])} · Lab: {esc(s["lab"])}</span></td>
 <td>{ppm(s["limit_in_force_ppm"])}</td><td>{link("PDF p. " + s["source_page"], s["source_url"])}</td></tr>""")
     content = f"""<section class="wrap section">
 <div class="section-heading"><h1 class="page-title">Label vs Lab</h1>
-<p>{len(matches)} samples in the ledger had a reported lead-free or no-added-lead claim and tested above the binding limit at purchase.</p></div>
+<p>{len(matches)} samples with reported lead-related claims and a measurement above the applicable limit — an index of published observations distinguishing quoted can wording ({quoted_n} samples) from report-coded answers ({coded_n} samples).</p></div>
 {table(("Brand / manufacturer", "Sample and label evidence", "Limit at purchase", "Lab source"), rows)}
 <p class="notice">{NOTICE}</p>
 </section>"""
