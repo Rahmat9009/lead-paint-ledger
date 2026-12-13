@@ -1,11 +1,13 @@
 """Extract the selected PDF tables without inferring undisclosed identities."""
 import argparse
+from hashlib import sha256
 import json
 import re
 
 import pymupdf
+import pdfplumber
 
-from pipeline.common import EXTRACTED, HOUSEHOLD, SOURCES, write_csv
+from pipeline.common import DATA, read_csv, EXTRACTED, HOUSEHOLD, SOURCES, write_csv
 
 FIELDS = (
     "report_id country sample_code source_page brand_raw manufacturer_raw colour lead_ppm_raw "
@@ -616,7 +618,47 @@ def india_2007(document):
                 )
 
 
+def bangladesh_2025(document):
+    """Section 6.3.3 only. The preceding highlights have five columns."""
+    pages = range(57, 60)
+    def compact(row):
+        return tuple(" ".join(cell.split()) for cell in row)
+
+    primary = [(p, compact(r)) for p, r in tables(document, pages, 4) if r[0] != "Brand"]
+    with pdfplumber.open(document.name) as pdf:
+        check = [(p, compact(r)) for p in pages for table in pdf.pages[p-1].extract_tables()
+                 for r in table if len(r) == 4 and r[0] != "Brand"]
+    if primary != check or len(primary) != 68 or len({r for p, r in primary}) != 68:
+        raise ValueError("ESDO table extraction or duplicate check failed")
+    for serial, (page, cells) in enumerate(primary, 1):
+        brand, category, colour, ppm = cells
+        # No IDs printed. The stable key is the ordinal within section 6.3.3.
+        kind = "spray" if category.startswith("Spray") else "oil/solvent"
+        yield record(page, cells, f"SEC633-{serial:02d}", colour, ppm, country="Bangladesh",
+                     brand_raw=brand, paint_type_raw=category, paint_type=kind)
+
+
+def indonesia_2021(document):
+    """Replay reviewed image transcription only for the exact Table 10 edition."""
+    digest = sha256((SOURCES / "indonesia-2021.pdf").read_bytes()).hexdigest()
+    if len(document) != 56 or digest != "bd7522ac03e6b3831b227610c323339c6c5043989bd6ad6011c52a43804f7aa9":
+        raise ValueError("Recheck Annex 3 against this edition")
+    rows = read_csv(DATA / "reviewed" / "indonesia-2021.csv")
+    if len(rows) != 101:
+        raise ValueError("Incomplete Table 10")
+    for serial, r in enumerate(rows, 1):
+        page = next(p for p, end in enumerate((22, 46, 67, 91, 101), 44) if serial <= end)
+        if r["serial"] != str(serial) or r["source_page"] != str(page):
+            raise ValueError(f"Table 10 row misplaced at {serial}")
+        yield record(page, list(r.values())[1:], r["sample_code"], r["colour"], r["lead_ppm_raw"],
+                     brand_raw=r["brand_raw"], country="Indonesia", manufacturer_raw=r["manufacturer_raw"],
+                     manufacture_raw=r["manufacture_raw"], batch_raw=r["batch_raw"], label_claim=r["label_claim"],
+                     paint_type_raw="Solvent-Based Paints", extraction_method="image")
+
+
 PARSERS = {
+    "bangladesh-2025": bangladesh_2025,
+    "indonesia-2021": indonesia_2021,
     "global-2009": global_2009,
     "south-asia-2011": south_asia_2011,
     "india-2015": india_2015,
@@ -652,7 +694,8 @@ def main():
         codes = [re.sub(r"\s+", "", row["sample_code"]).upper() for row in rows]
         if not codes or len(codes) != len(set(codes)):
             raise ValueError(f"{name}: empty extraction or duplicate sample ID")
-        write_csv(EXTRACTED / f"{name}.csv", FIELDS, rows)
+        fields = FIELDS + (["batch_raw"] if name == "indonesia-2021" else [])
+        write_csv(EXTRACTED / f"{name}.csv", fields, rows)
         print(f"{name}: {len(rows)} rows")
 
 
