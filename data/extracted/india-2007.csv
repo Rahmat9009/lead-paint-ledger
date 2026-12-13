@@ -1,0 +1,106 @@
+report_id,country,sample_code,source_page,brand_raw,manufacturer_raw,colour,lead_ppm_raw,city,paint_type,purchase_raw,manufacture_raw,label_claim,extraction_method,source_cells,context_page,context_cells
+india-2007,India,S01,29,Brand type A,,Red X 117,< 25,Delhi,water-based,,Aug-06,,pdf-text,"[""1"", ""Brand type A /Red X 117/ Plastic"", ""< 25"", ""< 0.0025""]",26,"[""1"", ""A"", ""Plastic"", ""Red X 117"", ""Aug-06"", ""Delhi"", """"]"
+india-2007,India,S02,29,Brand type A,,Yellow X 104,< 24,Delhi,water-based,,Aug-06,,pdf-text,"[""2"", ""Brand type A /Yellow X 104/ Plastic"", ""< 24"", ""< 0.0024""]",26,"[""2"", ""A"", ""Plastic"", ""Yellow X 104"", ""Aug-06"", ""Delhi"", """"]"
+india-2007,India,S03,29,Brand type A,,"Green Jungle Trail
+7565",< 24,Delhi,water-based,,Jul-06,,pdf-text,"[""3"", ""Brand type A /Green Jungel Trail 7565/Plastic"", ""< 24"", ""< 0.0024""]",26,"[""3"", ""A"", ""Plastic"", ""Green Jungle Trail\n7565"", ""Jul-06"", ""Delhi"", """"]"
+india-2007,India,S04,29,Brand type A,,Ink Blue 7246,< 24,Delhi,water-based,,Jul-06,,pdf-text,"[""4"", ""Brand type A /Ink Blue 7246/ Plastic"", ""< 24"", ""< 0.0024""]",26,"[""4"", ""A"", ""Plastic"", ""Ink Blue 7246"", ""Jul-06"", ""Delhi"", """"]"
+india-2007,India,S05,29,Brand type B,,Red,< 25,Delhi,water-based,,Sep-06,,pdf-text,"[""5"", ""Brand type B/Red/Plastic"", ""< 25"", ""< 0.0025""]",26,"[""5"", ""B"", ""Plastic"", ""Red"", ""Sep-06"", ""Delhi"", """"]"
+india-2007,India,S06,29,Brand type B,,Blue,< 25,Delhi,water-based,,Sep-06,,pdf-text,"[""6"", ""Brand type B /Blue/Plastic"", ""< 25"", ""< 0.0025""]",26,"[""6"", ""B"", ""Plastic"", ""Blue"", ""Sep-06"", ""Delhi"", """"]"
+india-2007,India,S07,29,Brand type B,,Black,< 25,Delhi,water-based,,Sep-06,,pdf-text,"[""7"", ""Brand type B /Black/Plastic"", ""< 25"", ""< 0.0025""]",26,"[""7"", ""B"", ""Plastic"", ""Black"", ""Sep-06"", ""Delhi"", """"]"
+india-2007,India,S08,29,Brand type B,,Orange,< 25,Delhi,water-based,,Sep-06,,pdf-text,"[""8"", ""Brand type B /Orange/Plastic"", ""< 25"", ""< 0.0025""]",26,"[""8"", ""B"", ""Plastic"", ""Orange"", ""Sep-06"", ""Delhi"", """"]"
+india-2007,India,S09,29,Brand type B,,Green,< 25,Delhi,water-based,,Sep-06,,pdf-text,"[""9"", ""Brand type B /Green/Plastic"", ""< 25"", ""< 0.0025""]",26,"[""9"", ""B"", ""Plastic"", ""Green"", ""Sep-06"", ""Delhi"", """"]"
+india-2007,India,S10,29,Brand type B,,Yellow,< 25,Delhi,water-based,,Sep-06,,pdf-text,"[""10"", ""Brand type B /Yellow/Plastic"", ""< 25"", ""< 0.0025""]",26,"[""10"", ""B"", ""Plastic"", ""Yellow"", ""Sep-06"", ""Delhi"", """"]"
+india-2007,India,S11,29,Brand type B,,Base,< 24,Delhi,water-based,,Sep-06,,pdf-text,"[""11"", ""Brand type B /Base/Plastic"", ""< 24"", ""< 0.0024""]",26,"[""11"", ""B"", ""Plastic"", ""Base"", ""Sep-06"", ""Delhi"", """"]"
+india-2007,India,S12,29,Brand type B,,White,< 24,Delhi,water-based,,Sep-06,,pdf-text,"[""12"", ""Brand type B /White/Plastic"", ""< 24"", ""< 0.0024""]",26,"[""12"", ""B"", ""Plastic"", ""White"", ""Sep-06"", ""Delhi"", """"]"
+india-2007,India,S13,29,Brand type G,,Yellow,< 23,Delhi,water-based,,Sep-06,,pdf-text,"[""13"", ""Brand type G/Yellow/Plastic"", ""< 23"", ""< 0.0023""]",26,"[""13"", ""G"", ""Plastic"", ""Yellow"", ""Sep-06"", ""Delhi"", """"]"
+india-2007,India,S14,29,Brand type G,,Blue,< 25,Delhi,water-based,,2006,,pdf-text,"[""14"", ""Brand type G /Blue/Plastic"", ""< 25"", ""< 0.0025""]",26,"[""14"", ""G"", ""Plastic"", ""Blue"", ""2006"", ""Delhi"", """"]"
+india-2007,India,S15,29,Brand type G,,Red,< 24,Delhi,water-based,,2006,,pdf-text,"[""15"", ""Brand type G /Red/Plastic"", ""< 24"", ""< 0.0024""]",26,"[""15"", ""G"", ""Plastic"", ""Red"", ""2006"", ""Delhi"", """"]"
+india-2007,India,S16,29,Brand type G,,Green,< 24,Delhi,water-based,,2006,,pdf-text,"[""16"", ""Brand type G /Green/Plastic"", ""< 24"", ""< 0.0024""]",26,"[""16"", ""G"", ""Plastic"", ""Green"", ""2006"", ""Delhi"", """"]"
+india-2007,India,S17,29,Brand type G,,White,< 24,Delhi,water-based,,Nov-05,,pdf-text,"[""17"", ""Brand type G /White/Plastic"", ""< 24"", ""< 0.0024""]",26,"[""17"", ""G"", ""Plastic"", ""White"", ""Nov-05"", ""Delhi"", """"]"
+india-2007,India,S18,29,Brand type A,,White,< 25,Delhi,water-based,,Jun-06,,pdf-text,"[""18"", ""Brand type A /White/Plastic"", ""< 25"", ""< 0.0025""]",26,"[""18"", ""A"", ""Plastic"", ""White"", ""Jun-06"", ""Delhi"", """"]"
+india-2007,India,S19,29,Brand type D,,Red,180,Delhi,water-based,,Aug-06,"The can mentions ""no added lead, mercury,
+chromium compounds"" around a mark of
+green tree",pdf-text,"[""19"", ""Brand type D/Red/Plastic"", ""180"", ""0.018""]",26,"[""19"", ""D"", ""Plastic"", ""Red"", ""Aug-06"", ""Delhi"", ""The can mentions \""no added lead, mercury,\nchromium compounds\"" around a mark of\ngreen tree""]"
+india-2007,India,S20,29,Brand type D,,White,< 24,Delhi,water-based,,Nov-06,"The can mentions ""no added lead, mercury,
+chromium compounds"" around a mark of
+green tree",pdf-text,"[""20"", ""Brand type D /White/Plastic"", ""< 24"", ""< 0.0024""]",26,"[""20"", ""D"", ""Plastic"", ""White"", ""Nov-06"", ""Delhi"", ""The can mentions \""no added lead, mercury,\nchromium compounds\"" around a mark of\ngreen tree""]"
+india-2007,India,S21,29,Brand type D,,Blue,< 24,Delhi,water-based,,Nov-06,"The can mentions ""no added lead, mercury,
+chromium compounds"" around a mark of
+green tree",pdf-text,"[""21"", ""Brand type D /Blue/Plastic"", ""< 24"", ""< 0.0024""]",26,"[""21"", ""D"", ""Plastic"", ""Blue"", ""Nov-06"", ""Delhi"", ""The can mentions \""no added lead, mercury,\nchromium compounds\"" around a mark of\ngreen tree""]"
+india-2007,India,S22,29,Brand type D,,Green,< 25,Delhi,water-based,,Nov-06,"The can mentions ""no added lead, mercury,
+chromium compounds"" around a mark of
+green tree",pdf-text,"[""22"", ""Brand type D /Green/Plastic"", ""< 25"", ""< 0.0025""]",26,"[""22"", ""D"", ""Plastic"", ""Green"", ""Nov-06"", ""Delhi"", ""The can mentions \""no added lead, mercury,\nchromium compounds\"" around a mark of\ngreen tree""]"
+india-2007,India,S23,29,Brand type D,,Yellow,< 25,Delhi,water-based,,Nov-06,"The can mentions ""no added lead, mercury,
+chromium compounds"" around a mark of
+green tree",pdf-text,"[""23"", ""Brand type D /Yellow/Plastic"", ""< 25"", ""< 0.0025""]",26,"[""23"", ""D"", ""Plastic"", ""Yellow"", ""Nov-06"", ""Delhi"", ""The can mentions \""no added lead, mercury,\nchromium compounds\"" around a mark of\ngreen tree""]"
+india-2007,India,S24,29,Brand type D,,Brilliant White,< 25,Delhi,water-based,,Nov-06,"The can mentions ""no added lead, mercury,
+chromium compounds"" around a mark of
+green tree",pdf-text,"[""24"", ""Brand type D /Brilliant White/Plastic"", ""< 25"", ""< 0.0025""]",26,"[""24"", ""D"", ""Plastic"", ""Brilliant White"", ""Nov-06"", ""Delhi"", ""The can mentions \""no added lead, mercury,\nchromium compounds\"" around a mark of\ngreen tree""]"
+india-2007,India,S57,29,Brand type E,,NBE White,< 25,Delhi,water-based,,Aug-06,,pdf-text,"[""57"", ""Brand type E/ Plastic/ NBE White/08.06/Third quality"", ""< 25"", ""< 0.0025""]",27,"[""57"", ""E"", ""Plastic"", ""NBE White"", ""Aug-06"", ""Delhi"", """"]"
+india-2007,India,S58,29,Brand type F,,Radiant White,< 25,Delhi,water-based,,Mar-01,,pdf-text,"[""58"", ""Brand type F/ Acrylic Plastic Emulsion/ Radiant White/03.01"", ""< 25"", ""< 0.0025""]",27,"[""58"", ""F"", ""Acrylic Plastic\nEmulsion"", ""Radiant White"", ""Mar-01"", ""Delhi"", """"]"
+india-2007,India,S59,29,Brand type E,,Wonder white,< 24,Delhi,water-based,,Jun-04,,pdf-text,"[""59"", ""Brand type E/Premium Acrylic Emulsion/Wonder White/06.04"", ""< 24"", ""< 0.0024""]",27,"[""59"", ""E"", ""Premium Acrylic\nEmulsion"", ""Wonder white"", ""Jun-04"", ""Delhi"", """"]"
+india-2007,India,S60,29,Brand type E,,White,< 25,Delhi,water-based,,Aug-97,,pdf-text,"[""60"", ""Brand type E/Excel Acrylic Exterior Paint/White/ 08.97"", ""< 25"", ""< 0.0025""]",27,"[""60"", ""E"", ""Excel Acrylic Exterior"", ""White"", ""Aug-97"", ""Delhi"", """"]"
+india-2007,India,S61,29,Brand type F,,Base,< 25,Delhi,water-based,,Feb-00,,pdf-text,"[""61"", ""Brand type F/ Acrylic Exterior Finish/02.00/Base A"", ""< 25"", ""< 0.0025""]",28,"[""61"", ""F"", ""Exterior Finish"", ""Base"", ""Feb-00"", ""Delhi"", """"]"
+india-2007,India,S62,29,Brand type D,,Base,< 25,Delhi,water-based,,Nov-04,"The can mentions ""no added lead,
+mercury,chroium compunds"" around a mark
+of green tree",pdf-text,"[""62"", ""Brand type D/Weather shield Acrylic Exterior Wall Finish/ Base/11.04"", ""< 25"", ""< 0.0025""]",28,"[""62"", ""D"", ""Watershield Acrylic\nExterior Wall Finish"", ""Base"", ""Nov-04"", ""Delhi"", ""The can mentions \""no added lead,\nmercury,chroium compunds\"" around a mark\nof green tree""]"
+india-2007,India,S63,29,Brand type F,,Base-C,< 25,Delhi,water-based,,Jun-02,,pdf-text,"[""63"", ""Brand type F/ Insta acryl Base -C/ Sheen Emulsion/ 06.02"", ""< 25"", ""< 0.0025""]",28,"[""63"", ""F"", ""Sheen Emulsion"", ""Base-C"", ""Jun-02"", ""Delhi"", """"]"
+india-2007,India,S64,29,Brand type B,,White,< 25,Delhi,water-based,,,,pdf-text,"[""64"", ""Brand type B/Weather coat Smooth Finish/100 % acrylic/White"", ""< 25"", ""< 0.0025""]",28,"[""64"", ""B"", ""Weather coat\nSmooth Finish 100\npercent acrylic"", ""White"", """", ""Delhi"", """"]"
+india-2007,India,S65,29,Brand type A,,Classic White,< 24,Delhi,water-based,,Oct-05,,pdf-text,"[""65"", ""Brand type A/Apex Weather Proof exterior/ Emulsion/10.05/classic white"", ""< 24"", ""< 0.0024""]",28,"[""65"", ""A"", ""Apex weather proof\nexterior emulsion"", ""Classic White"", ""Oct-05"", ""Delhi"", """"]"
+india-2007,India,S66,29,Brand type E,,"No 60 with fast
+yellow stains (E
+hi-power universal
+stainer)",< 25,Delhi,water-based,,Oct-06,,pdf-text,"[""66"", ""No 60 with fast yellow stains (brand type E hi-power universal stainer\n10.06/200ml)"", ""< 25"", ""< 0.0025""]",28,"[""66"", ""E"", ""Emulsion"", ""No 60 with fast\nyellow stains (E\nhi-power universal\nstainer)"", ""Oct-06"", ""Delhi"", """"]"
+india-2007,India,S67,29,Brand type E,,"No 61 with fast
+yellow stains (E
+hi-power universal
+stainer)",< 24,Delhi,water-based,,Oct-06,,pdf-text,"[""67"", ""No 61 with fast yellow stains (brand type E hi-power universal stainer\n10.06/200ml)"", ""< 24"", ""< 0.0024""]",28,"[""67"", ""E"", ""Emulsion"", ""No 61 with fast\nyellow stains (E\nhi-power universal\nstainer)"", ""Oct-06"", ""Delhi"", """"]"
+india-2007,India,S68,29,Brand type E,,"No 62 with fast
+yellow stains (E
+hi-power universal
+stainer)",< 23,Delhi,water-based,,Oct-06,,pdf-text,"[""68"", ""No 62 with fast yellow stains (brand type E hi-power universal stainer\n10.06/200ml)"", ""< 23"", ""< 0.0023""]",28,"[""68"", ""E"", ""Emulsion"", ""No 62 with fast\nyellow stains (E\nhi-power universal\nstainer)"", ""Oct-06"", ""Delhi"", """"]"
+india-2007,India,S69,29,Brand type E,,"No 64 with fast
+yellow stains (E
+hi-power universal
+stainer)",< 24,Delhi,water-based,,Oct-06,,pdf-text,"[""69"", ""No 64 with fast yellow stains (brand type E hi-power universal stainer\n10.06/200ml)"", ""< 24"", ""< 0.0024""]",28,"[""69"", ""E"", ""Emulsion"", ""No 64 with fast\nyellow stains (E\nhi-power universal\nstainer)"", ""Oct-06"", ""Delhi"", """"]"
+india-2007,India,S70,29,Brand type E,,"No 65 with fast
+yellow stains (E
+hi-power universal
+stainer)",< 25,Delhi,water-based,,Oct-06,,pdf-text,"[""70"", ""No 65 with fast yellow stains (brand type E hi-power universal stainer\n10.06/200ml)"", ""< 25"", ""< 0.0025""]",28,"[""70"", ""E"", ""Emulsion"", ""No 65 with fast\nyellow stains (E\nhi-power universal\nstainer)"", ""Oct-06"", ""Delhi"", """"]"
+india-2007,India,S25,30,Brand type A,,White,< 25,Delhi,solvent-based home use,,May-06,,pdf-text,"[""25"", ""A"", ""Enamel"", ""White"", ""< 25"", ""< 0.0025""]",26,"[""25"", ""A"", ""Enamel"", ""White"", ""May-06"", ""Delhi"", """"]"
+india-2007,India,S26,30,Brand type D,,Black,56,Delhi,solvent-based home use,,Mar-06,"The can mentions ""no added lead, mercury,
+chromium compounds"" around a mark of
+green tree",pdf-text,"[""26"", ""D"", ""Enamel"", ""Black"", ""56"", ""0.0056""]",26,"[""26"", ""D"", ""Enamel"", ""Black"", ""Mar-06"", ""Delhi"", ""The can mentions \""no added lead, mercury,\nchromium compounds\"" around a mark of\ngreen tree""]"
+india-2007,India,S27,30,Brand type D,,White,62,Delhi,solvent-based home use,,Apr-06,"The can mentions ""no added lead, mercury,
+chromium compounds"" around a mark of
+green tree",pdf-text,"[""27"", ""D"", ""Enamel"", ""White"", ""62"", ""0.0062""]",26,"[""27"", ""D"", ""Enamel"", ""White"", ""Apr-06"", ""Delhi"", ""The can mentions \""no added lead, mercury,\nchromium compounds\"" around a mark of\ngreen tree""]"
+india-2007,India,S28,30,Brand type D,,Red,31,Delhi,solvent-based home use,,Mar-06,"The can mentions ""no added lead, mercury,
+chromium compounds"" around a mark of
+green tree",pdf-text,"[""28"", ""D"", ""Enamel"", ""Red"", ""31"", ""0.0031""]",27,"[""28"", ""D"", ""Enamel"", ""Red"", ""Mar-06"", ""Delhi"", ""The can mentions \""no added lead, mercury,\nchromium compounds\"" around a mark of\ngreen tree""]"
+india-2007,India,S29,30,Brand type B,,Deep Orange,67000,Delhi,solvent-based home use,,May-05,,pdf-text,"[""29"", ""B"", ""Enamel"", ""Deep Orange"", ""67000"", ""6.7""]",27,"[""29"", ""B"", ""Enamel"", ""Deep Orange"", ""May-05"", ""Delhi"", """"]"
+india-2007,India,S30,30,Brand type B,,Golden Yellow,110000,Delhi,solvent-based home use,,Sep-05,,pdf-text,"[""30"", ""B"", ""Enamel"", ""Golden Yellow"", ""110000"", ""11""]",27,"[""30"", ""B"", ""Enamel"", ""Golden Yellow"", ""Sep-05"", ""Delhi"", """"]"
+india-2007,India,S31,30,Brand type E,,Signal Red,5700,Delhi,solvent-based home use,,Aug-03,,pdf-text,"[""31"", ""E"", ""Enamel"", ""Signal Red"", ""5700"", ""0.57""]",27,"[""31"", ""E"", ""Enamel"", ""Signal Red"", ""Aug-03"", ""Delhi"", """"]"
+india-2007,India,S32,30,Brand type E,,Brilliant white,72,Delhi,solvent-based home use,,Dec-05,,pdf-text,"[""32"", ""E"", ""Enamel"", ""Brilliant white"", ""72"", ""0.0072""]",27,"[""32"", ""E"", ""Enamel"", ""Brilliant white"", ""Dec-05"", ""Delhi"", """"]"
+india-2007,India,S33,30,Brand type E,,Orange,86000,Delhi,solvent-based home use,,Jul-05,,pdf-text,"[""33"", ""E"", ""Enamel"", ""Orange"", ""86000"", ""8.6""]",27,"[""33"", ""E"", ""Enamel"", ""Orange"", ""Jul-05"", ""Delhi"", """"]"
+india-2007,India,S34,30,Brand type E,,Golden Yellow,77000,Delhi,solvent-based home use,,Feb-05,,pdf-text,"[""34"", ""E"", ""Enamel"", ""Golden Yellow"", ""77000"", ""7.7""]",27,"[""34"", ""E"", ""Enamel"", ""Golden Orange"", ""Feb-05"", ""Delhi"", """"]"
+india-2007,India,S35,30,Brand type G,,Red,8000,Delhi,solvent-based home use,,Feb-06,,pdf-text,"[""35"", ""G"", ""Hi gloss Enamel"", ""Red"", ""8000"", ""0.8""]",27,"[""35"", ""G"", ""Superlac Hi Gloss\nEnamel"", ""Red"", ""Feb-06"", ""Delhi"", """"]"
+india-2007,India,S36,30,Brand type G,,Golden yellow,64000,Delhi,solvent-based home use,,Dec-05,,pdf-text,"[""36"", ""G"", ""Hi gloss Enamel"", ""Golden yellow"", ""64000"", ""6.4""]",27,"[""36"", ""G"", ""Superlac Hi Gloss\nEnamel"", ""Golden Yellow"", ""Dec-05"", ""Delhi"", """"]"
+india-2007,India,S37,30,Brand type G,,Green,11000,Delhi,solvent-based home use,,Oct-04,,pdf-text,"[""37"", ""G"", ""Hi gloss Enamel"", ""Green"", ""11000"", ""1.1""]",27,"[""37"", ""G"", ""Superlac HiGloss\nEnamel"", ""Green"", ""Oct-04"", ""Delhi"", """"]"
+india-2007,India,S38,30,Brand type G,,Oxford Blue,12000,Delhi,solvent-based home use,,May-02,,pdf-text,"[""38"", ""G"", ""Hi gloss Enamel"", ""Oxford Blue"", ""12000"", ""1.2""]",27,"[""38"", ""G"", ""Superlac HiGloss\nEnamel"", ""Oxford Blue"", ""May-02"", ""Delhi"", """"]"
+india-2007,India,S39,30,Brand type H,,Golden blue,59000,Delhi,solvent-based home use,,Jul-06,,pdf-text,"[""39"", ""H"", ""Synthetic Enamel"", ""Golden blue"", ""59000"", ""5.9""]",27,"[""39"", ""H"", ""Synthetic Enamel"", ""Golden Blue"", ""Jul-06"", ""Delhi"", """"]"
+india-2007,India,S40,30,Brand type H,,Bus Green,14000,Delhi,solvent-based home use,,Sep-06,,pdf-text,"[""40"", ""H"", ""Synthetic Enamel"", ""Bus Green"", ""14000"", ""1.4""]",27,"[""40"", ""H"", ""Synthetic Enamel"", ""Bus Green"", ""Sep-06"", ""Delhi"", """"]"
+india-2007,India,S41,30,Brand type H,,Phiroza,3300,Delhi,solvent-based home use,,Aug-06,,pdf-text,"[""41"", ""H"", ""Synthetic Enamel"", ""Phiroza"", ""3300"", ""0.33""]",27,"[""41"", ""H"", ""Synthetic Enamel"", ""Phiroza"", ""Aug-06"", ""Delhi"", """"]"
+india-2007,India,S42,30,Brand type H,,Black,3000,Delhi,solvent-based home use,,Sep-06,,pdf-text,"[""42"", ""H"", ""Synthetic Enamel"", ""Black"", ""3000"", ""0.3""]",27,"[""42"", ""H"", ""Synthetic Enamel"", ""Black"", ""Sep-06"", ""Delhi"", """"]"
+india-2007,India,S43,30,Brand type H,,White,2200,Delhi,solvent-based home use,,Aug-06,,pdf-text,"[""43"", ""H"", ""Synthetic Enamel"", ""White"", ""2200"", ""0.22""]",27,"[""43"", ""H"", ""Synthetic Enamel"", ""White"", ""Aug-06"", ""Delhi"", """"]"
+india-2007,India,S44,30,Brand type H,,P.O. Red,16000,Delhi,solvent-based home use,,Oct-06,,pdf-text,"[""44"", ""H"", ""Synthetic Enamel"", ""P.O. Red"", ""16000"", ""1.6""]",27,"[""44"", ""H"", ""Synthetic Enamel"", ""Red"", ""Oct-06"", ""Delhi"", """"]"
+india-2007,India,S45,30,Brand type E,,Bus Green,30000,Delhi,solvent-based home use,,Apr-04,,pdf-text,"[""45"", ""E"", ""Enamel"", ""Bus Green"", ""30000"", ""3""]",27,"[""45"", ""E"", ""Enamel"", ""Bus Green"", ""Apr-04"", ""Delhi"", """"]"
+india-2007,India,S46,30,Brand type E,,Oxford Blue,1300,Delhi,solvent-based home use,,Apr-05,,pdf-text,"[""46"", ""E"", ""Enamel"", ""Oxford Blue"", ""1300"", ""0.13""]",27,"[""46"", ""E"", ""Enamel"", ""Oxford Blue"", ""Apr-05"", ""Delhi"", """"]"
+india-2007,India,S47,30,Brand type B,,Bus Green,30000,Delhi,solvent-based home use,,Nov-05,,pdf-text,"[""47"", ""B"", ""HiGloss/Enamel"", ""Bus Green"", ""30000"", ""3""]",27,"[""47"", ""B"", ""Hi Gloss Enamel"", ""Bus Green"", ""Nov-05"", ""Delhi"", """"]"
+india-2007,India,S48,30,Brand type B,,Snow white,2600,Delhi,solvent-based home use,,Mar-06,,pdf-text,"[""48"", ""B"", ""HiGloss/Enamel"", ""Snow white"", ""2600"", ""0.26""]",27,"[""48"", ""B"", ""Hi Gloss Enamel"", ""Snow White"", ""Mar-06"", ""Delhi"", """"]"
+india-2007,India,S49,30,Brand type B,,Signal red,3700,Delhi,solvent-based home use,,Apr-06,,pdf-text,"[""49"", ""B"", ""HiGloss/Enamel"", ""Signal red"", ""3700"", ""0.37""]",27,"[""49"", ""B"", ""Hi Gloss Enamel"", ""Signal Red"", ""Apr-06"", ""Delhi"", """"]"
+india-2007,India,S51,30,Brand type B,,Oxford Blue,4500,Delhi,solvent-based home use,,Jun-06,,pdf-text,"[""51"", ""B"", ""HiGloss/Enamel"", ""Oxford Blue"", ""4500"", ""0.45""]",27,"[""51"", ""B"", ""Hi Gloss Enamel"", ""Oxford Blue"", ""Jun-06"", ""Delhi"", """"]"
+india-2007,India,S52,30,Brand type A,,P.O. Red,5800,Mumbai,solvent-based home use,,Mar-06,,pdf-text,"[""52"", ""A"", ""Premium Gloss Enamel"", ""P.O. Red"", ""5800"", ""0.58""]",27,"[""52"", ""A"", ""Premium Gloss\nEnamel"", ""P.O. Red"", ""Mar-06"", ""Mumbai"", """"]"
+india-2007,India,S53,30,Brand type A,,Golden Yellow,140000,Mumbai,solvent-based home use,,Mar-06,,pdf-text,"[""53"", ""A"", ""Premium Gloss Enamel"", ""Golden Yellow"", ""140000"", ""14""]",27,"[""53"", ""A"", ""Premium Gloss\nEnamel"", ""Golden Yellow"", ""Mar-06"", ""Mumbai"", """"]"
+india-2007,India,S54,30,Brand type A,,Black,7800,Mumbai,solvent-based home use,,Feb-06,,pdf-text,"[""54"", ""A"", ""Premium Gloss Enamel"", ""Black"", ""7800"", ""0.78""]",27,"[""54"", ""A"", ""Premium Gloss\nEnamel"", ""Black"", ""Feb-06"", ""Mumbai"", """"]"
+india-2007,India,S55,30,Brand type A,,Oxford Blue,6900,Mumbai,solvent-based home use,,Dec-04,,pdf-text,"[""55"", ""A"", ""Premium Gloss Enamel"", ""Oxford Blue"", ""6900"", ""0.69""]",27,"[""55"", ""A"", ""Premium Gloss\nEnamel"", ""Oxford Blue"", ""Dec-04"", ""Mumbai"", """"]"
+india-2007,India,S56,30,Brand type A,,Deep Orange,39000,Mumbai,solvent-based home use,,Nov-05,,pdf-text,"[""56"", ""A"", ""Premium Gloss Enamel"", ""Deep Orange"", ""39000"", ""3.9""]",27,"[""56"", ""A"", ""Premium Gloss\nEnamel"", ""Deep orange"", ""Nov-05"", ""Mumbai"", """"]"

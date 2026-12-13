@@ -525,6 +525,90 @@ def india_2013(document):
         raise ValueError(f"Unmatched purchase records: {context.keys()}")
 
 
+def india_2019(document):
+    page = document[19]
+    cols = (54, 80, 132, 205, 272, 326, 395, 480)
+    words = [w for w in page.get_text("words") if 242 <= w[1] < 570]
+    anchors = sorted(set(round(w[1], 1) for w in words if 54 <= w[0] < 80 and w[4].isdecimal()))
+    for top, bottom in zip(anchors, anchors[1:] + [anchors[-1] + 18]):
+        row = []
+        for a, b in zip(cols, cols[1:]):
+            items = sorted(
+                (w for w in words if top - 2 <= w[1] < bottom - 2 and a <= w[0] < b),
+                key=lambda w: (round(w[1]), w[0]),
+            )
+            row.append(" ".join(w[4] for w in items))
+        sn, code, state, colour, mfg_year, claim, ppm = row
+        if sn.isdecimal():
+            city = "" if state.lower().startswith("repeat") else state
+            yield record(
+                20, row, re.sub(r"\s+", "", code), colour, ppm, country="India",
+                city=city, manufacture_raw=mfg_year, label_claim=claim,
+            )
+
+
+def india_2017(document):
+    page = document[12]
+    cols = (175, 215, 295, 365, 450)
+    words = [w for w in page.get_text("words") if 105 <= w[1] < 342]
+    anchors = sorted(set(round(w[1], 1) for w in words if 175 <= w[0] < 215 and w[4].isdecimal()))
+    for top, bottom in zip(anchors, anchors[1:] + [342]):
+        row = []
+        for a, b in zip(cols, cols[1:]):
+            items = sorted(
+                (w for w in words if top - 2 <= w[1] < bottom - 2 and a <= w[0] < b),
+                key=lambda w: (round(w[1]), w[0]),
+            )
+            row.append(" ".join(w[4] for w in items))
+        sn, code, ppm, colour = row
+        if sn.isdecimal():
+            yield record(
+                13, row, re.sub(r"\s+", "", code), colour, ppm,
+                country="India", city="Delhi-NCR",
+            )
+
+
+def india_2007(document):
+    context = {}
+    for page_num in (26, 27, 28):
+        for table in document[page_num - 1].find_tables().tables:
+            for row in table.extract():
+                cells = [(cell or "").strip() for cell in row]
+                if cells and cells[0].isdecimal():
+                    context[cells[0]] = (page_num, cells)
+    for page_num, cols in ((29, 4), (30, 6)):
+        for table in document[page_num - 1].find_tables().tables:
+            if table.col_count != cols:
+                continue
+            for row in table.extract():
+                cells = [(cell or "").strip() for cell in row]
+                if not cells or not cells[0].isdecimal():
+                    continue
+                code = cells[0]
+                ctx_page, ctx = context.pop(code, ("", [""] * 7))
+                brand_letter = ctx[1] if len(ctx) > 1 else ""
+                colour = ctx[3] if len(ctx) > 3 else ""
+                mfg = ctx[4] if len(ctx) > 4 else ""
+                city = ctx[5] if len(ctx) > 5 else ""
+                claim = ctx[6] if len(ctx) > 6 else ""
+                if cols == 4:
+                    ppm = cells[2]
+                    paint_type = "water-based"
+                else:
+                    brand_letter = brand_letter or cells[1]
+                    colour = cells[3] or colour
+                    ppm = cells[4]
+                    paint_type = HOUSEHOLD
+                brand = f"Brand type {brand_letter}" if brand_letter else ""
+                yield record(
+                    page_num, cells, f"S{int(code):02d}", colour, ppm, country="India",
+                    brand_raw=brand, city=city, paint_type=paint_type,
+                    manufacture_raw=mfg, label_claim=claim,
+                    context_page=ctx_page,
+                    context_cells=json.dumps(ctx, ensure_ascii=False) if ctx_page else "",
+                )
+
+
 PARSERS = {
     "global-2009": global_2009,
     "south-asia-2011": south_asia_2011,
@@ -544,6 +628,9 @@ PARSERS = {
     "sri-lanka-2021": sri_lanka_2021,
     "philippines-2022-spray": philippines_2022_spray,
     "india-2013": india_2013,
+    "india-2019": india_2019,
+    "india-2017": india_2017,
+    "india-2007": india_2007,
 }
 
 

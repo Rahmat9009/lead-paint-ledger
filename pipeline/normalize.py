@@ -73,9 +73,9 @@ def month_purchase_bounds(raw):
 
 
 def manufacture_floor(raw):
-    """An identified manufacture month is an earliest possible purchase bound."""
+    """An identified manufacture month or year is an earliest possible purchase bound."""
     value = clean(raw).replace(",", "").replace(".", "")
-    for fmt in ("%Y %b", "%Y %B", "%b %Y", "%B %Y", "%b-%y"):
+    for fmt in ("%Y %b", "%Y %B", "%b %Y", "%B %Y", "%b-%y", "%Y"):
         try:
             return datetime.strptime(value, fmt).date()
         except ValueError:
