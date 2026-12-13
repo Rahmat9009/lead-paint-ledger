@@ -1,0 +1,134 @@
+report_id,country,sample_code,source_page,brand_raw,manufacturer_raw,colour,lead_ppm_raw,city,paint_type,purchase_raw,manufacture_raw,label_claim,extraction_method,source_cells,context_page,context_cells
+india-cse-2009,India,001,27,Apcolite,"Asian Paints Ltd., 6A,
+Shantinagar, Santacruz
+(E) Mumbai - 400055",Golden Yellow,91327,Delhi,solvent-based home use,,Apr-07,,pdf-text,"[""1"", ""001"", ""Apcolite"", ""Golden Yellow"", ""Asian Paint"", ""91327"", ""9.13"", ""91"", ""152""]",24,"[""1"", ""001"", ""Apcolite"", ""Golden\nYellow"", ""100 mL"", ""Asian\nPaints"", ""Asian Paints Ltd., 6A,\nShantinagar, Santacruz\n(E) Mumbai - 400055"", ""J"", """", ""Apr-07"", """", """", """"]"
+india-cse-2009,India,005,27,Apcolite,"Asian Paints Ltd., 6A,
+Shantinagar, Santacruz
+(E) Mumbai - 400055",Deep orange,59149,Delhi,solvent-based home use,,Jan-07,,pdf-text,"[""2"", ""005"", ""Apcolite"", ""Deep orange"", ""Asian Paint"", ""59149"", ""5.91"", ""59"", ""99""]",24,"[""6"", ""005"", ""Apcolite"", ""Deep\norange"", ""500 mL"", ""Asian\nPaints"", ""Asian Paints Ltd., 6A,\nShantinagar, Santacruz\n(E) Mumbai - 400055"", ""K 90"", """", ""Jan-07"", """", """", """"]"
+india-cse-2009,India,010,27,Apcolite,"Asian Paints (India) Ltd.,
+6A, Shantinagar,
+Santacruz (E) Mumbai -
+400055",Bus Green,22182,Delhi,solvent-based home use,,Mar-06,,pdf-text,"[""3"", ""010"", ""Apcolite"", ""Bus Green"", ""Asian Paint"", ""22182"", ""2.22"", ""22"", ""37""]",25,"[""11"", ""010"", ""Apcolite"", ""Bus\nGreen"", ""50 mL"", ""Asian\nPaints"", ""Asian Paints (India) Ltd.,\n6A, Shantinagar,\nSantacruz (E) Mumbai -\n400055"", ""Y"", ""Mar-06"", """"]"
+india-cse-2009,India,015,27,Apcolite,"Asian Paints Ltd., 6A,
+Shantinagar, Santacruz
+(E) Mumbai - 400055",BLZ White,82.02,Delhi,solvent-based home use,,May-06,,pdf-text,"[""4"", ""015"", ""Apcolite"", ""BLZ White"", ""Asian Paint"", ""82.02"", ""0.008"", ""within limit"", ""within limit""]",25,"[""16"", ""015"", ""Apcolite"", ""BLZ\nWhite"", ""50 mL"", ""Asian\nPaints"", ""Asian Paints Ltd., 6A,\nShantinagar, Santacruz\n(E) Mumbai - 400055"", ""J"", ""May-06"", """"]"
+india-cse-2009,India,021,27,Apcolite,"Asian Paints Ltd., 6A,
+Shantinagar, Santacruz
+(E) Mumbai - 400055",Black,17720,Delhi,solvent-based home use,,Jan-08,,pdf-text,"[""5"", ""021"", ""Apcolite"", ""Black"", ""Asian Paint"", ""17720"", ""1.77"", ""18"", ""30""]",25,"[""21"", ""021"", ""Apcolite"", ""Black"", ""100 mL"", ""Asian\nPaints"", ""Asian Paints Ltd., 6A,\nShantinagar, Santacruz\n(E) Mumbai - 400055"", ""PGE"", ""Jan-08"", """"]"
+india-cse-2009,India,002,27,Nerolac,"Goodlass Nerolac Paints
+Ltd, Ganpatrao Kadam
+Marg, Lower Parel,
+Mumbai - 400013",Golden Yellow,131254,Delhi,solvent-based home use,,Jul-06,,pdf-text,"[""6"", ""002"", ""Nerolac"", ""Golden Yellow"", ""Goodlass Nerolac"", ""131254"", ""13.13"", ""131"", ""219""]",24,"[""2"", ""002"", ""Nerolac"", ""Golden\nYellow"", ""100 mL"", ""Goodlass\nNerolac"", ""Goodlass Nerolac Paints\nLtd, Ganpatrao Kadam\nMarg, Lower Parel,\nMumbai - 400013"", ""MAA"", """", ""Jul-06"", """", """", """"]"
+india-cse-2009,India,006,27,Nerolac,"Goodlass Nerolac Paints
+Ltd, Ganpatrao Kadam
+Marg, Lower Parel,
+Mumbai - 400013",Tractor orange,119086,Delhi,solvent-based home use,,Jun-06,,pdf-text,"[""7"", ""006"", ""Nerolac"", ""Tractor orange"", ""Goodlass Nerolac"", ""119086"", ""11.91"", ""119"", ""198""]",24,"[""7"", ""006"", ""Nerolac"", ""Tractor\norange"", ""500 mL"", ""Goodlass\nNerolac"", ""Goodlass Nerolac Paints\nLtd, Ganpatrao Kadam\nMarg, Lower Parel,\nMumbai - 400013"", ""2-350"", """", ""Jun-06"", """", """", """"]"
+india-cse-2009,India,011,27,Nerolac,"Goodlass Nerolac Paints
+Ltd, Ganpatrao Kadam
+Marg, Lower Parel,
+Mumbai - 400013",Bus Green,23591,Delhi,solvent-based home use,,Mar-04,,pdf-text,"[""8"", ""011"", ""Nerolac"", ""Bus Green"", ""Goodlass Nerolac"", ""23591"", ""2.36"", ""24"", ""39""]",25,"[""12"", ""011"", ""Nerolac"", ""New Bus\nGreen"", ""100 mL"", ""Goodlass\nNerolac"", ""Goodlass Nerolac Paints\nLtd, Ganpatrao Kadam\nMarg, Lower Parel,\nMumbai - 400013"", ""JA"", ""Mar-04"", """"]"
+india-cse-2009,India,016,27,Nerolac,"Kansai Nerolac Paints
+Ltd, Ganpatrao Kadam
+Marg, Lower Parel,
+Mumbai - 400013",Brill White,11.65,Delhi,solvent-based home use,,Sep-07,,pdf-text,"[""9"", ""016"", ""Nerolac"", ""Brill White"", ""Kansai Nerolac"", ""11.65"", ""0.001"", ""within limit"", ""within limit""]",25,"[""17"", ""016"", ""Nerolac"", ""Brill\nWhite"", ""500 mL"", ""Kansai\nNerolac\nLtd"", ""Kansai Nerolac Paints\nLtd, Ganpatrao Kadam\nMarg, Lower Parel,\nMumbai - 400013"", ""JU"", ""Sep-07"", """"]"
+india-cse-2009,India,022,27,Nerolac,"Kansai Nerolac Paints
+Ltd, Ganpatrao Kadam
+Marg, Lower Parel,
+Mumbai - 400013",Black,11141,Delhi,solvent-based home use,,Mar-08,,pdf-text,"[""10"", ""022"", ""Nerolac"", ""Black"", ""Kansai Nerolac"", ""11141"", ""1.11"", ""11"", ""19""]",26,"[""22"", ""022"", ""Nerolac"", ""Black"", ""200 mL"", ""Kansai\nNerolac\nLtd"", """", ""Kansai Nerolac Paints\nLtd, Ganpatrao Kadam\nMarg, Lower Parel,\nMumbai - 400013"", ""P/379"", """", ""Mar-08"", """", """", """"]"
+india-cse-2009,India,003,27,Luxol,"Berger Paints India Ltd,
+Berger House, 129, Park
+Street, Kolkata - 700017",Golden Yellow,162559,Delhi,solvent-based home use,,Jun-07,,pdf-text,"[""11"", ""003"", ""Luxol"", ""Golden Yellow"", ""Berger"", ""162559"", ""16.26"", ""163"", ""271""]",24,"[""3"", ""003"", ""Luxol"", ""Golden\nYellow"", ""500 mL"", ""Berger"", ""Berger Paints India Ltd,\nBerger House, 129, Park\nStreet, Kolkata - 700017"", ""1159"", """", ""Jun-07"", """", """", """"]"
+india-cse-2009,India,007,27,Luxol,"Berger Paints India Ltd,
+Berger House, 129, Park
+Street, Kolkata - 700017",Deep orange,154306,Delhi,solvent-based home use,,Feb-04,,pdf-text,"[""12"", ""007"", ""Luxol"", ""Deep orange"", ""Berger"", ""154306"", ""15.43"", ""154"", ""257""]",24,"[""8"", ""007"", ""Luxol"", ""Deep\norange"", ""500 mL"", ""Berger"", ""Berger Paints India Ltd,\nBerger House, 129, Park\nStreet, Kolkata - 700017"", ""6581"", """", ""Feb-04"", """", """", """"]"
+india-cse-2009,India,012,27,Luxol,"Berger Paints India Ltd,
+Berger House, 129, Park
+Street, Kolkata - 700017",Bus Green,25008,Delhi,solvent-based home use,,Nov-04,,pdf-text,"[""13"", ""012"", ""Luxol"", ""Bus Green"", ""Berger"", ""25008"", ""2.50"", ""25"", ""42""]",25,"[""13"", ""012"", ""Luxol"", ""Bus\nGreen"", ""200 mL"", ""Berger"", ""Berger Paints India Ltd,\nBerger House, 129, Park\nStreet, Kolkata - 700017"", ""6594"", ""Nov-04"", """"]"
+india-cse-2009,India,019,27,Luxol,"Berger Paints India Ltd,
+Berger House, 129, Park
+Street, Kolkata - 700017",Snow White,2133.2,Delhi,solvent-based home use,,Jul-07,,pdf-text,"[""14"", ""019"", ""Luxol"", ""Snow White"", ""Berger"", ""2133.2"", ""0.21"", ""2"", ""4""]",25,"[""18"", ""019"", ""Luxol"", ""Snow\nWhite"", ""200 mL"", ""Berger"", ""Berger Paints India Ltd,\nBerger House, 129, Park\nStreet, Kolkata - 700017"", ""L157"", ""Jul-07"", """"]"
+india-cse-2009,India,023,27,Luxol,"Berger Paints India Ltd,
+Berger House, 129, Park
+Street, Kolkata - 700017",Black,17488,Delhi,solvent-based home use,,Oct-07,,pdf-text,"[""15"", ""023"", ""Luxol"", ""Black"", ""Berger"", ""17488"", ""1.75"", ""17"", ""29""]",26,"[""23"", ""023"", ""Luxol"", ""Black"", ""200 mL"", ""Berger"", """", ""Berger Paints India Ltd,\nBerger House, 129, Park\nStreet, Kolkata - 700017"", ""A/1536"", """", ""Oct-07"", """", """", """"]"
+india-cse-2009,India,004,27,Dulux,"ICI India Ltd, Geetanjali
+Apartment, Ist Floor, 86
+Middleton Street,
+Kolkata -700071",Golden Yellow,0.00,Delhi,solvent-based home use,,May-07,"The can states
+""No added lead,
+mercury and
+chromium
+compounds""
+around a mark of
+green tree",pdf-text,"[""16"", ""004"", ""Dulux"", ""Golden Yellow"", ""ICI"", ""0.00"", ""0.000"", ""within limit"", ""within limit""]",24,"[""4"", ""004"", ""Dulux"", ""Golden\nYellow"", ""500 mL"", ""ICI Paints"", ""ICI India Ltd, Geetanjali\nApartment, Ist Floor, 86\nMiddleton Street,\nKolkata -700071"", ""Bx M1099"", """", ""May-07"", """", ""The can states\n\""No added lead,\nmercury and\nchromium\ncompounds\""\naround a mark of\ngreen tree"", """"]"
+india-cse-2009,India,008,27,Dulux,"ICI India Ltd, Geetanjali
+Apartment, Ist Floor, 86
+Middleton Street,
+Kolkata -700071",Deep orange,0.00,Delhi,solvent-based home use,,Not clear,"The can states
+""No added lead,
+mercury and
+chromium
+compounds""
+around a mark of
+green tree",pdf-text,"[""17"", ""008"", ""Dulux"", ""Deep orange"", ""ICI"", ""0.00"", ""0.000"", ""within limit"", ""within limit""]",24,"[""9"", ""008"", ""Dulux"", ""Deep\norange"", ""1 L"", ""ICI Paints"", ""ICI India Ltd, Geetanjali\nApartment, Ist Floor, 86\nMiddleton Street,\nKolkata -700071"", ""Not clear"", """", ""Not clear"", """", ""The can states\n\""No added lead,\nmercury and\nchromium\ncompounds\""\naround a mark of\ngreen tree"", """"]"
+india-cse-2009,India,013,27,Dulux,"ICI India Ltd, Geetanjali
+Apartment, Ist Floor, 86
+Middleton Street,
+Kolkata -700071",Bus Green,21.76,Delhi,solvent-based home use,,Oct-07,"The can states
+""No added lead,
+mercury and
+chromium
+compounds""
+around a mark of
+green tree",pdf-text,"[""18"", ""013"", ""Dulux"", ""Bus Green"", ""ICI"", ""21.76"", ""0.002"", ""within limit"", ""within limit""]",25,"[""14"", ""013"", ""Dulux"", ""Bus\nGreen"", ""500 mL"", ""ICI Paints"", ""ICI India Ltd, Geetanjali\nApartment, Ist Floor, 86\nMiddleton Street,\nKolkata -700071"", ""Bx M 1171"", ""Oct-07"", ""The can states\n\""No added lead,\nmercury and\nchromium\ncompounds\""\naround a mark of\ngreen tree""]"
+india-cse-2009,India,017,27,Dulux,"ICI India Ltd, Geetanjali
+Apartment, Ist Floor, 86
+Middleton Street,
+Kolkata -700071",Blazing white,9.44,Delhi,solvent-based home use,,Oct-07,"The can states
+""No added lead,
+mercury and
+chromium
+compounds""
+around a mark of
+green tree",pdf-text,"[""19"", ""017"", ""Dulux"", ""Blazing white"", ""ICI"", ""9.44"", ""0.001"", ""within limit"", ""within limit""]",25,"[""19"", ""017"", ""Dulux"", ""Blazing\nwhite"", ""500 mL"", ""ICI Paints"", ""ICI India Ltd, Geetanjali\nApartment, Ist Floor, 86\nMiddleton Street,\nKolkata -700071"", ""BX\nM1612"", ""Oct-07"", ""The can states\n\""No added lead,\nmercury and\nchromium\ncompounds\""\naround a mark of\ngreen tree""]"
+india-cse-2009,India,024,27,Dulux,"ICI India Ltd, Geetanjali
+Apartment, Ist Floor, 86
+Middleton Street,
+Kolkata -700071",Black,36.25,Delhi,solvent-based home use,,Feb-08,"The can states""No
+added lead,
+mercury and
+chromium
+compounds""
+around a mark of
+green tree",pdf-text,"[""20"", ""024"", ""Dulux"", ""Black"", ""ICI"", ""36.25"", ""0.004"", ""within limit"", ""within limit""]",26,"[""24"", ""024"", ""Dulux"", ""Black"", ""500 mL"", ""ICI Paints"", """", ""ICI India Ltd, Geetanjali\nApartment, Ist Floor, 86\nMiddleton Street,\nKolkata -700071"", ""280122"", """", ""Feb-08"", """", ""The can states\""No\nadded lead,\nmercury and\nchromium\ncompounds\""\naround a mark of\ngreen tree"", """"]"
+india-cse-2009,India,018,27,Superlac,"Shalimar Paints Ltd, 13,
+Camac Street, Kolkata -
+700017",Golden Yellow,151212,Delhi,solvent-based home use,,Aug-07,,pdf-text,"[""21"", ""018"", ""Superlac"", ""Golden Yellow"", ""Shalimar"", ""151212"", ""15.12"", ""151"", ""252""]",24,"[""5"", ""018"", ""Superlac"", ""Golden\nYellow"", ""200 mL"", ""Shalimar"", ""Shalimar Paints Ltd, 13,\nCamac Street, Kolkata -\n700017"", ""SL/1782"", """", ""Aug-07"", """", """", """"]"
+india-cse-2009,India,009,27,Superlac,"Shalimar Paints Ltd, 13,
+Camac street, Kolkata -",Deep orange,184733,Delhi,solvent-based home use,,Oct-04,,pdf-text,"[""22"", ""009"", ""Superlac"", ""Deep orange"", ""Shalimar"", ""184733"", ""18.47"", ""185"", ""308""]",24,"[""10"", ""009"", ""Superlac"", ""Deep\norange"", ""200 mL"", ""Shalimar"", ""Shalimar Paints Ltd, 13,\nCamac street, Kolkata -"", ""NL.3230"", """", ""Oct-04"", """", """", """"]"
+india-cse-2009,India,014,27,Superlac,"Shalimar Paints Ltd, 13,
+Camac Street, Kolkata -
+700017",Bus Green,35330,Delhi,solvent-based home use,,Oct-04,,pdf-text,"[""23"", ""014"", ""Superlac"", ""Bus Green"", ""Shalimar"", ""35330"", ""3.53"", ""35"", ""59""]",25,"[""15"", ""014"", ""Superlac"", ""Bus\nGreen"", ""50 mL"", ""Shalimar"", ""Shalimar Paints Ltd, 13,\nCamac Street, Kolkata -\n700017"", ""PM 15242"", ""Oct-04"", """"]"
+india-cse-2009,India,020,27,Superlac,"Shalimar Paints Ltd, 13,
+Camac Street, Kolkata -
+700017",Dazzling White,3461.1,Delhi,solvent-based home use,,Aug-07,,pdf-text,"[""24"", ""020"", ""Superlac"", ""Dazzling White"", ""Shalimar"", ""3461.1"", ""0.35"", ""3"", ""6""]",25,"[""20"", ""020"", ""Superlac"", ""Dazzling\nwhite"", ""200 mL"", ""Shalimar"", ""Shalimar Paints Ltd, 13,\nCamac Street, Kolkata -\n700017"", ""SL-1817"", ""Aug-07"", """"]"
+india-cse-2009,India,025,27,Superlac,"Shalimar Paints Ltd, 13, Camac Street, Kolkata - 700017",Black,14863,Delhi,solvent-based home use,,Apr- 2008,,pdf-text,"[""25"", ""025"", ""Superlac"", ""Black"", ""Shalimar"", ""14863"", ""1.49"", ""15"", ""25""]",26,"[""25"", ""025"", ""Superlac"", ""Black"", ""200 mL"", ""Shalimar"", ""Shalimar Paints Ltd, 13, Camac Street, Kolkata - 700017"", ""SL0037"", ""Apr- 2008"", """"]"
+india-cse-2009,India,028,27,Apcolite,"Asian Paints Ltd., 6A, Shantinagar, Santacruz (E) Mumbai - 400055",Deep orange,29.24,Delhi,solvent-based home use,May 2009,Apr-09,,pdf-text,"[""1"", ""028"", ""Apcolite"", ""Deep orange"", ""Asian Paint"", ""29.24"", ""0.003"", ""within limit"", ""within limit""]",26,"[""26"", ""028"", ""Apcolite"", ""Deep orange"", ""1 L"", ""Asian Paints"", ""Asian Paints Ltd., 6A, Shantinagar, Santacruz (E) Mumbai - 400055"", ""A 155"", ""Apr-09"", ""Purchased on May 2009""]"
+india-cse-2009,India,029,27,Apcolite,"Asian Paints Ltd., 6A,
+Shantinagar, Santacruz (E)
+Mumbai - 400055",Black,28.71,Delhi,solvent-based home use,May 2009,May-09,,pdf-text,"[""2"", ""029"", ""Apcolite"", ""Black"", ""Asian Paint"", ""28.71"", ""0.003"", ""within limit"", ""within limit""]",26,"["""", ""029"", ""Apcolite"", ""Black"", ""500 mL"", ""Asian\nPaints"", ""Asian Paints Ltd., 6A,\nShantinagar, Santacruz (E)\nMumbai - 400055"", """", """", ""K 796"", """", ""May-09"", """", ""Purchased on\nMay 2009""]"
+india-cse-2009,India,030,27,Luxol,"Berger Paints India Ltd, Berger
+House, 129, Park Street, Kolkata
+- 700017",Golden Yellow,310721,Delhi,solvent-based home use,May 2009,Mar-09,,pdf-text,"[""3"", ""030"", ""Luxol"", ""Golden Yellow"", ""Berger"", ""310721"", ""31.07"", ""311"", ""518""]",26,"["""", ""030"", ""Luxol"", ""Golden\nYellow"", ""1 L"", ""Berger"", ""Berger Paints India Ltd, Berger\nHouse, 129, Park Street, Kolkata\n- 700017"", """", """", ""MS/9701\n/03/09"", """", ""Mar-09"", """", ""Purchased on\nMay 2009""]"
+india-cse-2009,India,031,27,Luxol,"Berger Paints India Ltd, Berger
+House, 129, Park Street, Kolkata
+- 700017",Bus Green,68105,Delhi,solvent-based home use,May 2009,Mar-09,,pdf-text,"[""4"", ""031"", ""Luxol"", ""Bus Green"", ""Berger"", ""68105"", ""6.81"", ""68"", ""114""]",26,"["""", ""031"", ""Luxol"", ""Bus\nGreen"", ""1 L"", ""Berger"", ""Berger Paints India Ltd, Berger\nHouse, 129, Park Street, Kolkata\n- 700017"", """", """", ""JMS/993\n9/03/09"", """", ""Mar-09"", """", ""Purchased on\nMay 2009""]"
+india-cse-2009,India,032,27,Nerolac,"Kansai Nerolac Paints Ltd,
+Ganpatrao Kadam Marg, Lower
+Parel, Mumbai - 400013",Golden Yellow,10.02,Delhi,solvent-based home use,May 2009,Jan-09,,pdf-text,"[""5"", ""032"", ""Nerolac"", ""Golden Yellow"", ""Kansai Nerolac"", ""10.02"", ""0.001"", ""within limit"", ""within limit""]",26,"["""", ""032"", ""Nerolac"", ""Golden\nYellow"", ""1 L"", ""Kansai\nNerolac\nLtd"", ""Kansai Nerolac Paints Ltd,\nGanpatrao Kadam Marg, Lower\nParel, Mumbai - 400013"", """", """", ""JA"", """", ""Jan-09"", """", ""Purchased on\nMay 2009""]"
+india-cse-2009,India,033,27,Nerolac,"Kansai Nerolac Paints Ltd,
+Ganpatrao Kadam Marg, Lower
+Parel, Mumbai - 400013",Tractor orange,1991.9,Delhi,solvent-based home use,May 2009,Apr-09,,pdf-text,"[""6"", ""033"", ""Nerolac"", ""Tractor orange"", ""Kansai Nerolac"", ""1991.9"", ""0.20"", ""2"", ""3""]",26,"["""", ""033"", ""Nerolac"", ""Tractor\norange"", ""1 L"", ""Kansai\nNerolac\nLtd"", ""Kansai Nerolac Paints Ltd,\nGanpatrao Kadam Marg, Lower\nParel, Mumbai - 400013"", """", """", ""JA"", """", ""Apr-09"", """", ""Purchased on\nMay 2009""]"
+india-cse-2009,India,034,27,Superlac,"Shalimar Paints Ltd, 13, Camac
+Street, Kolkata - 700017",Black,5983.8,Delhi,solvent-based home use,May 2009,Mar-09,,pdf-text,"[""7"", ""034"", ""Superlac"", ""Black"", ""Shalimar"", ""5983.8"", ""0.60"", ""6"", ""10""]",26,"["""", ""034"", ""Superlac"", ""Black"", ""500 mL"", ""Shalima\nr"", ""Shalimar Paints Ltd, 13, Camac\nStreet, Kolkata - 700017"", """", """", ""SL 4440"", """", ""Mar-09"", """", ""Purchased on\nMay 2009""]"
+india-cse-2009,India,035,27,Superlac,"Shalimar Paints Ltd, 13, Camac
+Street, Kolkata - 700017",Golden Yellow,287062,Delhi,solvent-based home use,May 2009,Jan-09,,pdf-text,"[""8"", ""035"", ""Superlac"", ""Golden Yellow"", ""Shalimar"", ""287062"", ""28.71"", ""287"", ""478""]",26,"["""", ""035"", ""Superlac"", ""Golden\nYellow"", ""1 L"", ""Shalima\nr"", ""Shalimar Paints Ltd, 13, Camac\nStreet, Kolkata - 700017"", """", """", ""SL 3941"", """", ""Jan-09"", """", ""Purchased on\nMay 2009""]"
