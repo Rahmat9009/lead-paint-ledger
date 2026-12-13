@@ -425,10 +425,10 @@ def radar_table(rows, sources):
         where = esc(r["country"])
         identity = esc(r["manufacturer"].split(",", 1)[0]) if r["manufacturer"] else "Manufacturer undisclosed"
         date = r["last_test_year"]
-        latest = f'No public NGO test found since {date}'
+        latest = f"Latest report in this ledger for this recorded name ({date})"
         outcome = {
-            "yes": f'{r["last_above_count"]} sample(s) above the binding limit',
-            "no": "All applicable samples at or below the binding limit",
+            "yes": f'{r["last_above_count"]} sample(s) measured above the binding limit',
+            "no": "All applicable samples at or below / censored below the binding limit",
             "no binding limit at purchase": "No binding limit in force at purchase",
             "unknown": "Binding comparison unresolved",
         }[r["last_above_limit"]]
@@ -442,41 +442,95 @@ def radar_table(rows, sources):
             ) for law in r["later_laws"])
         if r["above_later_limit"]:
             later += '<span class="sub">At least one sample was above this later benchmark</span>'
-        result.append(f"""<tr><td><strong>{name}</strong><span class="sub">{where} · {identity}</span></td>
+        variants_html = ""
+        if r.get("related_variants"):
+            vlinks = " · ".join(
+                link(f'{v["brand"]} ({v["last_test_year"]})', brand_path(v["brand_key"]))
+                for v in r["related_variants"]
+            )
+            variants_html = f'<span class="sub">Related recorded names to review together: {vlinks}</span>'
+        result.append(f"""<tr><td><strong>{name}</strong><span class="sub">{where} · {identity}</span>{variants_html}</td>
 <td><strong>{date}</strong><span class="sub">{latest}</span></td>
-<td>{outcome}<span class="sub">{r["last_test_rows"]} sample(s) in that test year</span></td>
+<td>{outcome}<span class="sub">{r["last_test_rows"]} sample(s) in that report year</span></td>
 <td>{later}</td><td>{evidence}</td></tr>""")
-    return table(("Country / brand", "Last test year", "Last test result", "Law after the test", "Last test sources"), result)
+    return table(("Country / recorded name", "Latest ledger report", "Latest ledger result", "Law after that report", "Latest report sources"), result)
+
+
+def variant_review_section(rows, sources):
+    by_country = defaultdict(list)
+    for row in rows:
+        if row.get("related_variants"):
+            by_country[row["country"]].append(row)
+    clusters = []
+    for country, group in sorted(by_country.items()):
+        by_key = {r["brand_key"]: r for r in group}
+        seen = set()
+        for r in group:
+            k = r["brand_key"]
+            if k in seen:
+                continue
+            comp = []
+            stack = [k]
+            while stack:
+                cur = stack.pop()
+                if cur in seen or cur not in by_key:
+                    continue
+                seen.add(cur)
+                comp.append(by_key[cur])
+                for v in by_key[cur].get("related_variants", []):
+                    if v["brand_key"] not in seen:
+                        stack.append(v["brand_key"])
+            if len(comp) >= 2:
+                comp.sort(key=lambda x: (x["brand"].casefold(), x["last_test_year"], x["brand_key"]))
+                names = " / ".join(dict.fromkeys(x["brand"] for x in comp))
+                clusters.append((country, names, comp))
+    clusters.sort(key=lambda item: (item[0], item[1].casefold()))
+    blocks = []
+    for country, names, comp in clusters:
+        blocks.append(
+            f'<details class="match"><summary>{esc(country)} · {esc(names)} ({len(comp)} recorded entries)</summary>'
+            f'<p class="sub">Related recorded names kept separate for review; identity is not assumed unless both brand name and manufacturer match.</p>'
+            f'{radar_table(comp, sources)}</details>'
+        )
+    if not blocks:
+        return ""
+    return (
+        f'<div class="section-heading radar-heading"><h2>Related recorded name variants ({len(clusters)} groups for review)</h2>'
+        f'<p>Recorded names in the same country that share a core brand stem (for example Sinag Paint Aerosol / Sinag Spray Paint / Sinag) are grouped here for review without merging unconfirmed identities.</p></div>'
+        + "".join(blocks)
+    )
 
 
 def build_retest_radar(rows, sources):
     ranked = sorted(
-        (row for row in rows if row["overdue_retest"]),
+        (row for row in rows if row["follow_up_candidate"]),
         key=lambda r: (r["last_test_year"], r["country"], r["brand"].casefold(), r["brand_key"]),
     )
     pre_law = sorted(
-        (row for row in rows if row["above_90_before_law"] and not row["overdue_retest"]),
+        (row for row in rows if row["above_90_before_law"] and not row["follow_up_candidate"]),
         key=lambda r: (r["last_test_year"], r["country"], r["brand"].casefold(), r["brand_key"]),
     )
     by_country = defaultdict(list)
     for row in rows:
         by_country[row["country"]].append(row)
-    countries = "".join(f'<details class="match"><summary>{esc(country)} · {len(group)} brand records</summary>'
+    countries = "".join(f'<details class="match"><summary>{esc(country)} · {len(group)} recorded names</summary>'
                         f'{radar_table(group, sources)}</details>' for country, group in sorted(by_country.items()))
-    ranking = radar_table(ranked, sources) if ranked else "<p>No entries meet this criterion in the reports checked.</p>"
-    older = radar_table(pre_law, sources) if pre_law else "<p>No entries in the reports checked.</p>"
+    ranking = radar_table(ranked, sources) if ranked else "<p>No entries meet this criterion in the reports collected in this ledger.</p>"
+    older = radar_table(pre_law, sources) if pre_law else "<p>No entries in the reports collected in this ledger.</p>"
+    variants_block = variant_review_section(rows, sources)
     content = f"""<section class="wrap section">
 <div class="section-heading"><h1 class="page-title">Re-test radar</h1>
-<p>Latest public NGO test year in the ledger for each country and brand. When only the report year is available, we use that year. “No public NGO test found since YEAR” refers only to the sources checked in this ledger.</p></div>
+<p>Follow-up queue limited to the reports collected in this ledger. Each row reflects the latest report in this ledger for this recorded name (using the study year when a separate test year is unpublished), not an exhaustive check of all public testing worldwide.</p></div>
 <p class="notice">{NOTICE}</p>
-<h2>Most overdue re-tests ({len(ranked)} brand records)</h2>
-<p>Brands whose most recent public test in this ledger had a sample above the binding limit in force at purchase, ranked oldest test first.</p>
+<h2>Follow-up queue: binding-limit exceedances ({len(ranked)} recorded names)</h2>
+<p>Recorded names whose latest report in this ledger had a sample measured above the binding limit in force at purchase, ordered oldest ledger report first.</p>
 {ranking}
-<details class="match"><summary>{len(pre_law)} brand records above 90 ppm before a law took effect, with no public test since</summary>
-<p class="sub">These brands had at least one sample above 90 ppm before a binding limit took effect for that paint type and have no public NGO test since in the sources checked.</p>
+<details class="match"><summary>{len(pre_law)} recorded names above 90 ppm before a law took effect, with no later report in this ledger</summary>
+<p class="sub">These recorded names had at least one sample above 90 ppm before a binding limit took effect for that paint type and have no later report in this ledger for this recorded name.</p>
 {older}</details>
-<div class="section-heading radar-heading"><h2>All country and brand records ({len(rows)})</h2>
-<p>When multiple reports give samples for the same latest test year, the results include those records together.</p></div>
+{variants_block}
+<div class="section-heading radar-heading"><h2>All country and recorded-name entries ({len(rows)})</h2>
+<p>When multiple reports in this ledger give samples for the same latest report year, the results include those records together.</p></div>
 {countries}
 </section>"""
     (DOCS / "retest-radar.html").write_text(document("Re-test radar | Lead Paint Ledger", content), encoding="utf-8")

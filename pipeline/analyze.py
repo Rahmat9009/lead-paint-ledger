@@ -203,6 +203,53 @@ def label_vs_lab(samples):
     )
 
 
+_VARIANT_GENERIC = {
+    "paint", "paints", "spray", "aerosol", "enamel", "synthetic", "lacquer",
+    "coating", "coatings", "primer", "premium", "deluxe", "delux", "gloss",
+    "glossy", "decorative", "industrial", "quick", "dry", "fast",
+}
+_VARIANT_STOP_PREFIX = {"new", "super", "sun", "star", "moon", "home", "gold", "king", "one"}
+
+
+def _variant_core(brand):
+    cleaned = re.sub(r"\([^)]*\)", " ", brand)
+    return tuple(t for t in re.findall(r"[a-z0-9]+", cleaned.casefold()) if t not in _VARIANT_GENERIC)
+
+
+def _attach_related_variants(rows):
+    by_country = defaultdict(list)
+    for row in rows:
+        by_country[row["country"]].append(row)
+    for group in by_country.values():
+        cores = {r["brand_key"]: _variant_core(r["brand"]) for r in group}
+        adj = defaultdict(set)
+        for i, a in enumerate(group):
+            ca = cores[a["brand_key"]]
+            if not ca:
+                continue
+            for b in group[i + 1:]:
+                cb = cores[b["brand_key"]]
+                if not cb:
+                    continue
+                same = ca == cb
+                a_prefix = len(ca) < len(cb) and cb[:len(ca)] == ca and len(ca[0]) >= 3 and ca[0] not in _VARIANT_STOP_PREFIX
+                b_prefix = len(cb) < len(ca) and ca[:len(cb)] == cb and len(cb[0]) >= 3 and cb[0] not in _VARIANT_STOP_PREFIX
+                if same or a_prefix or b_prefix:
+                    adj[a["brand_key"]].add(b["brand_key"])
+                    adj[b["brand_key"]].add(a["brand_key"])
+        by_key = {r["brand_key"]: r for r in group}
+        for row in group:
+            others = sorted(
+                (by_key[k] for k in adj[row["brand_key"]]),
+                key=lambda x: (x["brand"].casefold(), x["last_test_year"], x["brand_key"]),
+            )
+            row["related_variants"] = [
+                {"brand": o["brand"], "brand_key": o["brand_key"], "last_test_year": o["last_test_year"]}
+                for o in others
+            ]
+    return rows
+
+
 def retest_radar(samples, laws):
     by_brand = defaultdict(list)
     by_scope = defaultdict(list)
@@ -252,14 +299,16 @@ def retest_radar(samples, laws):
             "manufacturer": last[0]["manufacturer_raw"],
             "last_test_year": year, "last_test_rows": len(last), "last_above_limit": legal_result,
             "last_above_count": len(above), "law_after_test": after_status,
-            "overdue_retest": bool(above),
+            "follow_up_candidate": bool(above),
             "above_90_before_law": above_90_before_law,
             "above_later_limit": bool(above_later),
             "later_laws": [dict(zip(("effective_date", "limit_ppm", "scope", "source_url", "source_page"), law))
                            for law in sorted(after)],
             "test_sources": sorted({(s["report_id"], s["source_page"], s["source_url"]) for s in last}),
+            "related_variants": [],
         })
-    return sorted(result, key=lambda row: (not row["overdue_retest"], not row["above_90_before_law"],
+    _attach_related_variants(result)
+    return sorted(result, key=lambda row: (not row["follow_up_candidate"], not row["above_90_before_law"],
                                           row["last_test_year"], row["country"], row["brand"].casefold(), row["brand_key"]))
 
 

@@ -166,18 +166,21 @@ def test_radar_ranks_latest_binding_exceedances_and_pre_law_brands():
     laws = read_csv(DATA / "laws.csv")
     samples = apply_laws(normalize(), laws)
     rows = retest_radar(samples, laws)
-    overdue = [row for row in rows if row["overdue_retest"]]
-    assert overdue
-    assert [row["last_test_year"] for row in overdue] == sorted(row["last_test_year"] for row in overdue)
+    flagged = [row for row in rows if row["follow_up_candidate"]]
+    assert flagged
+    assert [row["last_test_year"] for row in flagged] == sorted(row["last_test_year"] for row in flagged)
     kenya = next(row for row in rows if row["country"] == "Kenya" and row["brand"] == "Molar Paints")
     assert kenya["law_after_test"] == "yes"
     assert kenya["last_above_limit"] == "no binding limit at purchase"
-    assert kenya["above_90_before_law"] and not kenya["overdue_retest"]
+    assert kenya["above_90_before_law"] and not kenya["follow_up_candidate"]
     bosny = next(row for row in rows if row["country"] == "Nepal" and row["brand"] == "Bosny")
-    assert bosny["last_test_year"] == 2021 and bosny["overdue_retest"]
+    assert bosny["last_test_year"] == 2021 and bosny["follow_up_candidate"]
     assert bosny["last_above_count"] == 1
     bd = next(row for row in rows if row["country"] == "Bangladesh" and row["brand"] == "Alfa")
-    assert bd["last_test_year"] == 2015 and bd["above_90_before_law"] and not bd["overdue_retest"]
+    assert bd["last_test_year"] == 2015 and bd["above_90_before_law"] and not bd["follow_up_candidate"]
+    sinag = next(row for row in rows if row["country"] == "Philippines" and row["brand"] == "Sinag Paint Aerosol")
+    related_names = {v["brand"] for v in sinag["related_variants"]}
+    assert {"Sinag", "Sinag Spray Paint"}.issubset(related_names)
 
 
 def test_search_clear_filters_restores_all_rows():
