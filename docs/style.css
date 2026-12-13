@@ -240,3 +240,11 @@ th {position:sticky;top:0;z-index:1}
 .study[data-binding="0"] .track span:first-child,.legend span:first-child:before {background:#314267}
 .legend .binding-key:before {background:var(--alert)}
 @media(max-width:30rem){.kpis{grid-template-columns:1fr}}
+
+.check { display:flex; align-items:center; gap:.5rem; margin-block:.6rem; }
+.check input[type="checkbox"] { width:1.15rem; height:1.15rem; min-height:auto; margin:0; padding:0; }
+.filters > *, .filters label { min-width:0; }
+.filters details { grid-column:1/-1; }
+.filters details label { display:inline-block; width:min(100%,16rem); margin:.5rem .5rem 0 0; }
+td details p, td details summary { white-space:normal; text-align:left; }
+td details { min-width:9rem; }

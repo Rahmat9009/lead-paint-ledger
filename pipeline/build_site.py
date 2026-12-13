@@ -11,7 +11,9 @@ from pathlib import Path
 from shutil import copyfile
 
 from pipeline.common import DATA, ROOT, read_csv
-from pipeline.analyze import label_vs_lab
+from functools import lru_cache
+from pipeline.analyze import label_comparisons
+from pipeline.histories import by_sample
 from pipeline.normalize import exceeds
 
 DOCS = ROOT / "docs"
@@ -86,6 +88,60 @@ def brand_path(key):
     return f"brands/{name}-{sha256(key.encode()).hexdigest()[:12]}.html"
 
 
+def display_brand(s):
+    if s["brand_status"] == "anonymized":
+        return f'Anonymized in source report ({s["brand_raw"]})'
+    return s["brand_raw"] or "Brand undisclosed"
+
+
+def dated(s):
+    if s["verified_test_year"]:
+        return f'Tested {s["verified_test_year"]} · Report {s["study_year"]}'
+    return f'Study {s["study_year"]} · Test year unconfirmed'
+
+
+def law_link(s):
+    if not s["law_source_url"]:
+        return ""
+    return link(s["law_name"] + " · effective " + s["law_effective_date"], s["law_source_url"])
+
+
+def history_line(r):
+    prior = r["prior_year"] + " · " + r["prior_ppm"] + " ppm"
+    current = r["year"] + " · " + r["ppm"] + " ppm"
+    older = link(prior, r["prior_url"]) if r["prior_url"] else esc(prior)
+    caveat = " Unresolved at 90 ppm." if r["above_90"] == "unknown" else ""
+    return (f'{older} → {link(current, r["latest_url"])} · '
+            f'{link("Table 2, p. " + r["table_page"], r["table_url"])}'
+            f'<span class="sub">{esc(r["note"] + caveat)}</span>')
+
+
+@lru_cache(maxsize=1)
+def histories():
+    return by_sample()
+
+
+def extra_evidence(s):
+    parts = []
+    if s["law_source_url"]:
+        parts.append(law_link(s))
+    if s["manufacture_raw"] or s["batch_raw"]:
+        parts.append(f'Manufacture date · {esc(s["manufacture_raw"] or "Unreported")}<br>'
+                     f'Batch · {esc(s["batch_raw"] or "Unreported")}')
+    if s["report_id"] == "bangladesh-2025":
+        parts.append("The ledger assigns a row number because the report gives no sample IDs. "
+                     "Purchase date and coverage of these categories are unconfirmed.")
+    if s["report_id"] == "indonesia-2021":
+        parts.append(link("Voluntary standard during study · p. 6", s["source_url"].split("#")[0] + "#page=6"))
+    previous = histories().get(s["sample_id"], [])
+    if previous:
+        parts.extend(history_line(row) for row in previous)
+    if not parts:
+        return ""
+    title = "Product history &amp; evidence" if previous else "More evidence"
+    return f'<details><summary>{title}</summary>' + "".join(f"<p>{v}</p>" for v in parts) + "</details>"
+
+
 def sample_table(samples, outcome_heading="Lead at purchase", *, search=False, brand_links=True):
     body = []
     for s in samples:
@@ -96,7 +152,7 @@ def sample_table(samples, outcome_heading="Lead at purchase", *, search=False, b
             if s["censor_limit_ppm"]:
                 bound_str = f'<{s["censor_limit_ppm"]} ppm'
                 if s["lead_ppm_raw"].startswith(("<", "≤")):
-                    measured = bound_str
+                    measured = s["lead_ppm_raw"] + " ppm"
                 else:
                     measured = f'{s["lead_ppm_raw"] or "ND"} ({bound_str})'
                 ref_limit = s["limit_in_force_ppm"] or s.get("report_stated_limit_ppm") or "90"
@@ -130,13 +186,21 @@ def sample_table(samples, outcome_heading="Lead at purchase", *, search=False, b
                 "unknown": "Unresolved relative to ",
             }[rel]
             status = f'{prefix}{ppm(s["report_stated_limit_ppm"])} · {s["law_status"]}'
-        label = s["brand_raw"] or "Brand undisclosed"
+        if not s["limit_in_force_ppm"]:
+            relation = {"true": "Above", "false": "At or below", "censored_below": "Below",
+                        "unknown": "Unresolved at"}[s["above_90"]]
+            if s["law_status"] == "unverified":
+                status = "Binding limit unverified"
+            status += f" · {relation} 90 ppm benchmark"
+        label = display_brand(s)
         label = link(label, brand_path(s["brand_key"])) if brand_links and s["brand_key"] else esc(label)
         data = ""
         if search:
             data = " " + " ".join(f'data-{key}="{esc(s[field])}"' for key, field in (
                 ("brand", "brand_raw"), ("manufacturer", "manufacturer_raw"), ("country", "country"),
-                ("year", "study_year"), ("duplicate", "lab_duplicate"),
+                ("year", "study_year"), ("duplicate", "lab_duplicate"), ("kind", "paint_type"),
+                ("colour", "colour"), ("id", "sample_id"), ("named", "brand_status"),
+                ("date", "test_year"),
             ))
         dup_note = ""
         if s.get("lab_duplicate") == "true":
@@ -149,16 +213,21 @@ def sample_table(samples, outcome_heading="Lead at purchase", *, search=False, b
         type_note = ""
         if s.get("paint_type_raw") and s["paint_type_raw"].casefold() != s["paint_type"].casefold():
             type_note = f'<span class="sub">{esc(s["paint_type_raw"])}</span>'
+        claim = link(s["label_claim"], s["label_source_url"]) if s["label_claim"] else esc(s["label_status"])
+        if s["claim_verdict"]:
+            claim += f'<span class="sub">{esc(s["claim_verdict"])}</span>'
+        if s["coverage"]:
+            type_note += f'<span class="sub">{esc(s["coverage"])}</span>'
         body.append(f"""<tr{data}>
 <td><strong>{label}</strong>
 <span class="sub">{esc(s["manufacturer_raw"])}</span>
 {f'<span class="sub">{esc(s["match_status"])}</span>' if s["match_status"].startswith("possible match") else ""}</td>
-<td>One sample · {esc(s["colour"] or "colour unreported")}<span class="sub">{esc(s["paint_type"])}</span>{type_note}{dup_note}</td>
-<td>{esc(place)}<span class="sub">{esc(s["purchase_period"])} · {esc(s["study_year"])} study</span>{date_note_html}</td>
+<td>{esc(s["sample_id"])} · {esc(s["colour"] or "colour unreported")}<span class="sub">{esc(s["paint_type"])}</span>{type_note}{dup_note}</td>
+<td>{esc(place)}<span class="sub">{dated(s)}<br>Purchase · {esc(s["purchase_period"])}</span>{date_note_html}</td>
 <td>{esc(s["ngo"])}<span class="sub">Lab: {esc(s["lab"] or "unreported")}</span></td>
 <td class="numeric">{esc(measured)}<span class="sub">{esc(status)}</span></td>
-<td>{link(s["label_claim"], s["label_source_url"]) if s["label_claim"] else "—"}</td>
-<td>{link("PDF p. " + s["source_page"], s["source_url"])}</td></tr>""")
+<td>{claim}</td>
+<td>{link("PDF p. " + s["source_page"], s["source_url"])}{extra_evidence(s)}</td></tr>""")
     return table(("Brand / manufacturer", "Paint sample", "Purchase / study", "Study team / lab", outcome_heading, "Label claim", "Source"), body)
 
 
@@ -221,7 +290,7 @@ def country_card(entry):
     return f"""<article class="country" id="{country.lower().replace(" ", "-")}">
 <h3>{esc(country)} <small>{limit} ppm</small></h3>
 <details class="context"><summary>Legal &amp; regulatory context</summary>
-<p class="law"><span>{limit} ppm</span> {link("Effective " + date_label(law["effective_date"]), law_url)}</p>
+<p class="law"><span>{limit} ppm</span> {link(law["law_name"] + " · Effective " + date_label(law["effective_date"]), law_url)}</p>
 {note}</details>
 <ol class="studies">{cards}</ol></article>"""
 
@@ -242,6 +311,13 @@ def validation_table(rows, sources):
                 f' · {r["ipen_percent_above_600"]}% >600 · {r["ipen_percent_above_10000"]}% >10,000'
                 f' · {ppm(r["ipen_max_ppm"])} max (p. {r["ipen_page"]})'
             )
+        if r["report_id"] == "bangladesh-2025":
+            body.append(f"""<tr><td>{report_link}<span class="sub">Bangladesh 2025 · {esc(r["scope"])}</span></td>
+<td>{r["extracted_n"]} listed · {r["extracted_above_90"]} above 90 ppm
+<span class="sub">{ppm(r["extracted_max_ppm"])} max · Excluded from pooled rates and brand rankings.</span></td>
+<td>{r["report_above_90"]} of {r["report_n"]} above 90 ppm ({r["report_percent_above_90"]}%) · {ppm(r["report_max_ppm"])} max</td>
+<td><span class="status">{esc(r["report_check"])}</span></td><td><span class="status">{esc(r["ipen_check"])}</span></td></tr>""")
+            continue
         body.append(f"""<tr>
 <td>{report_link}<span class="sub">{esc(source["year"])} · {esc(r["scope"])}</span></td>
 <td class="metrics"><b>{esc(r["extracted_n"])} samples</b><br>{esc(r["extracted_above_90"])} above 90 ppm
@@ -284,7 +360,12 @@ def home(timelines, validation, sources, matches, samples):
 <p class="deck">Even after the Philippines phased in its ban, a spray paint labelled “Lead Free” measured 78,000 ppm against a 90 ppm limit.</p>
 <p>The Lead Paint Alliance sought laws in every country by 2020. At year-end, 79 countries (41%) had confirmed binding controls. {link("UNEP 2020 update", UNEP)}</p>
 <p>Binding controls were confirmed by 48% of countries (WHO, as of 16 January 2024). {link("WHO indicator", WHO)}</p>
-<a class="primary" href="#explore">Explore by country <span aria-hidden="true">↓</span></a>
+<form action="search.html" class="filters" role="search">
+<label>Country of purchase<select name="country">{options(sorted({s["country"] for s in samples}), "All countries")}</select></label>
+<label>Brand<input name="brand" type="search"></label>
+<button type="submit">Search paint samples</button>
+</form>
+<a href="#explore">Explore by country ↓</a>
 </div><figure class="spotlight">
 <figcaption><span class="kicker">PHILIPPINES · MAY–JUL 2023</span>
 <strong>20 of 46</strong> <span>confirmed above 90 ppm; 26 unresolved (reported as &lt;100 or &lt;200)</span></figcaption>
@@ -294,13 +375,14 @@ def home(timelines, validation, sources, matches, samples):
 </figure></div>
 </section>
 <section class="wrap section" id="explore">
-<div class="section-heading"><h2>Explore by country</h2><p>Select a country for legal dates, study results and individual samples. Kenya has no eligible post-law study in this ledger.</p></div>
+<div class="section-heading"><h2>Explore by country</h2><p>Select a country for legal dates, study results and individual samples. Kenya has no eligible post-law study here. Indonesia uses a 90 ppm benchmark.</p></div>
 {atlas}
 <dialog aria-labelledby="place"><button autofocus>Close ×</button><div id="ledger"></div></dialog><div id="tip" hidden></div>
 </section>
 <section class="wrap section" id="timelines" aria-labelledby="timeline-title">
 <div class="section-heading"><h2 id="timeline-title">Law vs reality</h2>
 <p>Share of solvent-based household paint samples above each country’s eventual limit. Each study shows its own sample count. These shares are not national averages. Legal comparisons apply only where the limit was in force for the sample.</p></div>
+<p>{link("Bangladesh 2025", "search.html?country=Bangladesh&year=2025")} lists only the 68 above 90 ppm of 161 tested. Those results are excluded from pooled rates and rankings. {link("Indonesia 2021", "search.html?country=Indonesia")} has 78 of 101 solvent-based samples above the 90 ppm benchmark. The full study reported 88 of 120 across categories.</p>
 <div class="legend"><span>Measured above benchmark</span><span class="binding-key">Above binding 90 ppm limit</span><span>At or below</span><span>Censored below</span><span>Unresolved</span></div><div class="country-grid">{cards}</div></section>
 {cross_country_section(matches)}
 <section class="wrap section" id="validation" aria-labelledby="validation-title">
@@ -313,7 +395,7 @@ def home(timelines, validation, sources, matches, samples):
 <div class="section-heading"><h2 id="methods-title">Methods &amp; limits</h2></div>
 <div class="method-grid">
 <div><h3>Sampling</h3><p>NGOs bought paints by convenience, often selecting specific brands and bright colours. The shares describe the samples in each study. Companies may have reformulated since purchase.</p></div>
-<div><h3>Measurements</h3><p>Results below a detection or reporting limit stay censored with their raw text and bound. A censored value counts as censored-below a limit only if its bound is at or below that limit (e.g. &lt;60 ppm vs 90 ppm); otherwise it is unresolved at that threshold. Counts show measured-above, measured-at-or-below, censored-below, and unresolved separately. Exact equality is counted at the threshold. The 37 Sri Lanka 2021 rows were AI-transcribed from Annex 3 images and independently re-checked against the images with a second AI model (37/37 values matched).</p></div>
+<div><h3>Measurements</h3><p>Results below a detection or reporting limit stay censored with their raw text and bound. A censored value counts as censored-below a limit only if its bound is at or below that limit (e.g. &lt;60 ppm vs 90 ppm); otherwise it is unresolved at that threshold. Counts show measured-above, measured-at-or-below, censored-below, and unresolved separately. Exact equality is counted at the threshold. Indonesia’s 101 Table 10 rows were AI-transcribed and checked against the page images. The 37 Sri Lanka 2021 rows were AI-transcribed from Annex 3 images and independently re-checked against the images with a second AI model (37/37 values matched).</p></div>
 <div><h3>Dates and identities</h3><p>We apply scope, effective dates and stock transitions to the purchase period. Matching uses normalized brand names, plus manufacturers where reported. Conflicting or undisclosed identities remain separate.</p></div>
 </div>
 <p class="notice">{NOTICE}</p>
@@ -321,6 +403,7 @@ def home(timelines, validation, sources, matches, samples):
 
 
 def main():
+    histories.cache_clear()
     timelines = json.loads((DATA / "timelines.json").read_text(encoding="utf-8"))
     validation = read_csv(DATA / "validation.csv")
     sources = {row["report_id"]: row for row in read_csv(DATA / "source_manifest.csv")}
@@ -328,10 +411,18 @@ def main():
     samples = read_csv(DATA / "samples.csv")
     DOCS.mkdir(exist_ok=True)
     (DOCS / "index.html").write_text(document("Lead Paint Ledger", home(timelines, validation, sources, matches, samples)), encoding="utf-8")
+    for name in ("label_vs_lab", "product_histories", "laws", "validation"):
+        copyfile(DATA / (name + ".csv"), DOCS / (name + ".csv"))
+        if name != "laws":
+            export_json(name, read_csv(DATA / (name + ".csv")))
     build_laws_json()
     build_search(samples)
     build_label_vs_lab(samples)
     build_retest_radar(json.loads((DATA / "retest_radar.json").read_text(encoding="utf-8")), sources)
+
+
+def export_json(name, rows):
+    (DOCS / (name + ".json")).write_text(json.dumps(rows, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
 
 def build_laws_json():
@@ -339,6 +430,8 @@ def build_laws_json():
     laws = defaultdict(list)
     for row in read_csv(DATA / "laws.csv"):
         laws[row["country"]].append({**row, "date": date_label(row["effective_date"])})
+    for s in read_csv(DATA / "samples.csv"):
+        laws.setdefault(s["country"], [])
     laws = dict(sorted(laws.items()))
     (DOCS / "laws.json").write_text(json.dumps(laws, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
@@ -350,6 +443,7 @@ def options(values, first):
 
 
 def build_search(samples):
+    samples = sorted(samples, key=lambda s: (-int(s["test_year"]), s["country"], s["brand_raw"].casefold(), s["sample_id"]))
     groups = defaultdict(list)
     by_label = defaultdict(list)
     for sample in samples:
@@ -411,17 +505,24 @@ def build_search(samples):
     count_label = f"{physical_total} samples" + (f" (+ {dup_total} lab duplicates)" if dup_total else "")
     content = f"""<section class="wrap section">
 <div class="section-heading"><h1 class="page-title">Search paint samples</h1>
-<p>Browse dated samples from the original NGO lab reports.</p></div>
+<p>Search by country and brand. Most recent results appear first. Each result describes one sample. Companies may have reformulated.</p></div>
 <p class="notice">{NOTICE}</p>
 <form id="filters" class="filters" role="search">
+<label>Country of purchase<select id="country" name="country">{countries}</select></label>
 <label>Brand<input id="brand" name="brand" type="search"></label>
+<label>Paint type<select id="kind" name="kind">{options(sorted({s["paint_type"] for s in samples}), "All types")}</select></label>
+<label>Colour<input id="colour" name="colour" type="search" list="shades"></label>
+<datalist id="shades">{options(sorted({s["colour"] for s in samples if s["colour"]}), "")}</datalist>
+<label class="check"><input id="named" name="named" type="checkbox"> Named brands only</label>
+<details id="research"><summary>Research filters</summary>
 <label>Manufacturer<input id="manufacturer" name="manufacturer" type="search"></label>
-<label>Country<select id="country" name="country">{countries}</select></label>
-<label>Study year<select id="year" name="year">{years}</select></label>
+<label>Study / report year<select id="year" name="year">{years}</select></label>
+<label>Sample ID<input id="sample" name="sample" type="search"></label></details>
 <button type="reset">Clear filters</button>
 </form>
 <div class="results-bar"><p id="result-count" aria-live="polite">{count_label}</p>
 <div><a href="samples.csv" download>Download CSV</a> <a href="samples.json" download>Download JSON</a></div></div>
+<p id="latest" hidden></p>
 {sample_table(samples, search=True)}
 <div class="pager" id="pager" hidden><button type="button" id="previous">Previous</button><button type="button" id="next">Next</button></div>
 <noscript><p>Enable JavaScript to filter the table. All rows and downloads are available above.</p></noscript>
@@ -429,30 +530,32 @@ def build_search(samples):
     (DOCS / "search.html").write_text(document("Search samples | Lead Paint Ledger", content,
         script='<script src="search.js" defer></script>'), encoding="utf-8")
     copyfile(DATA / "samples.csv", DOCS / "samples.csv")
-    (DOCS / "samples.json").write_text(json.dumps(samples, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    export_json("samples", read_csv(DATA / "samples.csv"))
 
 
 def build_label_vs_lab(samples):
-    matches = label_vs_lab(samples)
-    quoted_n = sum(s["claim_basis"] == "quoted can wording" for s in matches)
-    coded_n = len(matches) - quoted_n
+    matches = label_comparisons(samples)
+    numeric = sum(bool(s["claim_verdict"]) for s in matches)
     rows = []
     for s in matches:
-        name = link(s["brand_raw"], brand_path(s["brand_key"])) if s["brand_key"] else "Brand undisclosed"
+        name = link(s["brand_raw"], brand_path(s["brand_key"])) if s["brand_key"] else esc(display_brand(s))
         basis = s["claim_basis"]
         if basis == "quoted can wording":
             claim = link("“" + s["label_claim"] + "”", s["label_source_url"])
         else:
             claim = link(s["label_claim"], s["label_source_url"])
         place = ", ".join(filter(None, (s["city"], s["country"])))
-        sentence = f'This label claimed {claim} ({esc(basis)}); one sample tested at {ppm(s["lead_ppm"])} in {s["test_year"]}.'
-        rows.append(f"""<tr><td>{name}<span class="sub">{esc(s["manufacturer_raw"])}</span></td>
+        result = esc(s["lead_ppm_raw"]) + " ppm"
+        verdict = s["claim_verdict"] or "No numeric claim"
+        sentence = f'{claim} ({esc(basis)}) · {result} · <strong>{verdict}</strong><br>{dated(s)} · {s["sample_id"]}' 
+        rows.append(f"""<tr data-named="{s["brand_status"]}"><td>{name}<span class="sub">{esc(s["manufacturer_raw"])}</span></td>
 <td>{sentence}<span class="sub">{esc(s["colour"])} · {esc(s["paint_type"])} · {esc(place)} · {esc(s["purchase_period"])}</span>
 <span class="sub">{esc(s["ngo"])} · Lab: {esc(s["lab"])}</span></td>
-<td>{ppm(s["limit_in_force_ppm"])}</td><td>{link("PDF p. " + s["source_page"], s["source_url"])}</td></tr>""")
+<td>{ppm(s["limit_in_force_ppm"]) if s["limit_in_force_ppm"] else esc(s["law_status"])}<span class="sub">{law_link(s)}</span></td><td>{link("PDF p. " + s["source_page"], s["source_url"])}</td></tr>""")
     content = f"""<section class="wrap section">
 <div class="section-heading"><h1 class="page-title">Label vs Lab</h1>
-<p>{len(matches)} samples with reported lead-related claims and a measurement above the applicable limit — an index of published observations distinguishing quoted can wording ({quoted_n} samples) from report-coded answers ({coded_n} samples).</p></div>
+<p>{numeric} numeric claims compared with lab results independently of purchase-time law. Qualitative examples include the existing binding-limit exceedances and Indonesia’s Table 10 claims. A reading alone cannot prove intentional addition. Unclear units or bounds are inconclusive.</p></div>
+<p>{link("Claims CSV", "label_vs_lab.csv")} · {link("Claims JSON", "label_vs_lab.json")}</p>
 {table(("Brand / manufacturer", "Sample and label evidence", "Limit at purchase", "Lab source"), rows)}
 <p class="notice">{NOTICE}</p>
 </section>"""
@@ -466,7 +569,7 @@ def radar_table(rows, sources):
         where = esc(r["country"])
         identity = esc(r["manufacturer"].split(",", 1)[0]) if r["manufacturer"] else "Manufacturer undisclosed"
         date = r["last_test_year"]
-        latest = f"Latest report in this ledger for this recorded name ({date})"
+        latest = f'{r["year_basis"].capitalize()} year · latest in this ledger' 
         outcome = {
             "yes": f'{r["last_above_count"]} sample(s) measured above the binding limit',
             "no": "All applicable samples at or below / censored below the binding limit",
@@ -492,7 +595,7 @@ def radar_table(rows, sources):
             variants_html = f'<span class="sub">Related recorded names to review together: {vlinks}</span>'
         result.append(f"""<tr><td><strong>{name}</strong><span class="sub">{where} · {identity}</span>{variants_html}</td>
 <td><strong>{date}</strong><span class="sub">{latest}</span></td>
-<td>{outcome}<span class="sub">{r["last_test_rows"]} sample(s) in that report year</span></td>
+<td>{outcome}<span class="sub">{" · ".join(link(name, url) for name, url in r["law_sources"])}</span><span class="sub">{r["last_test_rows"]} sample(s) in that report year</span></td>
 <td>{later}</td><td>{evidence}</td></tr>""")
     return table(("Country / recorded name", "Latest ledger report", "Latest ledger result", "Law after that report", "Latest report sources"), result)
 
@@ -542,6 +645,25 @@ def variant_review_section(rows, sources):
     )
 
 
+def history_tables():
+    groups = defaultdict(list)
+    for r in read_csv(DATA / "product_histories.csv"):
+        groups[r["sample_id"]].append(r)
+    verified, disputed = [], []
+    for key, rows in groups.items():
+        row = rows[0]
+        dest = disputed if row["status"] == "disputed" else verified
+        readings = "<br>".join(history_line(r) for r in rows)
+        dest.append(f'<tr><td>{esc(row["country"])} · {esc(row["product"])} · {esc(row["colour"])}'
+                    f'<span class="sub">{key} · {esc(row["paint_type"])}</span></td><td>{readings}</td></tr>')
+    cols = ("Product and colour", "Earlier study → 2023 test")
+    return f"""<h2>Product follow-ups ({len(verified)})</h2>
+<p>These comparisons come from the reports. A colour family can include different shades. Earlier readings without their own sample link are comparison evidence only. A reading below 200 ppm cannot resolve a 90 ppm comparison.</p>
+<p>{link("History CSV", "product_histories.csv")} · {link("History JSON", "product_histories.json")}</p>
+{table(cols, verified)}
+<h3>Disputed record · excluded from product histories</h3>{table(cols, disputed)}"""
+
+
 def build_retest_radar(rows, sources):
     ranked = sorted(
         (row for row in rows if row["follow_up_candidate"]),
@@ -563,6 +685,7 @@ def build_retest_radar(rows, sources):
 <div class="section-heading"><h1 class="page-title">Re-test radar</h1>
 <p>Follow-up queue limited to the reports collected in this ledger. Each row reflects the latest report in this ledger for this recorded name (using the study year when a separate test year is unpublished), not an exhaustive check of all public testing worldwide.</p></div>
 <p class="notice">{NOTICE}</p>
+{history_tables()}
 <h2>Follow-up queue: binding-limit exceedances ({len(ranked)} recorded names)</h2>
 <p>Recorded names whose latest report in this ledger had a sample measured above the binding limit in force at purchase, ordered oldest ledger report first.</p>
 {ranking}

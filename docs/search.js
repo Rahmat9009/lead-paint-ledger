@@ -6,7 +6,7 @@ const count = document.getElementById("result-count");
 const pager = document.getElementById("pager");
 const previous = document.getElementById("previous");
 const next = document.getElementById("next");
-const fields = ["brand", "manufacturer", "country", "year"];
+const fields = ["brand", "manufacturer", "country", "year", "kind", "colour", "sample"];
 const pageSize = 50;
 let page = 0;
 
@@ -17,15 +17,24 @@ for (const name of fields) {
   if (params.has(name)) field.value = params.get(name);
 }
 
+const named = document.getElementById("named");
+const latest = document.getElementById("latest");
+named.checked = params.get("named") === "1";
+if (["year","sample","manufacturer"].some(key => params.get(key))) document.getElementById("research").open = true;
+
 function update() {
-  const [brand, manufacturer, country, year] = fields.map(
+  const [brand, manufacturer, country, year, kind, colour, sample] = fields.map(
     (name) => fold(form.elements.namedItem(name).value),
   );
   const matches = rows.filter(({dataset}) =>
     fold(dataset.brand).includes(brand) &&
     fold(dataset.manufacturer).includes(manufacturer) &&
     (!country || fold(dataset.country) === country) &&
-    (!year || dataset.year === year),
+    (!year || dataset.year === year) &&
+    (!named.checked || dataset.named === "named") &&
+    (!kind || fold(dataset.kind) === kind) &&
+    fold(dataset.colour).includes(colour) &&
+    fold(dataset.id).includes(sample),
   );
   const start = page * pageSize;
   const visible = new Set(matches.slice(start, start + pageSize));
@@ -35,7 +44,26 @@ function update() {
   const dupNote = duplicates ? ` (+ ${duplicates} lab duplicate${duplicates === 1 ? "" : "s"})` : "";
   count.textContent = matches.length
     ? `${physical} matching samples${dupNote} · showing ${start + 1}–${start + visible.size}`
-    : "No samples match these filters.";
+    : "No matching test found.";
+  latest.replaceChildren();
+  latest.hidden = !matches.length || !(brand || sample || country);
+  if (!latest.hidden) {
+    const top = matches[0];
+    const n = matches.filter(r => r.dataset.date === top.dataset.date && r.dataset.duplicate !== "true").length;
+    latest.append("Latest matching year · " + top.dataset.date + " · " + n + " physical sample(s). ");
+    if (matches.length > n) latest.append("Earlier entries and repeats follow. ");
+    const evidence = top.querySelector("details");
+    if (evidence && evidence.querySelector("summary").textContent.includes("history")) {
+      latest.append(evidence.cloneNode(true));
+    }
+  }
+  const query = new URLSearchParams();
+  for (const field of fields) {
+    const value = form.elements.namedItem(field).value.trim();
+    if (value) query.set(field, value);
+  }
+  if (named.checked) query.set("named","1");
+  history.replaceState(null, "", location.pathname + (query.size ? "?" + query : ""));
   previous.disabled = page === 0;
   next.disabled = start + pageSize >= matches.length;
   pager.hidden = matches.length <= pageSize;
