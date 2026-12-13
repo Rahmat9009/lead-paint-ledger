@@ -1,5 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
   <rect x="1" y="1" width="30" height="30" fill="#fafaf8" stroke="#232323" stroke-width="2"/>
+  <path fill="#ad321e" d="M24 3C22 6 20 8 20 10a4 4 0 0 0 8 0c0-2-2-4-4-7Z"/>
   <g font-family="Arial,sans-serif" font-weight="bold">
     <text x="3" y="12" font-size="11" fill="#ad321e">82</text>
     <text x="3" y="28" font-size="21" fill="#232323" letter-spacing="-1.6">Pb</text>

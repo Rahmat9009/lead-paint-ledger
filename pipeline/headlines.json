@@ -7,7 +7,7 @@
     "title": "Lead concentration in 90 per cent of house paints cross acceptable standards: Study",
     "url": "https://indianexpress.com/article/cities/delhi/lead-concentration-in-90-per-cent-of-house-paints-cross-acceptable-standards-study/",
     "report_id": "india-2013",
-    "summary": "Of 250 cans tested, 224 were above 90 ppm. The headline rounds 89.6% to 90%.",
+    "summary": "We counted the cans above 90 ppm in the lab table. That comes to 89.6%, rounded to 90% in the headline.",
     "question": "What did later tests in India find?",
     "ledger": "comparisons.html#india"
   },
@@ -19,7 +19,7 @@
     "title": "Study finds High Lead Levels Solvent-based Paints Sold for Home Use in Indonesia",
     "url": "https://www.nexus3foundation.org/press-release-study-finds-high-lead-levels-solvent-based-paints-sold-for-home-use-in-indonesia/",
     "report_id": "indonesia-2021",
-    "summary": "The study tested 120 paints. The Ledger covers the 101 solvent-based household paints, of which 78 were above 90 ppm.",
+    "summary": "We counted only solvent-based household paints. The original study also included industrial paints, bringing its total to 120.",
     "question": "Which household paints were tested?",
     "ledger": "search.html?country=Indonesia&year=2021"
   },
@@ -31,7 +31,7 @@
     "title": "Despite Progress Made, Study Finds Some Leaded Paints Still Sold in the Philippine Market",
     "url": "https://www.pressenza.com/2023/10/despite-progress-made-study-finds-some-leaded-paints-still-sold-in-the-philippine-market/",
     "report_id": "philippines-2023",
-    "summary": "The coalition called for stronger monitoring after 20 of 46 samples measured above 90 ppm.",
+    "summary": "The coalition called for stronger monitoring. Five spray paint samples above the limit carried lead-free claims.",
     "question": "What did the lab find in paints labelled lead-free?",
     "ledger": "label-vs-lab.html?q=philippines-2023"
   },
@@ -43,7 +43,7 @@
     "title": "42% of paint samples in Bangladesh contain ‘high lead levels’",
     "url": "https://bdnews24.com/bangladesh/ea7ba66bd167",
     "report_id": "bangladesh-2025",
-    "summary": "Of 161 samples, 68 measured above 90 ppm. The report lists only those 68 individually. The other 93 appear in the totals.",
+    "summary": "The report lists only the samples above 90 ppm individually. We used the study total, including the other 93 samples, to check the headline percentage.",
     "question": "Which individual results were made public?",
     "ledger": "search.html?country=Bangladesh&year=2025"
   }

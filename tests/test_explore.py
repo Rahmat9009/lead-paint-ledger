@@ -54,15 +54,26 @@ def test_examples_come_from_observed_samples():
 
 def test_home_finding_uses_dated_physical_samples():
     rows = read_csv(DATA / "samples.csv")
-    intro = explore.problem(rows)
+    physical = [s for s in rows if s["lab_duplicate"] != "true"]
+    references = {r["report_id"]: r for r in read_csv(DATA / "validation.csv")}
+    intro = explore.study_carousel(physical, references)
     assert intro in Path("docs/index.html").read_text(encoding="utf8")
+    assert intro.count('class="finding"') == len(explore.countries(rows)) == 7
     assert "20 of 46" in intro and "43% measured above 90" in intro
     assert "report=philippines-2023" in intro and "26 inconclusive" in intro
+    assert "68 of 161" in intro and "See 68 listed tests" in intro
+    assert "101" in intro and "report=nepal-2021" in intro and "nepal-spray" not in intro
+    for report in explore.FEATURED:
+        cohort = [s for s in physical if s["report_id"] == report]
+        finding = explore.finding(cohort, references[report])
+        assert finding in intro
+        assert finding.count('<i class="high">') - 1 == sum(s["above_90"] == "true" for s in cohort)
+        assert ("lead limit" in finding) == all(s["limit_in_force_ppm"] == "90" for s in cohort)
     example = next(row for row in rows if row["sample_id"] == "philippines-2023:PH-36")
-    assert explore.problem(rows + [dict(example, lab_duplicate="true")]) == intro
-    assert "21 of 47" in explore.problem(rows + [example])
+    assert intro in explore.home(rows + [dict(example, lab_duplicate="true")], list(references.values()))
+    assert "21 of 47" in explore.study_carousel(physical + [example], references)
     with pytest.raises(ValueError):
-        explore.problem([dict(example, limit_in_force_ppm="")])
+        explore.finding([dict(example, limit_in_force_ppm="")], {})
 
 
 def test_every_page_uses_shared_identity():
@@ -76,8 +87,12 @@ def test_every_page_uses_shared_identity():
         assert header.count("<nav ") == 1
         assert 'aria-label="Lead Paint Ledger home"' in header
         group = header.split('<nav aria-label="Primary">', 1)[1].split("</nav>", 1)[0]
-        group = group.replace('<span>Label Checks</span><span>Labels</span>', 'Label Checks')
-        assert group.replace(' class="labels-link"', '') == "".join(item.link(prefix) for item in navigation.PRIMARY), page
+        primary, more = group.split('<details class="more">')
+        assert primary.count("<a ") == len(navigation.PRIMARY)
+        for item in navigation.PRIMARY:
+            assert f'href="{prefix}{item.href}"' in primary and item.label in primary, page
+        for item in navigation.MORE:
+            assert item.link(prefix) in more, page
         for item in navigation.FOOTER:
             assert item.link(prefix) in footer, page
         for fmt in ("csv", "json"):

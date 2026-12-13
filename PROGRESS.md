@@ -2,7 +2,7 @@
 
 ## Study explorer and research pages
 
-The four-link header opens Timelines, Label Checks, Database and Validation. The homepage connects the Philippine 46-sample finding to search, individual studies on the map, a textured paint example and four dated headlines. Report filters distinguish Nepal’s two 2021 studies. Label verdicts and purchase-time comparisons are separate. The retest shortlist precedes product histories. Methodology links to a worked discrepancy in Validation. The [two outstanding source files](TODO_DOWNLOADS.md) remain unchanged.
+The header keeps Database, Search Paints, Validation and Label Checks visible. The three-dot menu opens Timelines, Methodology and the other research pages. Seven featured studies rotate independently of search and map selections. A paint sample comes before the map, followed by four headlines paired with the study counts. Report filters distinguish Nepal’s two 2021 studies. Label verdicts and purchase-time comparisons are separate. The [two outstanding source files](TODO_DOWNLOADS.md) remain unchanged.
 
 ## Search and evidence views
 

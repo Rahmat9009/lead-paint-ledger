@@ -1,10 +1,10 @@
 "use strict";
-(() => {
-  const root = document.getElementById("headlines");
-  const track = root.querySelector(".slides");
+document.querySelectorAll("[data-carousel]").forEach(function setupCarousel(root) {
+  const track = root.querySelector("[data-track]");
   const slides = [...track.children];
-  const play = root.querySelector("#play");
-  const position = root.querySelector("#position");
+  const play = root.querySelector(".play");
+  const position = root.querySelector(".position");
+  const name = root.id === "studies" ? "studies" : "headlines";
   const motion = matchMedia("(prefers-reduced-motion: reduce)");
   let index = 0;
   let paused = motion.matches;
@@ -17,6 +17,7 @@
     clearTimeout(timer);
     play.hidden = motion.matches;
     play.textContent = paused ? "Play" : "Pause";
+    play.setAttribute("aria-label", play.textContent + " " + name);
     position.setAttribute("aria-live", paused ? "polite" : "off");
     if (!paused && !motion.matches && visible && !hovered && !document.hidden) {
       timer = setTimeout(() => show(1), 9000);
@@ -31,6 +32,7 @@
   function show(delta, manual = false) {
     if (manual) paused = true;
     const previous = slides[index];
+    for (const detail of previous.querySelectorAll("details[open]")) detail.open = false;
     index = (index + delta + slides.length) % slides.length;
     const active = slides[index];
     for (const slide of slides) {
@@ -47,10 +49,16 @@
     position.textContent = (index+1) + " / " + slides.length;
     schedule();
   }
-  root.querySelector(".news-controls").hidden = false;
+  root.querySelector(".carousel-controls").hidden = false;
   root.classList.add("interactive");
-  root.querySelector("#prev-story").onclick = () => show(-1,true);
-  root.querySelector("#next-story").onclick = () => show(1,true);
+  root.querySelector(".previous").onclick = () => show(-1,true);
+  root.querySelector(".next").onclick = () => show(1,true);
+  root.addEventListener("keydown", e => {
+    if (e.key !== "ArrowLeft" && e.key !== "ArrowRight") return;
+    e.preventDefault();
+    if (track.contains(document.activeElement)) root.querySelector(".next").focus();
+    show(e.key === "ArrowLeft" ? -1 : 1, true);
+  });
   // A pointer click focuses the button before it fires. Retain its intended action.
   let playIntent;
   play.onpointerdown = () => { playIntent = paused; };
@@ -84,4 +92,4 @@
       schedule();
     },{threshold:0.5}).observe(track);
   } else stop();
-})();
+});

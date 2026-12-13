@@ -54,9 +54,10 @@ def document(title, main, *, prefix="", script="", parent=None):
     def links(destinations):
         return "".join(page.link(prefix) for page in destinations)
 
+    short = {nav.SEARCH: "Search", nav.CLAIMS: "Labels"}
     primary = "".join(
-        page.link(prefix) if page != nav.CLAIMS else
-        f'<a class="labels-link" href="{prefix}{page.href}"><span>{page.label}</span><span>Labels</span></a>'
+        f'<a href="{prefix}{page.href}" aria-label="{page.label}"><span>{page.label}</span>'
+        f'<span class="compact">{short[page]}</span></a>' if page in short else page.link(prefix)
         for page in nav.PRIMARY
     )
     section = f' data-parent="{esc(prefix + parent.file)}"' if parent else ""
@@ -77,7 +78,11 @@ def document(title, main, *, prefix="", script="", parent=None):
 <header class="mast wrap"{section}>
 <div class="mast-inner">
 <a class="wordmark" href="{prefix}{nav.EXPLORE.href}" aria-label="Lead Paint Ledger home">{MARK}<span>Lead Paint Ledger</span></a>
-<nav aria-label="Primary">{primary}</nav>
+<nav aria-label="Primary">{primary}
+<details class="more"><summary aria-label="More pages" title="More pages">
+<svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" fill="currentColor">
+<circle cx="4" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="20" cy="12" r="2"/></svg>
+</summary><div class="more-links">{links(nav.MORE)}</div></details></nav>
 </div>
 </header>
 <main id="main">

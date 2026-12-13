@@ -27,5 +27,6 @@ CLAIMS = Destination("Label Checks", "label-vs-lab.html")
 RETEST = Destination("Which brands should be tested again?", "retest-radar.html")
 SCREENING = Destination("XRF screening", "screening.html")
 
-PRIMARY = (TIMELINES, CLAIMS, DATABASE, VALIDATION)
+PRIMARY = (DATABASE, SEARCH, VALIDATION, CLAIMS)
+MORE = (TIMELINES, METHODOLOGY, CROSS_COUNTRY, RETEST, SCREENING)
 FOOTER = (SEARCH, TIMELINES, CLAIMS, RETEST, SCREENING, METHODOLOGY)

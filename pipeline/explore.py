@@ -148,7 +148,7 @@ def feature(s, first, claims):
     product = "" if s["brand_status"] != "named" or title == esc(s["brand_raw"]) else " " + esc(s["brand_raw"])
     shade = " " + esc(s["colour"].lower()) if s["colour"] else ""
     return f"""<article class="feature" data-id="{esc(s['sample_id'])}" style="--shade:{colour or 'transparent'}"{'' if first else ' hidden'}>
-<div class="story-copy"><h2>{title}</h2>
+<div class="story-copy"><h3>{title}</h3>
 <p>One{shade}{product} sample {when} contained <strong>{reading} ppm</strong> of lead, above the {comparison}.</p>
 <div class="sources"><a href="{route(sample=s['sample_id'])}">View test {code}</a>
 <a href="{esc(s['source_url'])}">Report PDF p. {esc(s['source_page'])}</a>{label_link}</div>
@@ -178,8 +178,11 @@ def story(samples, country, claims=()):
 <b>{Decimal(s['lead_ppm']):,f} ppm</b></label>""" for i, s in enumerate(group))
         selector = f'<fieldset class="choices"><legend>Compare samples from this report</legend>{choices}</fieldset>'
     report = top["report_id"]
+    guide = ("Choose a colour below to compare the lab readings for this paint." if selector else
+             "Open the test to see where the sample came from and what the lab measured.")
     return f"""<section data-story="{esc(country)}" data-report="{esc(report)}"{'' if report == OPENING else ' hidden'}>
-<div class="eyebrow">Inside one paint test <span>{esc(country)} · {top["study_year"]} study</span></div>
+<div class="story-heading"><h2>Inside one paint test</h2><span>{esc(country)} · {top["study_year"]} study</span></div>
+<p class="guide">{guide}</p>
 <div aria-live="polite">{''.join(feature(s, i == 0, claims) for i, s in enumerate(group))}</div>
 {selector}</section>"""
 
@@ -187,23 +190,103 @@ def story(samples, country, claims=()):
 OPENING = "philippines-2023"
 
 
-def problem(samples):
-    cohort = [s for s in samples if s["report_id"] == OPENING and s["lab_duplicate"] != "true"]
-    n = len(cohort)
-    high = sum(s["above_90"] == "true" for s in cohort)
-    uncertain = sum(s["above_90"] == "unknown" for s in cohort)
-    if not n or high + uncertain != n or any(s["limit_in_force_ppm"] != "90" for s in cohort):
+# One named cohort per country. Nepal has two reports in 2021, so select explicitly.
+FEATURED = (OPENING, "indonesia-2021", "bangladesh-2025", "india-2025",
+            "nepal-2021", "kenya-2017", "sri-lanka-2021")
+
+
+def study_counts(rows, reference):
+    """Use the same denominator in the hero and the map, even for partial reports."""
+    high = sum(s["above_90"] == "true" for s in rows)
+    uncertain = sum(s["above_90"] == "unknown" for s in rows)
+    n = len(rows)
+    if rows[0]["report_id"] == "bangladesh-2025":
+        n = int(reference["report_n"])
+        if high != int(reference["report_above_90"]) or high != len(rows) or n < high:
+            raise ValueError("Recheck Bangladesh's partial publication")
+    return n, high, uncertain
+
+
+def finding(rows, reference):
+    report = rows[0]["report_id"]
+    country = rows[0]["country"]
+    n, high, uncertain = study_counts(rows, reference)
+    rest = n - high - uncertain
+    legal = all(s["limit_in_force_ppm"] == "90" for s in rows)
+    if report == OPENING and (not legal or rest):
         raise ValueError("Review the opening study, legal scope and chart categories")
-    marks = '<i class="high"></i>' * high + '<i class="hatch"></i>' * uncertain
-    return f"""<div class="finding" data-report="{OPENING}">
-<p class="eyebrow">{cohort[0]["country"]} · {cohort[0]["study_year"]} study</p>
-<h1><span>{high} of {n}</span> paint samples exceeded the lead limit.</h1>
-<p class="lead">At least {100*high//n}% measured above 90 parts per million (ppm).</p>
-<div class="marks" style="--count:{n}" role="img" aria-label="{high} of {n} above 90 ppm, {uncertain} inconclusive">{marks}</div>
-<div class="mark-key"><span><i class="high"></i>{high} above 90 ppm</span><span><i class="hatch"></i>{uncertain} inconclusive</span></div>
-<div class="chart-links"><details><summary>Why inconclusive?</summary>
-<p>The lab reported these readings as below 100 or 200 ppm. Either range can still include values above 90 ppm. These samples cannot establish a national rate.</p></details>
-<a href="{route(country=cohort[0]['country'],report=OPENING)}">See the {n} tests</a></div></div>"""
+    outcome = "exceeded the lead limit" if legal else "had over 90 ppm of lead"
+    percent = f"{round(100*high/n)}%"
+    if uncertain and legal:
+        percent = "At least " + percent
+    lead = f"{percent} measured above 90 parts per million (ppm)."
+    if not legal:
+        lead = f"{percent} exceeded the 90 parts per million benchmark."
+    groups = [("high", high, "above 90 ppm"), ("low", rest, "at or below"),
+              ("hatch", uncertain, "inconclusive")]
+    marks = "".join(f'<i class="{kind}"></i>' * size for kind, size, _ in groups)
+    key = "".join(f'<span><i class="{kind}"></i>{size} {label}</span>'
+                  for kind, size, label in groups if size)
+    prompt = "What was tested?"
+    action = f"See the {n} tests"
+    if uncertain:
+        prompt = "Why inconclusive?"
+        limits = sorted({int(Decimal(s["censor_limit_ppm"])) for s in rows if s["above_90"] == "unknown"})
+        bounds = " or ".join(str(v) for v in limits)
+        note = (f"The lab reported results below {bounds} ppm. "
+                "That still leaves open the possibility of a reading above 90 ppm.")
+        if report == "kenya-2017":
+            note += (f" The report counts {reference['report_above_90']} above 90 ppm. "
+                     f"Of those, {high} are confirmed by the individual readings.")
+    elif report == "bangladesh-2025":
+        prompt = f"Why only {high} records?"
+        action = f"See {high} listed tests"
+        note = (f"The study tested {n} paints. It lists only the {high} above 90 ppm individually. "
+                f"The other {rest} appear in the totals.")
+    elif report == "indonesia-2021":
+        note = (f"These {n} solvent-based household paints are part of a wider study of 120 paints. "
+                "We could not verify a binding limit for this comparison.")
+    elif report == "sri-lanka-2021":
+        note = ("The study included enamel, floor paints, lacquers and other finishes. "
+                "We use 90 ppm as a benchmark. Legal limits varied by paint type.")
+    else:
+        note = f"{paint_types(rows)}. The figures describe only the samples in this study."
+    return f"""<article class="finding" data-report="{report}" aria-label="{esc(country)} study">
+<p class="eyebrow">{esc(country)} · {rows[0]["study_year"]}&nbsp;study</p>
+<h2><span>{high} of {n}</span> paint samples {outcome}.</h2>
+<p class="lead">{lead}</p>
+<div class="marks" style="--count:{n}" aria-hidden="true">{marks}</div>
+<div class="mark-key">{key}</div>
+<div class="chart-links"><details><summary>{prompt}</summary><p>{esc(note)}</p></details>
+<a href="{route(country=country, report=report)}">{action}</a></div></article>"""
+
+
+def carousel_controls(kind, count):
+    study = kind == "study"
+    prefix = "study-" if study else ""
+    noun = "study" if study else "story"
+    return f"""<div class="carousel-controls {kind}-controls" hidden>
+<button type="button" class="previous" id="prev-{noun}" aria-label="Previous {noun}">←</button>
+<span class="position" id="{prefix}position">1 / {count}</span>
+<button type="button" class="next" id="next-{noun}" aria-label="Next {noun}">→</button>
+<button type="button" class="play" id="{prefix}play">Pause</button></div>"""
+
+
+def study_carousel(physical, references):
+    slides = []
+    names = set()
+    for report in FEATURED:
+        cohort = [s for s in physical if s["report_id"] == report]
+        if not cohort or len({s["country"] for s in cohort}) != 1:
+            raise ValueError(f"Expected a single country for {report}")
+        names.add(cohort[0]["country"])
+        slides.append(finding(cohort, references[report]))
+    if len(slides) != len(names) or sorted(names) != countries(physical):
+        raise ValueError("Feature exactly one study for each country")
+    return f"""<div id="studies" data-carousel role="region" aria-roledescription="carousel" aria-label="Featured paint studies">
+<h1 class="sr-only">Lead paint studies by country</h1>
+{carousel_controls("study", len(slides))}
+<div class="study-slides" data-track>{''.join(slides)}</div></div>"""
 
 
 def paint_types(rows):
@@ -219,15 +302,10 @@ def paint_types(rows):
 def study_summary(rows, reference, first):
     country = rows[0]["country"]
     report = rows[0]["report_id"]
-    n = len(rows)
-    above = sum(s["above_90"] == "true" for s in rows)
-    unknown = sum(s["above_90"] == "unknown" for s in rows)
+    n, above, unknown = study_counts(rows, reference)
     note = ""
     action = "View study results"
     if report == "bangladesh-2025":
-        n = int(reference["report_n"])
-        if above != int(reference["report_above_90"]) or above != len(rows):
-            raise ValueError("Recheck Bangladesh's partial publication")
         note = f"Only the {above} samples above 90 ppm were listed individually. The other {n-above} appear only in totals."
         action = f"View {above} published sample records"
     elif report == "indonesia-2021":
@@ -273,30 +351,30 @@ def country_panel(country, groups, references):
 <a class="all-country" href="{route(country=country)}">All tests in {esc(country)}</a></div>"""
 
 
-def news(samples):
+def news(physical, references):
     items = json.loads(Path(__file__).with_name("headlines.json").read_text(encoding="utf8"))
-    scope = {(s["report_id"], s["country"]) for s in samples}
     slides = []
     for i, item in enumerate(items):
-        if (item["report_id"], item["country"]) not in scope:
+        report = item["report_id"]
+        rows = [s for s in physical if s["report_id"] == report and s["country"] == item["country"]]
+        if not rows:
             raise ValueError("News source has no corresponding report")
+        total, high, _ = study_counts(rows, references[report])
         row = {key: esc(value) for key, value in item.items()}
         slides.append(f"""<article class="slide" data-report="{row['report_id']}" aria-label="{i+1} of {len(items)}">
 <div class="clipping"><p>{row['country']} · {row['type']}</p>
 <h3><a href="{row['url']}">{row['title']}</a></h3>
 <p>{row['publisher']} · {row['date']}</p>
 <a href="{row['url']}">Read original</a></div>
-<div class="follow"><p>{row['summary']}</p><a href="{row['ledger']}">{row['question']}</a></div></article>""")
-    return f"""<section id="headlines" aria-roledescription="carousel" aria-labelledby="news-title">
-<div class="news-top"><h2 id="news-title">After the headlines</h2>
-<div class="news-controls" hidden>
-<button type="button" id="play">Pause</button>
-<button type="button" id="prev-story" aria-label="Previous story">←</button>
-<span id="position">1 / {len(items)}</span>
-<button type="button" id="next-story" aria-label="Next story">→</button></div></div>
-<p class="news-intro">A headline tells you what one study found. What happened to the same paint brand years later? The Ledger brings scattered reports together so you can follow the tests and see where the evidence stops.</p>
-<div class="slides">{''.join(slides)}</div>
-{nav.RETEST.link()}</section>"""
+<div class="follow"><p class="eyebrow">Our count from the study</p>
+<p class="news-result"><strong>{high} of {total}</strong> above 90 ppm</p>
+<p>{row['summary']}</p><a href="{row['ledger']}">{row['question']}</a></div></article>""")
+    return f"""<section id="headlines" data-carousel aria-roledescription="carousel" aria-labelledby="news-title">
+<h2 id="news-title">After the headlines</h2>
+<p class="guide">We matched each headline to the original study. Select a question to check the numbers behind the story.</p>
+<div class="slides" data-track>{''.join(slides)}</div>
+{carousel_controls("news", len(items))}
+<p class="retest-link">{nav.RETEST.link()}</p></section>"""
 
 
 def home(samples, validation):
@@ -320,19 +398,21 @@ def home(samples, validation):
     return f"""<div class="wrap">
 <noscript><style>.choices{{display:none}}</style></noscript>
 <section class="hero" id="explore">
-{problem(samples)}
+{study_carousel(physical, references)}
 <div class="intro"><h2>Find a paint by brand or country</h2>
+<p class="guide">Choose a country to see an example, or type a brand to find its tests.</p>
 <form action="{nav.SEARCH.href}" role="search">{search_fields(samples)}</form>
 <a id="browse" href="{nav.SEARCH.href}">Browse all tested paints</a></div>
 </section>
+<div class="stories">{''.join(features)}</div>
 <section id="countries"><h2>What did tests find in each country?</h2>
+<p class="guide">Select a shaded country to see how many paint samples tested above 90 ppm.</p>
 <div class="atlas">{atlas}
-<div id="overview"><div data-overview=""><p>Select a shaded country to see its studies.</p>
-<p class="sub">Shading shows where we have results. It doesn’t indicate lead levels or safety.</p></div>
+<div id="overview"><div data-overview=""><p>Where we have test results</p>
+<p class="sub">Shading shows which countries have records here. It doesn’t indicate lead levels or safety.</p></div>
 {''.join(panels)}</div></div>
 <noscript>Browse {nav.DATABASE.link()} to find samples by country or open {nav.TIMELINES.link()} for individual studies.</noscript>
 </section>
-<section class="stories" aria-label="Inside one paint test">{''.join(features)}</section>
-{news(samples)}
+{news(physical, references)}
 <p class="coverage-note">{len(physical):,} physical samples from {reports} reports in {len(names)} countries. The {len(samples)-len(physical)} laboratory repeats are listed separately. Each result covers one sample. Formulas can change. These studies cannot estimate national rates or establish the safety of paint in a home.</p>
 </div>"""
