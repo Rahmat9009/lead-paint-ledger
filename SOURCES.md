@@ -1,6 +1,6 @@
 # Sources
 
-Page numbers are physical PDF pages. Keep the original PDFs locally in `sources/`. The manifest records verified sample-table pages and eligibility. [Pending downloads](TODO_DOWNLOADS.md) records the HTTP 403 responses.
+Page numbers are physical PDF pages. Keep the original PDFs locally in `sources/`. The manifest records verified sample-table pages and eligibility. See the [archive checklist](TODO_DOWNLOADS.md) for the current verification status and alternate sources.
 
 | Local PDF | Physical pages | SHA-256 | Source |
 | --- | ---: | --- | --- |
@@ -35,6 +35,8 @@ The Indonesia checksum identifies the supplied [Nexus3 English copy](https://dri
 
 The publisher now also serves a 28-page India 2019 PDF with SHA-256 **441ed8fc76f99919e948c31bb8a21637b0ea86996bd4a2192eeaa30bc97a3312** at the same URL. The release audit accepts this specific second digest only after re-extracting and checking every measurement row against the original extract.
 
-For the Philippines 2023 follow-ups we consulted the [indexed IPEN edition, pp. 20–21](https://ipen.org/sites/default/files/documents/philippines_ecowaste_compliance_monitoring_paint_report_october_2023-2.pdf#page=21) and [Table 4, pp. 28–31](https://ipen.org/sites/default/files/documents/philippines_ecowaste_compliance_monitoring_paint_report_october_2023-2.pdf#page=28). The ledger retains the team's source URLs. The indexed text does not establish file identity.
+**Sri Lanka 2021 alternate copy.** The [Centre for Environmental Justice](https://ejustice.lk/lead-content-of-paints-in-sri-lanka-october-2021/) links to [the joint study with OK International](https://drive.google.com/file/d/1c09q_LYQLmsit4AVllzhP9Wx1_nJUREJ/view?usp=sharing). The local copy `sources/sri-lanka-2021-cej.pdf` has 20 pages and SHA-256 `815e93a970b25356875c9ffb52a6aabb2487161aa29cf02a60dbff54bdb69a91`. Its digest differs from the registered IPEN file. We checked the gazette on p. 15 and the 37 readings on pp. 17–18 separately. The original is still required for the full audit.
+
+**Philippines 2023.** We consulted the [indexed IPEN edition, pp. 20-21](https://ipen.org/sites/default/files/documents/philippines_ecowaste_compliance_monitoring_paint_report_october_2023-2.pdf#page=21) for the follow-ups and checked all 46 readings against [Table 4, pp. 28-31](https://ipen.org/sites/default/files/documents/philippines_ecowaste_compliance_monitoring_paint_report_october_2023-2.pdf#page=28). The ledger retains the team's source URLs. The indexed text does not establish file identity.
 
 **Screening data** from Emily Nash, Aelita Sarysyan and Stephan Bose-O’Reilly, Pure Earth, [Rapid Market Screening dataset](https://doi.org/10.5281/zenodo.10444602), Zenodo 2024, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). [Download the workbook](https://zenodo.org/records/10444602/files/RMS%20XRF%20dataset%20(20240106).xlsx?download=1) as `tmp/pure-earth.xlsx`. Publisher MD5 `71592623c8361a104c467cff05b7b791`. The ledger filters rows and fields, decodes geographic codes and adds source locators. See [Pure Earth’s methodology and units](https://www.pureearth.org/rapid-market-screening-program/).

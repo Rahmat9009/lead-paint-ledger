@@ -2,7 +2,9 @@
 
 ## Local phase from 5b58136
 
-Branch `phase1/verified-paint-results` stays local. The two additions are in c35d70d, historical comparisons in 4e7cf86, search and the explorer in dc374e4, separate screening in 5fdbd1b and release checks in 75e26cf. The rebuilt ledger has 1,330 physical samples, 23 reports and seven countries. Original fields and histories are preserved. Twenty tests passed. See [verification](VERIFY.md) and [seven files needed only for the full archive check](TODO_DOWNLOADS.md).
+The two additions are in c35d70d, historical comparisons in 4e7cf86, search and the explorer in dc374e4, separate screening in 5fdbd1b and release checks in 75e26cf. The rebuilt ledger has 1,330 physical samples, 23 reports and seven countries. Original fields and histories are preserved. Twenty tests passed.
+
+On 13 December 2026, five more PDFs passed verification against the records at `96b0132`. The [archive check](TODO_DOWNLOADS.md) now covers 24 of 26 registered files. Re-extracting 260 records reproduced all published data. [Separate checks](VERIFY.md#source-archive-update) confirmed the measurements for the two outstanding editions.
 
 ## Previous releases
 

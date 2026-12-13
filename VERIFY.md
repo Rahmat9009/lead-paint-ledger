@@ -43,7 +43,18 @@ An openpyxl pass and a second pass directly through the zipped Excel XML indepen
 
 Both new report extractions, the workbook import, analysis, validation and static build ran twice. All 621 files in data and docs had identical SHA-256 digests across runs. Twenty pytest checks passed. Edge with Playwright paged through all 1,333 rows and checked source destinations against the export. The browser checks also covered phone navigation, seven country panels, the timelines, validation filters, anonymous and undisclosed brands, a missing search, exact and censored values, histories, label and XRF filters and both sample downloads. Destination checks verify links against the records, without asserting every external server responded.
 
-The site and available-file audit checked 562 brand pages, all internal file links, all paired CSV/JSON downloads, page bounds and 19 available PDFs. India 2019 was a different publisher hash. Its 28 pages and all 20 extracted measurements and associated fields matched, so both hashes are documented with an extra extraction check for the alternate version. The strict release check failed on the seven [missing originals](TODO_DOWNLOADS.md). No absent PDF has been treated as verified in this checkout.
+The initial audit checked 562 brand pages, internal file links, all paired CSV/JSON downloads, page bounds and 19 available PDFs. India 2019 was a different publisher hash. Its 28 pages and all 20 extracted measurements and associated fields matched, so both hashes are documented with an extra extraction check for the alternate version.
+
+### Source archive update
+
+On 13 December 2026, all five newly supplied PDFs matched the registered SHA-256 checksums and physical page counts. The audit with `--available-only` passed for 24 of 26 registered files. The full audit still flags the two [missing originals](TODO_DOWNLOADS.md).
+
+- Re-extraction from Sri Lanka 2015 (56 rows), Bangladesh 2015 (56), Bangladesh 2021 (63) and the Philippines 2022 spray study (85) reproduced every stored field in all 260 rows. The current extractor also writes two empty columns, `paint_type_raw` and `lab`, in these four intermediate CSVs. The stored extracts were left unchanged.
+- The October 2024 IPEN database matched all 25 stored reference values across Bangladesh, India, Kenya, the Philippines and Sri Lanka. This check compares the reference values to the PDF. The differences between the ledger's calculations and IPEN's figures for India and Kenya remain documented below.
+- For Sri Lanka 2021, an AI-assisted visual check of the [CEJ edition](https://ejustice.lk/lead-content-of-paints-in-sri-lanka-october-2021/) confirmed the gazette on p. 15 and all 37 reported readings on pp. 17–18, including the two footnote markers. The [separate checksum](SOURCES.md) identifies this copy.
+- For the Philippines 2023 study, the indexed [Table 4](https://ipen.org/sites/default/files/documents/philippines_ecowaste_compliance_monitoring_paint_report_october_2023-2.pdf#page=28) matched all 46 sample codes, products, colours, readings and claims after normalizing formatting and joining the PH-10 description across pp. 28–29. The original file's checksum could not be checked.
+
+An isolated rebuild of `96b0132` preserved the site and published exports after normalizing line endings. All 20 tests passed. Two successive builds agreed on all 621 files in `data/` and `docs/` after line-ending normalization. No source PDF is distributed with the site.
 
 ## Earlier source review
 
