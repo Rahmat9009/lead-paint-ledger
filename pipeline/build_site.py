@@ -98,11 +98,11 @@ def sample_table(samples, outcome_heading="Lead at purchase", *, search=False, b
         if s["law_status"] == "before":
             status = "No binding limit in force at purchase"
         if s["limit_in_force_ppm"]:
-            status = {"true": "Above ", "false": "At or below ", "unknown": "Unknown relative to "}[s["above_limit"]]
+            status = {"true": "Confirmed above ", "false": "Confirmed at or below ", "unknown": "Unresolved relative to "}[s["above_limit"]]
             status += ppm(s["limit_in_force_ppm"])
         elif s.get("report_stated_limit_ppm"):
             rel = exceeds(s["lead_ppm"], s["censor_limit_ppm"], int(s["report_stated_limit_ppm"]))
-            prefix = {"true": "Above ", "false": "At or below ", "unknown": "Unknown relative to "}[rel]
+            prefix = {"true": "Confirmed above ", "false": "Confirmed at or below ", "unknown": "Unresolved relative to "}[rel]
             status = f'{prefix}{ppm(s["report_stated_limit_ppm"])} · {s["law_status"]}'
         label = s["brand_raw"] or "Brand undisclosed"
         label = link(label, brand_path(s["brand_key"])) if brand_links and s["brand_key"] else esc(label)
@@ -136,6 +136,7 @@ def table(headers, rows):
 
 def study_row(study, limit):
     n, count, unknown = study["n"], study["benchmark_above"], study["benchmark_unknown"]
+    below = n - count - unknown
     legal_n = study["legal_n"]
     note = {
         "before": "Before the law · no binding limit in force at purchase",
@@ -148,9 +149,11 @@ def study_row(study, limit):
     if start and end and study["period"] != "partly dated" and dates == start and start != end:
         dates = f"{date_label(start)} to {date_label(end)}"
     if legal_n:
-        legal = f'<p class="sub">Binding comparison: <b>{study["legal_above"]}/{legal_n}</b> above {limit} ppm'
-        if study["legal_unknown"]:
-            legal += f' · {study["legal_unknown"]} result unknown'
+        legal_below = legal_n - study["legal_above"] - study["legal_unknown"]
+        legal = (
+            f'<p class="sub">Binding comparison: <b>{study["legal_above"]}/{legal_n}</b> confirmed above {limit} ppm'
+            f' · {legal_below} confirmed at or below · {study["legal_unknown"]} unresolved'
+        )
         if legal_n != n:
             legal += f' · limit applicability unresolved for {n - legal_n} samples'
         legal += "</p>"
@@ -163,12 +166,13 @@ def study_row(study, limit):
         details = f'<details><summary>{summary}</summary>{sample_table(rows)}</details>'
     if study["unnamed_above"]:
         details += f'<p class="sub">The report leaves brands undisclosed for {study["unnamed_above"]} sample results above the limit.</p>'
+    unresolved_bar = f'<span class="unresolved" style="width: {100 * unknown / n:.2f}%"></span>' if unknown else ""
     return f"""<li class="study">
 <div class="study-top"><div><p class="study-date">{link(study["year"] + " study", study["url"])}</p>
 <p class="sub">{esc(dates)}</p><p class="sub">{esc(note)}</p></div>
-<p class="study-total"><strong>{count}/{n}</strong> <span>{percent(count, n)}</span></p></div>
-<div class="track" aria-hidden="true"><span style="width: {100 * count / n:.2f}%"></span></div>
-{f'<p class="sub">{unknown} result unknown at {limit} ppm</p>' if unknown else ""}
+<p class="study-total"><strong>{count}/{n}</strong> <span>{percent(count, n)} confirmed above</span></p></div>
+<div class="track" aria-hidden="true"><span style="width: {100 * count / n:.2f}%"></span>{unresolved_bar}</div>
+<p class="sub">At {limit} ppm: {count} confirmed above · {below} confirmed at or below · {unknown} unresolved</p>
 {legal}{details}</li>"""
 
 
@@ -205,7 +209,7 @@ def validation_table(rows, sources):
 <td>{report_link}<span class="sub">{esc(source["year"])} · {esc(r["scope"])}</span></td>
 <td>{esc(r["extracted_n"])} samples · {esc(r["extracted_above_90"])} above 90 ppm
 <span class="sub">{esc(r["extracted_percent_above_90"])}% >90 · {esc(r["extracted_percent_above_600"])}% >600 · {esc(r["extracted_percent_above_10000"])}% >10,000 · {ppm(r["extracted_max_ppm"])} max</span>
-{f'<span class="sub">{esc(r["extracted_unknown_at_90"])} unknown at 90 ppm</span>' if int(r["extracted_unknown_at_90"]) else ""}</td>
+{f'<span class="sub">{esc(r["extracted_unknown_at_90"])} unresolved at 90 ppm</span>' if int(r["extracted_unknown_at_90"]) else ""}</td>
 <td>{esc(r["report_n"])} samples · {esc(reported_above)} above 90 ppm<span class="sub">{ppm(r["report_max_ppm"])} max</span></td>
 <td>{esc(r["report_check"])}</td><td>{esc(ipen)}</td></tr>""")
     return table(("Report", "Ledger extraction", "Report summary", "Report check", "IPEN database"), body)
@@ -229,7 +233,7 @@ def cross_country_section(matches):
 def home(timelines, validation, sources, matches):
     cards = "".join(country_card(entry) for entry in timelines)
     audit = validation_table(validation, sources)
-    squares = '<span class="square high"></span>' * 20 + '<span class="square"></span>' * 26
+    squares = '<span class="square high"></span>' * 20 + '<span class="square unresolved"></span>' * 26
     return f"""<section class="hero">
 <div class="wrap hero-inner"><div class="intro">
 <h1>Lead Paint Ledger<span class="h1-sub">What happened after the lead paint laws?</span></h1>
@@ -238,7 +242,7 @@ def home(timelines, validation, sources, matches):
 <a class="primary" href="#timelines">Explore the timelines <span aria-hidden="true">↓</span></a>
 </div><figure class="spotlight">
 <figcaption><span class="kicker">PHILIPPINES · MAY–JUL 2023</span>
-<strong>20 of 46</strong><span>samples above the 90 ppm limit</span></figcaption>
+<strong>20 of 46</strong> <span>confirmed above 90 ppm; 26 unresolved (reported as &lt;100 or &lt;200)</span></figcaption>
 <div class="squares" aria-hidden="true">{squares}</div>
 <p class="spot-note">One yellow Sinag Paint Aerosol spray sample (manufactured May 2022, bought 2023, tested by SGS Forensic Laboratories) carried a “Lead Free” label yet measured <b>78,000 ppm</b>.</p>
 {link("Check sample PH-36 · PDF p. 30", DEMO_URL + "#page=30")}
@@ -259,7 +263,7 @@ def home(timelines, validation, sources, matches):
 <div class="section-heading"><h2 id="methods-title">Methods &amp; limits</h2></div>
 <div class="method-grid">
 <div><h3>Sampling</h3><p>NGOs bought paints by convenience, often selecting specific brands and bright colours. The shares describe the samples in each study. Companies may have reformulated since purchase.</p></div>
-<div><h3>Measurements</h3><p>Results below a detection or reporting limit stay censored. If the reporting limit lies above the comparison threshold, the result is unknown at that threshold. Exact equality is counted at the threshold. The 37 Sri Lanka 2021 rows were AI-transcribed from Annex 3 images and independently re-checked against the images with a second AI model (37/37 values matched).</p></div>
+<div><h3>Measurements</h3><p>Results below a detection or reporting limit stay censored. If the reporting limit lies above the comparison threshold, the result is unresolved at that threshold. Exact equality is counted at the threshold. The 37 Sri Lanka 2021 rows were AI-transcribed from Annex 3 images and independently re-checked against the images with a second AI model (37/37 values matched).</p></div>
 <div><h3>Dates and identities</h3><p>We apply scope, effective dates and stock transitions to the purchase period. Matching uses normalized brand names, plus manufacturers where reported. Conflicting or undisclosed identities remain separate.</p></div>
 </div>
 <p class="notice">{NOTICE}</p>
@@ -299,7 +303,7 @@ def build_search(samples):
         content = f"""<section class="wrap section">
 <p>{link("← Search all samples", "../search.html")}</p>
 <div class="section-heading"><h1 class="page-title">{esc(display)}</h1>
-<p>{count} dated sample{"s" if count != 1 else ""}{dup_text}. The table includes results above and at or below documented limits, where applicable.</p></div>
+<p>{count} dated sample{"s" if count != 1 else ""}{dup_text}. The table includes results confirmed above, confirmed at or below, and unresolved relative to documented limits, where applicable.</p></div>
 <p class="notice">{NOTICE}</p>
 {sample_table(rows, brand_links=False)}
 <p class="sub">Companies may have reformulated since these samples were bought.</p>
