@@ -35,6 +35,8 @@ iframe{border:0;display:block;transform-origin:0 0}
 .desk iframe{transform:scale(var(--desk-scale))}
 .phone iframe{transform:scale(var(--phone-scale))}
 .notes{font-size:.9rem;color:var(--muted);max-width:80ch}
+.jump{display:flex;flex-wrap:wrap;gap:.4rem .9rem;margin:1rem 0 0;padding:0;list-style:none;font-size:.92rem}
+.tag{font-size:.75rem;font-weight:600;border:1px solid var(--ink);border-radius:999px;padding:.05rem .5rem;margin-left:.5rem;vertical-align:.15rem}
 @media (min-width:1220px){:root{--desk-scale:.62;--phone-scale:.7}}
 @media (max-width:980px){:root{--desk-scale:.42;--phone-scale:.62}}
 @media (max-width:620px){:root{--desk-scale:.26;--phone-scale:.8}}
@@ -43,13 +45,13 @@ iframe{border:0;display:block;transform-origin:0 0}
 <body>
 <div class="wrap">
 <header>
-<h1>Lead Paint Ledger: three design directions</h1>
-<p>Each direction uses the same real text and numbers from <a href="../docs/index.html">the live site in docs/</a>. Every direction shows the home page (hero, three entry cards, country explorer) and one detailed screen (the Philippines law vs reality card and the Sinag Paint Aerosol brand page). The left frame is a 1280 px desktop and the right frame is a 375 px phone, both scaled to fit.</p>
-<p>Hatched boxes marked “AI illustration — no real brands” show where a generated image or short loop would go. Each one contains its exact generation prompt.</p>
+<h1>Lead Paint Ledger: 8 design directions</h1>
+<p>Each direction uses the same real text and numbers from <a href="../docs/index.html">the live site in docs/</a>. Every direction shows the home page (hero, three entry cards, and the country explorer with its map) and one detailed screen (the Philippines law vs reality card and the Sinag Paint Aerosol brand page). The left frame is a 1280 px desktop and the right frame is a 375 px phone, both scaled to fit.</p>
+<p>The map comes from the live site’s Natural Earth outline. Each country links to its timeline, and the filter dims the others. Hatched boxes marked “AI illustration — no real brands” show where a generated image or short loop would go. Each one contains its exact generation prompt.</p>
+<nav aria-label="Directions"><ul class="jump"><li><a href="#dossier">Evidence dossier</a></li><li><a href="#lab-report">Lab report</a></li><li><a href="#paint-chip">Paint chip</a></li><li><a href="#atlas">Nautical atlas</a></li><li><a href="#bulletin">Public bulletin</a></li><li><a href="#riso">Riso zine</a></li><li><a href="#exhibition">Exhibition</a></li><li><a href="#account-ledger">Account ledger</a></li></ul></nav>
 </header>
-
-<section class="direction" aria-labelledby="d1" data-dir="dossier">
-<div class="direction-head"><h2 id="d1">1. Evidence dossier</h2><a href="dossier/index.html">Open full page</a></div>
+<section class="direction" id="dossier" aria-labelledby="h-dossier" data-dir="dossier">
+<div class="direction-head"><h2 id="h-dossier">1. Evidence dossier</h2><a href="dossier/index.html">Open full page</a></div>
 <p class="desc">An investigative case file with serif headlines, manila and paper tones, a highlighted PDF page, and red rubber-stamped dates.</p>
 <fieldset><legend>Screen</legend>
 <label><input type="radio" name="s-dossier" value="index.html" checked> Home</label>
@@ -58,10 +60,8 @@ iframe{border:0;display:block;transform-origin:0 0}
 <figure class="frame desk"><figcaption><span>Desktop, 1280 px</span></figcaption><div class="viewport"><iframe title="Evidence dossier, desktop" src="dossier/index.html" loading="lazy"></iframe></div></figure>
 <figure class="frame phone"><figcaption><span>Phone, 375 px</span></figcaption><div class="viewport"><iframe title="Evidence dossier, phone" src="dossier/index.html" loading="lazy"></iframe></div></figure>
 </div>
-</section>
-
-<section class="direction" aria-labelledby="d2" data-dir="lab-report">
-<div class="direction-head"><h2 id="d2">2. Lab report</h2><a href="lab-report/index.html">Open full page</a></div>
+</section><section class="direction" id="lab-report" aria-labelledby="h-lab-report" data-dir="lab-report">
+<div class="direction-head"><h2 id="h-lab-report">2. Lab report</h2><a href="lab-report/index.html">Open full page</a></div>
 <p class="desc">A scientific instrument readout: monochrome panels, dense tables, monospace numbers, and lead-chromate yellow used only for results above the limit.</p>
 <fieldset><legend>Screen</legend>
 <label><input type="radio" name="s-lab-report" value="index.html" checked> Home</label>
@@ -70,10 +70,8 @@ iframe{border:0;display:block;transform-origin:0 0}
 <figure class="frame desk"><figcaption><span>Desktop, 1280 px</span></figcaption><div class="viewport"><iframe title="Lab report, desktop" src="lab-report/index.html" loading="lazy"></iframe></div></figure>
 <figure class="frame phone"><figcaption><span>Phone, 375 px</span></figcaption><div class="viewport"><iframe title="Lab report, phone" src="lab-report/index.html" loading="lazy"></iframe></div></figure>
 </div>
-</section>
-
-<section class="direction" aria-labelledby="d3" data-dir="paint-chip">
-<div class="direction-head"><h2 id="d3">3. Paint chip</h2><a href="paint-chip/index.html">Open full page</a></div>
+</section><section class="direction" id="paint-chip" aria-labelledby="h-paint-chip" data-dir="paint-chip">
+<div class="direction-head"><h2 id="h-paint-chip">3. Paint chip</h2><a href="paint-chip/index.html">Open full page</a></div>
 <p class="desc">Friendly and visual: swatch-card layouts, each sample coloured by its paint colour, each country by its own swatch, and very large numbers.</p>
 <fieldset><legend>Screen</legend>
 <label><input type="radio" name="s-paint-chip" value="index.html" checked> Home</label>
@@ -82,9 +80,58 @@ iframe{border:0;display:block;transform-origin:0 0}
 <figure class="frame desk"><figcaption><span>Desktop, 1280 px</span></figcaption><div class="viewport"><iframe title="Paint chip, desktop" src="paint-chip/index.html" loading="lazy"></iframe></div></figure>
 <figure class="frame phone"><figcaption><span>Phone, 375 px</span></figcaption><div class="viewport"><iframe title="Paint chip, phone" src="paint-chip/index.html" loading="lazy"></iframe></div></figure>
 </div>
+</section><section class="direction" id="atlas" aria-labelledby="h-atlas" data-dir="atlas">
+<div class="direction-head"><h2 id="h-atlas">4. Nautical atlas<span class="tag">New</span></h2><a href="atlas/index.html">Open full page</a></div>
+<p class="desc">A sea chart where the map leads: a cartouche holds the headline, an inset map pins the Philippines finding, and the explorer is the chart itself.</p>
+<fieldset><legend>Screen</legend>
+<label><input type="radio" name="s-atlas" value="index.html" checked> Home</label>
+<label><input type="radio" name="s-atlas" value="philippines.html"> Philippines card and brand page</label></fieldset>
+<div class="frames">
+<figure class="frame desk"><figcaption><span>Desktop, 1280 px</span></figcaption><div class="viewport"><iframe title="Nautical atlas, desktop" src="atlas/index.html" loading="lazy"></iframe></div></figure>
+<figure class="frame phone"><figcaption><span>Phone, 375 px</span></figcaption><div class="viewport"><iframe title="Nautical atlas, phone" src="atlas/index.html" loading="lazy"></iframe></div></figure>
+</div>
+</section><section class="direction" id="bulletin" aria-labelledby="h-bulletin" data-dir="bulletin">
+<div class="direction-head"><h2 id="h-bulletin">5. Public bulletin<span class="tag">New</span></h2><a href="bulletin/index.html">Open full page</a></div>
+<p class="desc">Safety-signage poster: condensed capitals, safety orange, and warning plates setting 78,000 ppm against the 90 ppm limit in force.</p>
+<fieldset><legend>Screen</legend>
+<label><input type="radio" name="s-bulletin" value="index.html" checked> Home</label>
+<label><input type="radio" name="s-bulletin" value="philippines.html"> Philippines card and brand page</label></fieldset>
+<div class="frames">
+<figure class="frame desk"><figcaption><span>Desktop, 1280 px</span></figcaption><div class="viewport"><iframe title="Public bulletin, desktop" src="bulletin/index.html" loading="lazy"></iframe></div></figure>
+<figure class="frame phone"><figcaption><span>Phone, 375 px</span></figcaption><div class="viewport"><iframe title="Public bulletin, phone" src="bulletin/index.html" loading="lazy"></iframe></div></figure>
+</div>
+</section><section class="direction" id="riso" aria-labelledby="h-riso" data-dir="riso">
+<div class="direction-head"><h2 id="h-riso">6. Riso zine<span class="tag">New</span></h2><a href="riso/index.html">Open full page</a></div>
+<p class="desc">Two-ink activist print: blue and fluoro pink overprint, halftone dots, cut-out slips and a slightly misregistered map.</p>
+<fieldset><legend>Screen</legend>
+<label><input type="radio" name="s-riso" value="index.html" checked> Home</label>
+<label><input type="radio" name="s-riso" value="philippines.html"> Philippines card and brand page</label></fieldset>
+<div class="frames">
+<figure class="frame desk"><figcaption><span>Desktop, 1280 px</span></figcaption><div class="viewport"><iframe title="Riso zine, desktop" src="riso/index.html" loading="lazy"></iframe></div></figure>
+<figure class="frame phone"><figcaption><span>Phone, 375 px</span></figcaption><div class="viewport"><iframe title="Riso zine, phone" src="riso/index.html" loading="lazy"></iframe></div></figure>
+</div>
+</section><section class="direction" id="exhibition" aria-labelledby="h-exhibition" data-dir="exhibition">
+<div class="direction-head"><h2 id="h-exhibition">7. Exhibition<span class="tag">New</span></h2><a href="exhibition/index.html">Open full page</a></div>
+<p class="desc">Museum wall labels and white space: the sample shown as an object in a vitrine, the map drawn quietly like a floor plan.</p>
+<fieldset><legend>Screen</legend>
+<label><input type="radio" name="s-exhibition" value="index.html" checked> Home</label>
+<label><input type="radio" name="s-exhibition" value="philippines.html"> Philippines card and brand page</label></fieldset>
+<div class="frames">
+<figure class="frame desk"><figcaption><span>Desktop, 1280 px</span></figcaption><div class="viewport"><iframe title="Exhibition, desktop" src="exhibition/index.html" loading="lazy"></iframe></div></figure>
+<figure class="frame phone"><figcaption><span>Phone, 375 px</span></figcaption><div class="viewport"><iframe title="Exhibition, phone" src="exhibition/index.html" loading="lazy"></iframe></div></figure>
+</div>
+</section><section class="direction" id="account-ledger" aria-labelledby="h-account-ledger" data-dir="account-ledger">
+<div class="direction-head"><h2 id="h-account-ledger">8. Account ledger<span class="tag">New</span></h2><a href="account-ledger/index.html">Open full page</a></div>
+<p class="desc">Green-ruled bookkeeping paper: every fact is a dated entry, results above the limit are in red ink, and the map is ruled into the page.</p>
+<fieldset><legend>Screen</legend>
+<label><input type="radio" name="s-account-ledger" value="index.html" checked> Home</label>
+<label><input type="radio" name="s-account-ledger" value="philippines.html"> Philippines card and brand page</label></fieldset>
+<div class="frames">
+<figure class="frame desk"><figcaption><span>Desktop, 1280 px</span></figcaption><div class="viewport"><iframe title="Account ledger, desktop" src="account-ledger/index.html" loading="lazy"></iframe></div></figure>
+<figure class="frame phone"><figcaption><span>Phone, 375 px</span></figcaption><div class="viewport"><iframe title="Account ledger, phone" src="account-ledger/index.html" loading="lazy"></iframe></div></figure>
+</div>
 </section>
-
-<p class="notes">These are static studies. They do not change docs/ or the site builder. Links in the studies point to the real pages in docs/. To regenerate them after editing <code>design-studies/content.py</code> or <code>build_studies.py</code>, run <code>python design-studies/build_studies.py</code>.</p>
+<p class="notes">These are static studies. They do not change docs/ or the site builder. Links in the studies point to the real pages in docs/. To regenerate them after editing <code>design-studies/content.py</code>, <code>build_studies.py</code> or <code>more_directions.py</code>, run <code>python design-studies/build_studies.py</code>.</p>
 </div>
 <script>
 document.querySelectorAll(".direction").forEach(section => {

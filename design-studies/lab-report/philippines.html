@@ -71,6 +71,9 @@ document.querySelectorAll("[data-filter]").forEach(input => {
       item.hidden = !item.dataset.name.toLowerCase().includes(q);
       if (!item.hidden) shown++;
     });
+    document.querySelectorAll("[data-map-country]").forEach(node => {
+      node.classList.toggle("dim", !node.dataset.mapCountry.toLowerCase().includes(q));
+    });
     out.textContent = shown
       ? shown + (shown === 1 ? " country shown" : " countries shown")
       : "No country matches. Try Bangladesh, India, Kenya, Nepal, Philippines or Sri Lanka.";

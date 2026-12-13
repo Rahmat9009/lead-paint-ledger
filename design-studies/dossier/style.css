@@ -124,3 +124,28 @@ td.num .ppm{font:700 1.1rem var(--serif)}
  .study{grid-template-columns:1fr}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
+
+.atlas{margin:0 0 1.5rem}
+.map{width:100%;height:auto;display:block}
+.map .land path{fill:#ece3cc;stroke:#c9bc9a;stroke-width:.7}
+.map .country path{stroke:#1d2430;stroke-width:1}
+.map [data-tier=low] path,.map-key [data-tier=low]{background:#c9d6e8;fill:#c9d6e8}
+.map [data-tier=mid] path,.map-key [data-tier=mid]{background:#6f8fb8;fill:#6f8fb8}
+.map [data-tier=high] path,.map-key [data-tier=high]{background:#284b7a;fill:#284b7a}
+.map [data-tier=none] path,.map-key [data-tier=none]{background:#fcfaf4;fill:#fcfaf4}
+.map [data-tier=none] path{stroke-dasharray:4 3}
+.map line{stroke:#1d2430;stroke-width:1.3}
+.map circle{fill:#fff;stroke:#1d2430;stroke-width:2.2}
+.map text{font:700 18px var(--type);fill:#1d2430;paint-order:stroke;stroke:#fcfaf4;stroke-width:6px;stroke-linejoin:round}
+.map text .v{font:600 14px var(--type)}
+.map a{cursor:pointer}
+.map a:focus{outline:none}
+.map a:hover path,.map a:focus-visible path{stroke-width:3.5}
+.map a:focus-visible circle{r:9}
+.map a:focus-visible text{text-decoration:underline}
+.map .dim{opacity:.22}
+.map-key{list-style:none;padding:0;margin:.6rem 0 .3rem;display:flex;flex-wrap:wrap;gap:.3rem 1.1rem;font-size:.85rem}
+.map-key .sw{display:inline-block;width:1rem;height:.8rem;margin-right:.4rem;vertical-align:-.05rem;border:1px solid #1d2430}
+.map-key [data-tier=none]{border-style:dashed}
+.atlas figcaption p{margin:.2rem 0 0;font-size:.85rem;max-width:70ch}
+@media (max-width:640px){.map text{font-size:30px;stroke-width:8px}.map text .v{font-size:24px}}

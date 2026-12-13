@@ -12,6 +12,7 @@ import sys
 
 sys.path.insert(0, str(Path(__file__).parent))
 import content as C  # noqa: E402
+import map_svg as M  # noqa: E402
 
 ROOT = Path(__file__).parent
 
@@ -50,6 +51,9 @@ document.querySelectorAll("[data-filter]").forEach(input => {{
       item.hidden = !item.dataset.name.toLowerCase().includes(q);
       if (!item.hidden) shown++;
     }});
+    document.querySelectorAll("[data-map-country]").forEach(node => {{
+      node.classList.toggle("dim", !node.dataset.mapCountry.toLowerCase().includes(q));
+    }});
     out.textContent = shown
       ? shown + (shown === 1 ? " country shown" : " countries shown")
       : "No country matches. Try Bangladesh, India, Kenya, Nepal, Philippines or Sri Lanka.";
@@ -79,6 +83,47 @@ def filter_box(list_id, cls=""):
 <input id="{list_id}-q" type="search" autocomplete="off" data-filter="{list_id}" placeholder="Type a country name">
 <output id="{list_id}-count" for="{list_id}-q" aria-live="polite">6 countries shown</output>
 </div>"""
+
+
+TIER_LABELS = (("low", "Under 25% above"), ("mid", "25–59% above"), ("high", "60% or more above"),
+               ("none", "No post-law study"))
+
+
+def map_figure(cls="", **kw):
+    """The explorer map with its legend and note, styled by each direction's map_css()."""
+    keys = "".join(f'<li><span class="sw" data-tier="{t}"></span>{e(label)}</li>' for t, label in TIER_LABELS)
+    return f"""<figure class="atlas {cls}">{M.map_svg(**kw)}
+<figcaption><ul class="map-key" aria-label="Map key">{keys}</ul><p>{e(M.MAP_NOTE)}</p></figcaption></figure>"""
+
+
+def map_css(*, land, coast, low, mid, high, none, ink, halo, font, value_font=None, dot="#fff"):
+    """Shared map rules; every direction passes its own colours and type."""
+    return f"""
+.atlas{{margin:0 0 1.5rem}}
+.map{{width:100%;height:auto;display:block}}
+.map .land path{{fill:{land};stroke:{coast};stroke-width:.7}}
+.map .country path{{stroke:{ink};stroke-width:1}}
+.map [data-tier=low] path,.map-key [data-tier=low]{{background:{low};fill:{low}}}
+.map [data-tier=mid] path,.map-key [data-tier=mid]{{background:{mid};fill:{mid}}}
+.map [data-tier=high] path,.map-key [data-tier=high]{{background:{high};fill:{high}}}
+.map [data-tier=none] path,.map-key [data-tier=none]{{background:{none};fill:{none}}}
+.map [data-tier=none] path{{stroke-dasharray:4 3}}
+.map line{{stroke:{ink};stroke-width:1.3}}
+.map circle{{fill:{dot};stroke:{ink};stroke-width:2.2}}
+.map text{{font:700 18px {font};fill:{ink};paint-order:stroke;stroke:{halo};stroke-width:6px;stroke-linejoin:round}}
+.map text .v{{font:600 14px {value_font or font}}}
+.map a{{cursor:pointer}}
+.map a:focus{{outline:none}}
+.map a:hover path,.map a:focus-visible path{{stroke-width:3.5}}
+.map a:focus-visible circle{{r:9}}
+.map a:focus-visible text{{text-decoration:underline}}
+.map .dim{{opacity:.22}}
+.map-key{{list-style:none;padding:0;margin:.6rem 0 .3rem;display:flex;flex-wrap:wrap;gap:.3rem 1.1rem;font-size:.85rem}}
+.map-key .sw{{display:inline-block;width:1rem;height:.8rem;margin-right:.4rem;vertical-align:-.05rem;border:1px solid {ink}}}
+.map-key [data-tier=none]{{border-style:dashed}}
+.atlas figcaption p{{margin:.2rem 0 0;font-size:.85rem;max-width:70ch}}
+@media (max-width:640px){{.map text{{font-size:30px;stroke-width:8px}}.map text .v{{font-size:24px}}}}
+"""
 
 
 def latest_text(c):
@@ -322,6 +367,7 @@ def dossier_home():
 <h2 id="ex">Explore by country</h2>
 <p class="intro">{e(C.EXPLORE_INTRO)}</p>
 {filter_box("countries")}
+{map_figure("sheet")}
 <ul class="cards" id="countries">{cards}</ul>
 <p>{a("Open the Philippines case file and a brand page", "philippines.html", "button")}</p>
 </section>
@@ -581,6 +627,7 @@ def lab_home():
 <section id="explore" aria-labelledby="ex"><h2 class="section" id="ex">Explore by country</h2>
 <p class="intro">{e(C.EXPLORE_INTRO)}</p>
 {filter_box("countries")}
+{map_figure("panel")}
 <div class="table-wrap" role="region" aria-label="Countries" tabindex="0"><table><caption>Household paint standards and latest post-law study, per country</caption>
 <thead><tr>{ths}</tr></thead><tbody id="countries">{"".join(rows)}</tbody></table></div>
 <p>{a("Open the Philippines report and a brand page", "philippines.html", "button")}</p>
@@ -827,6 +874,7 @@ def chip_home():
 <div><h2 class="section" id="ex">Explore by country</h2><p class="intro">{e(C.EXPLORE_INTRO)}</p>{filter_box("countries")}</div>
 {ai_slot("Short seamless looping animation, flat illustration: a dented yellow paint can on a market shelf rocks gently while one drip of yellow paint slides down its side and reappears at the top, bright cheerful palette, rounded shapes, no logos, no text, no people.", kind="Short looping video (3 s, muted)", ratio="4 / 3")}
 </div>
+{map_figure("chip-map")}
 <ul class="swatches" id="countries">{"".join(sws)}</ul>
 <p style="margin-top:1.5rem">{a("Open the Philippines strip and a brand page", "philippines.html", "button")}</p>
 </section>
@@ -872,6 +920,14 @@ def chip_detail():
     return page("Philippines and Sinag Paint Aerosol · Paint chip", "style.css", main)
 
 
+DOSSIER_CSS += map_css(land="#ece3cc", coast="#c9bc9a", low="#c9d6e8", mid="#6f8fb8", high="#284b7a", none="#fcfaf4",
+                       ink="#1d2430", halo="#fcfaf4", font="var(--type)", value_font="var(--type)")
+LAB_CSS += map_css(land="#e4e7eb", coast="#ffffff", low="#fde9a6", mid="#f5b700", high="#a36f00", none="#ffffff",
+                   ink="#15171a", halo="#ffffff", font="var(--sans)", value_font="var(--mono)")
+CHIP_CSS += map_css(land="#e6e7ee", coast="#ffffff", low="#fbe29a", mid="#f7c325", high="#e07a1f", none="#ffffff",
+                    ink="#1e1b2e", halo="#ffffff", font="var(--round)")
+CHIP_CSS += ".chip-map{background:#fff;border-radius:18px;padding:1rem 1.2rem;box-shadow:0 0 0 1px var(--line)}\n"
+
 DIRECTIONS = {
     "dossier": (DOSSIER_CSS, dossier_home, dossier_detail),
     "lab-report": (LAB_CSS, lab_home, lab_detail),
@@ -879,14 +935,118 @@ DIRECTIONS = {
 }
 
 
+GALLERY = [
+    ("dossier", "Evidence dossier", "An investigative case file with serif headlines, manila and paper tones, a highlighted PDF page, and red rubber-stamped dates."),
+    ("lab-report", "Lab report", "A scientific instrument readout: monochrome panels, dense tables, monospace numbers, and lead-chromate yellow used only for results above the limit."),
+    ("paint-chip", "Paint chip", "Friendly and visual: swatch-card layouts, each sample coloured by its paint colour, each country by its own swatch, and very large numbers."),
+    ("atlas", "Nautical atlas", "A sea chart where the map leads: a cartouche holds the headline, an inset map pins the Philippines finding, and the explorer is the chart itself."),
+    ("bulletin", "Public bulletin", "Safety-signage poster: condensed capitals, safety orange, and warning plates setting 78,000 ppm against the 90 ppm limit in force."),
+    ("riso", "Riso zine", "Two-ink activist print: blue and fluoro pink overprint, halftone dots, cut-out slips and a slightly misregistered map."),
+    ("exhibition", "Exhibition", "Museum wall labels and white space: the sample shown as an object in a vitrine, the map drawn quietly like a floor plan."),
+    ("account-ledger", "Account ledger", "Green-ruled bookkeeping paper: every fact is a dated entry, results above the limit are in red ink, and the map is ruled into the page."),
+]
+MAP_LED = {"atlas", "bulletin", "riso", "exhibition", "account-ledger"}
+
+GALLERY_STYLE = """
+:root{--bg:#f1f1ef;--ink:#1a1a1a;--muted:#555;--line:#cfcfcb;--desk-scale:.5;--phone-scale:.7}
+*{box-sizing:border-box}
+html{background:var(--bg);color:var(--ink);font:1rem/1.5 system-ui,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
+body{margin:0}
+a{color:var(--ink);text-underline-offset:.2em}
+:focus-visible{outline:3px solid #1a56db;outline-offset:3px}
+.wrap{max-width:1240px;margin:0 auto;padding:1.5rem 1.25rem 3rem}
+header h1{font-size:clamp(1.6rem,3vw,2.2rem);margin:0 0 .3rem;letter-spacing:-.02em}
+header p{margin:0 0 .4rem;max-width:72ch;color:var(--muted)}
+.direction{border-top:2px solid var(--ink);padding:1.5rem 0 2rem;margin-top:1.5rem}
+.direction-head{display:flex;flex-wrap:wrap;gap:.5rem 2rem;align-items:baseline;justify-content:space-between}
+.direction h2{margin:0;font-size:1.4rem}
+.direction .desc{margin:.25rem 0 1rem;max-width:80ch}
+fieldset{border:0;padding:0;margin:0 0 1rem;display:flex;flex-wrap:wrap;gap:.4rem 1rem;align-items:center}
+legend{float:left;font-weight:600;margin-right:.6rem}
+fieldset label{display:inline-flex;align-items:center;gap:.35rem;padding:.3rem .7rem;border:1px solid var(--line);border-radius:6px;background:#fff;cursor:pointer}
+fieldset input{accent-color:var(--ink)}
+.frames{display:flex;gap:1.5rem;align-items:flex-start;flex-wrap:wrap}
+.frame{margin:0}
+.frame figcaption{font-size:.85rem;color:var(--muted);margin-bottom:.4rem;display:flex;gap:1rem;justify-content:space-between}
+.viewport{overflow:hidden;background:#fff;border:1px solid var(--line);box-shadow:0 8px 24px -16px #0006}
+.desk .viewport{width:calc(1280px * var(--desk-scale));height:calc(860px * var(--desk-scale))}
+.desk iframe{width:1280px;height:860px}
+.phone .viewport{width:calc(375px * var(--phone-scale));height:calc(760px * var(--phone-scale));border-radius:calc(28px * var(--phone-scale));border:6px solid #222}
+.phone iframe{width:375px;height:760px}
+iframe{border:0;display:block;transform-origin:0 0}
+.desk iframe{transform:scale(var(--desk-scale))}
+.phone iframe{transform:scale(var(--phone-scale))}
+.notes{font-size:.9rem;color:var(--muted);max-width:80ch}
+.jump{display:flex;flex-wrap:wrap;gap:.4rem .9rem;margin:1rem 0 0;padding:0;list-style:none;font-size:.92rem}
+.tag{font-size:.75rem;font-weight:600;border:1px solid var(--ink);border-radius:999px;padding:.05rem .5rem;margin-left:.5rem;vertical-align:.15rem}
+@media (min-width:1220px){:root{--desk-scale:.62;--phone-scale:.7}}
+@media (max-width:980px){:root{--desk-scale:.42;--phone-scale:.62}}
+@media (max-width:620px){:root{--desk-scale:.26;--phone-scale:.8}}
+"""
+
+
+def gallery():
+    jump = "".join(f'<li><a href="#{d}">{e(t)}</a></li>' for d, t, _ in GALLERY)
+    rows = []
+    for i, (d, title, desc) in enumerate(GALLERY, 1):
+        tag = '<span class="tag">New</span>' if d in MAP_LED else ""
+        rows.append(f"""<section class="direction" id="{d}" aria-labelledby="h-{d}" data-dir="{d}">
+<div class="direction-head"><h2 id="h-{d}">{i}. {e(title)}{tag}</h2><a href="{d}/index.html">Open full page</a></div>
+<p class="desc">{e(desc)}</p>
+<fieldset><legend>Screen</legend>
+<label><input type="radio" name="s-{d}" value="index.html" checked> Home</label>
+<label><input type="radio" name="s-{d}" value="philippines.html"> Philippines card and brand page</label></fieldset>
+<div class="frames">
+<figure class="frame desk"><figcaption><span>Desktop, 1280 px</span></figcaption><div class="viewport"><iframe title="{e(title)}, desktop" src="{d}/index.html" loading="lazy"></iframe></div></figure>
+<figure class="frame phone"><figcaption><span>Phone, 375 px</span></figcaption><div class="viewport"><iframe title="{e(title)}, phone" src="{d}/index.html" loading="lazy"></iframe></div></figure>
+</div>
+</section>""")
+    return f"""<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lead Paint Ledger · Design studies</title>
+<link rel="icon" href="data:,">
+<style>{GALLERY_STYLE}</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+<h1>Lead Paint Ledger: {len(GALLERY)} design directions</h1>
+<p>Each direction uses the same real text and numbers from <a href="../docs/index.html">the live site in docs/</a>. Every direction shows the home page (hero, three entry cards, and the country explorer with its map) and one detailed screen (the Philippines law vs reality card and the Sinag Paint Aerosol brand page). The left frame is a 1280 px desktop and the right frame is a 375 px phone, both scaled to fit.</p>
+<p>The map comes from the live site’s Natural Earth outline. Each country links to its timeline, and the filter dims the others. Hatched boxes marked “AI illustration — no real brands” show where a generated image or short loop would go. Each one contains its exact generation prompt.</p>
+<nav aria-label="Directions"><ul class="jump">{jump}</ul></nav>
+</header>
+{"".join(rows)}
+<p class="notes">These are static studies. They do not change docs/ or the site builder. Links in the studies point to the real pages in docs/. To regenerate them after editing <code>design-studies/content.py</code>, <code>build_studies.py</code> or <code>more_directions.py</code>, run <code>python design-studies/build_studies.py</code>.</p>
+</div>
+<script>
+document.querySelectorAll(".direction").forEach(section => {{
+  const dir = section.dataset.dir;
+  section.querySelectorAll('input[type="radio"]').forEach(radio => {{
+    radio.addEventListener("change", () => {{
+      section.querySelectorAll("iframe").forEach(frame => {{ frame.src = dir + "/" + radio.value; }});
+    }});
+  }});
+}});
+</script>
+</body>
+</html>
+"""
+
+
 def main():
+    import more_directions  # registers the five map-led directions
+    DIRECTIONS.update(more_directions.DIRECTIONS)
     for folder, (css, home, detail) in DIRECTIONS.items():
         out = ROOT / folder
         out.mkdir(exist_ok=True)
         (out / "style.css").write_text(css.lstrip(), encoding="utf-8", newline="\n")
         (out / "index.html").write_text(home(), encoding="utf-8", newline="\n")
         (out / "philippines.html").write_text(detail(), encoding="utf-8", newline="\n")
-    print("Built", ", ".join(DIRECTIONS))
+    (ROOT / "index.html").write_text(gallery(), encoding="utf-8", newline="\n")
+    print("Built", ", ".join(DIRECTIONS), "and the gallery")
 
 
 if __name__ == "__main__":
