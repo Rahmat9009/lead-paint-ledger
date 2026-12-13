@@ -44,6 +44,12 @@ Several public resources already track lead in paint and overlap with parts of t
 
 **What Lead Paint Ledger adds:** Lead Paint Ledger links individual NGO paint tests to their original PDF pages and shows which legal limit applied to each sampled can, when and where it was bought.
 
+## Explore the ledger
+
+[Explore](docs/index.html) opens with all countries. Select the map or list, use the country menu, or enter a country in the brand field. A dated example comes from a named physical sample above the applicable limit or a stated benchmark. Examples illustrate individual tests. Open **Test details** for the lab, purchase period, original wording, applicable rules and any report-linked history. Swatches illustrate reported shade names. Colours never encode risk.
+
+[Database](docs/database.html) keeps a brand-only filter, sample IDs, additional filters, all rows and downloads. [Study comparisons](docs/comparisons.html) separates coverage from the five dated legal timelines. [Validation](docs/validation.html) records differences with the original reports. [Methods](docs/methods.html) explains coverage and uncertainty. Without JavaScript the static result pages retain all rows and source links.
+
 ## How it works
 
 We extract rows directly from the original lab-test PDFs, keeping their raw measurements and PDF page numbers. Brands are merged into one history only when both normalized brand name and normalized manufacturer are confirmed to match; unconfirmed same-name records stay on separate country/report-scoped pages linked by a visible “possible match — not confirmed” note, and anonymised brand labels (`Brand 1`, `Brand type A`) remain anonymised and unmatched. The comparison code uses paint type, purchase dates and documented phase-outs or stock transitions. Samples bought before a binding limit can be shown against the later numerical benchmark.
@@ -90,9 +96,12 @@ The `--available-only` option reports missing originals and still checks all ava
 
 ## AI tools used
 
-Research and idea checking used ChatGPT, Claude, Gemini and Perplexity. Codex and Google Antigravity (Gemini) assisted with code and site generation. Codex assisted with source research, Table 2 comparisons, extraction, Indonesian image transcription, row checks, tests and documentation. Of 23 lab reports, 21 use text tables and two use images (37 Sri Lanka and 101 Indonesia rows). Review methods and limits are in [VERIFY.md](VERIFY.md). Teams should be able to explain every step.
+Research and idea checking used ChatGPT, Claude, Gemini and Perplexity. Codex and Google Antigravity (Gemini) assisted with code and site generation. Codex also adapted the team’s paint study, built the generated interface and tested the search and evidence paths. Codex assisted with source research, Table 2 comparisons, extraction, Indonesian image transcription, row checks, tests and documentation. Of 23 lab reports, 21 use text tables and two use images (37 Sri Lanka and 101 Indonesia rows). Review methods and limits are in [VERIFY.md](VERIFY.md). Teams should be able to explain every step.
 
 ## Components and reuse
+
+- The inline map uses [Natural Earth 1:110m country boundaries](https://www.naturalearthdata.com/downloads/110m-cultural-vectors/110m-admin-0-countries/) under its [public domain terms](https://www.naturalearthdata.com/about/terms-of-use/). The crop uses the original equirectangular grid extended across Indonesia. To update the bundled map, download the [GeoJSON](https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_110m_admin_0_countries.geojson) and run `python scripts/draw_atlas.py tmp/world.geojson`. Normal builds use the checked-in SVG.
+- The Pb mark, bristles, aerosol drawing and Canvas 2D specimen use the project’s design studies. Only the active large specimen is rendered. After a palette change, run `node scripts/draw_swatches.cjs` with Playwright and Python available to regenerate the small local sprite. The normal build and public site require no external fonts, map services or image APIs.
 
 - The site runs on plain HTML, CSS and JavaScript. Python (PSF licence) powers the build. PyMuPDF (AGPL-3.0 or commercial) and pdfplumber (MIT) read PDFs. openpyxl (MIT) is optional for the workbook. Testing used pytest (MIT), Node.js (MIT) and Playwright (Apache-2.0). The existing requirements also list pandas (BSD-3-Clause) and RapidFuzz (MIT).
 - [Pure Earth data](https://zenodo.org/records/10444602) is used under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) with attribution, row selection and coding details in [SOURCES.md](SOURCES.md). Original NGO reports remain with their publishers. The ledger cites factual observations. No report PDFs are redistributed. AI tools are hosted services under their respective provider terms.

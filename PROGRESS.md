@@ -1,6 +1,10 @@
 # Progress
 
-## Local phase from 5b58136
+## Search and evidence views
+
+The static site now uses the full laboratory country list for the map, list, country menu and search suggestions. Indonesia has a benchmark comparison and a direct route to all 101 samples. Search opens the original evidence in one expansion. Research tables, comparisons, validation checks and methods have separate pages. Run the [release checks](README.md#how-to-run) after changing the generator or evidence.
+
+## Data integration from 5b58136
 
 The two additions are in c35d70d, historical comparisons in 4e7cf86, search and the explorer in dc374e4, separate screening in 5fdbd1b and release checks in 75e26cf. The rebuilt ledger has 1,330 physical samples, 23 reports and seven countries. Original fields and histories are preserved. Twenty tests passed.
 

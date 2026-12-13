@@ -201,12 +201,13 @@ def test_search_clear_filters_restores_all_rows():
 const fs = require("fs");
 const vm = require("vm");
 const code = fs.readFileSync("docs/search.js", "utf8");
-const makeField = () => ({ value: "" });
+const makeField = () => ({ value: "", options: [] });
 const fields = Object.fromEntries(["brand","manufacturer","country","year","colour","kind","sample"]
     .map(k => [k, makeField()]));
 const listeners = {};
 const form = {
   elements: { namedItem: (name) => fields[name] },
+  dispatchEvent() {},
   addEventListener: (type, fn) => { (listeners[type] ||= []).push(fn); },
   reset() {
     for (const fn of listeners.reset || []) fn({ preventDefault() {} });
@@ -221,17 +222,23 @@ const rows = [
 const count = { textContent: "" };
 const named = { checked: false };
 const latest = { replaceChildren() {} };
-for (const row of rows) Object.assign(row.dataset, {colour:"red", kind:"enamel", id:"sample"});
+for (const row of rows) {
+  row.querySelector = () => null;
+  Object.assign(row.dataset, {colour:"red", kind:"enamel", id:"sample"});
+}
 const pager = { hidden: true };
 const previous = { disabled: true, addEventListener() {} };
 const next = { disabled: true, addEventListener() {} };
 const ctx = {
   document: {
-    getElementById: (id) => ({ filters: form, "result-count": count, pager, previous, next, named, latest })[id],
+    getElementById: (id) => ({ filters: form, "result-count": count, pager, previous, next, named, latest,
+      empty:{}, retry:{}, active:{}, page:{}, coverage:{}, research:{} })[id],
+    querySelector: () => null,
     querySelectorAll: () => rows,
   },
   location: { search: "", pathname: "/search.html" },
   history: { replaceState() {} },
+  Event, window: { addEventListener() {} },
   URLSearchParams,
   setTimeout,
   queueMicrotask,

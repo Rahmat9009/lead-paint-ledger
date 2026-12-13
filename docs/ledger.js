@@ -9,22 +9,11 @@
     parent.append(node);
     return node;
   }
-  const nav = $("nav");
-  const menu = el("button", "Menu", $(".mast-inner"), "menu");
-  nav.before(menu);
-  function toggle(open) {
-    nav.classList.toggle("visible", open);
-    menu.setAttribute("aria-expanded", open);
+  const path = location.pathname.split("/").pop() || "index.html";
+  const active = path === "search.html" ? "index.html" : path;
+  for (const a of all(".mast nav a")) {
+    if (a.getAttribute("href") === active) a.setAttribute("aria-current","page");
   }
-  toggle(false);
-  menu.onclick = () => toggle(!nav.classList.contains("visible"));
-  nav.onclick = () => toggle(false);
-  document.addEventListener("keydown", e => {
-    if (e.key === "Escape" && nav.classList.contains("visible")) {
-      toggle(false);
-      menu.focus();
-    }
-  });
 
   function controls(parent) {
     const bar = document.createElement("div");
@@ -59,11 +48,8 @@
       output.textContent = count ? count + " results" : "No matching test found.";
     };
   }
-  if (!$("#explore")) {
-    if (/label-vs-lab|retest-radar|screening/.test(location.pathname)) {
-      filterText($(".scroll-table"), all("tbody tr"), "Filter records");
-    }
-    return;
+  if (/label-vs-lab|retest-radar|screening/.test(path)) {
+    filterText($(".scroll-table"), all("tbody tr"), "Filter records");
   }
   const matches = all("#cross-country .match");
   matches.forEach(item => {
@@ -76,155 +62,216 @@
   if (matches.length) filterText(matches[0],matches,"Filter by name or country");
 
   const audit = $("#validation .scroll-table");
+  if (!audit) return;
   const rows = all("tbody tr",audit);
   for (const pill of all(".status",audit)) {
     const value = pill.textContent;
     if (value.startsWith("matches")) pill.classList.add("ok");
-    else if (!value.startsWith("not in")) {
+    else if (!value.startsWith("not ")) {
       pill.classList.add("diff");
       if (!value.startsWith("differs")) pill.textContent = "Differs · " + value;
     }
   }
   const filters = controls(audit);
+  const textFilter = el("input","",el("label","Filter reports",filters));
+  textFilter.type = "search";
+  const searchable = rows.map(row => row.textContent.toLowerCase());
+  let mode = 0;
+  function filterReports() {
+    const query = textFilter.value.trim().toLowerCase();
+    rows.forEach((row,i) => {
+      const [report,ipen] = all(".status",row);
+      const include = [true,report.matches(".ok"),report.matches(".diff"),!ipen.textContent.startsWith("not ")];
+      row.hidden = !include[mode] || !searchable[i].includes(query);
+    });
+    const count = rows.filter(r=>!r.hidden).length;
+    result.textContent = count + (count === 1 ? " report" : " reports");
+    audit.scrollTop = 0;
+  }
+  textFilter.oninput = filterReports;
   ["All Reports","Matches","Differs","In Oct 2024 IPEN DB"].forEach((label,i) => {
     const btn = el("button", label, filters);
     btn.setAttribute("aria-pressed", i === 0);
     btn.onclick = () => {
       all("button",filters).forEach(b => b.setAttribute("aria-pressed",b===btn));
-      rows.forEach(row => {
-        const [report,ipen] = all(".status",row);
-        row.hidden = ![true,report.matches(".ok"),report.matches(".diff"),!ipen.textContent.startsWith("not in")][i];
-      });
-      result.textContent = rows.filter(r=>!r.hidden).length + " reports";
-      audit.scrollTop = 0;
+      mode = i;
+      filterReports();
     };
   });
   const result = el("output",rows.length + " reports",filters);
-  const dialog = $("dialog"), tip = $("#tip"), ledger = $("#ledger");
-  $("button",dialog).onclick = () => dialog.close();
-  const hide = () => tip.hidden = true;
-  document.addEventListener("keydown", e => { if (e.key === "Escape") hide(); });
-  window.addEventListener("scroll", () => {
-    if (!document.querySelector("[data-country]:hover, #countries button:hover")) hide();
-  });
-  const load = async url => (await fetch(url)).json();
-  Promise.all([load("laws.json"),load("samples.json")]).then(([laws,samples]) => {
-    for (const name of [...new Set(samples.map(s => s.country))].sort()) {
-      const rules = laws[name] || [];
-      const data = samples.filter(s => s.country === name);
-      const physical = data.filter(s => s.lab_duplicate !== "true" && s.report_id !== "bangladesh-2025");
-      const rule = rules.find(r => r.scope === "solvent-based home use");
-      const standard = rule ? rule.limit_ppm + " ppm · Effective " + rule.date : "90 ppm benchmark · Binding limit unverified";
-      const pre = physical.filter(s => s.law_status === "before" && s.paint_type === rule?.scope);
-      const post = physical.filter(s => s.limit_in_force_ppm);
-      const year = Math.max(...post.map(s => +s.study_year));
-      function rate(list, before=false) {
-        if (!list.length) return "No eligible samples";
-        const n = list.filter(s => before ? +s.lead_ppm > +rule.limit_ppm : s.above_limit === "true").length;
-        return n + "/" + list.length + " · " + Math.round(100*n/list.length) + "%";
-      }
-      const latest = !rule ? physical.filter(s=>s.above_90==="true").length + "/" + physical.length + " above 90 ppm benchmark" : post.length ? year + " · " + rate(post.filter(s => +s.study_year===year)) + " above applicable limits" : "No post-law study";
-      function open() {
-        hide();
-        ledger.replaceChildren();
-        el("h2", name, ledger).id = "place";
-        el("small",standard,ledger);
-        el("p","Solvent-based household paint. Other categories may have different dates or limits.",ledger);
-        const context = el("details","",ledger);
-        context.hidden = !rules.length;
-        el("summary","Legal sources by paint type",context);
-        for (const r of rules) {
-          const a = el("a",r.law_name + " · " + r.scope + " · " + r.limit_ppm + " ppm · " + r.date,el("p","",context));
-          a.href = r.source_url + "#page=" + r.source_page.split("-")[0];
-        }
-        const note = document.getElementById(name.toLowerCase().replace(" ","-"))?.querySelector(".context .sub");
-        if (note) context.append(note.cloneNode(true));
-        if (!rule) el("p",latest,ledger);
-        if (name === "Bangladesh") el("p","2025 lists only 68 of 161 samples. These are excluded from pooled rates and rankings.",ledger);
-        const kpis = el("div","",ledger,"kpis");
-        kpis.hidden = !rule;
-        for (const [label,value] of [["Before · above later household limit",rate(pre,true)],["After · above binding limits, all types",rate(post)]]) {
-          const card = el("div",label,kpis);
-          el("strong",value,card);
-          const before = label.startsWith("Before");
-          const list = before ? pre : post;
-          if (list.length) {
-            const counts = {true:0, false:0, censored_below:0, unknown:0};
-            for (const sample of list) {
-              let key = sample.above_limit;
-              if (before) {
-                key = sample.above_90;
-                if (+rule.limit_ppm !== 90) {
-                  key = sample.lead_ppm ? String(+sample.lead_ppm > +rule.limit_ppm)
-                    : sample.censor_limit_ppm && +sample.censor_limit_ppm <= +rule.limit_ppm ? "censored_below" : "unknown";
-                }
-              }
-              counts[key]++;
-            }
-            el("span",counts.true+" measured above · "+counts.false+" at or below · "+
-              counts.censored_below+" censored below · "+counts.unknown+" unresolved",card,"sub");
-          }
-        }
-        el("p","Unresolved results stay in the denominator. Lab duplicates excluded. Counts include anonymous samples.",ledger,"sub");
-        el("a","Search these samples",ledger).href = "search.html?country=" + encodeURIComponent(name);
-        const named = el("input","",el("label","Named brands only",ledger,"check"));
-        named.type = "checkbox";
-        const studies = el("div","",ledger);
-        named.onchange = () => {
-          for (const section of all("details",studies)) {
-            for (const row of all("p",section)) row.hidden = named.checked && row.dataset.named !== "named";
-            section.hidden = !section.querySelector("p:not([hidden])");
-          }
-          empty.hidden = !!studies.querySelector("details:not([hidden])");
-        };
-        const empty = el("p","No matching test found.",ledger);
-        empty.hidden = true;
-        for (const id of [...new Set(data.sort((a,b)=>a.study_year-b.study_year).map(s=>s.report_id))]) {
-          const group = data.filter(s=>s.report_id===id);
-          const details = el("details","",studies,"match");
-          el("summary",group[0].study_year + " · " + id + " · " + group.length + " records",details);
-          for (const s of group) {
-            const row = el("p","",details);
-            row.dataset.named = s.brand_status;
-            el("strong",s.brand_status === "anonymized" ? "Anonymized in source report ("+s.brand_raw+")" : s.brand_raw || "Brand undisclosed",row);
-            el("span",[s.country,s.sample_id,s.verified_test_year ? "Tested "+s.verified_test_year : "Study "+s.study_year,"Report "+s.study_year,s.coverage].filter(Boolean).join(" · "),row,"sub");
-            el("span",[s.colour,s.paint_type,s.purchase_period,s.ngo,s.lab,s.lab_duplicate==="true"?"Lab duplicate":""].filter(Boolean).join(" · "),row,"sub");
-            const status = {true:"Measured above",false:"At or below",unknown:"Unresolved at",censored_below:"Censored below"};
-            let label = s.limit_in_force_ppm ? status[s.above_limit]+" "+s.limit_in_force_ppm+" ppm" : s.law_status==="before"?"Pre-law":s.law_status;
-            if (!s.limit_in_force_ppm) label += " · "+status[s.above_90]+" 90 ppm benchmark";
-            if (s.claim_verdict) el("span",s.label_claim+" · "+s.claim_verdict,row,"sub");
-            row.append((s.lead_ppm_raw ? s.lead_ppm_raw+" ppm" : "Unreported")+" · "+label+" · ");
-            el("a","PDF p. "+s.source_page,row).href=s.source_url;
-            if (s.law_source_url) el("a",s.law_name,row,"sub").href=s.law_source_url;
-          }
-        }
-        dialog.showModal();
-        dialog.scrollTop = 0;
-        dialog.onclose = hide;
-      }
-      const button = el("button",name,$("#countries"));
-      el("span","↗",button).setAttribute("aria-hidden","true");
-      const region = $('[data-country="'+name+'"]');
-      for (const target of [button,region].filter(Boolean)) {
-        target.setAttribute("aria-haspopup","dialog");
-        target.setAttribute("aria-label",name+". Household "+standard+". "+latest);
-        target.onclick = open;
-        if (target===region) target.onkeydown = e => {
-          if (["Enter"," "].includes(e.key)) { e.preventDefault(); open(); }
-        };
-        target.onmousemove = target.onmouseenter = target.onfocus = () => {
-          tip.textContent = [name,"Household · "+standard,latest,"Click for full country ledger"].join("\n");
-          tip.hidden=false;
-          const rect=target.getBoundingClientRect();
-          tip.style.left=Math.max(8,Math.min(innerWidth-tip.offsetWidth-12,rect.left))+"px";
-          tip.style.top=(rect.top>tip.offsetHeight+10?rect.top-tip.offsetHeight-6:rect.bottom+6)+"px";
-          region?.classList.add("active");
-        };
-        target.onmouseleave = target.onblur = () => { hide(); region?.classList.remove("active"); };
-      }
+})();
+
+(() => {
+  const names = document.querySelector("#names");
+  if (!names) return;
+  const brands = JSON.parse(names.textContent);
+  const country = document.querySelector("#country");
+  const input = document.querySelector("#brand");
+  const form = input.form;
+  const list = document.querySelector("#suggestions");
+  const browse = document.querySelector("#browse");
+  const regions = document.querySelectorAll(".atlas [data-country]");
+  const links = document.querySelectorAll("#countries a");
+  const countries = [...country.options].slice(1).map(o => o.value);
+  const fold = value => value.trim().normalize("NFKC").toLowerCase().replace(/\s+/g," ");
+  const exact = text => countries.find(c => fold(c) === fold(text));
+  const slug = text => fold(text).replaceAll(" ", "-");
+
+  function restoreHome() {
+    const anchor = location.hash.slice(1);
+    const params = new URLSearchParams(location.search);
+    const oldCountry = countries.find(c => slug(c) === anchor);
+    if (["timelines","cross-country","validation","methods"].includes(anchor) || oldCountry) {
+      const file = ["validation","methods"].includes(anchor) ? anchor : "comparisons";
+      location.replace(file + ".html" + location.search + location.hash);
+      return;
     }
-  }).catch(error => {
-    console.error(error);
-    el("a","Explore all samples in Search",$("#countries")).href="search.html";
+    country.value = exact(params.get("country") || "") || "";
+    input.value = params.get("brand") || "";
+    refresh();
+  }
+  function refresh() {
+    const selected = country.value;
+    const example = brands.find(b => b.country === selected && b.example);
+    input.placeholder = example ? "Try " + example.brand.split(" (")[0] : "Enter a brand or country";
+    hide();
+    if (!browse) return;
+    for (const region of regions) region.setAttribute("aria-pressed", region.dataset.country === selected);
+    for (const a of links) a.toggleAttribute("data-active", a.textContent === selected);
+    browse.href = "search.html" + (selected ? "?" + new URLSearchParams({country:selected}) : "");
+    browse.textContent = "Browse all tested paints" + (selected ? " in " + selected : "");
+    for (const item of document.querySelectorAll("[data-overview]")) item.hidden = item.dataset.overview !== selected;
+    for (const item of document.querySelectorAll("[data-story]")) {
+      item.hidden = item.dataset.story !== (selected || "Philippines");
+    }
+    document.dispatchEvent(new Event("specimen"));
+  }
+  function selectCountry() {
+    refresh();
+    if (!browse || location.protocol === "file:") return;
+    const url = new URL(location.href);
+    for (const field of [country,input]) {
+      if (field.value) url.searchParams.set(field.name, field.value);
+      else url.searchParams.delete(field.name);
+    }
+    url.hash = "";
+    if (url.href !== location.href) history.pushState(null, "", url);
+  }
+  function fromMap(name) {
+    country.value = name;
+    selectCountry();
+  }
+  for (const region of regions) {
+    region.addEventListener("click", () => fromMap(region.dataset.country));
+    region.addEventListener("keydown", e => {
+      if (e.key === "Enter" || e.key === " ") {
+        e.preventDefault();
+        fromMap(region.dataset.country);
+      }
+    });
+  }
+  for (const a of links) a.addEventListener("click", e => {
+    if (e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
+    e.preventDefault();
+    fromMap(a.textContent);
+    country.focus({preventScroll:true});
+    document.querySelector("#explore").scrollIntoView();
   });
+  for (const choice of document.querySelectorAll(".choices input")) choice.onchange = () => {
+    const items = choice.closest("section").querySelectorAll(".feature");
+    items.forEach((item, i) => item.hidden = i !== Number(choice.value));
+    document.dispatchEvent(new Event("specimen"));
+  };
+
+  let index = -1;
+  let choices = [];
+  function hide() {
+    index = -1;
+    input.setAttribute("aria-expanded","false");
+    input.removeAttribute("aria-activedescendant");
+    list.hidden = true;
+  }
+  function choose(i) {
+    const b = choices[i];
+    if (!b) return;
+    input.value = b.brand || "";
+    if (!b.brand) country.value = b.country;
+    hide();
+    input.focus({preventScroll:true});
+    if (!b.brand) selectCountry();
+    form.dispatchEvent(new Event("input", {bubbles:true}));
+    hide();
+  }
+  function suggest() {
+    hide();
+    const q = fold(input.value);
+    const scope = country.value;
+    const local = brands.filter(b => !scope || b.country === scope);
+    choices = q ? countries.filter(c => fold(c).includes(q)).map(country => ({country})) : [];
+    const matches = q ? local.filter(b => fold(b.brand).includes(q)).sort((a,b) =>
+      Number(fold(b.brand).startsWith(q)) - Number(fold(a.brand).startsWith(q))) :
+      local.filter(b => b.example && b.country === (scope || "Philippines"));
+    choices = choices.concat(matches).slice(0,5);
+    list.replaceChildren();
+    choices.forEach((b,i) => {
+      const item = document.createElement("li");
+      item.id = "suggestion-" + i;
+      item.setAttribute("role","option");
+      item.setAttribute("aria-selected","false");
+      item.textContent = b.brand || "Country · " + b.country;
+      if (b.brand) {
+        const label = document.createElement("small");
+        label.textContent = [b.country, b.shade, b.date].filter(Boolean).join(" · ");
+        item.append(label);
+      }
+      item.onmousedown = e => e.preventDefault();
+      item.onclick = () => choose(i);
+      list.append(item);
+    });
+    list.hidden = !choices.length;
+    input.setAttribute("aria-expanded", String(!list.hidden));
+  }
+  input.addEventListener("focus", suggest);
+  input.addEventListener("input", suggest);
+  input.addEventListener("click", () => { if (list.hidden) suggest(); });
+  input.addEventListener("blur", hide);
+  input.addEventListener("keydown", e => {
+    if (e.isComposing) return;
+    if (e.key === "Escape" && !list.hidden) {
+      e.preventDefault();
+      hide();
+    } else if (e.key === "ArrowDown" || e.key === "ArrowUp") {
+      if (list.hidden) suggest();
+      if (!choices.length) return;
+      e.preventDefault();
+      index = e.key === "ArrowDown" ? (index + 1) % choices.length : (index <= 0 ? choices.length : index) - 1;
+      [...list.children].forEach((item,i) => item.setAttribute("aria-selected",i === index));
+      input.setAttribute("aria-activedescendant",list.children[index].id);
+      list.children[index].scrollIntoView({block:"nearest"});
+    } else if (e.key === "Enter" && index >= 0) {
+      e.preventDefault();
+      choose(index);
+    }
+  });
+  country.addEventListener("change", selectCountry);
+  form.addEventListener("submit", () => {
+    const match = exact(input.value);
+    if (match) {
+      country.value = match;
+      input.value = "";
+      refresh();
+    } else input.value = input.value.trim();
+    hide();
+  });
+  form.addEventListener("formdata", e => {
+    for (const key of ["country","brand"]) if (!e.formData.get(key)) e.formData.delete(key);
+  });
+  if (browse) {
+    restoreHome();
+    window.addEventListener("popstate", restoreHome);
+    window.addEventListener("pageshow", e => { if (e.persisted) refresh(); });
+  } else {
+    form.addEventListener("refresh", refresh);
+    form.addEventListener("reset", () => setTimeout(refresh, 0));
+  }
 })();
