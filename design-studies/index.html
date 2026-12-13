@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lead Paint Ledger · Design studies</title>
+<link rel="icon" href="data:,">
+<style>
+:root{--bg:#f1f1ef;--ink:#1a1a1a;--muted:#555;--line:#cfcfcb;--desk-scale:.5;--phone-scale:.7}
+*{box-sizing:border-box}
+html{background:var(--bg);color:var(--ink);font:1rem/1.5 system-ui,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
+body{margin:0}
+a{color:var(--ink);text-underline-offset:.2em}
+:focus-visible{outline:3px solid #1a56db;outline-offset:3px}
+.wrap{max-width:1240px;margin:0 auto;padding:1.5rem 1.25rem 3rem}
+header h1{font-size:clamp(1.6rem,3vw,2.2rem);margin:0 0 .3rem;letter-spacing:-.02em}
+header p{margin:0 0 .4rem;max-width:72ch;color:var(--muted)}
+.direction{border-top:2px solid var(--ink);padding:1.5rem 0 2rem;margin-top:1.5rem}
+.direction-head{display:flex;flex-wrap:wrap;gap:.5rem 2rem;align-items:baseline;justify-content:space-between}
+.direction h2{margin:0;font-size:1.4rem}
+.direction .desc{margin:.25rem 0 1rem;max-width:80ch}
+fieldset{border:0;padding:0;margin:0 0 1rem;display:flex;flex-wrap:wrap;gap:.4rem 1rem;align-items:center}
+legend{float:left;font-weight:600;margin-right:.6rem}
+fieldset label{display:inline-flex;align-items:center;gap:.35rem;padding:.3rem .7rem;border:1px solid var(--line);border-radius:6px;background:#fff;cursor:pointer}
+fieldset input{accent-color:var(--ink)}
+.frames{display:flex;gap:1.5rem;align-items:flex-start;flex-wrap:wrap}
+.frame{margin:0}
+.frame figcaption{font-size:.85rem;color:var(--muted);margin-bottom:.4rem;display:flex;gap:1rem;justify-content:space-between}
+.viewport{overflow:hidden;background:#fff;border:1px solid var(--line);box-shadow:0 8px 24px -16px #0006}
+.desk .viewport{width:calc(1280px * var(--desk-scale));height:calc(860px * var(--desk-scale))}
+.desk iframe{width:1280px;height:860px}
+.phone .viewport{width:calc(375px * var(--phone-scale));height:calc(760px * var(--phone-scale));border-radius:calc(28px * var(--phone-scale));border:6px solid #222}
+.phone iframe{width:375px;height:760px}
+iframe{border:0;display:block;transform-origin:0 0}
+.desk iframe{transform:scale(var(--desk-scale))}
+.phone iframe{transform:scale(var(--phone-scale))}
+.notes{font-size:.9rem;color:var(--muted);max-width:80ch}
+@media (min-width:1220px){:root{--desk-scale:.62;--phone-scale:.7}}
+@media (max-width:980px){:root{--desk-scale:.42;--phone-scale:.62}}
+@media (max-width:620px){:root{--desk-scale:.26;--phone-scale:.8}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+<h1>Lead Paint Ledger: three design directions</h1>
+<p>Each direction uses the same real text and numbers from <a href="../docs/index.html">the live site in docs/</a>. Every direction shows the home page (hero, three entry cards, country explorer) and one detailed screen (the Philippines law vs reality card and the Sinag Paint Aerosol brand page). The left frame is a 1280 px desktop and the right frame is a 375 px phone, both scaled to fit.</p>
+<p>Hatched boxes marked “AI illustration — no real brands” show where a generated image or short loop would go. Each one contains its exact generation prompt.</p>
+</header>
+
+<section class="direction" aria-labelledby="d1" data-dir="dossier">
+<div class="direction-head"><h2 id="d1">1. Evidence dossier</h2><a href="dossier/index.html">Open full page</a></div>
+<p class="desc">An investigative case file with serif headlines, manila and paper tones, a highlighted PDF page, and red rubber-stamped dates.</p>
+<fieldset><legend>Screen</legend>
+<label><input type="radio" name="s-dossier" value="index.html" checked> Home</label>
+<label><input type="radio" name="s-dossier" value="philippines.html"> Philippines card and brand page</label></fieldset>
+<div class="frames">
+<figure class="frame desk"><figcaption><span>Desktop, 1280 px</span></figcaption><div class="viewport"><iframe title="Evidence dossier, desktop" src="dossier/index.html" loading="lazy"></iframe></div></figure>
+<figure class="frame phone"><figcaption><span>Phone, 375 px</span></figcaption><div class="viewport"><iframe title="Evidence dossier, phone" src="dossier/index.html" loading="lazy"></iframe></div></figure>
+</div>
+</section>
+
+<section class="direction" aria-labelledby="d2" data-dir="lab-report">
+<div class="direction-head"><h2 id="d2">2. Lab report</h2><a href="lab-report/index.html">Open full page</a></div>
+<p class="desc">A scientific instrument readout: monochrome panels, dense tables, monospace numbers, and lead-chromate yellow used only for results above the limit.</p>
+<fieldset><legend>Screen</legend>
+<label><input type="radio" name="s-lab-report" value="index.html" checked> Home</label>
+<label><input type="radio" name="s-lab-report" value="philippines.html"> Philippines card and brand page</label></fieldset>
+<div class="frames">
+<figure class="frame desk"><figcaption><span>Desktop, 1280 px</span></figcaption><div class="viewport"><iframe title="Lab report, desktop" src="lab-report/index.html" loading="lazy"></iframe></div></figure>
+<figure class="frame phone"><figcaption><span>Phone, 375 px</span></figcaption><div class="viewport"><iframe title="Lab report, phone" src="lab-report/index.html" loading="lazy"></iframe></div></figure>
+</div>
+</section>
+
+<section class="direction" aria-labelledby="d3" data-dir="paint-chip">
+<div class="direction-head"><h2 id="d3">3. Paint chip</h2><a href="paint-chip/index.html">Open full page</a></div>
+<p class="desc">Friendly and visual: swatch-card layouts, each sample coloured by its paint colour, each country by its own swatch, and very large numbers.</p>
+<fieldset><legend>Screen</legend>
+<label><input type="radio" name="s-paint-chip" value="index.html" checked> Home</label>
+<label><input type="radio" name="s-paint-chip" value="philippines.html"> Philippines card and brand page</label></fieldset>
+<div class="frames">
+<figure class="frame desk"><figcaption><span>Desktop, 1280 px</span></figcaption><div class="viewport"><iframe title="Paint chip, desktop" src="paint-chip/index.html" loading="lazy"></iframe></div></figure>
+<figure class="frame phone"><figcaption><span>Phone, 375 px</span></figcaption><div class="viewport"><iframe title="Paint chip, phone" src="paint-chip/index.html" loading="lazy"></iframe></div></figure>
+</div>
+</section>
+
+<p class="notes">These are static studies. They do not change docs/ or the site builder. Links in the studies point to the real pages in docs/. To regenerate them after editing <code>design-studies/content.py</code> or <code>build_studies.py</code>, run <code>python design-studies/build_studies.py</code>.</p>
+</div>
+<script>
+document.querySelectorAll(".direction").forEach(section => {
+  const dir = section.dataset.dir;
+  section.querySelectorAll('input[type="radio"]').forEach(radio => {
+    radio.addEventListener("change", () => {
+      section.querySelectorAll("iframe").forEach(frame => { frame.src = dir + "/" + radio.value; });
+    });
+  });
+});
+</script>
+</body>
+</html>
