@@ -11,7 +11,7 @@ HOUSEHOLD = "solvent-based home use"
 
 
 def read_csv(path):
-    with path.open(encoding="utf-8-sig", newline="") as stream:
+    with path.open(encoding="utf-8-sig", newline=None) as stream:
         return list(csv.DictReader(stream))
 
 

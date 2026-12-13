@@ -14,7 +14,7 @@ SAMPLE_FIELDS = (
     "censor_limit_ppm label_claim label_source_url test_year manufacture_raw manufacture_date date_note limit_in_force_ppm report_stated_limit_ppm above_limit above_90 above_600 above_10000 "
     "source_page extraction_method source_url law_status match_status lab_duplicate duplicate_of "
     "brand_status label_raw label_status claim_verdict verified_test_year year_basis batch_raw coverage "
-    "law_name law_source_url law_effective_date match_note"
+    "law_name law_source_url law_effective_date match_note batch_note"
 ).split()
 
 
@@ -280,8 +280,12 @@ def normalize():
                 "label_status": label_status(clean(row["label_claim"]), claim),
                 "claim_verdict": numeric_verdict(claim, value, bound, raw_value),
                 "verified_test_year": test_year if verified else "",
-                "year_basis": "test" if verified else "study",
+                "year_basis": ("test" if verified else "collection" if row["report_id"] == "india-cse-2009" else "study"),
                 "batch_raw": row.get("batch_raw", ""),
+                "batch_note": ("Small image text, check characters against original"
+                               if row["report_id"] == "indonesia-2021" and sample_code in {
+                                   "IDA_167", "IDA_168", "IDA_169", "IDA_189", "IDA_190", "IDA_191",
+                               } else ""),
                 "coverage": coverage,
                 "law_name": "", "law_source_url": "", "law_effective_date": "",
                 "sample_id": row["report_id"] + ":" + sample_code,

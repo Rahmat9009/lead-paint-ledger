@@ -325,7 +325,7 @@ def retest_radar(samples, laws):
         result.append({
             "country": country, "brand_key": brand_key, "brand": last[0]["brand_raw"],
             "manufacturer": last[0]["manufacturer_raw"],
-            "year_basis": "test" if all(s["verified_test_year"] for s in last) else "study",
+            "year_basis": last[0]["year_basis"] if len({s["year_basis"] for s in last}) == 1 else "study or test",
             "law_sources": sorted({(s["law_name"], s["law_source_url"]) for s in applicable}),
             "last_test_year": year, "last_test_rows": len(last), "last_above_limit": legal_result,
             "last_above_count": len(above), "law_after_test": after_status,

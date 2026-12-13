@@ -46,7 +46,9 @@ def load_csv(path):
         return list(csv.DictReader(handle))
 
 
-def verify_pdfs_and_manifest(rows):
+def verify_pdfs_and_manifest(rows, available_only=False):
+    missing = []
+    checked = 0
     sources_md = (ROOT / "SOURCES.md").read_text(encoding="utf-8")
     pdf_pages = {}
     url_to_pdf = {}
@@ -59,14 +61,29 @@ def verify_pdfs_and_manifest(rows):
             continue
         name, total, sha, url = m.groups()
         pdf_file = ROOT / "sources" / name
-        assert pdf_file.is_file(), f"Missing PDF in sources/: {name}"
+        pdf_pages[name] = int(total)
+        url_to_pdf[url] = name
+        if not pdf_file.is_file():
+            missing.append(name)
+            continue
         with pdf_file.open("rb") as fh:
             digest = hashlib.file_digest(fh, "sha256").hexdigest()
-        assert digest == sha, f"SHA-256 mismatch for {name}: {digest} != {sha}"
+        if name == "india-2019.pdf" and digest == "441ed8fc76f99919e948c31bb8a21637b0ea86996bd4a2192eeaa30bc97a3312":
+            # Separately pinned publisher revision. Require agreement on all 20 raw rows.
+            from pipeline.extract import india_2019
+            with pymupdf.open(pdf_file) as doc:
+                original = load_csv(ROOT / "data" / "extracted" / "india-2019.csv")
+                current = list(india_2019(doc))
+                assert len(current) == len(original) == 20
+                for new, old in zip(current, original):
+                    assert all(str(v).replace("\r", "") == old[k].replace("\r", "") for k, v in new.items())
+        else:
+            assert digest == sha, f"SHA-256 mismatch for {name}: {digest} != {sha}"
         with pymupdf.open(pdf_file) as doc:
             assert len(doc) == int(total), f"Page count mismatch for {name}: {len(doc)} != {total}"
-            pdf_pages[name] = int(total)
-        url_to_pdf[url] = name
+            checked += 1
+    entries = [line for line in sources_md.splitlines() if re.match(r"\| \S+\.pdf \|", line)]
+    assert checked + len(missing) == len(entries), "Unparsed SOURCES.md entries"
 
     manifest = load_csv(ROOT / "data" / "source_manifest.csv")
     extracted_reports = {r["report_id"]: r for r in manifest if r["status"].startswith("extracted")}
@@ -95,7 +112,10 @@ def verify_pdfs_and_manifest(rows):
                 f"{row['sample_id']} label page {label_page} outside 1..{limit}"
             )
 
-    return len(pdf_pages), len(extracted_reports)
+    if missing:
+        print("Missing source files: " + ", ".join(missing), flush=True)
+        assert available_only, "Full PDF verification requires all registered originals"
+    return checked, len(extracted_reports)
 
 
 def main():
@@ -105,6 +125,8 @@ def main():
         action="store_true",
         help="Also probe external HTTP/HTTPS URLs from docs/, README.md, and DEMO.md.",
     )
+    parser.add_argument("--available-only", action="store_true",
+                        help="Audit site and available originals, explicitly report any missing PDFs.")
     args = parser.parse_args()
 
     docs_root = (ROOT / "docs").resolve()
@@ -129,10 +151,23 @@ def main():
         f"extra={len(actual_brand_files - expected_brand_files)}"
     )
 
-    pdf_count, report_count = verify_pdfs_and_manifest(data_rows)
+    for name in ("label_vs_lab", "product_histories", "validation", "screening", "laws"):
+        rows = load_csv(ROOT / "data" / (name + ".csv"))
+        assert load_csv(docs_root / (name + ".csv")) == rows, name
+        exported = json.loads((docs_root / (name + ".json")).read_text(encoding="utf-8"))
+        if name == "laws":
+            assert set(exported) == {s["country"] for s in data_rows}
+            for country, rules in exported.items():
+                assert [dict((k, v) for k, v in rule.items() if k != "date") for rule in rules] == [
+                    r for r in rows if r["country"] == country
+                ]
+        else:
+            assert exported == rows, name
+    pdf_count, report_count = verify_pdfs_and_manifest(data_rows, args.available_only)
+    mode = "Site and available-file audit" if args.available_only else "Release audit"
     physical_count = sum(r.get("lab_duplicate") != "true" for r in data_rows)
     print(
-        f"Release audit passed: {len(data_rows)} measurement rows ({physical_count} physical samples) "
+        f"{mode} passed: {len(data_rows)} measurement rows ({physical_count} physical samples) "
         f"across {report_count} reports agree in data/samples.csv, docs/samples.csv, and docs/samples.json; "
         f"{len(actual_brand_files)} brand pages match {len(distinct_keys)} distinct keys; "
         f"{pdf_count} PDFs hashed and page-bounded; 0 broken internal links.",

@@ -43,15 +43,15 @@ function update() {
   const duplicates = matches.length - physical;
   const dupNote = duplicates ? ` (+ ${duplicates} lab duplicate${duplicates === 1 ? "" : "s"})` : "";
   count.textContent = matches.length
-    ? `${physical} matching samples${dupNote} · showing ${start + 1}–${start + visible.size}`
+    ? `${physical} matching sample${physical === 1 ? "" : "s"}${dupNote} · showing ${start + 1}–${start + visible.size}`
     : "No matching test found.";
   latest.replaceChildren();
   latest.hidden = !matches.length || !(brand || sample || country);
   if (!latest.hidden) {
     const top = matches[0];
     const n = matches.filter(r => r.dataset.date === top.dataset.date && r.dataset.duplicate !== "true").length;
-    const basis = matches.filter(r=>r.dataset.date === top.dataset.date).every(r=>r.dataset.basis === "test")
-      ? "test" : "study or test";
+    const bases = new Set(matches.filter(r => r.dataset.date === top.dataset.date).map(r => r.dataset.basis));
+    const basis = bases.size > 1 ? "study or test" : top.dataset.basis;
     latest.append("Latest matching " + basis + " year · " + top.dataset.date + " · " + n +
       (n === 1 ? " physical sample. " : " physical samples. "));
     if (matches.length > n) latest.append("Earlier entries and repeats follow. ");
@@ -66,7 +66,11 @@ function update() {
     if (value) query.set(field, value);
   }
   if (named.checked) query.set("named","1");
-  history.replaceState(null, "", location.pathname + (query.size ? "?" + query : ""));
+  // Preserve a shareable URL on Pages without interrupting filtering on local file previews.
+  if (location.protocol !== "file:") {
+    const url = location.pathname + (query.size ? "?" + query : "");
+    if (url !== location.pathname + location.search) history.replaceState(null, "", url);
+  }
   previous.disabled = page === 0;
   next.disabled = start + pageSize >= matches.length;
   pager.hidden = matches.length <= pageSize;

@@ -50,7 +50,7 @@ def percent(count, n):
 
 
 def document(title, main, *, prefix="", script=""):
-    script = f'{script}\n<script defer src="{prefix}ledger.js"></script>' 
+    script = f'{script}\n<script defer src="{prefix}ledger.js"></script>'
     nav = "".join(link(label, prefix + href) for label, href in (
         ("Timelines", "index.html#timelines"), ("Cross-country", "index.html#cross-country"),
         ("Search", "search.html"), ("Label vs Lab", "label-vs-lab.html"),
@@ -99,7 +99,7 @@ def dated(s):
         return f'Tested {s["verified_test_year"]} · Report {s["study_year"]}'
     if s["report_id"] == "india-cse-2009":
         return f'Collection cohort {s["test_year"]} · Study {s["study_year"]} · Test year unconfirmed'
-    return f'Study {s["study_year"]} · Test year unconfirmed' 
+    return f'Study {s["study_year"]} · Test year unconfirmed'
 
 
 def law_link(s):
@@ -131,11 +131,15 @@ def extra_evidence(s):
         parts.append("Manufacture date · " + esc(s["manufacture_raw"]))
     if s["batch_raw"]:
         parts.append("Batch · " + esc(s["batch_raw"]))
+        if s["batch_note"]:
+            parts.append(esc(s["batch_note"]))
     if s["report_id"] == "bangladesh-2025":
         parts.append("The ledger assigns a row number because the report gives no sample IDs. "
                      "Purchase date and coverage of these categories are unconfirmed.")
     if s["report_id"] == "indonesia-2021":
         parts.append(link("Voluntary standard during study · p. 6", s["source_url"].split("#")[0] + "#page=6"))
+        parts.append(link("Nexus3 English copy · open PDF p. " + s["source_page"],
+                          "https://drive.google.com/file/d/1P6QMvAjyEvecM9H8cQSWl6Ks-CJ7vVzG/view"))
     previous = histories().get(s["sample_id"], [])
     if previous:
         parts.extend(history_line(row) for row in previous)
@@ -145,7 +149,7 @@ def extra_evidence(s):
     return f'<details><summary>{title}</summary>' + "".join(f"<p>{v}</p>" for v in parts) + "</details>"
 
 
-def sample_table(samples, outcome_heading="Lead at purchase", *, search=False, brand_links=True):
+def sample_table(samples, outcome_heading="Result and comparison", *, search=False, brand_links=True):
     body = []
     for s in samples:
         place = ", ".join(filter(None, (s["city"], s["country"])))
@@ -163,7 +167,7 @@ def sample_table(samples, outcome_heading="Lead at purchase", *, search=False, b
                     s["above_limit"] if s["limit_in_force_ppm"]
                     else exceeds(s["lead_ppm"], s["censor_limit_ppm"], int(ref_limit))
                 )
-                if ref_rel == "censored_below":
+                if ref_rel == "censored_below" and s["limit_in_force_ppm"]:
                     measured += f" (below {ref_limit})"
             else:
                 measured = f'{s["lead_ppm_raw"]} (ND, bound unreported)' if s["lead_ppm_raw"] else "ND (bound unreported)"
@@ -575,7 +579,7 @@ def build_label_vs_lab(samples):
         place = ", ".join(filter(None, (s["city"], s["country"])))
         result = esc(s["lead_ppm_raw"]) + " ppm"
         verdict = s["claim_verdict"] or "No numeric claim"
-        sentence = f'{claim} ({esc(basis)}) · {result} · <strong>{verdict}</strong><br>{dated(s)} · {s["sample_id"]}' 
+        sentence = f'{claim} ({esc(basis)}) · {result} · <strong>{verdict}</strong><br>{dated(s)} · {s["sample_id"]}'
         rows.append(f"""<tr data-named="{s["brand_status"]}"><td>{name}<span class="sub">{esc(s["manufacturer_raw"])}</span></td>
 <td>{sentence}<span class="sub">{esc(s["colour"])} · {esc(s["paint_type"])} · {esc(place)} · {esc(s["purchase_period"])}</span>
 <span class="sub">{esc(s["ngo"])} · Lab: {esc(s["lab"])}</span></td>
@@ -597,7 +601,7 @@ def radar_table(rows, sources):
         where = esc(r["country"])
         identity = esc(r["manufacturer"].split(",", 1)[0]) if r["manufacturer"] else "Manufacturer undisclosed"
         date = r["last_test_year"]
-        latest = f'{r["year_basis"].capitalize()} year · latest in this ledger' 
+        latest = f'{r["year_basis"].capitalize()} year · latest in this ledger'
         outcome = {
             "yes": f'{r["last_above_count"]} sample(s) measured above the binding limit',
             "no": "All applicable samples at or below / censored below the binding limit",
@@ -711,7 +715,7 @@ def build_retest_radar(rows, sources):
     variants_block = variant_review_section(rows, sources)
     content = f"""<section class="wrap section">
 <div class="section-heading"><h1 class="page-title">Re-test radar</h1>
-<p>Follow-up queue limited to the reports collected in this ledger. Each row reflects the latest report in this ledger for this recorded name (using the study year when a separate test year is unpublished), not an exhaustive check of all public testing worldwide.</p></div>
+<p>Follow-up queue limited to the reports collected in this ledger. The partial Bangladesh 2025 list is excluded from rankings. Each row reflects the latest report in this ledger for this recorded name (using the study year when a separate test year is unpublished), not an exhaustive check of all public testing worldwide.</p></div>
 <p class="notice">{NOTICE}</p>
 {history_tables()}
 <h2>Follow-up queue: binding-limit exceedances ({len(ranked)} recorded names)</h2>

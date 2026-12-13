@@ -1,0 +1,2 @@
+# Keep embedded line breaks in quoted CSV cells identical to the JSON downloads.
+*.csv text eol=lf
