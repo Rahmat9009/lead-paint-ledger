@@ -68,10 +68,11 @@ python -m pytest
 python -m pipeline.analyze
 python -m pipeline.validate
 python -m pipeline.build_site
+python scripts/verify_release.py
 python -m http.server 8000 --directory docs
 ```
 
-Open `http://localhost:8000`. The site uses the committed extracts. To reproduce extraction, download the PDF for each supported report to the filenames in [SOURCES.md](SOURCES.md), then run `python -m pipeline.extract` before analysis. You can pass individual report IDs to extract only those reports.
+Open `http://localhost:8000`. The site uses the committed extracts. `python scripts/verify_release.py` verifies all internal HTML links, confirms `docs/samples.csv` and `docs/samples.json` match `data/samples.csv`, checks that every brand page corresponds to a distinct `brand_key`, and validates all local PDF SHA-256 hashes and page bounds against `SOURCES.md` and `data/source_manifest.csv` (pass `--check-urls` to also probe external links). To reproduce extraction, download the PDF for each supported report to the filenames in [SOURCES.md](SOURCES.md), then run `python -m pipeline.extract` before analysis. You can pass individual report IDs to extract only those reports.
 
 ## Sources
 
