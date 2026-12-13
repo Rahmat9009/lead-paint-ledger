@@ -49,6 +49,15 @@ Take [Spark yellow in India](https://rahmat9009.github.io/lead-paint-ledger/sear
 - **[See which brands could use another test](https://rahmat9009.github.io/lead-paint-ledger/retest-radar.html).** The oldest results come first. Jump to [product histories](https://rahmat9009.github.io/lead-paint-ledger/retest-radar.html#histories) for repeat tests.
 - **[Browse the database](https://rahmat9009.github.io/lead-paint-ledger/database.html)** or download the full [CSV](https://rahmat9009.github.io/lead-paint-ledger/samples.csv) or [JSON](https://rahmat9009.github.io/lead-paint-ledger/samples.json). You can still read every row and follow the sources with JavaScript turned off.
 
+## Who’s it for?
+
+- **Journalists** can trace a headline back to the lab results and see whether anyone tested the paint again.
+- **Procurement officers at schools and hospitals** can look up the paint a supplier recommends and ask for a recent lab report.
+- **NGOs** can find older results above the legal limit and plan follow-up tests.
+- **Customs officers and regulators** can use past results to decide which products to inspect or test next.
+
+**Buying paint for your home?** [Search by brand and country](https://rahmat9009.github.io/lead-paint-ledger/search.html) to see when a shade was tested and how much lead the lab found. Past results can’t tell you whether the can in your hand is safe.
+
 ## What already exists and how we differ
 
 There’s a lot of good work on lead paint. Which resource you reach for depends on what you’re trying to find out.
